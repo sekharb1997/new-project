@@ -41,8 +41,6 @@ export class AddEditPayGatewayPopupComponent implements OnInit {
             merchantId: [null, [Validators.required]],
             headName: [null, [Validators.required]],
             merchantKey: [null, [Validators.required]],
-            salt: [null, [Validators.required]],
-            authHeader: [null, [Validators.required]],
             feeHead: this.formBuilder.group({
                 headName: ["", [Validators.required]],
                 feeHeadSetupId: [null]

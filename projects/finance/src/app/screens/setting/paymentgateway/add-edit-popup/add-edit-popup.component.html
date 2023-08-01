@@ -24,22 +24,6 @@
         </div>
         <div class="row">
             <div class="col-12 form-group">
-                <label class="required">Salt</label>
-                <input type="text" class="form-control" formControlName="salt" aria-describedby="salt" />
-                <validation-message [control]="frmRequest.controls.salt" message="Salt"
-                    [isFormSubmitted]="isFormSubmitted"></validation-message>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-12 form-group">
-                <label class="required">Authorization Header</label>
-                <input type="text" class="form-control" formControlName="authHeader" aria-describedby="authHeader" />
-                <validation-message [control]="frmRequest.controls.authHeader" message="Authorization Header"
-                    [isFormSubmitted]="isFormSubmitted"></validation-message>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-12 form-group">
                 <label class="required">Fee Head</label>
                 <ng-select [items]="feeHeadsList" bindLabel="headName" bindValue="headName" 
                     formControlName="headName" placeholder="Select Fee Head" (change)="fieldChanged($event)">
