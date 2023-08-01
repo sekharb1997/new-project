@@ -1,0 +1,403 @@
+import { Component, Input, OnInit } from "@angular/core";
+import { MessageAttendance, NotificationType, ReportCategory, Shift, Template } from "models";
+import { BsDatepickerConfig, DatepickerDateCustomClasses } from "ngx-bootstrap/datepicker";
+import { NgxSpinnerService } from "ngx-spinner";
+import { CommonUtility, DefaultDateOption, LookupService, RoleService } from "projects/common/src/public-api";
+import { MessageService } from "../../../core/service";
+import * as moment from 'moment';
+import { ToastrService } from "ngx-toastr";
+import { ShowDetailsComponent } from "../show-details/show-details.component";
+import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
+import { AngularEditorConfig } from "@kolkov/angular-editor";
+
+interface MessageValues {
+  [key: number]: string;
+}
+
+@Component({
+  selector: 'marks-report-notification',
+  templateUrl: './marks-report-notification.component.html',
+  styleUrls: ['./marks-report-notification.component.scss']
+})
+export class MarksReportNotificationComponent implements OnInit {
+
+  @Input() selectedCategory: any = {};
+  @Input() reportType = '';
+  @Input() profileType = '';
+  @Input() textToDisplay = '';
+  notificationType = 'SMS';
+  bsConfig: Partial<BsDatepickerConfig> = {
+    ...DefaultDateOption,
+  };
+  dateCustomClasses: DatepickerDateCustomClasses[];
+  maxDate: Date;
+  classroomIdList: number[] = [];
+  classroomId: number;
+
+  time;
+  academicYears: string[] = [];
+  academicYear: any;
+
+  exams = [];
+  examId: any;
+  examinationId: number;
+  // feeSummary = [];
+  // feeTerms = [];
+  // feeTermDetails = {};
+  // feeYearTerms = {};
+  // feeYears: any = [];
+  // totalAmounts = {
+  //   paidAmount: 0,
+  //   finalAmount: 0,
+  //   dueAmount: 0,
+  //   concessionAmount: 0
+  // };
+  students: any[];
+  selectedStudent: any[] = [];
+
+  date: any = new Date();
+  isFiltered = false;
+  template = null;
+  templates = [];
+  isNoTemplate = true;
+  templateName = '';
+  notificationTypes: { label: string; value: any }[];
+  isAllMobileExist = true;
+  messageBody = '';
+  dltTemplateId = '';
+  hasVariables = false;
+  templateId: any = null;
+  subject = null;
+  showDetailsModalRef: BsModalRef;
+  loading = false;
+  isSubject = false;
+  isMessageBody = false;
+  scheduleMessage = false;
+  submitted = false;
+  list: MessageAttendance[];
+
+  variables: string[] = ['{#var#}'];
+  messageValues: MessageValues = {};
+
+  config: AngularEditorConfig = {
+    editable: false,
+    spellcheck: true,
+    height: '15rem',
+    minHeight: '5rem',
+    placeholder: 'Enter text here...',
+    translate: 'no',
+    defaultParagraphSeparator: 'p',
+    defaultFontName: 'Arial',
+    toolbarHiddenButtons: [
+      ['bold']
+    ],
+    customClasses: [
+      {
+        name: "titleText",
+        class: "titleText",
+        tag: "h1",
+      }
+    ]
+  };
+
+  constructor(
+    private spinner: NgxSpinnerService,
+    private messageService: MessageService,
+    private roleService: RoleService,
+    private toastr: ToastrService,
+    private modalService: BsModalService,
+    private lookupService: LookupService
+  ) {
+    this.notificationTypes = Object.keys(NotificationType)
+      .map(label => ({ label, value: NotificationType[label] }));
+  }
+
+  ngOnInit(): void {
+    if (this.profileType === 'Student') {
+      this.getAcademicData();
+    }
+  }
+
+  classroomChangeEvent(item: number) {
+    this.classroomId = item;
+    this.selectedStudent = [];
+    this.students = [];
+    this.templateId = null;
+    this.notificationType = '';
+    this.templateName = '';
+    this.templates = [];
+    this.isFiltered = false;
+    this.examId = null;
+    this.exams = [];
+    if (this.classroomId) {
+      this.spinner.show();
+      this.getExaminationDetails();
+    }
+  }
+
+  onAcademicYearChange() {
+    this.isFiltered = false;
+    this.classroomId = null;
+    if (this.classroomIdList && this.academicYear) {
+
+    }
+  }
+
+  getExaminationDetails() {
+    this.messageService.getExamByClassroomAcademicYear({ classroomId: this.classroomId, academicYear: this.academicYear }).subscribe((exams: any) => {
+      this.exams = exams;
+      this.spinner.hide();
+    }, (error) => {
+      this.spinner.hide();
+      if (error.status == 406) {
+        this.toastr.error(error['error'].message, 'Error');
+      } else {
+        this.toastr.error('There is some error', 'Error');
+      }
+    });
+  }
+
+  filter() {
+    if(this.classroomId == null) {
+      this.toastr.error('Please select input filters to view the records.');
+      return;
+    }
+    if(this.academicYear == null) {
+      this.toastr.error('Please select input filters to view the records.');
+      return;
+    }
+    if(this.examId == null) {
+      this.toastr.error('Please select input filters to view the records.');
+      return;
+    }
+    this.isFiltered = true;
+    this.examinationId = this.examId;
+    this.notificationType = 'SMS'
+    this.notificationTypeChanged();
+  }
+
+  notificationTypeChanged() {
+    this.templateName = '';
+    this.template = null;
+    this.templates = [];
+    this.messageBody = '';
+    this.dltTemplateId = '';
+    this.templateId = null;
+    this.hasVariables = false;
+    this.isMessageBody = false;
+    this.isSubject = false;
+    this.submitted = false;
+    this.getTemplate(this.templateName);
+  }
+
+  private getAcademicData() {
+    const params = {
+      includeFutureYears: false
+    };
+    this.lookupService.getAcademicYearsWithParam(params).subscribe(
+      (result) => {
+        this.academicYears = result;
+      },
+      (error) => {
+        this.academicYears = [];
+      }
+    );
+  }
+
+  securityRights(group: string) {
+    return this.roleService.securityRights(group);
+  }
+
+  getTemplate(templateName: string) {
+    const category = ReportCategory.MARKS_REPORT;
+    if (!category) {
+      return;
+    }
+    this.spinner.show();
+    let searchData;
+    if (CommonUtility.isEmpty(templateName)) {
+      searchData = {
+        notificationType: this.notificationType,
+        category
+      };
+    } else {
+      searchData = {
+        notificationType: this.notificationType,
+        category,
+        templateName
+      };
+    }
+    this.messageService.getAllTemplates(searchData).subscribe((result: Template[]) => {
+      this.isNoTemplate = false;
+      if (result && result.length > 0) {
+        if (CommonUtility.isEmpty(searchData.templateName)) {
+          this.templates = result;
+          if(this.templates && this.templates.length == 1) {
+            this.templateId = this.templates[0].templateName;
+            this.templateNameChange(this.templates[0]);
+          }
+        }
+      } else {
+        this.isNoTemplate = true;
+        this.template = null;
+        this.messageBody = '';
+        this.templateName = '';
+        this.subject = '';
+      }
+      this.spinner.hide();
+    },
+      error => {
+        this.template = null;
+        this.spinner.hide();
+        if (error.status == 406) {
+          this.isNoTemplate = true;
+          this.toastr.error('No Template is found for the given type and/or category', 'Error');
+        }
+      });
+  }
+
+  showDetails() {
+    var list = this.list;
+    const initialState = {
+      basicList: list,
+      academicYear: this.academicYear,
+      loading: this.loading,
+      profileType: this.profileType,
+      reportType: this.reportType,
+      classroomIdList: this.classroomIdList
+    };
+    this.showDetailsModalRef = this.modalService.show(ShowDetailsComponent, {
+      initialState, class: "modal-xl", backdrop: 'static',
+      keyboard: false
+    });
+    this.showDetailsModalRef.content.onClose.subscribe((result) => {
+      if (result) {
+        console.log('result : ' + result);
+      }
+    });
+  }
+
+  templateNameChange(template) {
+    this.templateName = template.templateName;
+    this.dltTemplateId = template.dltTempalteId;
+    this.messageBody = template.body;
+    this.subject = template.subject;
+    this.hasVariables = false;
+    this.processMessage();
+  }
+
+  processMessage() {
+    if (this.messageBody != null && this.messageBody != '' && this.messageBody.includes('{#var#}')) {
+      this.hasVariables = true;
+    }
+  }
+
+  printValue($event) {
+    this.messageValues[$event.index] = $event.value;
+  }
+
+  sendMessage() {
+    this.createAnswers();
+    this.smsSend();
+  }
+
+  createAnswers() {
+    if (this.messageBody != null && this.messageBody != '' && this.messageBody.includes('{#var#}')) {
+      this.variables.forEach(value => {
+        let index = 0;
+        let i = 0;
+        let startIndex = 0;
+        while ((index = this.messageBody.indexOf(value, startIndex)) > -1) {
+          startIndex = index + 1;
+          let value = '';
+          if (this.messageValues[i]) {
+            value = this.messageValues[i];
+          }
+          this.messageBody = this.messageBody.replace('{#var#}', value);
+          i++;
+        }
+      });
+    }
+  }
+
+  smsSend() {
+    switch (this.reportType) {
+      case 'Marks Report': {
+        this.submitted = true;
+        if(this.templateId === null || this.templateId === '') {
+          return;
+        }
+        if((this.notificationType === 'SMS' || this.notificationType === 'PUSH_MOBILE') && this.messageBody === '') {
+          return;
+        }
+        if(this.notificationType === 'EMAIL' && this.messageBody === '') {
+          this.isMessageBody = true;
+          return;
+        } else {
+          this.isMessageBody = false;
+        }
+        let classroomIdList = [];
+        let studentProfileIdList = [];
+        if (this.selectedStudent.length > 0) {
+          for (const student of this.selectedStudent) {
+            studentProfileIdList.push(student.studentProfileId);
+          }
+        } else {
+          if (this.classroomId) {
+            classroomIdList = [this.classroomId];
+          }
+        }
+        if (this.messageBody === '') {
+          return;
+        } else if (classroomIdList.length === 0 && studentProfileIdList.length === 0) {
+          return;
+        }
+        let scheduledDateTime = null;
+        if (this.scheduleMessage) {
+          if (this.date && this.time) {
+            scheduledDateTime = `${moment(this.date).format('YYYY-MM-DD')} ${this.time}.000`
+          } else {
+            return;
+          }
+        }
+        const reportBody = {
+          subject: this.subject,
+          body: this.messageBody,
+          classroomIdList,
+          examinationId: this.examinationId,
+          notificationType: this.notificationType,
+          category: ReportCategory.MARKS_REPORT,
+          academicYear: this.academicYear,
+          templateName: this.templateName,
+          dltTemplateId: this.dltTemplateId,
+
+        };
+        this.spinner.show();
+        this.messageService.sendGeneralNotification(reportBody).subscribe((list: MessageAttendance[]) => {
+          this.spinner.hide();
+          this.toastr.success('Message sent successfully', 'Success');
+          setTimeout(() => {
+            window.location.reload();
+          }, 500);
+          this.spinner.show();
+          this.messageService.getSMSCredits().subscribe((credits: any) => {
+            this.messageService.creditMessages.emit(credits);
+            this.spinner.hide();
+          },
+            error => {
+              this.messageService.creditMessages.emit('0');
+              this.spinner.hide();
+            });
+        },
+          error => {
+            this.spinner.hide();
+            if (error.status == 406) {
+              this.toastr.error(error['error'].message, 'Error');
+            } else {
+              this.toastr.error('There is some error', 'Error');
+            }
+          });
+      }
+    }
+  }
+}

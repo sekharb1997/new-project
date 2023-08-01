@@ -1,0 +1,19 @@
+<div class="search-panel">
+    <div class="wrapper-input">
+        <i class="fa fa-search" aria-hidden="true"></i>
+        <input type="text" placeholder="Search here.." (focus)="toggleSearchItems()" outSideClick
+            (outsideClicked)="isToggleItems = false;" (keyup)="memberInput$.next($event)" />
+        <!-- <a [ngClass]="{'d-none' : !isToggleItems}" href="#">Clear Search</a> -->
+    </div>
+    <div class="serach-items " [ngClass]="{'d-none' : !isToggleItems}">
+        <ul>
+            <li *ngFor="let item of member$ | async">
+                <a href="javascript:void(0);" (click)="itemClicked($event,item)">
+                    <label>{{ item.firstName }} {{item.lastName}}
+                        ({{item.type === 'Employee' ? item.designation :  item.classname + ' ' + item.section }})</label>
+                    <span>{{item.membershipId}}</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>

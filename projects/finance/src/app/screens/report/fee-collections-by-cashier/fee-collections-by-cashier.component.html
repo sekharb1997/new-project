@@ -1,0 +1,213 @@
+<section>
+    <div class="container-fluid">
+        <form class="app-box filter-panel" [formGroup]="filterForm">
+            <div class="col-md-2">
+                <ng-select [items]="casierList" (change)="onItemSelect($event)" formControlName="selectedCasier"
+                    placeholder="Select Cashier" [multiple]="false">
+                </ng-select>
+            </div>
+            <div class="col-sm-2 date-field">
+                <input type="text" class="form-control" [maxDate]="maxDate" formControlName="startDate"
+                    [bsConfig]="bsConfig" placeholder="Select Start Date" #dp="bsDatepicker" bsDatepicker>
+                <div class="icon-box icon">
+                    <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                </div>
+            </div>
+            <div class="col-sm-2 date-field">
+                <input type="text" class="form-control" [maxDate]="maxDate" formControlName="endDate"
+                    [bsConfig]="bsConfig" placeholder="Select End Date" #dp="bsDatepicker" bsDatepicker>
+                <div class="icon-box icon">
+                    <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                </div>
+            </div>
+            <div class="col-md-1">
+                <button class="app-btn outline" (click)="submit()"><i class="fa fa-arrow-right"
+                        aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+            <div class="col-md-9"></div>
+        </form>
+        <ng-container *ngIf="summary; else elseSummary">
+            <div class="row">
+                <div class="col-sm-2" *ngFor="let item of summary">
+                    <div class="card text-white mb-3" [ngStyle]="{'background-color' : item.color}" role="button"
+                        (click)="paymentMethodClicked(item.type)">
+                        <div class="card-body">
+                            <h6 class="card-title">{{item.type}}</h6>
+                            <p class="card-text">{{item.value | currency:'INR':'symbol-narrow':'.0' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="col-sm-2">
+                    <div class="card card-cheque text-white mb-3" role="button" (click)="paymentMethodClicked('Cheque')">
+                        <div class="card-body">
+                            <h6 class="card-title">Cheque</h6>
+                            <p class="card-text">{{summary.Cheque | currency:'INR':'symbol-narrow':'.0' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="card card-debit text-white mb-3" role="button" (click)="paymentMethodClicked('Credit/Debit Card')">
+                        <div class="card-body">
+                            <h6 class="card-title">Credit/Debit Card</h6>
+                            <p class="card-text">{{summary['Credit/Debit Card'] | currency:'INR':'symbol-narrow':'.0' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="card card-online text-white mb-3" role="button" (click)="paymentMethodClicked('Online Transfer')">
+                        <div class="card-body">
+                            <h6 class="card-title">Online Transfer</h6>
+                            <p class="card-text">{{summary['Online Transfer'] | currency:'INR':'symbol-narrow':'.0' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="card card-payu text-white mb-3" role="button" (click)="paymentMethodClicked('PayU')">
+                        <div class="card-body">
+                            <h6 class="card-title">PayU</h6>
+                            <p class="card-text">{{summary.PayU | currency:'INR':'symbol-narrow':'.0' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="card card-paytm text-white mb-3" role="button" (click)="paymentMethodClicked('Paytm')">
+                        <div class="card-body">
+                            <h6 class="card-title">Paytm</h6>
+                            <p class="card-text">{{summary.Paytm | currency:'INR':'symbol-narrow':'.0' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="card card-money text-white mb-3" role="button" (click)="paymentMethodClicked('e-money')">
+                        <div class="card-body">
+                            <h6 class="card-title">e-money</h6>
+                            <p class="card-text">{{summary['e-money'] | currency:'INR':'symbol-narrow':'.0' }}</p>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+            <div class="app-box mb-5">
+                <div class="row title-row">
+                    <div class="col-sm-3">
+                        <span class="title">Fee Collections By Cashier</span>
+                    </div>
+                    <div class="col">
+                        <div class="row filter-inputs justify-content-end">
+                            <div class="mr-3">
+                                <app-column-config [tableName]="'STUDENT_FEE_PAYMENTS'"
+                                    (setColumnConfig)="setColumnConfig($event)">
+                                </app-column-config>
+                            </div>
+                            <div class="mr-3">
+                                <button *ngIf="list && list.length > 0" class="app-btn float-right" type="button"
+                                    (click)="download()">
+                                    <i class="fa fa-download mr-1" aria-hidden="true"></i>Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <ngx-datatable #aksharTable class="material" [virtualization]="false" [scrollbarH]="true"
+                    columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="list"
+                    [externalPaging]="true" [count]="total" [offset]="search.page" [limit]="search.size"
+                    [externalSorting]="true" [loadingIndicator]="loading" (sort)="onSort($event)"
+                    (page)="setPage($event)">
+                    <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="studentProfileId">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ search.page * 10 + rowIndex + 1 }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ng-container *ngFor="let column of columnMetaInfo">
+                        <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+                            <ng-container *ngSwitchCase="'student.firstName'">
+                                <ngx-datatable-column [flexGrow]="1" [name]="column.displayName"
+                                    [prop]="column.columnName">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.student?.firstName }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                            </ng-container>
+                            <ng-container *ngSwitchCase="'student?.classroom?.courseName'">
+                                <ngx-datatable-column [flexGrow]="1" [name]="column.displayName"
+                                    [prop]="column.columnName">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.student?.classroom?.courseName }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                            </ng-container>
+                            <ng-container *ngSwitchCase="'student?.classroom?.classroomName'">
+                                <ngx-datatable-column [flexGrow]="1" [name]="column.displayName"
+                                    [prop]="column.columnName">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.student?.classroom?.classroomName }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                            </ng-container>
+                            <ng-container *ngSwitchCase="'paymentDate'">
+                                <ngx-datatable-column [flexGrow]="1" [name]="column.displayName"
+                                    [prop]="column.columnName">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.paymentDate | date : 'dd-MMM-yyyy' }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                            </ng-container>
+                            <ng-container *ngSwitchCase="'paymentClearedDate'">
+                                <ngx-datatable-column [flexGrow]="1" [name]="column.displayName"
+                                    [prop]="column.columnName">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.paymentClearedDate | date : 'dd-MMM-yyyy' }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                            </ng-container>
+                            <ng-container *ngSwitchCase="'paymentAmount'">
+                                <ngx-datatable-column [flexGrow]="1" [name]="column.displayName"
+                                    [prop]="column.columnName">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.paymentAmount | currency:'INR':'symbol-narrow':'.0' }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                            </ng-container>
+                            <ng-container *ngSwitchDefault>
+                                <ngx-datatable-column [flexGrow]="1" [name]="column.displayName"
+                                    [prop]="column.columnName">
+                                </ngx-datatable-column>
+                            </ng-container>
+                        </ng-container>
+                    </ng-container>
+                    <ngx-datatable-footer *ngIf="list?.length">
+                        <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
+                            let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset"
+                            let-isVisible="isVisible">
+                            <span class="pl-3">Displaying</span>&nbsp;
+                            <ng-container *ngIf="rowCount && rowCount > 0;else lessRows">
+                                <ng-select appendTo="ngx-datatable" class="col-1" placeholder="Page Size"
+                                    [items]="pageSizes" dropdownPosition="top" [(ngModel)]="selectedPageSize"
+                                    (ngModelChange)="selectedPageChange()">
+                                </ng-select>
+                            </ng-container>
+                            <ng-template #lessRows>
+                                <span>
+                                    {{ rowCount }}
+                                </span>&nbsp;
+                            </ng-template>
+                            <span>of {{rowCount?.toLocaleString()}} entries</span>
+                            <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'"
+                                [pagerRightArrowIcon]="'datatable-icon-right'"
+                                [pagerPreviousIcon]="'datatable-icon-prev'" [pagerNextIcon]="'datatable-icon-skip'"
+                                [page]="curPage" [size]="pageSize" [count]="rowCount" [hidden]="false"
+                                (change)="table.onFooterPage($event)">
+                            </datatable-pager>
+                        </ng-template>
+                    </ngx-datatable-footer>
+                </ngx-datatable>
+            </div>
+        </ng-container>
+        <ng-template #elseSummary>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Fee collection by cashier details doesn't exist or you have not selected
+                    cashier
+                    yet.</p>
+            </div>
+        </ng-template>
+    </div>
+</section>

@@ -1,0 +1,45 @@
+.heading-center {
+    padding: 10px 24px;
+  }
+.header {
+  cursor: pointer;
+}
+.custom-table table, th, td {
+  border: 1px solid lightgrey;
+  border-collapse: collapse;
+  padding: 5px;
+}
+.grade-field {
+  text-align: center;
+}
+
+.empty-punch {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3em;
+
+  img {
+      width: 120px;
+      height: auto;
+      max-height: 100%;
+  }
+
+  p {
+      text-align: center;
+      margin-top: 2em;
+  }
+}
+
+.custom-accordion {
+  padding: 10px 0px;
+}
+
+.custom-table {
+  font-size: 12px!important;
+}
+table {
+  border: 1px solid lightgrey;
+}

@@ -1,0 +1,86 @@
+<section>
+    <div class="container-fluid">
+        <div class="alert alert-primary" *ngIf="showNote" role="alert">
+            <i class="fa fa-info-circle"></i>&nbsp;Transportation Fare is for One way trip only
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close" (click)="showNote = false">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="title">
+                    Bus Fare
+                </span>
+            </div>
+            <div class="form-body mx-0">
+                <div class="row">
+                    <div class="col-3">
+                        <div class="sub-title">Bus Types</div>
+                        <ul class="list-group" cdkDropList>
+                            <li cdkDrag class="list-group-item" *ngFor="let item of busFareList; let i = index"
+                                (click)="getAllBusTypeFares(item)"
+                                [ngClass]="{ active: selectedBusFare?.lookupSetupId === item.lookupSetupId }">
+                                {{ item.value}}
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Main panel start -->
+                    <div class="col-9" *ngIf="busFares && busFares.length>0; else noData">
+                        <div class="row">
+                            <div class="col-8">
+                                {{selectedBusFare.value}}
+                            </div>
+                            <div class="col-1"></div>
+                            <div class="col-3 mb-4 d-inline-flex">
+                                <button (click)="editFares()" *ngIf="!isEdit && securityRights('BUS_FARE_EDIT')" type="button" class="app-btn"><i
+                                        class="fa fa-pencil" aria-hidden="true"></i>&nbsp;Edit</button>
+                                <button type="button" class="app-btn" (click)="save()" *ngIf="isEdit"><i
+                                        class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+                                <button type="button" *ngIf="isEdit" (click)="cancel()" class="app-btn outline"><i
+                                        class="fa fa-times"></i>&nbsp;Cancel</button>
+                            </div>
+                            <!-- <div class="col-2 mb-4">
+                                <a class="btn app-btn add-btn" (click)="editFares()" *ngIf="!isEdit" style="width: 100px;">
+                                    <i class="fa fa-pencil"></i>&nbsp; 
+                                    <span>&nbsp; Edit</span>
+                                </a>
+                                <a class="btn app-btn add-btn" (click)="save()" *ngIf="isEdit" style="width: 112px;">
+                                    <i class="fa fa-floppy-o"></i>&nbsp;
+                                    <span>&nbsp; Save</span>
+                                </a>
+                            </div>
+                            <div class="col-2" *ngIf="isEdit" >
+                                <a class="btn app-btn add-btn" (click)="editFares()" style="width: 130px;">
+                                    <span><i class="fa fa-times"></i>&nbsp;Cancel</span>
+                                </a>
+                            </div> -->
+                        </div>
+                        <ngx-datatable #aksharTable class="material  no-sort" [rows]="busFares" columnMode="flex"
+                            [columns]="columns" [headerHeight]="50" [footerHeight]="50" rowHeight="auto">
+                            <ngx-datatable-column class="ml-5 pl-10" [flexGrow]="2" name="S.No" prop="id">
+                                <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                    {{ search.page * 10 + rowIndex + 1 }}
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column [flexGrow]="2" name="Bus Stop" prop="busstop.stopName">
+                            </ngx-datatable-column>
+                            <ngx-datatable-column [flexGrow]="4" name="">
+                                <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                    <input type="text" oninput="this.value=this.value.replace(/[^0-9]/g,'');"
+                                        [(ngModel)]="row.amount" [disabled]="!isEdit">
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ngx-datatable>
+                    </div>
+                    <ng-template #noData>
+                        <div class="empty-punch col-9">
+                            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                            <p class="empty-message">Bus stops are not available</p>
+                        </div>
+                    </ng-template>
+                    <!-- Main panel end -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

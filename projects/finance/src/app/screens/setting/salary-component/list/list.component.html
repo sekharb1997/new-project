@@ -1,0 +1,63 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="col-4 form-group">
+                <input type="checkbox" name="status" (change)="get()" [(ngModel)]="showInactive" />
+                <span style="padding-left: 5px;">Show Inactive records</span>
+                <!-- <label>Active</label>
+                <label class="switch">
+                    <input type="checkbox" [(ngModel)]="isActive" (change)="filterSalaryComponent($event)" />
+                    <span class="slider round" [ngClass]="{active : isActive }"></span>
+                </label> -->
+            </div>
+            <a *ngIf="securityRights('SALARY_COMPONENT_SETUP_ADD')" href="javascript:void(0);" class="btn app-btn" (click)="addEditSalaryComponent(null)">
+                <i class="fa fa-plus" aria-hidden="true"></i>
+                <span>Add Salary Component</span>
+            </a>
+        </div>
+        <div class="app-box mb-5" *ngIf="salaryComponentData && salaryComponentData.length > 0; else elseBlock">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Salary Components</span>
+                </div>
+                <div class="col">
+                </div>
+            </div>
+            <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                [rows]="salaryComponentData" selectionType="single" [externalPaging]="true" [count]="total" [offset]="search.page" [externalSorting]="true"
+                [loadingIndicator]="loading" (sort)="onSort($event)" (page)="setPage($event)">
+                <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="componentId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ search.page * 10 + rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="2.5" name="Component Name" prop="componentName">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="2.5" name="Component Type" prop="componentType">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Active" prop="isActive">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.2" name="Edit" prop="componentId" [sortable]="false">
+                    <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                        <button *ngIf="securityRights('SALARY_COMPONENT_SETUP_EDIT')" class="app-icon-button outline" (click)="addEditSalaryComponent(rowIndex)">
+                            <i class="fa fa-pencil"></i>
+                        </button>
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+        </div>
+    </div>
+</section>
+<ng-template #elseBlock>
+    <div class="app-box card">
+        <div class="row title-row">
+          <div class="col-sm-3">
+            <span class="title">Salary Components</span>
+          </div>
+        </div>
+       <div class="empty-punch">
+        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+        <p class="empty-message">Salary components not available.</p>
+        </div>
+    </div>
+</ng-template>

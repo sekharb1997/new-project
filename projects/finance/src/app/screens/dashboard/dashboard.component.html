@@ -1,0 +1,309 @@
+<section *ngIf="securityRights('FINANCE_DASHBOARD')">
+    <div class="container-fluid mb-5 card">
+
+        <div class="app-box">
+            <div class="title-row">
+                <span class="title mr-5">Finance Dashboard</span>
+                <div class="d-inline-flex">
+                </div>
+            </div>
+            <div>
+
+                <div class="row card_mb_20">
+                    <div class="col-md-6">
+                        <div class="app-box">
+                            <div class="title-row">
+                                <span class="title">Fees to be collected as of today</span>
+                            </div>
+                            <div class="app-list" *ngIf="feeSummaryList && feeSummaryList.length > 0; else noDataFeeToday">
+                                <div class="row fee-row">
+                                    <div class="col-md-4 mb-3" style="border-right: 1px dotted black;"
+                                        *ngFor="let item of feeSummaryList; index as i">
+                                        <div class="card-body">
+                                            <h6 style="font-weight: 600;">{{item.value |
+                                                currency:'INR':'symbol-narrow':'.0'}}</h6>
+                                            <div class="card-text m_text">{{item.key}}</div>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="col-md-3 verticalLine">
+                                        <div *ngFor="let item of feeSummaryList; index as i">
+                                            <div class="card-body" *ngIf="i%2 == 1">
+                                                <h6 style="font-weight: 600;">{{item.value |
+                                                    currency:'INR':'symbol-narrow':'.0'}}</h6>
+                                                <div class="card-text m_text">{{item.key}}</div>
+                                            </div>
+                                        </div>
+                                    </div> -->
+                                </div>
+                            </div>
+                            <ng-template #noDataFeeToday>
+                                <div class="app-box content-row">
+                                    <!-- <div class="row title-row">
+                                        <span class="title">Fee Collections this week</span>
+                                    </div> -->
+                                    <div class="empty-punch">
+                                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                        <p class="empty-message">Fee to be collected for today don't exist.</p>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="app-box">
+                            <div class="title-row">
+                                <span class="title">Fee Overdues as of today</span>
+                            </div>
+                            <div class="app-list" *ngIf="feeDueSummaryList && feeDueSummaryList.length > 0; else noDataFeeOverDueToday">
+                                <div class="row fee-row">
+                                    <div class="col-md-4 mb-3" *ngFor="let item of feeDueSummaryList; index as i"
+                                        style="border-right: 1px dotted black;">
+                                        <div class="card-body">
+                                            <h6 style="font-weight: 600;">{{item.value |
+                                                currency:'INR':'symbol-narrow':'.0'}}</h6>
+                                            <div class="card-text m_text">{{item.key}}</div>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="col-md-6 verticalLine">
+                                        <div *ngFor="let item of feeDueSummaryList; index as i">
+                                            <div class="card-body" *ngIf="i%2 == 1">
+                                                <h6 style="font-weight: 600;">{{item.value |
+                                                    currency:'INR':'symbol-narrow':'.0'}}</h6>
+                                                <div class="card-text m_text">{{item.key}}</div>
+                                            </div>
+                                        </div>
+                                    </div> -->
+                                </div>
+                            </div>
+                            <ng-template #noDataFeeOverDueToday>
+                                <div class="app-box content-row">
+                                    <!-- <div class="row title-row">
+                                        <span class="title">Fee Collections this week</span>
+                                    </div> -->
+                                    <div class="empty-punch">
+                                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                        <p class="empty-message">Fee Overdues for today don't exist.</p>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row card_mb_20">
+                    <ng-container
+                        *ngIf="((currentWeekSummaryList && currentWeekSummaryList.length > 0) || (dateWiseSummaryList && dateWiseSummaryList.length > 0)); else noDataDateWeekSummary; ">
+                        <div class="col-3">
+                            <div class="tile" style="min-height: 200px">
+
+                                <div class="title-row">
+                                    <span class="title">Fee Collections this week</span>
+                                </div>
+                                <div class="tiles-body">
+                                    <div class="row">
+                                        <div class="col-md-12 col-12" style="height: 200px;display: flex; justify-content: center">
+                                            <ngx-charts-pie-chart [view]="view1" [results]="currentWeekSummaryList" [legend]="false"
+                                                legendPosition="bottom" [scheme]="randomColourScheme" [labels]="false"
+                                                legendTitle="" [doughnut]="true">
+                                            </ngx-charts-pie-chart>
+                                        </div>
+                                        <div class="col-md-12 col-12 custom-legend-main"
+                                            style="display: inline-flex; justify-content: center;">
+                                            <div class="custom-legend-all-assignments"
+                                                *ngFor="let d of currentWeekSummaryList; let i = index"><span
+                                                    class="color-box"
+                                                    [ngStyle]="{'background-color': randomColourScheme?.domain[i]}"></span>{{
+                                                d?.legend
+                                                }}
+                                                <br /><b>{{ d?.value }}</b>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-9">
+                            <ngu-carousel #myCarousel [inputs]="carouselTile" [dataSource]="dateWiseSummaryList">
+                                <ngu-tile *nguCarouselDef="let item;">
+                                    <div class="tile" style="min-height: 200px">
+                                        <div class="app-box">
+                                            <div class="title-row">
+                                                <span class="title" style="font-size: 14px">{{item?.Name | date:
+                                                    'dd-MMM-yyyy'}}</span>
+                                            </div>
+                                            <div class="tiles-body" *ngIf="item && item.length > 0;">
+                                                <div class="row">
+                                                    <div class="col-md-12 col-12" style="height: 200px; display: flex; justify-content: center;">
+                                                        <ngx-charts-pie-chart [view]="view1" [results]="item"
+                                                            [legend]="false" legendPosition="bottom"
+                                                            [scheme]="item.colour" [labels]="false" legendTitle=""
+                                                            [doughnut]="true">
+                                                        </ngx-charts-pie-chart>
+                                                    </div>
+                                                    <div class="col-md-12 col-12 custom-legend-main"
+                                                        style="display: inline-flex; justify-content: center;">
+                                                        <div class="custom-legend"
+                                                            *ngFor="let d of item; let i = index"><span
+                                                                class="color-box"
+                                                                [ngStyle]="{'background-color': d?.colour}"></span>{{
+                                                            d?.legend
+                                                            }}
+                                                            <br /><b>{{ d?.value }}</b>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <hr />
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </ngu-tile>
+
+                                <div>
+
+                                </div>
+                                <button *ngIf="currentWeekSummaryList && currentWeekSummaryList.length > 0"
+                                    NguCarouselPrev style="text-align: center; border: none;  font-size: 38px;
+                                    position: absolute;left: 1%;top: 40%" class="leftRs" [style.opacity]="0.5">&lt;
+                                </button>
+                                <button *ngIf="currentWeekSummaryList && currentWeekSummaryList.length > 0"
+                                    NguCarouselNext style="text-align: center; float: right; border: none;  font-size: 38px;
+                                    position: absolute;left: 94%;top: 40%" class="rightRs" [style.opacity]="0.5">&gt;
+                                </button>
+
+
+                            </ngu-carousel>
+
+                        </div>
+                    </ng-container>
+                    <ng-template #noDataDateWeekSummary>
+                        <div class="app-box content-row center">
+                            <div class="row title-row">
+                                <span class="title">Fee Collections this week</span>
+                            </div>
+                            <div class="empty-punch">
+                                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                <p class="empty-message">Fee Collections for this week don't exist.</p>
+                            </div>
+                        </div>
+                    </ng-template>
+                    <!-- <ng-template #noDataDateWeekSummary>
+                        <div class="app-box content-row center">
+                            <div class="empty-punch">
+                                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                <p class="empty-message">Fee Collections for this week don't exist.</p>
+                            </div>
+                        </div>
+                    </ng-template> -->
+
+                </div>
+
+                <div class="row card_mb_20">
+                    <div class="col-md-6">
+                        <div class="app-box">
+                            <div class="title-row">
+                                <span class="title">Fee Collections for {{currAcademicYear}}</span>
+                            </div>
+                            <div class="app-list">
+                                <div
+                                    *ngIf="feeHeadWiseSummaryList && feeHeadWiseSummaryList.length > 0; else elseFeeCollectionChart">
+                                    <ngx-charts-bar-vertical [view]="view" [results]="feeHeadWiseSummaryList"
+                                        [xAxis]="showXAxis" [yAxis]="showYAxis" [showXAxisLabel]="showXAxisLabel"
+                                        [showYAxisLabel]="showYAxisLabel" [showGridLines]="false"
+                                        [scheme]="colorScheme1">
+                                        <ng-template #tooltipTemplate let-model="model">
+                                            <pre class="tooltip-css">{{model.name}}: {{model.value}}</pre>
+                                        </ng-template>
+                                    </ngx-charts-bar-vertical>
+                                </div>
+                                <ng-template #elseFeeCollectionChart>
+                                    <div class="empty-punch">
+                                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                        <p class="empty-message">Fee Collections don't exist.</p>
+                                    </div>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="app-box">
+                            <div class="title-row">
+                                <span class="title">Expenses for {{currAcademicYear}}</span>
+                            </div>
+                            <div class="app-list">
+                                <div
+                                    *ngIf="expenseSummaryList && expenseSummaryList.length > 0; else elseExpenseCollectionChart">
+                                    <ngx-charts-bar-vertical [view]="view" [results]="expenseSummaryList"
+                                        [xAxis]="showXAxis" [yAxis]="showYAxis" [showXAxisLabel]="showXAxisLabel"
+                                        [showYAxisLabel]="showYAxisLabel" [showGridLines]="false"
+                                        [scheme]="colorScheme2">
+                                        <ng-template #tooltipTemplate let-model="model">
+                                            <pre class="tooltip-css">{{model.name}}: {{model.value}}</pre>
+                                        </ng-template>
+                                    </ngx-charts-bar-vertical>
+                                </div>
+                                <ng-template #elseExpenseCollectionChart>
+                                    <div class="empty-punch">
+                                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                        <p class="empty-message">Expenses don't exist.</p>
+                                    </div>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row card_mb_20">
+                    <div class="col-md-6">
+                        <div class="app-box">
+                            <div class="title-row">
+                                <span class="title">Purchases</span>
+                            </div>
+                            <div *ngIf="purchaseAmount && purchaseAmount != 0; else noPurchases" class="card card_mb_10"
+                                style="background-color:DodgerBlue;">
+                                <div class="card-body">
+                                    <h6 style="font-weight: 600;">{{purchaseAmount |
+                                        currency:'INR':'symbol-narrow':'.0'}}</h6>
+                                    <div class="card-text m_text">Purchases for this year</div>
+                                </div>
+                            </div>
+                            <ng-template #noPurchases>
+                                <div class="card card_mb_10" style="background-color:DodgerBlue;">
+                                    <div class="card-body">
+                                        <div class="card-text m_text"><strong>Purchases don't exist.</strong></div>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="app-box">
+                            <div class="title-row">
+                                <span class="title">Pending Payments</span>
+                            </div>
+                            <div *ngIf="purchaseDueAmount && purchaseDueAmount != 0; else noPendings"
+                                class="card card_mb_10" style="background-color:Orange;">
+                                <div class="card-body">
+                                    <h6 style="font-weight: 600;">{{ purchaseDueAmount |
+                                        currency:'INR':'symbol-narrow':'.0'}}</h6>
+                                    <div class="card-text m_text">Pending dues to the supplier</div>
+                                </div>
+                            </div>
+                            <ng-template #noPendings>
+                                <div class="card card_mb_10" style="background-color:Orange;">
+                                    <div class="card-body">
+                                        <div class="card-text m_text"><strong>Pending Dues don’t exist.</strong></div>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>

@@ -1,0 +1,131 @@
+<div class="body">
+    <div class="app-box mb-5 page">
+        <br/>
+        <div class="title-row" style="border:none;">
+            <span class="title">Restriction Codes</span>
+            <div class="actions">
+                <div class="btn-group" dropdown>
+                <button id="button-basic" dropdownToggle type="button"
+                        class="btn btn-primary dropdown-toggle copy-btn" aria-controls="dropdown-basic">
+                        <i class="fa fa-plus" aria-hidden="true"></i>&nbsp;
+                        Add Restriction Code <span class="caret"></span>
+                    </button>
+                    <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu" role="menu"
+                        aria-labelledby="button-basic">
+                        <li role="menuitem"><a class="dropdown-item" href="#" (click)="addRestrictionCode('classwise')">Class wise</a></li>
+                        <li class="divider dropdown-divider"></li>
+                        <li role="menuitem"><a class="dropdown-item" href="#" (click)="addRestrictionCode('studentwise')">Student wise</a></li>
+                    </ul>
+                </div>
+                
+            </div>
+       </div><br/>
+       <div class="title-row"> 
+        <div style="display:inline-flex">
+            <div class="col-7">
+                <app-single-classroom [(value)]="classroomId" (valueChange)="classroomChangeEvent($event)">
+                </app-single-classroom>
+            </div>
+            <div class="col-1">
+                <button class="app-btn outline" (click)="submit()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+        </div>
+            <div class="actions" *ngIf="restrictionCodeDetails.length>0" style="display: inline-flex;">
+                <button class="btn app-btn" type="button" (click)="sendWhatsappNotification()">
+                    <i class="fa fa-whatsapp" aria-hidden="true"></i>&nbsp; Send Whatsapp Message
+                </button>
+                <button class="btn app-btn" type="button" (click)="sendSMS()">
+                    <i class="fa fa-envelope" aria-hidden="true"></i>&nbsp; Send SMS
+                </button>
+                <button class="btn app-btn" type="button" (click)="download()">
+                    <i class="fa fa-download mr-1" aria-hidden="true"></i> Download
+                </button>
+            </div>                                    
+        </div><br/>
+        <div class="">
+            <ng-container *ngIf="restrictionCodeDetails && restrictionCodeDetails.length>0; else noData">
+                <ngx-datatable class="material" [virtualization]="false" [rows]="restrictionCodeDetails" columnMode="flex" [loadingIndicator]="loading"
+                (select)="onSelect($event)" [selected]="selected"
+                [selectionType]="SelectionType.checkbox" [selectAllRowsOnPage]="true" [headerHeight]="50" [footerHeight]="50" [count]="restrictionCodeDetails.length" [externalPaging]="false" rowHeight="auto">
+                    <ngx-datatable-column [width]="40" [sortable]="false" [canAutoResize]="false" [draggable]="false" [resizeable]="false">
+                        <ng-template ngx-datatable-header-template let-value="value" let-allRowsSelected="allRowsSelected" let-selectFn="selectFn">
+                            <input type="checkbox" [checked]="allRowsSelected" (change)="selectFn(!allRowsSelected)" />
+                        </ng-template>
+                        <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected" let-onCheckboxChangeFn="onCheckboxChangeFn">
+                            <input type="checkbox" [checked]="isSelected" (change)="onCheckboxChangeFn($event)" />
+                        </ng-template>
+                    </ngx-datatable-column>                
+                    <ngx-datatable-column class="ml-5 pl-10" [flexGrow]="1" name="S.No">
+                        <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                            {{ rowIndex + 1 }} 
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="2" name="First Name" prop="firstName">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row.firstName }} 
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="2" name="Last Name" prop="firstName">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row.lastName }} 
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Roll Number" prop="rollNumber">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row.rollNbr }} 
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="2" name="Admission Number" prop="admissionNumber">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row.admissionNumber }} 
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="2" name="Product Name" prop="productName">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row.productName }} 
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="2" name="Mobile Number" prop="Mobile Number">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row.primaryParentMobile }} 
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="2" name="Restriction Code" prop="Restriction Code">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row.restrictionCode }} 
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="2" name="Actions" prop="Restriction Code" [sortable]="false">
+                        <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template >
+                            <button class="app-icon-button outline" (click)="editRestrictionCode(rowIndex)">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                            <button
+                                type="button"
+                                [swal]="deleteSwal"
+                                (confirm)="deleteRestrictionCode(deleteConfirmSwal, rowIndex)"
+                                class="app-icon-button danger">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+            </ng-container>
+            <ng-template #noData>
+                <div class="empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message" *ngIf="isSubmitted">No Restriction Codes Added for this class. Click here <b><a href="" (click)="addRestrictionCode('classwise')">Add Restriction Code</a></b> now.</p>
+                        <p class="empty-message" *ngIf="!isSubmitted">Please select above inputs fields.</p>
+                </div>
+            </ng-template>
+        </div>
+    <br/>
+    
+    </div>
+</div>
+ <swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Data has been deleted." icon="success"> </swal>

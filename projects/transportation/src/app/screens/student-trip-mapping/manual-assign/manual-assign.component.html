@@ -1,0 +1,84 @@
+<section>
+    <div class="app-box mb-5">
+        <div class="title-row">
+            <span class="title">Manual Assign</span>
+        </div>
+        <div class="form-body">            
+            <div>
+                <div class="row mt-2 mb-4 ml-3">
+                    <div class="col-9">
+                        <span class="title">Student List</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <app-column-config tableName="STUDENT_TRIP_MAPPING" (setColumnConfig)="setColumnConfig($event)">
+                        </app-column-config>
+                    </div>
+                    <div class="col-sm-1"></div>
+                </div>
+                <ngx-datatable #aksharTable class="material no-sort" [scrollbarH]="true" [headerHeight]="50"
+                    [footerHeight]="50" rowHeight="auto" [rows]="studentData" [count]="total" [loadingIndicator]="loading">
+                    <ngx-datatable-column name="S.No." prop="studentProfileId" [width]="70">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ rowIndex + 1 }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ng-container *ngFor="let column of columnMetaInfo">
+                        <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+                            <ng-container *ngSwitchCase="'busType'">
+                                <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                                    <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row"
+                                        let-value="value">
+                                            {{ row.busType }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                            </ng-container>
+                            <ng-container *ngSwitchCase="'inwardTimeSlot'">
+                                <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                                    <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row"
+                                        let-value="value">
+                                            {{ row.inwardTimeSlot }}                            
+                                    </ng-template>
+                                </ngx-datatable-column>
+                            </ng-container>
+                            <ng-container *ngSwitchCase="'outwardTimeSlot'">
+                                <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                                    <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row"
+                                        let-value="value">
+                                            {{ row.outwardTimeSlot }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                            </ng-container>
+                            <ng-container *ngSwitchCase="'pickUpBusStop.stopName'">
+                                <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                                    <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row"
+                                        let-value="value">
+                                            {{ row.pickUpBusStop?.stopName }}                   
+                                    </ng-template>
+                                </ngx-datatable-column>
+                            </ng-container>
+                            <ng-container *ngSwitchCase="'dropOffBusStop.stopName'">
+                                <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                                    <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row"
+                                        let-value="value">
+                                            {{ row.dropOffBusStop?.stopName }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                            </ng-container>
+                            <ng-container *ngSwitchDefault>
+                                <ngx-datatable-column [name]="column.displayName" [prop]="column.columnName">
+                                </ngx-datatable-column>
+                            </ng-container>
+                        </ng-container>
+                    </ng-container>
+                    <ngx-datatable-column name="Action" [flexGrow]="2">
+                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                            <div class="d-inline-flex">
+                                <button type="button" (click)="viewTrip(row)" class="text-center mb-0 app-icon-button info" style="text-decoration: underline;">&nbsp;Assign Trip</button>
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+            </div>      
+        </div>
+    </div>
+</section>

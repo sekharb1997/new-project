@@ -1,0 +1,58 @@
+<form novalidate [formGroup]="scheduleForm" (submit)="save(issueSwal)">
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">Create Schedule</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body">
+        <div class="form-row">
+            <div class="col-md-4 mb-3" style="position: relative;">
+                <label for="validationServer01">Start Date</label>
+                <input type="text" class="form-control" formControlName="startDate" aria-describedby="Start date"
+                    [bsConfig]="bsConfig" #dp="bsDatepicker" bsDatepicker required >
+                    <div class="icon-box icon">
+                        <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                    </div>
+                <validation-message [control]="scheduleForm.controls.startDate" message="Start date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label><span class="required"></span>Start Time</label>
+                <input type="time" step="2" class="form-control" formControlName="startTime" placeholder="00:00:00"
+                    required>
+                <validation-message [control]="scheduleForm.controls.startTime" message="Start time"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+                <div class="app-text-danger" *ngIf="scheduleForm.hasError('pattern','startTime')">
+                    Enter valid start time
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label><span class="required"></span>Duration(min)</label>
+                <input type="number" class="form-control" formControlName="duration" placeholder="Duration(min)"
+                    required>
+                <validation-message [control]="scheduleForm.controls.duration" message="Duration"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{error}}</div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fas fa-calendar-check"></i>&nbsp;Create Schedule</button>
+    </div>
+    <!-- Modal footer end -->
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Schedule has been updated successfully." icon="success"
+    (close)="saveClose()">
+</swal>

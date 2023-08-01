@@ -1,0 +1,145 @@
+<form novalidate [formGroup]="frmBusStop" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Bus Profile</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Bus Number</label>
+                <input type="text" class="form-control" formControlName="busNumber" aria-describedby="Bus Number" />
+                <validation-message [control]="frmBusStop.controls.busNumber" message="Bus Number"
+                    [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+            <div class="col-6 form-group">
+                <label class="required">Registered Number</label>
+                <input type="text" class="form-control" formControlName="registeredNumber"
+                    aria-describedby="Registered Number" />
+                <validation-message [control]="frmBusStop.controls.registeredNumber" message="Registered Number"
+                    [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+            <!-- <div class="col-6 form-group">
+                <label>Brand Name</label>
+                <input type="text" class="form-control" formControlName="brand" aria-describedby="Brand Name" />
+                
+            </div> -->
+        </div>
+
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Bus Type</label>
+                <!-- <input type="text" class="form-control" formControlName="busType" aria-describedby="busType" /> -->
+                <app-select-box [ngClass]="{'disabled-div' : isEditButton}" module="TRANSPORT" customFields=""
+                    controlName="busType" [group]="frmBusStop" displayName="Bus Type"
+                    [isFormSubmitted]="isFormSubmitted" [categoryName]="lookupCategory.BUS_TYPE" [allowAdd]="true"
+                    validationMessage="Bus Type">
+                </app-select-box>
+                <!-- <validation-message [control]="frmBusStop.controls.busType" message="Bus Type" [isFormSubmitted]="isFormSubmitted">
+                </validation-message> -->
+            </div>
+            <div class="col-6 form-group">
+                <label class="required">Capacity</label>
+                <input type="text" class="form-control" formControlName="capacity" aria-describedby="Capacity" />
+                <validation-message [control]="frmBusStop.controls.capacity" message="Capacity"
+                    [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-6 form-group">
+                <label>Brand</label>
+                <input type="text" class="form-control" formControlName="brand" aria-describedby="Brand" />
+            </div>
+            <!-- <div class="col-6 form-group">
+                <label>Registration Expiration Date</label>
+                
+                <input type="text" class="form-control" formControlName="registrationExpirationDate" [bsConfig]="bsConfig" placeholder="Select Date" [dateCustomClasses]="dateCustomClasses"
+                    #dp="bsDatepicker" bsDatepicker>
+                
+            </div> -->
+        </div>
+
+        <!-- <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Maintenance Duration In Days</label>
+                <input type="text" class="form-control" formControlName="maintenanceDurationInDays" aria-describedby="Maintenance Duration In Days" />
+                <validation-message [control]="frmBusStop.controls.maintenanceDurationInDays" message="Maintenance Duration In Days" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+            <div class="col-6 form-group">
+                <label class="required">Maintenance Duration In KMS</label>
+                <input type="text" class="form-control" formControlName="maintenanceDurationInKMS" aria-describedby="Maintenance Duration In KMS" />
+                <validation-message [control]="frmBusStop.controls.maintenanceDurationInKMS" message="Maintenance Duration In KMS" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+        </div> -->
+
+        <!-- <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Last Maintenance Date</label>
+                
+                <input type="text" class="form-control" formControlName="lastMaintenanceDate" [bsConfig]="bsConfig" placeholder="Select Date" [dateCustomClasses]="dateCustomClasses"
+                    #dp="bsDatepicker" bsDatepicker>
+                <validation-message [control]="frmBusStop.controls.lastMaintenanceDate" message="Last Maintenance Date" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+            <div class="col-6 form-group">
+                <label class="required">Last Maintenance Mileage</label>
+                <input type="text" class="form-control" formControlName="lastMaintenanceMileage" aria-describedby="Last Maintenance Mileage" />
+                <validation-message [control]="frmBusStop.controls.lastMaintenanceMileage" message="Last Maintenance Mileage" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+        </div> -->
+
+        <!-- <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Last Maintenance Charge</label>
+                <input type="text" class="form-control" formControlName="lastMaintenanceCharge" aria-describedby="Last Maintenance Charge" />
+                <validation-message [control]="frmBusStop.controls.lastMaintenanceCharge" message="Last Maintenance Charge" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+            <div class="col-6 form-group">
+                <label class="required">Odometer Reading</label>
+                <input type="text" class="form-control" formControlName="odometerReading" aria-describedby="odometerReading" />
+                <validation-message [control]="frmBusStop.controls.odometerReading" message="Odometer Reading" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+        </div> -->
+
+        <!-- <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Odometer Reading Date</label>
+                
+                <input type="text" class="form-control" formControlName="odometerReadingDate" [bsConfig]="bsConfig" placeholder="Select Date" [dateCustomClasses]="dateCustomClasses"
+                #dp="bsDatepicker" bsDatepicker>
+                <validation-message [control]="frmBusStop.controls.odometerReadingDate" message="odometerReadingDate" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+            
+        </div> -->
+
+
+
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;{{ isEdit ? "Save"
+            : "Save"
+            }}</button>
+    </div>
+</form>
+
+<swal #issueSwal (confirm)="saveClose()" [allowOutsideClick]="false" title=""
+    text="Bus Profile has been {{ isEdit ? 'edited' : 'added' }} successfully." icon="success">
+</swal>

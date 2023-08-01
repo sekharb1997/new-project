@@ -1,0 +1,173 @@
+<div class="search-panel">
+    <div class="wrapper-input">
+        <i class="fa fa-search" aria-hidden="true"></i>
+        <input type="text" placeholder="Search here using student's name, roll number, admission number"
+            aria-describedby="button-addon2" (focus)="toggleSearchItems()" outSideClick
+            (outsideClicked)="isToggleItems = false;" (keyup)="studentInput$.next($event)">
+        <a class="filter-icon" (click)="openSearch()" id="button-addon2">
+            <img class="img-filter" src="assets/images/advance_filter.png">
+        </a>
+    </div>
+    <div class="serach-items " [ngClass]="{'d-none' : !isToggleItems}">
+        <ul>
+            <li *ngFor="let item of student$ | async">
+                <a href="javascript:void(0);" (click)="itemClicked($event,item)">
+                    <label>{{ item.firstName }} {{item.lastName}}
+                        <ng-container *ngIf="isSchool">
+                            <ng-container *ngIf="item.rollNbr">&nbsp;|&nbsp;{{ item.rollNbr }}</ng-container>
+                            <ng-container *ngIf="item.classroom?.courseName">&nbsp;|&nbsp;{{ item.classroom?.courseName }}</ng-container>
+                            <ng-container *ngIf="item.classroom?.classroomName">-{{item.classroom?.classroomName}}</ng-container>
+                        </ng-container>
+                        <ng-container *ngIf="!isSchool">
+                            <ng-container *ngIf="item.rollNbr">&nbsp;|&nbsp;{{ item.rollNbr }}</ng-container>
+                            <ng-container *ngIf="item.classroom?.degreeName">&nbsp;|&nbsp;{{ item.classroom?.degreeName }}</ng-container>
+                            <ng-container *ngIf="item.classroom?.deptName">-{{item.classroom?.deptName}}</ng-container>
+                            <ng-container *ngIf="item.classroom?.courseName">-{{ item.classroom?.courseName }}</ng-container>
+                            <ng-container *ngIf="item.classroom?.classroomName">-{{item.classroom?.classroomName}}</ng-container>
+                        </ng-container>
+                    </label>               
+                    <ng-container *ngIf ="item.recordStatus == 'DROPPED'"><span class="badge badge-primary" style="font-size: 70%; color:white">Dropped</span></ng-container>
+                </a>
+            </li>
+        </ul>
+    </div>
+    <!-- <div class="wrapper-input">
+        <i class="fa fa-search" aria-hidden="true"></i>
+        <input type="text" placeholder="Search here using student's name, roll number, admission number"
+            (focus)="toggleSearchItems()" outSideClick (outsideClicked)="isToggleItems = false;"
+            (keyup)="studentInput$.next($event)" />
+       <a [ngClass]="{'d-none' : !isToggleItems}" href="#">Clear Search</a>
+    </div>
+    <div class="serach-items " [ngClass]="{'d-none' : !isToggleItems}">
+        <ul>
+            <li *ngFor="let item of student$ | async">
+                <a href="javascript:void(0);" (click)="itemClicked($event,item)">
+                    <label>{{ item.firstName }} {{item.lastName}}</label>
+                    <span>{{item.rollNbr}}</span>
+                </a>
+            </li>
+        </ul>
+    </div> -->
+</div>
+
+<ng-template #filterModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="exampleModalLongTitle">Advanced Search</h4>
+        <button type="button" id="modalClose" class="close" (click)="modalRef.hide()" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="form-section">
+            <form [formGroup]="filterForm">
+                <div class="form-rows">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>Student Name</label>
+                                <input type="text" placeholder="Name" class="form-control" formControlName="name">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Roll Number</label>
+                                <input type="text" placeholder="Roll Number" class="form-control" formControlName="rollNbr">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Admission Number</label>
+                                <input type="text" class="form-control" placeholder="Admission Number" formControlName="admissionNumber">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <app-select-box customFields='' label="Boarding Type" controlName="boardingType"
+                                    [group]="filterForm" [categoryName]="lookupCategory.BoardingType"
+                                    [displayName]="'BoardingType'" [allowAdd]="false">
+                                </app-select-box>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Gender</label>
+                                <select class="form-control" formControlName="gender">
+                                    <option value="null">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <!-- <option value="Others">Others</option> -->
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Aadhar Number</label>
+                                <input type="text" placeholder="Aadhar Number" class="form-control" formControlName="aadharNbr">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <app-select-box customFields='' label="Blood Group" controlName="bloodGroup"
+                                    [group]="filterForm" [categoryName]="lookupCategory.BLOOD_GROUP"
+                                    [displayName]="'Blood Group'" [allowAdd]="false">
+                                </app-select-box>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Is New Admission</label>
+                                <select class="form-control" formControlName="isNewAdmission">
+                                    <option value="null">Select New Admission</option>
+                                    <option value="Y">Y</option>
+                                    <option value="N">N</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Is Physically Challenged</label>
+                                <select class="form-control" formControlName="physicallyChallengedInd">
+                                    <option value="null">Select Physically Challenged</option>
+                                    <option value="Y">Y</option>
+                                    <option value="N">N</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Dropped Student</label>
+                                <select class="form-control" formControlName="includeDroppedStudents">
+                                    <option value="null">Select Dropped Student</option>
+                                    <option value="Y">Y</option>
+                                    <option value="N">N</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <app-multiple-classroom [(value)]="classroomIdList"
+                                    (valueChange)="classroomChanged($event)">
+                                </app-multiple-classroom>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="app-btn outline" (click)="modalRef.hide()"><i class="fa fa-times mr-1"></i>Cancel</button>
+        <!-- <button type="button" class="btn btn-info" (click)="resetFilter()"><i class="fa fa-refresh" aria-hidden="true"></i>&nbsp;Reset</button> -->
+        <button type="button" class="app-btn" (click)="searchData()"><i class="fa fa-search"></i>&nbsp;Search</button>
+    </div>
+</ng-template>

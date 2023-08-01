@@ -1,0 +1,57 @@
+<div class="row">
+    <div class="col-12">
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <div class="col-sm-3">
+                    <span class="title">Attendance</span>
+                </div>
+                <div class="d-inline-flex">
+                    <div style="position: relative;">
+                        <input type="text" class="form-control month-input" placeholder="Enter Month" (ngModelChange)="changeDate($event)" [(ngModel)]="viewDate"
+                            aria-describedby="Enter Month" [bsConfig]="bsConfig" bsDatepicker />
+                        <div class="icon-box caledar-icon">
+                            <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <mwl-calendar-month-view [viewDate]="viewDate" [events]="attendanceData" [activeDayIsOpen]="activeDayIsOpen" [cellTemplate]="customCellTemplate">
+                </mwl-calendar-month-view>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template #customCellTemplate let-day="day" let-locale="locale">
+    <div class="cal-cell-top">
+        <span class="cal-day-number">{{ day.date | calendarDate: "monthViewDayNumber":locale }}</span>
+    </div>
+    <div *ngFor="let item of day.events; let i = index" [ngClass]="{ 'margin-badge':  i === 0}">
+        <div *ngIf="i % 3 === 0" class="cal-badge-main">
+            <div class="cal-badge" *ngIf="day.events[i]" [tooltip]="day.events[i]?.meta?.x?.shiftName">
+                <h4>
+                    <span class="badge badge-pill badge-primary"
+                        [ngClass]="{ 'badge-success': day.events[i]?.meta?.x?.attendanceInd === 'P', 'badge-danger': day.events[i]?.meta?.x?.attendanceInd === 'A', 'badge-warning': day.events[i]?.meta?.x?.attendanceInd === 'L', 'badge-primary': day.events[i]?.meta?.x?.attendanceInd === 'W', 'badge-info': day.events[i]?.meta?.x?.attendanceInd === 'H' }">{{
+                        day.events[i]?.meta?.x?.attendanceInd }}
+                    </span>
+                </h4>
+            </div>
+            <div class="cal-badge" *ngIf="day.events[i + 1]" [tooltip]="day.events[i + 1]?.meta?.x?.shiftName">
+                <h4>
+                    <span class="badge badge-pill badge-primary"
+                        [ngClass]="{ 'badge-success': day.events[i + 1]?.meta?.x?.attendanceInd === 'P', 'badge-danger': day.events[i + 1]?.meta?.x?.attendanceInd === 'A', 'badge-warning': day.events[i + 1]?.meta?.x?.attendanceInd === 'L', 'badge-primary': day.events[i + 1]?.meta?.x?.attendanceInd === 'W', 'badge-info': day.events[i + 1]?.meta?.x?.attendanceInd === 'H' }">{{
+                        day.events[i + 1]?.meta?.x?.attendanceInd }}
+                    </span>
+                </h4>
+            </div>
+            <div class="cal-badge" *ngIf="day.events[i + 2]" [tooltip]="day.events[i + 2]?.meta?.x?.shiftName">
+                <h4>
+                    <span class="badge badge-pill badge-primary"
+                        [ngClass]="{ 'badge-success': day.events[i + 2]?.meta?.x?.attendanceInd === 'P', 'badge-danger': day.events[i + 2]?.meta?.x?.attendanceInd === 'A', 'badge-warning': day.events[i + 2]?.meta?.x?.attendanceInd === 'L', 'badge-primary': day.events[i + 2]?.meta?.x?.attendanceInd === 'W', 'badge-info': day.events[i + 2]?.meta?.x?.attendanceInd === 'H' }">{{
+                        day.events[i + 2]?.meta?.x?.attendanceInd }}
+                    </span>
+                </h4>
+            </div>
+        </div>
+    </div>
+</ng-template>

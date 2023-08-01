@@ -1,0 +1,135 @@
+<form novalidate [formGroup]="frmLeaveRequest" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Leave Request</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-12 form-group" formGroupName="employeeBasicInfoDTO">
+                <label>Employee<span class="required">*</span></label>
+                <ng-select [ngClass]="{'disabled-div' : isDisableEmployee || isEdit}" [items]="employees"
+                    formControlName="employeeProfileId" placeholder="Select an Employee" bindLabel="fullName"
+                    bindValue="employeeProfileId" (change)="getLeaveBalance($event)">
+                </ng-select>
+                <validation-message *ngIf="!isEdit && !applyLeaveRequest"
+                    [control]="employeeBasicInfoDTO.controls.employeeProfileId" message="Employee"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-12">
+                <div class="mb-3">
+                    <div class="app-box">
+                        <div class="title-row">
+                            <span class="title">Leave Balance Report</span>
+                        </div>
+                        <div class="app-list">
+                            <div class="list-item">
+                                <span>Casual Leaves</span>
+                                <span class="value">{{leaveBalance?.Casual}}</span>
+                            </div>
+                            <div class="list-item">
+                                <span>Earned Leaves</span>
+                                <span class="value">{{leaveBalance?.Earned}}</span>
+                            </div>
+                            <div class="list-item">
+                                <span>Sick Leaves</span>
+                                <span class="value">{{leaveBalance?.Sick}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 form-group">
+                <label>Leave Type<span class="required">*</span></label>
+                <!-- <ng-select [items]="leaveTypeData" bindValue="value" bindLabel="value" formControlName="leaveType" placeholder="Select Leave Type"> </ng-select> -->
+                <select formControlName="leaveType" placeholder="Select Leave Type" class="form-control">
+                    <option value="">Select Leave Type</option>
+                    <option *ngFor="let item of leaveTypeData" [value]="item.value">{{item.value}}</option>
+                </select>
+                <validation-message [control]="frmLeaveRequest.controls.leaveType" message="Leave Type"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="col-6 form-group">
+                <label>Request Status<span class="required">*</span></label>
+                <p *ngIf="!isEdit">
+                    Pending
+                </p>
+                <ng-select *ngIf="isEdit" [items]="statusData" formControlName="requestStatus"
+                    placeholder="Select Status"> </ng-select>
+                <validation-message *ngIf="isEdit" [control]="frmLeaveRequest.controls.requestStatus"
+                    message="Leave Status" [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+
+            <!-- <div class="col-6 form-group">
+                <label>Leave Start Date</label>
+                <input type="text" class="form-control" formControlName="startDate" aria-describedby="Start Date"
+                    [bsConfig]="bsConfig" bsDatepicker />
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                </div>
+                <validation-message [control]="frmLeaveRequest.controls.startDate" message="Start Date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+
+            <div class="col-6 form-group">
+                <label>Leave End Date</label>
+                <input type="text" class="form-control" formControlName="endDate"
+                    aria-describedby="Expected Return Date" [bsConfig]="bsConfig" bsDatepicker />
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                </div>
+                <validation-message [control]="frmLeaveRequest.controls.endDate" message="End Date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div> -->
+
+            <div class="col-12 form-group my-2">
+                <label>Duration <span class="required">*</span></label>
+                <input type="text" class="form-control" formControlName="dateRange" aria-describedby="Duration"
+                    [bsConfig]="bsConfig" placeholder="Duration" placement="left" #dp="bsDaterangepicker"
+                    bsDaterangepicker />
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                </div>
+            </div>
+            <validation-message [control]="frmLeaveRequest.controls.dateRange" message="Duration"
+                [isFormSubmitted]="isFormSubmitted"></validation-message>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Description<span class="required">*</span></label>
+                <textarea type="text" class="form-control" rows="2" formControlName="description"
+                    aria-describedby="Description">
+                </textarea>
+                <validation-message [control]="frmLeaveRequest.controls.description" message="Description"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-12 form-group" *ngIf="isEdit">
+                <label>Comments<span class="required">*</span></label>
+                <input type="text" class="form-control" formControlName="comments" aria-describedby="Comments" />
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false"
+    text="Request has been {{ isEdit ? 'edited' : 'added' }} successfully." icon="success" (close)="saveClose()">
+</swal>

@@ -1,0 +1,150 @@
+<section>
+    <div class="container-fluid">
+        <div class="alert alert-primary" *ngIf="showNote" role="alert">
+            <i class="fa fa-info-circle"></i>&nbsp;Use this screen only if student evaluation is done based on skills.
+            If you are following general marks based assessment, don't use this screen.
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close" (click)="showNote = false">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="app-box filter-panel" [formGroup]="assessmentForm">
+            <div class="col-2">
+                <ng-select [items]="areaList" formControlName="area" placeholder="Select Area" bindLabel="id" bindValue="value">
+                </ng-select>
+            </div>
+            <div class="col-2" *ngIf="assessmentForm.value.area === 'Scholastic' || assessmentForm.value.area === 'CoScholastic' || assessmentForm.value.area === 'Discipline'">
+                <app-single-classroom [(value)]="classroomId" (valueChange)="classroomChangeEvent($event)">
+                </app-single-classroom>
+            </div>
+            <div class="col-2" *ngIf="assessmentForm.value.area === 'Scholastic'">
+                <ng-select [items]="subjectsList" bindLabel="subjectName" bindValue="subjectId" formControlName="subject" placeholder="Select subject">
+                </ng-select>
+            </div>
+            <!-- Filter button start -->
+            <div class="col-sm-3">
+                <button class="app-btn outline" (click)="filterChanged()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+            <div class="col-sm-4" *ngIf="assessmentForm.value.area !== 'Scholastic' && assessmentForm.value.area !== 'CoScholastic' && assessmentForm.value.area !== 'Discipline' ">
+            </div>
+            <div class="col-sm-2" *ngIf="assessmentForm.value.area === 'CoScholastic' || assessmentForm.value.area === 'Discipline'">
+            </div>
+            <div class="col-sm-3" style="display: flex; justify-content: end; ">
+                <button *ngIf="securityRights('ASSESSMENT_SKILL_SETUP_ADD')" class="btn app-btn" (click)="addSkill()">
+                    <i class="fa fa-plus" aria-hidden="true"></i>
+                    <span>Add Skill</span>
+                </button>
+            </div>
+        </div>
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="title">Assessment Skill Setup</span>
+                <div class="col" *ngIf="isSubmitted">
+                    <input type="checkbox" name="status" (change)="getSkills()" [(ngModel)]="showInactive" class="active-cat" />
+                    <span style="padding-left: 5px;">Show Inactive Skills </span>
+                </div>
+            </div>
+
+            <ng-container *ngIf="isSubmitted; else elseBlock">
+                <div class="app-box mb-5">
+
+                    <div class="form-body mx-0" *ngIf="categoriesList.length > 0; else elseNoData">
+                        <div class="row">
+                            <div class="col-3">
+                                <div class="sub-title">Category</div>
+                                <ul class="list-group app-ul-list">
+                                    <li class="list-group-item" role="button" *ngFor="let item of categoriesList; let i = index" (click)="selectCategoryEvent(item)"
+                                        [ngClass]="{ active: selectedCategory?.categoryId === item.categoryId }">
+                                        {{ item.categoryName }}
+                                        <!-- <span class="dropdown" dropdown container="body">
+                                        <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true" dropdownToggle
+                                            placement="bottom right"></i>
+                                        <ul id="basic-link-dropdown" *dropdownMenu
+                                            class="dropdown-menu dropdown-menu-right" role="menu"
+                                            aria-labelledby="basic-link">
+                                            <li>
+                                                <button *ngIf="securityRights('ASSESSMENT_SKILL_SETUP_EDIT')"
+                                                    class="dropdown-item app-icon-button outline"
+                                                    (click)="addEditCategory(false)">
+                                                    <i class="fa fa-pencil"></i> Edit
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </span> -->
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col pl-0" *ngIf="selectedCategory">
+                                <div class="form-body right_sec_body--border mx-0 my-0" style="border: 1px solid darkgrey;">
+                                    <div class="row">
+                                        <div class="col-4" *ngIf="subCategoriesList?.length">
+                                            <div class="sub-title">Sub-category</div>
+                                            <ul class="list-group app-ul-list">
+                                                <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let item of subCategoriesList; let i = index"
+                                                    (click)="selectSubCategoryEvent(item)" role="button"
+                                                    [ngClass]="{ active: selectedSubCategory?.subCategoryId === item.subCategoryId }">
+                                                    {{ item.subCategoryName || item.subCategoryId }}
+
+                                                    <!-- <span class="dropdown" dropdown container="body">
+                                                    <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true"
+                                                        dropdownToggle placement="bottom right"></i>
+                                                    <ul id="basic-link-dropdown" *dropdownMenu
+                                                        class="dropdown-menu dropdown-menu-right" role="menu"
+                                                        aria-labelledby="basic-link">
+                                                        <li>
+                                                            <button class="dropdown-item app-icon-button outline"
+                                                                (click)="addEditSubCategory(false)">
+                                                                <i class="fa fa-pencil"></i> Edit
+                                                            </button>
+                                                        </li>
+                                                    </ul>
+                                                </span> -->
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-4" *ngIf="skillsList?.length">
+                                            <div class="sub-title">Skills</div>
+                                            <ul class="list-group app-ul-list">
+                                                <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let item of skillsList; let i = index">
+                                                    {{ item.skillName }}
+
+                                                    <span class="dropdown" dropdown container="body">
+                                                        <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true" dropdownToggle placement="bottom right"></i>
+                                                        <ul id="basic-link-dropdown" *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu"
+                                                            aria-labelledby="basic-link">
+                                                            <li *ngIf="securityRights('ASSESSMENT_SKILL_SETUP_EDIT')">
+                                                                <button class="dropdown-item app-icon-button outline" (click)="addEditSkill(false, item)">
+                                                                    <i class="fa fa-pencil"></i> Edit
+                                                                </button>
+                                                            </li>
+                                                        </ul>
+                                                    </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <ng-template #elseNoData>
+                    <div class="app-box mb-5 empty-punch">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                        <p class="empty-message">Skills are not configured for the given class/subject. Please click <b><a href="" (click)="addSkill()">Add Skills</a></b> now.
+                    </div>
+                </ng-template>
+            </ng-container>
+        </div>
+        <ng-template #elseBlock>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Please enter filter to view the records.</p>
+            </div>
+        </ng-template>
+    </div>
+</section>
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning" [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6"
+    cancelButtonColor="#d33" confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Data has been deleted." icon="success"> </swal>

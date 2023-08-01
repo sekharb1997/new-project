@@ -1,0 +1,189 @@
+<div *ngIf="securityRights('WP_STUDENT_MARKS_VIEW')">
+    <div class="app-box filter-panel">
+        <div class="col-sm-3">
+            <ng-select [items]="classrooms" bindLabel="classroomName" bindValue="classroomId" [multiple]="false"
+                [(ngModel)]="classroomId" placeholder="Select Class" (change)="classroomChanged($event)">
+            </ng-select>
+        </div>
+        <div class="col-sm-3">
+            <ng-select [items]="examinations" bindLabel="examName" bindValue="examId" [multiple]="false"
+                [(ngModel)]="examId" placeholder="Select Exam" [disabled]="!classroomId">
+            </ng-select>
+        </div>
+        <div class="col-sm-1">
+            <button class="app-btn outline" (click)="getStudentMarks()"><i class="fa fa-arrow-right"
+                    aria-hidden="true"></i>&nbsp;Submit</button>
+        </div>
+        <div class="ml-auto">
+            <button class="app-btn outline" [disabled]="!examId" type="button" (click)="printProgressReport()"><i class="fa fa-print mr-1" aria-hidden="true"></i>Print
+                ProgressReport</button>
+        </div>
+    </div>
+    <div class="mb-5">
+        <div class="row">
+            <div class="col-12" *ngIf="studentMarks; else elseBlock">
+                <div class="custom-accordion">
+                    <app-accordion>
+                        <div class="header">
+                            <div class="row">
+                                <div class="col-3 heading-center">
+                                    <b>SCHOLASTIC MARKS</b>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="body"
+                            *ngIf="scholasticWithoutSkill?.length || testWithSkill?.length || scholasticWithSkill?.length || testWithoutSkill?.length; else elseScholastic">
+                            <div *ngIf="testWithoutSkill?.length">
+                                <ng-container *ngFor="let testList of testWithoutSkill">
+                                    <h5 class="heading-center text-info">
+                                        {{testList.testName}}
+                                    </h5>
+                                    <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true"
+                                        columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                                        [rows]="testList?.subjectMarksList">
+                                        <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="id">
+                                            <ng-template let-row="row" ngx-datatable-cell-template
+                                                let-rowIndex="rowIndex">
+                                                {{ rowIndex + 1 }}
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                        <ngx-datatable-column [flexGrow]="1" name="Subject" prop="subjectName">
+                                        </ngx-datatable-column>
+                                        <ngx-datatable-column [flexGrow]="1" name="Marks" prop="marksScored">
+                                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                                {{ row.marksScored }} <span class="text-danger ml-3">{{row.isAbsent == 'Y' ? 'Absent' : ''}}</span>
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                    </ngx-datatable>
+                                </ng-container>
+                            </div>
+                            <div *ngIf="scholasticWithoutSkill?.length">
+                                <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true"
+                                    columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                                    [rows]="scholasticWithoutSkill">
+                                    <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="id">
+                                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                            {{ rowIndex + 1 }}
+                                        </ng-template>
+                                    </ngx-datatable-column>
+                                    <ngx-datatable-column [flexGrow]="1" name="Subject" prop="subjectName">
+                                    </ngx-datatable-column>
+                                    <ngx-datatable-column [flexGrow]="1" name="Marks" prop="marksScored">
+                                        <ng-template let-row="row" ngx-datatable-cell-template>
+                                            {{ row.marksScored }} <span class="text-danger ml-3">{{row.isAbsent == 'Y' ? 'Absent' : ''}}</span>
+                                        </ng-template>
+                                    </ngx-datatable-column>
+                                </ngx-datatable>
+                            </div>
+                            <div *ngIf="testWithSkill?.length" class="custom-table">
+                                <table style="width:100%">
+                                    <tr style="background-color: #f2f2f2">
+                                        <th>Subject</th>
+                                        <th>Category</th>
+                                        <th>SubCategory</th>
+                                        <th>Skill</th>
+                                        <th *ngFor="let t of testList; index as j;" class="grade-field">{{ t.testName }}
+                                        </th>
+                                    </tr>
+                                    <tr *ngFor="let d of testWithSkill; index as i;">
+                                        <td *ngIf="d.subjectVisible" [attr.rowspan]="d.subjectRowSpan">{{
+                                            d.subjectName}}</td>
+                                        <td *ngIf="d.categoryVisible" [attr.rowspan]="d.categoryRowSpan">
+                                            {{d.categoryName }}</td>
+                                        <td *ngIf="d.subCategoryVisible" [attr.rowspan]="d.subCategoryRowSpan">
+                                            {{d.subCategoryName }}</td>
+                                        <td>{{ d.skillName }}</td>
+                                        <td *ngFor="let t of testList; index as j;" class="grade-field">{{ d['test' +
+                                            t.testId] }}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div *ngIf="scholasticWithSkill?.length" class="custom-table">
+                                <table style="width:100%">
+                                    <tr style="background-color: #f2f2f2">
+                                        <th>Subject</th>
+                                        <th>Category</th>
+                                        <th>SubCategory</th>
+                                        <th>Skill</th>
+                                        <th class="grade-field">Grade</th>
+                                    </tr>
+                                    <tr *ngFor="let d of scholasticWithSkill; index as i;">
+                                        <td *ngIf="d.subjectVisible" [attr.rowspan]="d.subjectRowSpan">{{ d.subjectName
+                                            }}</td>
+                                        <td *ngIf="d.categoryVisible" [attr.rowspan]="d.categoryRowSpan">{{
+                                            d.categoryName }}</td>
+                                        <td *ngIf="d.subCategoryVisible" [attr.rowspan]="d.subCategoryRowSpan">{{
+                                            d.subCategoryName }}</td>
+                                        <td>{{ d.skillName }}</td>
+                                        <td class="grade-field">{{ d.grade }}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <ng-template #elseScholastic>
+                            <div class="empty-punch">
+                                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                <p class="empty-message">Marks are not displayed. Please note, both of them will not
+                                    have data, only one of
+                                    them will have</p>
+                            </div>
+                        </ng-template>
+                    </app-accordion>
+                </div>
+                <ng-template [ngTemplateOutlet]="marksHandler"
+                    [ngTemplateOutletContext]="{ marksList: coScholastic, origin: 'CoScholastic', originCaps: 'CO SCHOLASTIC' }">
+                </ng-template>
+                <ng-template [ngTemplateOutlet]="marksHandler"
+                    [ngTemplateOutletContext]="{ marksList: discipline, origin: 'Discipline', originCaps: 'DISCIPLINE' }">
+                </ng-template>
+            </div>
+            <ng-template #elseBlock>
+                <div class="empty-punch col-12" style="background-color: white;">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">{{ filtered ? 'Marks are not available' : 'Please select classroom and exam
+                        to see the data'}}
+                    </p>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+    <ng-template #marksHandler let-marks="marksList" let-origin="origin" let-originCaps="originCaps">
+        <div class="custom-accordion">
+            <app-accordion>
+                <div class="header">
+                    <div class="row">
+                        <div class="col-3 heading-center">
+                            <b>{{originCaps}} MARKS</b>
+                        </div>
+                    </div>
+                </div>
+                <div class="body" *ngIf="marks?.length; else noMarks">
+                    <div class="custom-table">
+                        <table style="width:100%">
+                            <tr style="background-color: #f2f2f2">
+                                <th>Category</th>
+                                <th>SubCategory</th>
+                                <th>Skill</th>
+                                <th class="grade-field">Grade</th>
+                            </tr>
+                            <tr *ngFor="let d of marks; index as i;">
+                                <td *ngIf="d.categoryVisible" [attr.rowspan]="d.categoryRowSpan">{{d.categoryName }}
+                                </td>
+                                <td *ngIf="d.subCategoryVisible" [attr.rowspan]="d.subCategoryRowSpan">
+                                    {{d.subCategoryName }}</td>
+                                <td>{{ d.skillName }}</td>
+                                <td class="grade-field">{{ d.grade }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <ng-template #noMarks>
+                    <div class="empty-punch">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                        <p class="empty-message">{{origin}} Marks are not available</p>
+                    </div>
+                </ng-template>
+            </app-accordion>
+        </div>
+    </ng-template>
+</div>

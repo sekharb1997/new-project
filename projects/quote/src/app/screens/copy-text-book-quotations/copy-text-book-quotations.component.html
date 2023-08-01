@@ -1,0 +1,74 @@
+
+
+    <div class="modal-header">
+        <h5 class="modal-title" id="textbookcopyLabel">Textbooks & Study Material</h5>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <ng-container *ngIf="errMsg">
+            <div class="app-text-danger">{{errMsg}}</div>
+            <br/>
+        </ng-container>
+        <div class="wrapper_form">
+            <div class="wrapper_add">
+                <div class="responsive_table">
+                    <table class="data">
+                        <thead>
+                            <tr>
+                                <th colspan="1">S.No.</th>
+                                <th colspan="1">Grade</th>
+                                <th colspan="6">Title</th>
+                                <th colspan="1">MRP</th>
+                                <th colspan="1">Selling Price</th>
+                                <th colspan="1">School Discount</th>
+                            </tr>
+                        </thead>
+                       <tbody>
+
+                            <tr *ngFor="let list of textbooks; let i = index">
+
+                                <td colspan="1">{{i+1}}</td>
+                                <td colspan="1">{{list.grade}}</td>
+                                <td colspan="6">
+                                    <ng-select [items]="list.textbooksDTOList"
+                                        bindLabel="textbookName"  placeholder="Select BookTitle"
+                                        (change)="handleZohoBookTitleByIdx($event,list,i)"
+                                        >
+                                    </ng-select>
+                                </td>
+                                <td colspan="1">
+                                    <ng-container *ngIf = "selectedTB[i]">
+                                        <input class="form-control" type="text" min="0" max="{{selectedTB[i].mrp}}"
+                                        
+                                            [(ngModel)]="selectedTB[i]['mrp']" OnlyNumber="true" />
+                                    </ng-container>
+                                </td>
+                                <td colspan="1">
+                                    <ng-container *ngIf = "selectedTB[i]">
+                                        <input class="form-control" type="text" min="0" max="{{selectedTB[i].mrp}}"
+                                        
+                                            [(ngModel)]="selectedTB[i]['sellingPrice']" OnlyNumber="true" />
+                                    </ng-container>
+    
+                                </td>
+                                <td colspan="1">
+                                        <ng-container *ngIf = "selectedTB[i]">
+                                            <input class="form-control" type="text" min="0" max="{{selectedTB[i].maxSchoolDiscount}}"
+                                                (input)="validateDiscount($event,list,i)"
+                                                [(ngModel)]="selectedTB[i]['aksharProposedDiscount']" OnlyNumber="true" />
+                                        </ng-container>
+                                </td>
+                            </tr>
+                        </tbody> 
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="app-btn outline" data-dismiss="modal" (click)="close()"><i class="fa fa-times" aria-hidden="true" title="Cancel"></i>Cancel</button>
+        <button type="submit" class="app-btn" [disabled]="errMsg" (click)="submit()"><i class="fa fa-plus"></i>Add</button>
+    </div>

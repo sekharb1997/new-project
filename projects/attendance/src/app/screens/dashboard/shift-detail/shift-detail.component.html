@@ -1,0 +1,52 @@
+<div class="card">
+    <div class="card-body">
+        <form>
+            <div class="form-row">
+                <div class="col-md-4 mb-3">
+                    <label for="validationServer01">Shift Name</label>
+                    <label class="form-control">{{ selectedShift?.name }}</label>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="validationServer01">Start Time</label>
+                    <label class="form-control">{{ selectedShift?.startTime }}</label>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="validationServer01">End Time</label>
+                    <label class="form-control">{{ selectedShift?.endTime }}</label>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-4 mb-3">
+                    <label for="validationServer01">Grace Time</label>
+                    <label class="form-control">{{ selectedShift?.graceTime }}</label>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="validationServer01">Punch Start Time</label>
+                    <label class="form-control">{{ selectedShift?.punchStartTime }}</label>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="validationServer01">Is Active</label>
+                    <div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input"
+                                [(ngModel)]="selectedShift.isActive" type="radio"
+                                name="inlineRadioOptions" id="inlineRadio1"
+                                value="Y" disabled>
+                            <label class="form-check-label"
+                                for="inlineRadio1">Active</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input"
+                                [(ngModel)]="selectedShift.isActive" type="radio"
+                                name="inlineRadioOptions" id="inlineRadio2"
+                                value="N" disabled>
+                            <label class="form-check-label"
+                                for="inlineRadio2">Inactive</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="modal-header">
+    <h4 class="title">Exam Schedule</h4>
+</div>
+<div class="modal-body">
+    <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex" [headerHeight]="50"
+        [footerHeight]="50" rowHeight="auto" [rows]="scheduleList">
+        <ngx-datatable-column [flexGrow]="1.0" name="S.No">
+            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                {{ rowIndex + 1 }}
+            </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column [flexGrow]="1.5" name="Subject Name" prop="subjectName"> </ngx-datatable-column>
+        <ngx-datatable-column [flexGrow]="1.5" name="Exam Date" prop="date"> </ngx-datatable-column>
+        <ngx-datatable-column [flexGrow]="1.5" name="Start Time" prop="startTime"> </ngx-datatable-column>
+        <ngx-datatable-column [flexGrow]="1.5" name="End Time" prop="endTime"> </ngx-datatable-column>
+        <ngx-datatable-column [flexGrow]="2" name="Duration" prop="duration"></ngx-datatable-column>
+    </ngx-datatable>
+</div>
+<div class="modal-footer">
+    <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i
+            class="fa fa-times"></i>&nbsp;Cancel</button>
+</div>

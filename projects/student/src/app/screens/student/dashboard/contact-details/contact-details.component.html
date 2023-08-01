@@ -1,0 +1,729 @@
+<section *ngIf="securityRights('STUDENT_CONTACT_VIEW')">
+    <div class="container-fluid">
+        <form novalidate *ngIf="!isEditMode">
+            <div class="app-box mb-5">
+                <div class="row title-row">
+                    <span class="title">Contact Details</span>
+                    <div class="d-inline-flex">
+                        <button type="submit" class="btn app-btn danger"
+                            *ngIf="!isAdd && securityRights('STUDENT_CONTACT_DELETE')" [swal]="deleteSwal"
+                            (confirm)="delete(deleteConfirmSwal)"> <i class="fa fa-trash mr-2"></i> Delete</button>
+                        <button type="submit" class="btn app-btn"
+                            *ngIf="!isAdd && securityRights('STUDENT_CONTACT_EDIT')" (click)="isEditMode = true"> <i
+                                class="fa fa-pencil mr-2"></i> Edit</button>
+                        <button type="submit" class="app-btn" *ngIf="isAdd && securityRights('STUDENT_CONTACT_ADD')"
+                            (click)="add()"> <i class="fa fa-plus" aria-hidden="true"></i> Add</button>
+                    </div>
+                </div>
+                <div class="form-body" *ngIf="studentData; else noDataTemplate">
+                    <div class="row title-row">
+                        <div class="col-md-6 col-12">
+                            <div class="box-sub">
+                                <div class="title-row">
+                                    <span class="title-sub">PRIMARY CONTACT</span>
+                                </div>
+                                <div class="box-list">
+                                    <div class="row list-row mb-20">
+                                        <img appImgFallback [src]="imagePrimary || defaultImage" class="contact-rounded"
+                                            [alt]="studentData?.namePrimary" width="120" height="120" />
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">Full Name </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-4">{{studentData?.namePrimary}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">Mobile Number </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-4">{{studentData?.mobilePrimary}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">Email </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-4">{{studentData?.emailPrimary}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">Relation </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-4">{{studentData?.relationshipPrimary}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">Aadhar Number </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-4">{{studentData?.aadharPrimary}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">Occupation </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-4">{{studentData?.occupationPrimary}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <!-- <div class="row list-row">
+                                        <span style="font-weight: 600; font-size: medium; padding: 10px;">Address</span>
+                                    </div>
+                                    <div class="row list-row">
+                                        <address style="text-align: center;">
+                                            <span>{{studentData.address?.addressLine1}}
+                                                {{studentData.address?.addressLine1 ? ',' : ''}}</span>
+                                            <span>{{studentData.address?.addressLine2}}
+                                                {{studentData.address?.addressLine2 ? ',' : ''}}</span><br>
+                                            <span>{{studentData.address?.city}}
+                                                {{studentData.address?.city ? ',' : ''}}</span><br>
+                                            <span>{{studentData.address?.district}}
+                                                {{studentData.address?.district ? ',' : ''}}</span><br>
+                                            <span>{{studentData.address?.state}}
+                                                {{studentData.address?.state ? ' - ' : ''}}</span>
+                                            <span>{{studentData.address?.postalcode}}
+                                                {{studentData.address?.postalcode ? ',' : ''}}</span><br>
+                                            <span>{{studentData.address?.country}}</span>
+                                        </address>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-12">
+                            <div class="box-sub">
+                                <div class="title-row">
+                                    <span class="title-sub">SECONDARY CONTACT</span>
+                                </div>
+                                <div class="box-list">
+                                    <div class="row list-row mb-20">
+                                        <img appImgFallback [src]="imageSecondary || defaultImage"
+                                            class="contact-rounded" [alt]="studentData?.nameSecondary" width="120"
+                                            height="120" />
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">Full Name </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-4">{{studentData?.nameSecondary}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">Mobile Number </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-4">{{studentData?.mobileSecondary}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">Email </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-4">{{studentData?.emailSecondary}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">Relation </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-4">{{studentData?.relationshipSecondary}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">Aadhar Number </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-4">{{studentData?.aadharSecondary}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">Occupation </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-4">{{studentData?.occupationSecondary}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <!-- <div class="row list-row">
+                                        <span style="font-weight: 600; font-size: medium; padding: 10px;">Address</span>
+                                    </div>
+                                    <div class="row list-row">
+                                        <address style="text-align: center;">
+                                            <span>{{studentData.address?.addressLine1}}
+                                                {{studentData.address?.addressLine1 ? ',' : ''}}</span>
+                                            <span>{{studentData.address?.addressLine2}}
+                                                {{studentData.address?.addressLine2 ? ',' : ''}}</span><br>
+                                            <span>{{studentData.address?.city}}
+                                                {{studentData.address?.city ? ',' : ''}}</span><br>
+                                            <span>{{studentData.address?.district}}
+                                                {{studentData.address?.district ? ',' : ''}}</span><br>
+                                            <span>{{studentData.address?.state}}
+                                                {{studentData.address?.state ? ' - ' : ''}}</span>
+                                            <span>{{studentData.address?.postalcode}}
+                                                {{studentData.address?.postalcode ? ',' : ''}}</span><br>
+                                            <span>{{studentData.address?.country}}</span>
+                                        </address>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row list-row">
+                        <div class="col-md-3"></div>
+                        <div class="col-md-6">
+                            <div class="box-sub">
+                                <div class="row title-row">
+                                    <span class="title-sub">ADDRESS</span>
+                                </div>
+                                <div class="box-list">
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">Street Address 1 </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-3">{{studentData.address?.addressLine1}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">Street Address 2 </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-3">{{studentData.address?.addressLine2}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">City </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-3">{{studentData.address?.city}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">District </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-3">{{studentData.address?.district}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">State </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-3">{{studentData.address?.state}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">Postal Code </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-3">{{studentData.address?.postalcode}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-md-2"></div>
+                                        <span class="col-sm-3">Country </span>
+                                        <span class="col-sm-1">:</span>
+                                        <span class="col-sm-3">{{studentData.address?.country}}</span>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                </div>
+                                <!-- <div class="row list-row">
+                                        <span>Street Address 1 </span> <span>:</span>
+                                        <span>{{studentData.address?.addressLine1}}</span>
+                                    </div>
+                                    <div class="row list-row">
+                                        <span>Street Address 2 </span> <span>:</span>
+                                        <span>{{studentData.address?.addressLine2}}</span>
+                                    </div>
+                                    <div class="row list-row">
+                                        <span>City </span> <span>:</span>
+                                        <span>{{studentData.address?.city}}</span>
+                                    </div>
+                                    <div class="row list-row">
+                                        <span>District </span> <span>:</span>
+                                        <span>{{studentData.address?.district}}</span>
+                                    </div>
+                                    <div class="row list-row">
+                                        <span>State </span> <span>:</span>
+                                        <span>{{studentData.address?.state}}</span>
+                                    </div>
+                                    <div class="row list-row">
+                                        <span>Postal Code </span> <span>:</span>
+                                        <span>{{studentData.address?.postalcode}}</span>
+                                    </div>
+                                    <div class="row list-row">
+                                        <span>Country </span> <span>:</span>
+                                        <span>{{studentData.address?.country}}</span>
+                                    </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-3"></div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <form novalidate *ngIf="isEditMode && !isAdd" [formGroup]="contactForm" (submit)="save()">
+            <div class="app-box mb-5">
+                <div class="row title-row">
+                    <span class="title">Student Contact Details</span>
+                    <div class="d-inline-flex">
+                        <button type="submit" class="app-btn"><i class="fa fa-floppy-o"
+                                aria-hidden="true"></i>&nbsp;Save</button>
+                        <button type="button" (click)="cancel()" class="app-btn outline"><i
+                                class="fa fa-times"></i>&nbsp;Cancel</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="row title-row">
+                        <div class="col-md-6 col-12" style="border-right: 1px solid #f2f2f2;">
+                            <div class="box-form-sub">
+                                <div class="title-row">
+                                    <span class="title-form-sub">PRIMARY CONTACT</span>
+                                </div>
+                                <div class="box-form-list">
+                                    <div class="row list-row mb-20">
+                                        <app-image-upload [imageUrl]="imagePrimary"
+                                            (uploadedFile)="uploadedFile($event, 'Primary')">
+                                        </app-image-upload>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Full Name <span class="required"> *</span></label>
+                                            <input type="text" class="form-control" formControlName="namePrimary"
+                                                aria-describedby="Full Name" />
+                                            <validation-message [control]="contactForm.controls.namePrimary"
+                                                message="Full Name" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message>
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Mobile Number <span class="required"> *</span></label>
+                                            <input type="tel" class="form-control" formControlName="mobilePrimary"
+                                                aria-describedby="Mobile Number" />
+                                            <validation-message [control]="contactForm.controls.mobilePrimary"
+                                                message="Mobile Number" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message>
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Email </label>
+                                            <input type="text" class="form-control" formControlName="emailPrimary"
+                                                aria-describedby="Email" />
+                                            <!-- <validation-message [control]="contactForm.controls.emailPrimary"
+                                                message="Email" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Relation </label>
+                                            <input type="text" class="form-control"
+                                                formControlName="relationshipPrimary" aria-describedby="Relation" />
+                                            <!-- <validation-message [control]="contactForm.controls.relationshipPrimary"
+                                                message="Relation" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Aadhar Number </label>
+                                            <input type="text" class="form-control" formControlName="aadharPrimary"
+                                                aria-describedby="Aadhar Number" />
+                                            <!-- <validation-message [control]="contactForm.controls.aadharPrimary"
+                                                message="Aadhar Number" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Occupation </label>
+                                            <input type="text" class="form-control" formControlName="occupationPrimary"
+                                                aria-describedby="Occupation" />
+                                            <!-- <validation-message [control]="contactForm.controls.occupationPrimary"
+                                                message="Occupation" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-12">
+                            <div class="box-form-sub">
+                                <div class="title-row">
+                                    <span class="title-form-sub">SECONDARY CONTACT</span>
+                                </div>
+                                <div class="box-form-list">
+                                    <div class="row list-row mb-20">
+                                        <app-image-upload [imageUrl]="imageSecondary"
+                                            (uploadedFile)="uploadedFile($event, 'Secondary')">
+                                        </app-image-upload>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Full Name </label>
+                                            <input type="text" class="form-control" formControlName="nameSecondary"
+                                                aria-describedby="Full Name" />
+                                            <!-- <validation-message [control]="contactForm.controls.nameSecondary"
+                                                message="Full Name" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Mobile Number </label>
+                                            <input type="tel" class="form-control" formControlName="mobileSecondary"
+                                                aria-describedby="Mobile Number" />
+                                            <validation-message [control]="contactForm.controls.mobileSecondary"
+                                                message="Mobile Number" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message>
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Email</label>
+                                            <input type="text" class="form-control" formControlName="emailSecondary"
+                                                aria-describedby="Email" />
+                                            <!-- <validation-message [control]="contactForm.controls.emailSecondary"
+                                                message="Email" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Relation </label>
+                                            <input type="text" class="form-control"
+                                                formControlName="relationshipSecondary" aria-describedby="Relation" />
+                                            <!-- <validation-message [control]="contactForm.controls.relationshipSecondary"
+                                                message="Relation" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Aadhar Number </label>
+                                            <input type="text" class="form-control" formControlName="aadharSecondary"
+                                                aria-describedby="Aadhar Number" />
+                                            <!-- <validation-message [control]="contactForm.controls.aadharSecondary"
+                                                message="Aadhar Number" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Occupation </label>
+                                            <input type="text" class="form-control"
+                                                formControlName="occupationSecondary" aria-describedby="Occupation" />
+                                            <!-- <validation-message [control]="contactForm.controls.occupationSecondary"
+                                                message="Occupation" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-form-sub row" formGroupName="address">
+                        <div class="col-md-3"></div>
+                        <div class="col-md-6">
+                            <div class="title-row">
+                                <span class="title-form-sub">ADDRESS</span>
+                            </div>
+                            <div class="row list-row mt-2">
+                                <div class="col-10 form-group">
+                                    <label>Street Address 1</label>
+                                    <input type="text" class="form-control" formControlName="addressLine1"
+                                        aria-describedby="Street Address 1" />
+                                </div>
+                            </div>
+                            <div class="row list-row">
+                                <div class="col-10 form-group">
+                                    <label>Street Address 2</label>
+                                    <input type="text" class="form-control" formControlName="addressLine2"
+                                        aria-describedby="Street Address 2" />
+                                </div>
+                            </div>
+                            <div class="row list-row">
+                                <div class="col-10 form-group">
+                                    <label>City</label>
+                                    <input type="text" class="form-control" formControlName="city"
+                                        aria-describedby="City" />
+                                </div>
+                            </div>
+                            <div class="row list-row">
+                                <div class="col-10 form-group">
+                                    <label>District</label>
+                                    <input type="text" class="form-control" formControlName="district"
+                                        aria-describedby="District" />
+                                </div>
+                            </div>
+                            <div class="row list-row">
+                                <div class="col-10 form-group">
+                                    <label>State</label>
+                                    <input type="text" class="form-control" formControlName="state"
+                                        aria-describedby="State" />
+                                </div>
+                            </div>
+                            <div class="row list-row">
+                                <div class="col-10 form-group">
+                                    <label>Postal Code</label>
+                                    <input type="text" class="form-control" formControlName="postalcode"
+                                        aria-describedby="Postal Code" />
+                                </div>
+                            </div>
+                            <div class="row list-row">
+                                <div class="col-10 form-group">
+                                    <label>Country</label>
+                                    <input type="text" class="form-control" formControlName="country"
+                                        aria-describedby="Country" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3"></div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <form novalidate *ngIf="isEditMode && isAdd" [formGroup]="contactForm" (submit)="save()">
+            <div class="app-box mb-5">
+                <div class="row title-row">
+                    <span class="title">Student Contact Details</span>
+                    <div class="d-inline-flex">
+                        <button type="submit" class="app-btn"><i class="fa fa-floppy-o"
+                                aria-hidden="true"></i>&nbsp;Save</button>
+                        <button type="button" (click)="cancel()" class="app-btn outline"><i
+                                class="fa fa-times"></i>&nbsp;Cancel</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="row title-row">
+                        <div class="col-md-6 col-12" style="border-right: 1px solid #f2f2f2;">
+                            <div class="box-form-sub">
+                                <div class="title-row">
+                                    <span class="title-form-sub">PRIMARY CONTACT</span>
+                                </div>
+                                <div class="box-form-list">
+                                    <div class="row list-row mb-20">
+                                        <app-image-upload [imageUrl]="imagePrimary"
+                                            (uploadedFile)="uploadedFile($event, 'Primary')">
+                                        </app-image-upload>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Full Name <span class="required"> *</span></label>
+                                            <input type="text" class="form-control" formControlName="namePrimary"
+                                                aria-describedby="Full Name" />
+                                            <validation-message [control]="contactForm.controls.namePrimary"
+                                                message="Full Name" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message>
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Mobile Number <span class="required"> *</span></label>
+                                            <input type="tel" class="form-control" formControlName="mobilePrimary"
+                                                aria-describedby="Mobile Number" />
+                                            <validation-message [control]="contactForm.controls.mobilePrimary"
+                                                message="Mobile Number" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message>
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Email </label>
+                                            <input type="text" class="form-control" formControlName="emailPrimary"
+                                                aria-describedby="Email" />
+                                            <!-- <validation-message [control]="contactForm.controls.emailPrimary"
+                                                message="Email" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Relation </label>
+                                            <input type="text" class="form-control"
+                                                formControlName="relationshipPrimary" aria-describedby="Relation" />
+                                            <!-- <validation-message [control]="contactForm.controls.relationshipPrimary"
+                                                message="Relation" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Aadhar Number </label>
+                                            <input type="text" class="form-control" formControlName="aadharPrimary"
+                                                aria-describedby="Aadhar Number" />
+                                            <!-- <validation-message [control]="contactForm.controls.aadharPrimary"
+                                                message="Aadhar Number" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Occupation</label>
+                                            <input type="text" class="form-control" formControlName="occupationPrimary"
+                                                aria-describedby="Occupation" />
+                                            <!-- <validation-message [control]="contactForm.controls.occupationPrimary"
+                                                message="Occupation" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-12">
+                            <div class="box-form-sub">
+                                <div class="title-row">
+                                    <span class="title-form-sub">SECONDARY CONTACT</span>
+                                </div>
+                                <div class="box-form-list">
+                                    <div class="row list-row mb-20">
+                                        <app-image-upload [imageUrl]="imageSecondary"
+                                            (uploadedFile)="uploadedFile($event, 'Secondary')">
+                                        </app-image-upload>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Full Name </label>
+                                            <input type="text" class="form-control" formControlName="nameSecondary"
+                                                aria-describedby="Full Name" />
+                                            <!-- <validation-message [control]="contactForm.controls.nameSecondary"
+                                                message="Full Name" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Mobile Number </label>
+                                            <input type="tel" class="form-control" formControlName="mobileSecondary"
+                                                aria-describedby="Mobile Number" />
+                                            <validation-message [control]="contactForm.controls.mobileSecondary"
+                                                message="Mobile Number" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message>
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Email </label>
+                                            <input type="text" class="form-control" formControlName="emailSecondary"
+                                                aria-describedby="Email" />
+                                            <!-- <validation-message [control]="contactForm.controls.emailSecondary"
+                                                message="Email" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Relation </label>
+                                            <input type="text" class="form-control"
+                                                formControlName="relationshipSecondary" aria-describedby="Relation" />
+                                            <!-- <validation-message [control]="contactForm.controls.relationshipSecondary"
+                                                message="Relation" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Aadhar Number </label>
+                                            <input type="text" class="form-control" formControlName="aadharSecondary"
+                                                aria-describedby="Aadhar Number" />
+                                            <!-- <validation-message [control]="contactForm.controls.aadharSecondary"
+                                                message="Aadhar Number" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                    <div class="row list-row">
+                                        <div class="col-10 form-group">
+                                            <label>Occupation </label>
+                                            <input type="text" class="form-control"
+                                                formControlName="occupationSecondary" aria-describedby="Occupation" />
+                                            <!-- <validation-message [control]="contactForm.controls.occupationSecondary"
+                                                message="Occupation" [isFormSubmitted]="isFormSubmitted">
+                                            </validation-message> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" formGroupName="address">
+                        <div class="col-md-3"></div>
+                        <div class="col-md-6">
+                            <div class="row list-row">
+                                <span style="font-weight: 600; font-size: medium; padding: 10px;">Address</span>
+                            </div>
+                            <div class="row list-row">
+                                <div class="col-10 form-group">
+                                    <label>Street Address 1</label>
+                                    <input type="text" class="form-control" formControlName="addressLine1"
+                                        aria-describedby="Street Address 1" />
+                                </div>
+                            </div>
+                            <div class="row list-row">
+                                <div class="col-10 form-group">
+                                    <label>Street Address 2</label>
+                                    <input type="text" class="form-control" formControlName="addressLine2"
+                                        aria-describedby="Street Address 2" />
+                                </div>
+                            </div>
+                            <div class="row list-row">
+                                <div class="col-10 form-group">
+                                    <label>City</label>
+                                    <input type="text" class="form-control" formControlName="city"
+                                        aria-describedby="City" />
+                                </div>
+                            </div>
+                            <div class="row list-row">
+                                <div class="col-10 form-group">
+                                    <label>District</label>
+                                    <input type="text" class="form-control" formControlName="district"
+                                        aria-describedby="District" />
+                                </div>
+                            </div>
+                            <div class="row list-row">
+                                <div class="col-10 form-group">
+                                    <label>State</label>
+                                    <input type="text" class="form-control" formControlName="state"
+                                        aria-describedby="State" />
+                                </div>
+                            </div>
+                            <div class="row list-row">
+                                <div class="col-10 form-group">
+                                    <label>Postal Code</label>
+                                    <input type="text" class="form-control" formControlName="postalcode"
+                                        aria-describedby="Postal Code" />
+                                </div>
+                            </div>
+                            <div class="row list-row">
+                                <div class="col-10 form-group">
+                                    <label>Country</label>
+                                    <input type="text" class="form-control" formControlName="country"
+                                        aria-describedby="Country" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3"></div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<ng-template #noDataTemplate>
+    <div class="row title-row" *ngIf="!studentData">
+        <div class="col-md-12" style="text-align: center;">
+            Contact details are not available. Would you like to add them now? Click on add button to create contact
+            details.
+        </div>
+    </div>
+</ng-template>
+
+<swal #deleteSwal title="Are you sure?" [allowOutsideClick]="false" text="You won't be able to revert this!"
+    icon="warning" [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Contact has been deleted." icon="success">
+</swal>

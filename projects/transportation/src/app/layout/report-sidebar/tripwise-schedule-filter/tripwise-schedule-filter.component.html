@@ -1,0 +1,23 @@
+<div class="row form-body" novalidate>
+    <div class="col-12">
+        <ng-select [items]="busTrips" bindLabel="tripName" bindValue="tripId" [(ngModel)]="tripId" placeholder="Select Trip">
+            <ng-template ng-label-tmp let-item="item">
+                <span>{{ item.tripName }}</span>
+            </ng-template>
+            <ng-template ng-option-tmp let-item="item" >
+                <label style="display:inline-grid">
+                    <span>{{ item.tripName }}</span>
+                    <span style="font-size:11px;">
+                        <ng-container *ngIf="item?.route?.routeName">{{ item?.route?.routeName }} | </ng-container>
+                        <ng-container *ngIf="item?.route?.routeType">{{ item?.route?.routeType }} | </ng-container>
+                        <ng-container *ngIf="item?.busProfile?.busNumber">{{ item?.busProfile?.busNumber }}</ng-container>
+                    </span>
+                </label>
+            </ng-template>
+        </ng-select>
+    </div>
+    <div class="col-12 my-2">
+        <button class="app-btn float-right" (click)="generateReport()"><i class="fa fa-arrow-right"
+                aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</div>

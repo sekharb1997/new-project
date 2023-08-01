@@ -1,0 +1,37 @@
+<div class="row" *ngIf="securityRights('EMPLOYEE_ASSIGNED_CLASSES_SUBJECTS_VIEW')">
+    <div class="col-12">
+        <div class="app-box mb-5" *ngIf="classesAndSubjects && classesAndSubjects.length > 0; else elseNoData">
+            <div class="title-row">
+                <div class="col-sm-3">
+                    <span class="title">Assigned Classes & Subjects</span>
+                </div>
+            </div>
+            <ngx-datatable
+                class="material no-sort"
+                [scrollbarH]="true"
+                columnMode="flex"
+                [headerHeight]="50"
+                [footerHeight]="50"
+                rowHeight="auto"
+                [rows]="classesAndSubjects"
+            >
+                <ngx-datatable-column [flexGrow]="1.0" name="S.No" prop="subjectId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <!-- <ngx-datatable-column [flexGrow]="1.5" name="Degree" prop="classroom.degreeName"> </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Depertment" prop="classroom.deptName"> </ngx-datatable-column> -->
+                <ngx-datatable-column [flexGrow]="1.5" name="Class" prop="classroom.courseName"> </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Section" prop="classroom.classroomName"> </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Subject" prop="subjectName"> </ngx-datatable-column>
+            </ngx-datatable>
+        </div>
+        <ng-template #elseNoData>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">No Subjects/Classes are mapped to this employee. Classes/Subjects can be configured in Academics Module -> Settings -> Subject Teacher Mapping".</p>
+            </div>
+        </ng-template>
+    </div>
+</div>

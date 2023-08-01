@@ -1,0 +1,28 @@
+
+::ng-deep .add-more,.modal-dialog
+{
+    margin: 0rem auto !important;
+    max-width: 50%;
+    background-color: #FFFFFF;
+    left:50% ;
+    position: absolute;
+    height: 100%;
+}
+
+::ng-deep .modal-content, .modal-header
+{
+    border: none !important;
+}
+
+
+
+::ng-deep .nav .nav-item .nav-link span
+{
+  font-family: 'Poppins';
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.modal-footer{
+    border: none;
+}

@@ -1,0 +1,65 @@
+<div>
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">Select Fees to be copied</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body" *ngIf="list && list.length > 0; else elseBlock">
+        <div class="app-box mb-5" *ngFor="let fee of list; let i = index">
+            <div class="row title-row">
+                <div class="col-sm-3 p-l-0">
+                    <input type="checkbox" [(ngModel)]="fee.allRowsSelected" (change)="allRowsSelect(i)" />
+                    <span class="title">{{ fee?.feeHead?.headName }}</span>
+                </div>
+            </div>
+            <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex" [headerHeight]="50"
+                [footerHeight]="50" rowHeight="auto" [rows]="fee?.termList" [externalPaging]="false"
+                [externalSorting]="false">
+                <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false" [draggable]="false"
+                    [resizeable]="false">
+                    <ng-template let-rowIndex="rowIndex" let-row="row" ngx-datatable-cell-template>
+                        <input type="checkbox" [(ngModel)]="row.isSelected" (change)="onCheckboxChange(i)" />
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="S.No" [flexGrow]="1" [sortable]="false">
+                    <ng-template let-rowIndex="rowIndex" let-row="row" ngx-datatable-cell-template>
+                        <strong>{{ rowIndex + 1 }}</strong>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Term" prop="teacherRemarks" [sortable]="false">
+                    <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                        {{ row?.feeTerm?.termName }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Amount" prop="feeAmount"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Due Date">
+                    <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                        <span>{{ row?.dueDate | date: 'dd-MMM-yyyy' }}</span>
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+        </div>
+        <div *ngIf="error" class="error">{{ error }}</div>
+    </div>
+    <ng-template #elseBlock>
+        <div class="empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+            <p class="empty-message">Fee details are not available.</p>
+        </div>
+    </ng-template>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" *ngIf="selection !== 'Import'" (click)="prev()" class="app-btn"><i class="fa fa-step-backward" aria-hidden="true"></i>&nbsp; Previous (Choose Options)</button>
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button *ngIf="!isSaveForm && list && list.length > 0" type="submit" (click)="next()" class="app-btn"><i class="fa fa-step-forward" aria-hidden="true"></i>&nbsp; Next (Select Classes)</button>
+        <button *ngIf="isSaveForm && list && list.length > 0" type="submit" (click)="save(copyClassSwal)" class="app-btn"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+    <!-- Modal footer end -->
+</div>
+
+<swal #copyClassSwal title="Copied!" [allowOutsideClick]="false" text="Fee setup has been copied" icon="success" (close)="saveClose()"> </swal>

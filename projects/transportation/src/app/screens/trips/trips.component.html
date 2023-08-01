@@ -1,0 +1,86 @@
+<section>
+    <div class="container-fluid">
+        
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="title">
+                    Bus Trip
+                </span>
+                <!-- <div class="col">
+                    <input type="checkbox" name="status" (change)="getDegrees()" [(ngModel)]="showInactive" />
+                    <span style="padding-left: 5px;">Show Inactive records</span>
+                </div> -->
+            </div>
+            <div class="form-body mx-0" *ngIf="busRouteList.length>0; else noData">
+                <div class="row">
+                    <div class="col-3">
+                        <div class="sub-title">Bus Routes</div>
+                        <ul class="list-group" cdkDropList>
+                            <li cdkDrag class="list-group-item" *ngFor="let item of busRouteList; let i = index"
+                                (click)="getBusTripByRoute(item)"
+                                [ngClass]="{ active: selectedBusRoute?.routeId === item.routeId }">
+                                {{ item.routeName}} ({{item.routeType}})
+                                <!-- <div class="dropdown" style="float: right;" dropdown container="body"
+                                    (click)="$event.stopPropagation()">
+                                    <i id="basic-link" class="fa fa-ellipsis-v dropdown-toggle-split" aria-hidden="true"
+                                        dropdownToggle placement="bottom right"></i>
+                                    <ul id="basic-link-dropdown" *dropdownMenu class="dropdown-menu dropdown-menu-right"
+                                        role="menu" aria-labelledby="basic-link">
+                                        <li>
+                                            <button class="dropdown-item app-icon-button outline"
+                                                (click)="addEditBusConfig(false, item)">
+                                                <i class="fa fa-pencil"></i> Edit
+                                            </button>
+                                        </li>
+                                        <li>
+                                            <button type="button" [swal]="deleteSwal"
+                                                (confirm)="delete(deleteConfirmSwal, 'degree', item)"
+                                                class="dropdown-item app-icon-button danger">
+                                                <i class="fa fa-trash"></i> Delete
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div> -->
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Main panel start -->
+                    <div class="col-9" *ngIf="selectedBusRoute">
+                        <div class="row mb-4">
+                            <div class="col-10"></div>
+                            <a *ngIf="securityRights('BUS_TRIP_ADD')" class="btn app-btn" (click)="addEditBusTrip(false)">
+                                <i class="fa fa-plus" style="color: white;" aria-hidden="true"></i>
+                                <span>Add Trip</span>
+                            </a>
+                        </div>
+                        <app-trip-configuration *ngIf="trips && trips.length>0; else elseConfigBlock" [trips]="trips" 
+                            [selectedBusRoute]="selectedBusRoute"
+                            (getBusTripByRouteUpdated)="getBusTripByRouteUpdated()">
+                        </app-trip-configuration>
+                        <ng-template #elseConfigBlock>
+                            <div class="empty-punch">
+                                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                <p class="empty-message">No Trip has been added</p>
+                            </div>
+                        </ng-template>
+                    </div>
+                    <!-- Main panel end -->
+                    
+                </div>
+            </div>
+            <ng-template #noData>
+                <div class="empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">Trips are not available</p>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</section>
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [allowOutsideClick]="false" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Data has been deleted." icon="success"> </swal>

@@ -1,0 +1,27 @@
+<div class="app-box">
+    <div class=" title-row">
+        <span class="title">Check In / Check Out <br />
+            <span class="date-box">
+                <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                {{fromDate | displayDate}} -> {{toDate | displayDate}}
+            </span></span>
+        <div class="d-inline-flex">
+            <a class="link" href="javascript:void(0)" (click)="viewAllClicked.emit()"><i class="fa fa-eye" aria-hidden="true"></i>View All</a>
+        </div>
+
+    </div>
+
+    <div class="app-list" *ngIf="punchData && punchData.length > 0;else elseBlock">
+        <div class="list-item" *ngFor="let item of punchData">
+            <span>{{item.date  | serverDisplayDate}}</span>
+            <span class="value">{{item.checkInTime | displayTime}} to {{item.checkOutTime | displayTime}}</span>
+        </div>
+    </div>
+    <ng-template #elseBlock>
+        <div class="empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+            <p class="empty-message">We don’t have any check-ins in the selected date range. </p>
+        </div>
+    </ng-template>
+
+</div>

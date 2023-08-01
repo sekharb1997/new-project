@@ -1,0 +1,21 @@
+<section>
+    <div class="container-fluid mb-5">
+        <div class="my-3 app-tab">
+            <ul class="nav nav-pills">
+                <!-- <li class="nav-item" *ngIf="securityRights('ASSIGNMENTS_DRAFT_VIEW')"> -->
+                <li class="nav-item" *ngIf="securityRights('ASSIGNMENTS_VIEW') && securityRights('ASSIGNMENTS_DRAFT_VIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['draft']">Draft</a>
+                </li>
+                <!-- <li class="nav-item" *ngIf="securityRights('ASSIGNMENTS_STUDENT_WORK_VIEW')"> -->
+                <li class="nav-item" *ngIf="securityRights('ASSIGNMENTS_VIEW') && securityRights('ASSIGNMENTS_STUDENT_WORK_VIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['studentwork']">
+                        Student Work
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</section>

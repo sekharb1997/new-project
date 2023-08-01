@@ -1,0 +1,72 @@
+<form novalidate [formGroup]="frmWaitingList" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">Issue a Book</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row" formGroupName="member" *ngIf="!isEditMode">
+            <div class="col-12 form-group">
+                <label>Member</label>
+                <ng-select [items]="member$ | async" bindValue="memberId" [minTermLength]="2" [loading]="memberLoading"
+                    typeToSearchText="Search member" [typeahead]="memberInput$" formControlName="memberId"
+                    [trackByFn]="trackByFn" aria-placeholder="Member" placeholder="Search member">
+                    <ng-template ng-label-tmp let-item="item">
+                        {{item.firstName}} {{item.lastName}} ({{item.membershipId}})
+                    </ng-template>
+                    <ng-template ng-option-tmp let-item="item">
+                        <label>
+                            <b>{{item.firstName}} {{item.lastName}} ({{item.membershipId}})
+                            </b>
+                        </label>
+                        <ng-container *ngIf="item.designation;else studentBlock">
+                            <small>{{item.designation}}</small>
+                        </ng-container>
+                        <ng-template #studentBlock>
+                            <small>{{item.degree}} {{item.department}} {{item.classname}} {{item.section}}</small>
+                        </ng-template>
+                    </ng-template>
+                </ng-select>
+                <validation-message [control]="memberGroup.controls.memberId" message="Book"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Entry Date</label>
+                <input type="text" class="form-control" formControlName="entryDate" aria-describedby="Entry Date"
+                    [bsConfig]="bsConfig" bsDatepicker>
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                </div>
+                <validation-message [control]="frmWaitingList.controls.entryDate" message="Entry Date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Fulfilled Date</label>
+                <input type="text" class="form-control" formControlName="fulfilledDate"
+                    [minDate]="frmWaitingList.value.entryDate" aria-describedby="Fulfilled Date" [bsConfig]="bsConfig"
+                    bsDatepicker>
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{error}}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn">{{isEditMode ? 'Update Waiting List' : 'Add to Waiting List'}}</button>
+    </div>
+</form>
+
+<swal #issueSwal title="Waiting List" [allowOutsideClick]="false" text="A book has been saved to waiting list." icon="success"
+    (close)="saveClose()">
+</swal>

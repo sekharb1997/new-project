@@ -1,0 +1,68 @@
+<div>
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">Select Subject/Teacher for Period {{ period }}</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body">
+        <div class="row" *ngIf="subjectsList && subjectsList.length > 0;else elseBlock;">
+            <div class="col-3" style="padding: 5px" *ngFor="let subject of subjectsList">
+                <div class="subject-box" role="button"
+                    [ngClass]="{'selected-period': subject.subjectId === selectedSubjectId && subject.teacher.employeeProfileId === selectedEmployeeProfileId}"
+                    (click)="selectPeriod(subject.subjectId, subject.teacher.employeeProfileId)">
+                    <div>{{ subject?.subjectName }}</div>
+                    <div>{{ subject?.teacher?.fullName }}</div>
+                    <div class="row override-row">
+                        <div class="col-4 override-col" *ngFor="let period of periodNumbers">
+                            <div *ngIf="mapping[subject.teacher.employeeProfileId] && mapping[subject.teacher.employeeProfileId][subject.subjectId] && mapping[subject.teacher.employeeProfileId][subject.subjectId][period]"
+                                class="period-box assigned-period" [tooltip]="natTemplate" placement="left">
+                                {{ period }}
+                            </div>
+                            <ng-template #natTemplate>
+                                <div class="natTemplate"
+                                    *ngIf="mapping[subject.teacher.employeeProfileId][subject.subjectId][period]">
+                                    {{mapping[subject.teacher.employeeProfileId][subject.subjectId][period].subjectName}}<br>
+                                    {{mapping[subject.teacher.employeeProfileId][subject.subjectId][period].classroom?.courseName}}
+                                    -
+                                    {{mapping[subject.teacher.employeeProfileId][subject.subjectId][period].classroom?.classroomName}}
+                                </div>
+                                <div class="natTemplate"
+                                    *ngIf="!mapping[subject.teacher.employeeProfileId][subject.subjectId][period]">
+                                    No details available.
+                                </div>
+                            </ng-template>
+                            <div *ngIf="!(mapping[subject.teacher.employeeProfileId] && mapping[subject.teacher.employeeProfileId][subject.subjectId] && mapping[subject.teacher.employeeProfileId][subject.subjectId][period])"
+                                class="period-box">
+                                {{ period }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center;"
+                    *ngIf="subject.subjectId === selectedSubjectId && subject.teacher.employeeProfileId === selectedEmployeeProfileId">
+                    Selected
+                </div>
+            </div>
+        </div>
+        <ng-template #elseBlock>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Subjects were not Assigned to the 'Class-Section' Please Click on
+                    <a [routerLink]="'/subject-teacher-mapping'">Acadmics->Settings->Classwise Subject & Teacher
+                        Mapping</a>.
+                </p>
+            </div>
+        </ng-template>
+    </div>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" (click)="addUpdateTimesheet()" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+    <!-- Modal footer end -->
+</div>

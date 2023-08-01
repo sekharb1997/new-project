@@ -1,0 +1,115 @@
+@import "styles/variables";
+
+
+.filter-panel {
+    padding: 16px;
+    margin-bottom: 24px;
+    display: flex;
+    border-radius: 4px;
+    align-items: center;
+    justify-content: space-between;
+
+}
+
+.subscription-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px !important;
+    line-height: 24px;
+    color: rgba(0, 0, 0, .5);
+
+
+}
+
+.shift-list {
+    padding-top: 10px;
+}
+
+.shift-body {
+    padding: 1em;
+}
+
+.list-icon {
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+.class-selction-row {
+    border-bottom: 1px solid $app-input-background;
+    padding: 1em 0px;
+}
+
+.list-group-item.active {
+    z-index: inherit;
+}
+
+.empty-punch {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3em;
+
+    img {
+        width: 120px;
+        height: auto;
+        max-height: 100%;
+    }
+
+    p {
+        text-align: center;
+        margin-top: 2em;
+    }
+}
+
+.add-btn {
+    font-size: inherit;
+    color: deepskyblue;
+}
+
+
+.app-btn {
+    span {
+        color: white;
+    }
+}
+
+.btn-add-school {
+    box-shadow: 0 0 5px #888;
+    background-color: #fff;
+    color: $app-color;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.app-icon-button {
+    background: transparent;
+    border: none;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 15px;
+    align-items: center;
+    color: $app-color;
+    display: inline-flex;
+
+    i {
+        width: 24px;
+        height: 24px;
+        background: rgba(91, 80, 255, 0.1);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 7px;
+    }
+
+    &.danger {
+        color: $app-danger;
+
+        i {
+            background: rgba(223, 89, 106, 0.1);
+        }
+    }
+}

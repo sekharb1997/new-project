@@ -1,0 +1,203 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box mb-5" id="app-box">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Import Student Information</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+
+                    <div class="stepsList">
+                        <ul class="d-flex">
+                            <li [ngClass]="{'current' : currentTab === 'upload', 'previous' : prevTab === 'upload' || prevTab === ''}" class="w-50 p-2">
+                                Upload
+                            </li>
+                            <li [ngClass]="{'current' : currentTab === 'validate', 'previous' : prevTab === 'validate' || prevTab === ''}" class="w-50 p-2">
+                                Validate
+                            </li>
+                            <li [ngClass]="{'current' : currentTab === ''}" *ngIf="importSuccessful === true">Status
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="step1" *ngIf="currentTab === 'upload'">
+                        <div class="row justify-content-center">
+                            <div class="col-4 instruction-block">
+                                <h5>Please read this before importing.</h5>
+                                <li>Please make sure that all dropdown values are configured before importing data.
+                                </li>
+                                <li>Please select classroom first and to download the sample file <a href="javascript:void(0)" (click)="getStudentImportTemplate()">Click
+                                        Here</a></li>
+                                <li>Please Fill-in all the details in that file.</li>
+                                <li>Make sure file extension should be .csv only.</li>
+                                <li>Make sure the student profiles are not previously imported.</li>
+                            </div>
+                        </div>
+                        <form #emailForm="ngForm">
+                            <div class="row justify-content-center">
+                                <div class="col-4 instruction-block">
+                                    <app-single-classroom [(value)]="searchParams.classroomId" (valueChange)="classroomChanged($event)">
+                                    </app-single-classroom>
+                                    <div class="error" *ngIf="uploaded && !searchParams.classroomId">Classroom is
+                                        required</div>
+                                </div>
+                            </div>
+                            <div class="row justify-content-center" *ngIf="isUpload">
+                                <div class="col-4">
+                                    <div class="container">
+                                        <div class="form-group">
+                                            <input type="file" #fileDropRef id="fileDropRef" name="fileDrop" (change)="fileChangeListener($event)" required />
+                                        </div>
+                                        <img src="assets/icons/upload.svg" *ngIf="!uploaded" />
+                                        <img width="100px" src="assets/images/excel.png" *ngIf="uploaded" />
+
+                                        <h3 *ngIf="!uploaded">Drag and drop file here</h3>
+                                        <h3 *ngIf="uploaded">{{fileName}}</h3>
+                                        <h3>or</h3>
+                                        <label for="fileDropRef" *ngIf="!uploaded"><i class="fa fa-upload mr-1" aria-hidden="true"></i>Browse for file</label>
+                                        <label for="fileDropRef" *ngIf="uploaded"><i class="fa fa-upload mr-1" aria-hidden="true"></i>Change the file</label>
+
+                                        <p *ngIf="uploaded">Click on Next to validate and import student data</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="stepBtnGrp mt-3 mb-3 pl-3 pr-3">
+                            <button class="app-btn float-right" (click)="onStep1Next()" [disabled]="disableNextBtn">
+                                <i class="fa fa-step-forward mr-1" aria-hidden="true"></i>  Next
+                            </button>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                    <ng-container *ngIf="currentTab === 'validate'">
+                        <div class="step2 w-100" style="height: calc(100vh - 30vh);">
+                            <div class="row">
+                                <div class="col-sm-12" style="text-align: center; color: orange;"></div>
+                            </div>
+                            <div class="overflow-auto row w-100" [ngClass]="{'h-100': finalPush.length > 7}">
+                                <div class="col-12 h-100">
+                                    <div class="table-responsive h-100">
+                                        <table class="table table-striped h-100">
+                                            <thead class="bg-white position-sticky" style="top: 0;">
+                                                <tr>
+                                                    <th colspan="csvTableHeading.length" *ngFor="let heading of csvTableHeading; trackBy: trackByFn">{{heading}}
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let list of finalPush; let j = index; trackBy: trackByFn">
+                                                    <td *ngFor="let data of list; let i = index; trackBy:trackByFn" style="height: 68px;">
+                                                        <input class="border-success form-control"
+                                                            [hidden]="data.key == 'CLASS_OF_ADMISSION' || data.key == 'ECON_BACKWARD_IND' || data.key == 'PHYSICALLY_CHALLENGED_IND' || data.key == 'LATERAL_IND' || data.key == 'RESERVE_CATEGORY_IND' || data.key == 'GENDER' || data.key == 'BLOOD_GROUP' || data.key == 'BOARDING_TYPE' || data.key == 'NATIONALITY' || data.key == 'ADMISSION_CATEGORY' || data.key == 'CASTE' || data.key === 'SPEAKING_LANGUAGE_I' || data.key === 'SPEAKING_LANGUAGE_II' || data.key === 'SPEAKING_LANGUAGE_III'"
+                                                            type="text" name="d" [(ngModel)]="data.value" (ngModelChange)="validateInput(data, j)" />
+                                                            
+                                                        <select style="width:100%" *ngIf="data.key == 'CLASS_OF_ADMISSION'" [(ngModel)]="data.value"
+                                                            (change)="onSelectDropdown(data, j, $event)" [ngClass]="{'importError' : importInstance[j]?.invalidClassOfAdmission}">
+                                                            <option selected>Select</option>
+                                                            <option *ngFor="let admission of classOfAdmissionList" [value]="admission.value">{{admission.value}}
+                                                            </option>
+                                                        </select>
+
+                                                        <select style="width:100%" *ngIf="data.key == 'GENDER'" [(ngModel)]="data.value"
+                                                            (change)="onSelectDropdown(data, j, $event)" [ngClass]="{'importError' : importInstance[j]?.invalidGender}">
+                                                            <option selected>Select</option>
+                                                            <option *ngFor="let gender of genderList" [value]="gender.value">
+                                                                {{gender.value}}</option>
+                                                        </select>
+
+                                                        <select style="width:100%" *ngIf="data.key == 'BLOOD_GROUP'" [(ngModel)]="data.value"
+                                                            (change)="onSelectDropdown(data, j, $event)" [ngClass]="{'importError' : importInstance[j]?.invalidBloodGrp}">
+                                                            <option selected>Select</option>
+                                                            <option *ngFor="let blood of bloodGrpList" [value]="blood.value">{{blood.value}}
+                                                            </option>
+                                                        </select>
+
+                                                        <select style="width:100%" *ngIf="data.key == 'BOARDING_TYPE'" [(ngModel)]="data.value"
+                                                            (change)="onSelectDropdown(data, j, $event)" [ngClass]="{'importError' : importInstance[j]?.invalidBoardingType}">
+                                                            <option selected>Select</option>
+                                                            <option [value]="board.value" *ngFor="let board of boardingTypeList">
+                                                                {{board.value}}</option>
+                                                        </select>
+
+                                                        <select *ngIf="data.key == 'NATIONALITY'" style="width:100%" [(ngModel)]="data.value"
+                                                            (change)="onSelectDropdown(data, j, $event)" [ngClass]="{'importError' : importInstance[j]?.invalidNationality}">
+                                                            <option selected>Select</option>
+                                                            <option [value]="nation.value" *ngFor="let nation of nationalityList">
+                                                                {{nation.value}}</option>
+                                                        </select>
+
+                                                        <select style="width:100%" *ngIf="data.key == 'ADMISSION_CATEGORY'" [(ngModel)]="data.value"
+                                                            (change)="onSelectDropdown(data, j, $event)" [ngClass]="{'importError' : importInstance[j]?.invalidAdmCategory}">
+                                                            <option selected>Select</option>
+                                                            <option [value]="admission.value" *ngFor="let admission of admissionCatList">
+                                                                {{admission.value}}</option>
+                                                        </select>
+
+                                                        <select style="width:100%" *ngIf="data.key == 'CASTE'" [(ngModel)]="data.value" (change)="onSelectDropdown(data, j, $event)"
+                                                            [ngClass]="{'importError' : importInstance[j]?.invalidCaste}">
+                                                            <option selected>Select</option>
+                                                            <option [value]="caste.value" *ngFor="let caste of casteList">{{caste.value}}
+                                                            </option>
+                                                        </select>
+                                                        <select style="width:100%" *ngIf="data.key == 'RESERVE_CATEGORY_IND'" [(ngModel)]="data.value"
+                                                            (change)="onSelectDropdown(data, j, $event)">
+                                                            <option selected>Select</option>
+                                                            <option [value]="category.value" *ngFor="let category of reserveCategories">{{category.displayName}}
+                                                            </option>
+                                                        </select>
+                                                        <select style="width:100%" *ngIf="data.key == 'ECON_BACKWARD_IND'" [(ngModel)]="data.value"
+                                                            (change)="onSelectDropdown(data, j, $event)">
+                                                            <option selected>Select</option>
+                                                            <option [value]="e.value" *ngFor="let e of econBackwardInds">{{e.displayName}}
+                                                            </option>
+                                                        </select>
+                                                        <select style="width:100%" *ngIf="data.key == 'LATERAL_IND'" [(ngModel)]="data.value"
+                                                            (change)="onSelectDropdown(data, j, $event)">
+                                                            <option selected>Select</option>
+                                                            <option [value]="l.value" *ngFor="let l of lateralInds">{{l.displayName}}
+                                                            </option>
+                                                        </select>
+                                                        <select style="width:100%" *ngIf="data.key == 'PHYSICALLY_CHALLENGED_IND'" [(ngModel)]="data.value"
+                                                            (change)="onSelectDropdown(data, j, $event)">
+                                                            <option selected>Select</option>
+                                                            <option [value]="p.value" *ngFor="let p of physicallyChallengedInds">{{p.displayName}}
+                                                            </option>
+                                                        </select>
+                                                        <select style="width:100%"
+                                                            *ngIf="data.key === 'SPEAKING_LANGUAGE_I' || data.key === 'SPEAKING_LANGUAGE_II' || data.key === 'SPEAKING_LANGUAGE_III'"
+                                                            [(ngModel)]="data.value" (change)="onSelectDropdown(data, j, $event)"
+                                                            [ngClass]="{'importError' : importInstance[j]?.invalidLanguage}">
+                                                            <option selected>Select</option>
+                                                            <option [value]="language.value" *ngFor="let language of languageList">
+                                                                {{language.value}}</option>
+                                                        </select>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 d-flex justify-content-between p-3">
+                            <button class="app-btn" (click)="onStep2Prev()">
+                                <i class="fa fa-step-backward mr-1" aria-hidden="true"></i> Prev
+                            </button>
+                            <button class="app-btn" (click)="submitFileData()">
+                                <i class="fa fa-step-forward mr-1" aria-hidden="true"></i>  Next
+                            </button>
+                        </div>
+                    </ng-container>
+                    <div class="step3" *ngIf="step3 === true">
+                        <h4 *ngIf="importSuccessful === true" class="p-4 text-center">All records have been imported
+                            successfully</h4>
+                        <h5 *ngIf="importSuccessful === false" class="p-4 text-center text-danger">Student records are
+                            not uploaded</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

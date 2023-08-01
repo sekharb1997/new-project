@@ -1,0 +1,236 @@
+<div >
+    <div class="app-box mb-5 page">
+        <div class="form-body mx-0">
+            <div class="row">
+                <div class="col-2" style="overflow: auto;max-height: 80vh;">
+                    <ul class="list-group app-ul-list">
+                        <li role="button" class="list-group-item" *ngFor="let item of courseList; let i = index"
+                            [ngStyle]="{'background-color' : colors[i]}"
+                            [ngClass]="{ 'selectedCard' : this.course?.courseId == item.courseId}"
+                            (click)="selectedCourse(item)">
+                            {{ item.courseName }}
+                        </li>
+                    </ul>
+                </div>
+            <br/><br/>
+            <div class="col-10">
+                <header class="header-menu" style="box-shadow: none;position:initial;">
+                    <div class="bottom-header" style="box-shadow: none;">
+                        <div class="container-fluid wrapper_services" style="display:block;">                
+                            <div class="tabs">
+                                <ul class="col-12">
+                                    <li  class="col-4" role="button" (click)="productTypeSelected('Textbooks')">
+                                        <a routerLinkActive="active"  id="textBook" [ngClass]="productType == 'Textbooks'? 'active' : ''">                        
+                                            <img src="/assets/TextBook.svg" class="img img-thumbnail icon-img" />&nbsp;&nbsp;
+                                            <span style="font-family:'Poppins';font-size: 16px;">Textbooks & Study Material</span>
+                                        </a>
+                                    </li>
+                                    <li class="col-3" role="button" (click)="productTypeSelected('Notebooks')">
+                                        <a routerLinkActive="active"  id="noteBook"  [ngClass]="productType == 'Notebooks'? 'active' : ''">
+                                            <img src="/assets/NoteBook.svg" class="img img-thumbnail icon-img" />&nbsp;&nbsp;
+                                            <span style="font-family:'Poppins';font-size: 16px;">Notebooks</span>
+                                        </a>
+                                    </li>
+                                    <li class="col-4" role="button" (click)="productTypeSelected('Stationery')">
+                                        <a routerLinkActive="active"  id="stationery"  [ngClass]="productType == 'Stationery'? 'active' : ''">
+                                            <img src="/assets/Stationery.svg" class="img img-thumbnail icon-img" />&nbsp;&nbsp;
+                                            <span style="font-family:'Poppins';font-size: 16px;">Stationery & Other Products</span>
+                                        </a>
+                                    </li>
+                                    <li class="col-1" role="button" *ngIf="schoolStatus !== 'Locked'">
+                                            <img role="button" (click) ="resync()" src="/assets/resync.jpg" class="img img-thumbnail icon-img" style="padding: 0px;margin-left: 5px;"/>
+                                            <p class="card-text" style="color:#175E9F;"><b>RESYNC</b></p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+            <br/>
+            <div class="row" *ngIf="schoolStatus !== 'Locked'">
+                <ng-container *ngIf="productType == 'Textbooks'">
+                    <p class="info-text">Click on the subject to place the book kit order</p>
+                </ng-container>
+                <ng-container *ngIf="productType == 'Notebooks'">
+                    <p class="info-text">Click on the ruling to place the book kit order</p>
+                </ng-container>
+                <ng-container *ngIf="productType == 'Stationery'">
+                    <p class="info-text">Click on the Stationery Item to place the Stationery & other kit order</p>
+                </ng-container>
+            </div>     
+            <div class="row">
+                <ng-container *ngIf="schoolStatus !== 'Locked'">
+                    <ng-container *ngIf = "productType == 'Textbooks'">
+                        <div  *ngFor="let item of subjectPreferences; let i = index">
+                                <div class="card  text-white mb-3" role="button" [ngStyle]="{'background-color' : colors[i]}" style="margin:10px;" >
+                                    <div class="card-body" style="padding:0.5rem 1rem 0.5rem 1rem;" (click)="addItems(item)" >
+                                        <span class="subject-card-title" >{{item.preferenceName}}</span>
+                                    </div>
+                                </div>
+                        </div> 
+                    </ng-container>
+                    <ng-container *ngIf="productType == 'Notebooks'">
+                        <div *ngFor="let item of noteBookRulingPreferences; let i = index">
+                            
+                                <div class="card text-white mb-3" role="button" [ngStyle]="{'background-color' : colors[i]}" style="margin:10px;">
+                                    <div class="card-body" style="padding:0.5rem 1rem 0.5rem 1rem;" (click)="addItems(item)" >
+                                        <span class="subject-card-title" >{{item.preferenceName}}</span>
+                                    </div>
+                                </div>
+                            
+                        </div>
+                    </ng-container>
+                    <ng-container *ngIf="productType == 'Stationery'">
+                        <div *ngFor="let item of stationeryItemsPreferences; let i = index">
+                                <div class="card text-white mb-3" role="button" [ngStyle]="{'background-color' : colors[i]}" style="margin:10px;">
+                                    <div class="card-body" style="padding:0.5rem 1rem 0.5rem 1rem;" (click)="addItems(item)" >
+                                        <span class="subject-card-title" >{{item.preferenceName}}</span>
+                                    </div>
+                                </div>
+                            
+                        </div>
+                    </ng-container>
+                    
+                        <div class="card text-white mb-3" role="button" style="margin:10px;">
+                            <div class="card-body" style="padding:0.5rem 1rem 0.5rem 1rem;" (click)="addMore()">
+                                <span class="subject-card-title"><i class="fa fa-plus" aria-hidden="true"></i>&nbsp;Add More</span>
+                            </div>
+                        </div>
+                </ng-container>
+        
+            </div>  
+           <br/>
+            <div class="row">
+                    <ng-container *ngIf = "productType == 'Textbooks'">
+                        <div style="padding-left:15px;"  *ngFor="let item of textBooks; let i = index">
+                            <div class="card text-white mb-3" role="button" [ngStyle]="{'border-left-color': colors[i]}" style="border-left:0.5rem solid;" >
+                                <div class="card-body" style="display: block;" >
+                                    <h6 class="card-title" style="text-align: left;">
+                                        <div class="display-row">
+                                            <div>{{item.subjectName | uppercase}}&emsp;</div>
+                                            <div style="float: right;color:lightgray;" *ngIf="schoolStatus !== 'Locked'">
+                                                <span dropdown container="body">
+                                                    <a dropdownToggle
+                                                        aria-controls="basic-link-dropdown" type="button" class="list-icon"><i
+                                                            class="fa fa-ellipsis-v" aria-hidden="true"></i></a>
+                                                    <ul *dropdownMenu class="dropdown-menu" role="menu"
+                                                        aria-labelledby="basic-link">
+                                                        <li role="button">
+                                                            <a class="dropdown-item app-icon-button outline" (click)="copyQuotation(productType,item)">
+                                                                <i class="fa fa-copy"></i>Copy</a>
+                                                        </li>
+                                                        <li role="button">
+                                                            <a class="dropdown-item app-icon-button outline" (click)="editQuotation(productType,item)"
+                                                                ><i class="fa fa-edit"></i>Edit</a>
+                                                        </li>
+                                                        <li role="button">
+                                                            <a class="dropdown-item app-icon-button outline" (click)="deleteQuotation(productType,item)"
+                                                                ><i class="fa fa-trash"></i>Delete</a>
+                                                        </li>
+                                                    </ul>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </h6>
+                                    <div style="display:inline-flex;"><img [src]="item.publisherIconUrl" (error)="handleImageSrc(i)" class="img img-thumbnail card-icon-img" />&nbsp;<div class="card-text" style="margin-top: 3px;">{{item.publisherName}}</div></div>
+                                    <div class="card-text">{{item.textbookName}}</div>
+                                    <div class="card-text">MRP:<b>&nbsp;&nbsp;{{item.mrp | currency:'INR':'symbol-narrow':'.0'}}</b>&nbsp;&nbsp;Selling Price:<b>&nbsp;&nbsp;{{item.sellingPrice  | currency:'INR':'symbol-narrow':'.0'}}</b>&nbsp;&nbsp;Discount:<b>{{item.aksharProposedDiscount}}%</b></div>
+                                </div>
+                            </div>
+                            
+                        </div> 
+                    </ng-container>
+                    <ng-container *ngIf = "productType == 'Notebooks'">
+                        <div style="padding-left:15px;"  *ngFor="let item of noteBooks; let i = index">
+                                <div class="card text-white mb-3" role="button" [ngStyle]="{'border-left-color': colors[i]}" style="border-left:0.5rem solid;" >
+                                    <div class="card-body" style="display: block;" >                                        
+                                        <h6 class="card-title" style="text-align: left;">
+                                            <div class="display-row">
+                                                <div>{{item.notebookType | uppercase}}&emsp;</div>
+                                                <div style="float: right;color:lightgray;" *ngIf="schoolStatus !== 'Locked'">
+                                                    <span dropdown container="body">
+                                                        <a dropdownToggle
+                                                            aria-controls="basic-link-dropdown" type="button" class="list-icon"><i
+                                                                class="fa fa-ellipsis-v" aria-hidden="true"></i></a>
+                                                        <ul *dropdownMenu class="dropdown-menu" role="menu"
+                                                            aria-labelledby="basic-link">
+                                                            <li role="button">
+                                                                <a class="dropdown-item app-icon-button outline" (click)="copyQuotation(productType,item)">
+                                                                    <i class="fa fa-copy"></i>Copy</a>
+                                                            </li>
+                                                            <li role="button">
+                                                                <a class="dropdown-item app-icon-button outline" (click)="editQuotation(productType,item)"
+                                                                    ><i class="fa fa-edit"></i>Edit</a>
+                                                            </li>
+                                                            <li role="button">
+                                                                <a class="dropdown-item app-icon-button outline" (click)="deleteQuotation(productType,item)"
+                                                                    ><i class="fa fa-trash"></i>Delete</a>
+                                                            </li>
+                                                        </ul>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </h6>
+                                        <div class="card-text">{{item.size}}</div>
+                                        <div style="display:inline-flex;"><span class="card-text" style="margin-top: 3px;">{{item.brand}}</span></div>
+                                        <div class="card-text">Pages:<b>{{item.pages}}</b>&nbsp;&nbsp;Qty:<b>{{item.quantity}}</b></div>
+                                        <div class="card-text">MRP:<b>&nbsp;{{item.mrp | currency:'INR':'symbol-narrow':'.0'}}</b>&nbsp;&nbsp;Selling Price:<b>&nbsp;{{item.sellingPrice | currency:'INR':'symbol-narrow':'.0'}}</b>&nbsp;&nbsp;Discount:<b>{{item.aksharProposedDiscount}}%</b></div>
+                                    </div>
+                                </div>
+                            
+                        </div> 
+                    </ng-container>
+                    <ng-container *ngIf = "productType == 'Stationery'">
+                        <div style="padding-left:15px;"  *ngFor="let item of stationeryItems; let i = index">
+                            <div class="card text-white mb-3" role="button" [ngStyle]="{'border-left-color': colors[i]}" style="border-left:0.5rem solid;">
+                                <div class="card-body" style="display: block;" >                                    
+                                    <h6 class="card-title" style="text-align: left;">
+                                        <div class="display-row">
+                                            <div>{{item.itemType | uppercase}}&emsp;</div>
+                                            <div style="float: right;color:lightgray;" *ngIf="schoolStatus !== 'Locked'">
+                                                <span dropdown container="body">
+                                                    <a dropdownToggle
+                                                        aria-controls="basic-link-dropdown" type="button" class="list-icon"><i
+                                                            class="fa fa-ellipsis-v" aria-hidden="true"></i></a>
+                                                    <ul *dropdownMenu class="dropdown-menu" role="menu"
+                                                        aria-labelledby="basic-link">
+                                                        <li role="button">
+                                                            <a class="dropdown-item app-icon-button outline" (click)="copyQuotation(productType,item)">
+                                                                <i class="fa fa-copy"></i>Copy</a>
+                                                        </li>
+                                                        <li role="button">
+                                                            <a class="dropdown-item app-icon-button outline" (click)="editQuotation(productType,item)"
+                                                                ><i class="fa fa-edit"></i>Edit</a>
+                                                        </li>
+                                                        <li role="button">
+                                                            <a class="dropdown-item app-icon-button outline" (click)="deleteQuotation(productType,item)"
+                                                                ><i class="fa fa-trash"></i>Delete</a>
+                                                        </li>
+                                                    </ul>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </h6>
+                                    
+                                    <div style="display:inline-flex;"><span class="card-text"  style="margin-top: 3px;">{{item.brand}}</span></div>
+                                    <div class="card-text">{{item.productName}}</div>
+                                    <div class="card-text">MRP:<b>&nbsp;{{item.mrp | currency:'INR':'symbol-narrow':'.0'}}</b>&nbsp;&nbsp;Qty:<b>{{item.quantity}}</b></div>
+                                    <div class="card-text">Selling Price:<b>&nbsp;{{item.sellingPrice | currency:'INR':'symbol-narrow':'.0'}}</b>&nbsp;&nbsp;Discount:<b>{{item.aksharProposedDiscount}}%</b></div>
+                                </div>
+                            </div>                        
+                        </div>  
+                    </ng-container>
+                </div>
+                <br/><br/>
+                <div class="footer">
+                    <span class="col-3 item-text">STRENGTH : {{courseStrength}}</span>
+                    <span class="col-1">|</span>
+                    <span class="col-3 item-text">KIT PRICE(&#8377;) : {{this.totalPrice}}</span>
+                    <span class="col-1">|</span>
+                    <span class="col-3 item-text">SAVING PER STUDENT(&#8377;) : {{this.savings}}</span>
+                </div><br/>           
+            </div>    
+        </div>
+    </div>
+    <br/>
+</div>

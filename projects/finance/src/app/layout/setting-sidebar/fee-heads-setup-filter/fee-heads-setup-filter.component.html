@@ -1,0 +1,14 @@
+<div class="container">
+    <div class="col-12 form-group my-2">
+        <div class="search-panel">
+            <div class="wrapper-input">
+                <i class="fa fa-search" aria-hidden="true"></i>
+                <input type="text" placeholder="Search here.." [(ngModel)]="searchheadName" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 my-2 mb-5">
+        <button class="app-btn float-right" [disabled]="!searchheadName" type="button"
+            (click)="searchSelectionEvent()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</div>

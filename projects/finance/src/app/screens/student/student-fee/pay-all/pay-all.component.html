@@ -1,0 +1,172 @@
+<form novalidate [formGroup]="paymentForm" (submit)="save(paymentSwal)">
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <div style="display: inline-flex;">
+            <h4 class="title">Pay All</h4>
+            <span style="line-height: 19px;">&nbsp;(Configure Fee receipt templates in <a [routerLink]="['/setting/fee-receipt-template']" (click)="close()">Settings->Fee Receipt Templates</a>)</span>
+        </div>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body">
+        <div class="form-row">
+            <div class="col-12">
+                <!-- Payment list start -->
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Fee Head - Term</th>
+                            <th scope="col" *ngIf="!feePayment">Due Amount</th>
+                            <th scope="col">Payment Amount</th>
+                            <th scope="col" *ngIf="!feePayment">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container formArrayName="paymentsList">
+                            <tr *ngFor="let payment of paymentsList.controls; let i = index;">
+                                <ng-container [formGroupName]="i">
+                                    <td>
+                                        <ng-container *ngIf="!payment?.value?.isNew">
+                                            {{ payment?.value?.feeHead }} - {{ payment?.value?.feeTerm }}
+                                        </ng-container>
+                                        <ng-container *ngIf="payment?.value?.isNew">
+                                            <app-single-year-head (valueChange)="headChangeEvent($event, i)"
+                                                [studentProfileId]="studentProfileId" [classroomId]="classroomId"
+                                                [academicYear]="selectedStudentFee?.academicYear"> </app-single-year-head>
+                                            <div class="error" *ngIf="paymentsList.controls[i]?.errors?.isDuplicate">
+                                                Selected term is
+                                                already present</div>
+                                            <div class="app-text-danger" *ngIf="paymentsList.value[i].isHeadName">*
+                                               Fee Head and Term is required</div>
+                                        </ng-container>
+                                    </td>
+                                    <td *ngIf="!feePayment">{{ payment?.value?.dueAmount |
+                                        currency:'INR':'symbol-narrow':'.0' }}</td>
+                                    <td>
+                                        <ng-container *ngIf="feePayment; else elseAmountInputBlock">
+                                            {{ payment?.value?.paymentAmount | currency:'INR':'symbol-narrow':'.0' }}
+                                        </ng-container>
+                                        <ng-template #elseAmountInputBlock>
+                                            <input formControlName="paymentAmount" min="1"
+                                                oninput="validity.valid||(value='');"
+                                                [ngClass]="paymentsList.controls[i]?.touched && paymentsList.controls[i]?.invalid ? 'invalid-border' : ''"
+                                                type="number" [max]="payment?.value?.dueAmount"
+                                                (blur)="calculateTotal()" />
+                                            <div class="app-text-danger" *ngIf="paymentsList.value[i].isPaymentAmount">*
+                                                Payment Amount is
+                                                required</div>
+                                        </ng-template>
+                                    </td>
+                                    <td *ngIf="!feePayment"><button type="button" class="btn app-icon-button danger"
+                                            (click)="removePayment(i)"><i class="fa fa-trash"></i>
+                                            Delete</button></td>
+                                </ng-container>
+                            </tr>
+                        </ng-container>
+                        <tr>
+                            <td colspan="2"><a href="#" *ngIf="!feePayment" (click)="addNewRow()"><i
+                                        class="fa fa-plus"></i>&nbsp;Add
+                                    Fee</a></td>
+                            <td colspan="2"><b>Total Amount: {{ totalAmount | currency:'INR':'symbol-narrow':'.0' }}</b>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- Payment list end -->
+            </div>
+        </div>
+        <hr />
+        <!-- Payment detail start -->
+        <div class="form-row">
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Payment Method <span class="required">*</span></label>
+                <app-select-box module="FINANCE" controlName="paymentMethod" [group]="paymentForm"
+                    [isFormSubmitted]="isFormSubmitted" displayName="Payment Method"
+                    [categoryName]="lookupCategory.PAYMENT_METHOD" [allowAdd]="true" validationMessage="Payment Method">
+                </app-select-box>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Bank Account <span class="required">*</span></label>
+                <ng-select [items]="bankAccount" bindLabel="bankName" formControlName="bankAccount"
+                    placeholder="Select Bank Account">
+                </ng-select>
+                <validation-message [control]="paymentForm?.controls?.bankAccount" message="Bank Account"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="col-md-4 mb-3" *ngIf="paymentForm?.value?.paymentMethod === 'Cheque'">
+                <label for="validationServer01">Cheque Number</label>
+                <input type="text" class="form-control" formControlName="checkNbr" placeholder="Check Number">
+                <div class="app-text-danger" *ngIf="isChequeNumber">* Cheque Number is required</div>
+            </div>
+            <div class="col-md-4 mb-3" *ngIf="paymentForm?.value?.paymentMethod !== 'Cheque'">
+                <label for="validationServer01">Payment Reference Number</label>
+                <input type="text" class="form-control" formControlName="paymentReferenceNbr"
+                    placeholder="Payment Reference Number">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Remarks</label>
+                <input type="text" class="form-control" formControlName="paymentDescription" placeholder="Description">
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Received By <span class="required">*</span></label>
+                <ng-select [items]="employees" bindLabel="fullName" bindValue="fullName" formControlName="receivedBy"
+                    placeholder="Select Payment Source">
+                    <ng-template ng-label-tmp let-item="item">
+                        {{ item.fullName }} {{ item.employeeId }}
+                    </ng-template>
+                    <ng-template ng-option-tmp let-item="item">
+                        <label>
+                            <b>{{ item.fullName }} {{ item.employeeId }} </b>
+                        </label>
+                    </ng-template>
+                </ng-select>
+                <validation-message [control]="paymentForm?.controls?.receivedBy" message="Received By"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Payment Date</label>
+                <input type="text" class="form-control" formControlName="paymentDate" placeholder="Payment Date"
+                    [bsConfig]="bsConfig" bsDatepicker required>
+                <validation-message [control]="paymentForm?.controls?.paymentDate" message="Payment date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <!-- <div class="form-row">
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Fee Receipt Template <span class="required">*</span></label>
+                <ng-select [items]="feeReceiptTemplates" formControlName="feeReceiptTemplateName"
+                    placeholder="Select Template" bindLabel="templateName" bindValue="templateName">
+                </ng-select>
+                <validation-message [control]="paymentForm?.controls?.feeReceiptTemplateName" message="Template"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div> -->
+        <!-- Payment detail end -->
+    </div>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer" style="display: block;">
+        <div style="display: block;">
+            <div class="form-group">
+                <input type="checkbox" [(ngModel)]="sendNotification" [ngModelOptions]="{standalone: true}" />&nbsp;
+                <label>Send SMS Notification</label>
+            </div>
+            <div class="save-button">
+                <button type="button" (click)="close()" class="app-btn  outline"><i
+                        class="fa fa-times"></i>&nbsp;Cancel</button>
+                <button type="submit" class="app-btn"><i class="fa fa-floppy-o"
+                        aria-hidden="true"></i>&nbsp;Save</button>
+            </div>
+        </div>
+    </div>
+    <!-- Modal footer end -->
+</form>
+
+<swal #paymentSwal title="" [allowOutsideClick]="false" text="Payment has been saved successfully." icon="success"
+    (close)="saveClose()">
+</swal>

@@ -1,0 +1,93 @@
+<div class="title-row">
+    <div class="title">
+        <i class="fa fa-times mr-3" (click)="close.emit()"></i>
+        Settings
+    </div>
+</div>
+<div class="row m-0">
+    <div class="col-12 px-0">
+        <accordion [isAnimated]="true" [closeOthers]="true">
+            <div *ngIf="securityRights('PAYMENT_GATEWAY_SETUP_VIEW') || securityRights('FEE_RECEIPT_TEMPLATE_SETUP_VIEW') || securityRights('FEE_CATEGORY_MAPPING_VIEW') || securityRights('FEE_HEAD SETUP_VIEW') || securityRights('CLASSWISE_FEE_SETUP_VIEW') || securityRights('CONCESSION_SETUP_VIEW')" class="report-title">
+                <span> Fee Settings</span>
+             </div>
+            <accordion-group *ngIf="securityRights('FEE_HEAD SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button"
+                    (click)="reportClick(setting.FeeHeads, $event)">
+                    <div class="pull-left float-left">Fee Head Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('CLASSWISE_FEE_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Classwise Fee Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <classwise-fee-setup-filter (reportClick)="reportClick(setting.Fees, $event)">
+                </classwise-fee-setup-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('CONCESSION_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button"
+                    (click)="reportClick(setting.Concession, $event)">
+                    <div class="pull-left float-left">Concession Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('FEE_CATEGORY_MAPPING_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Student Fee Category Mapping</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <student-fee-category-filter (reportClick)="reportClick(setting.FeeMapping, $event)">
+                </student-fee-category-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('FEE_RECEIPT_TEMPLATE_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button"
+                    (click)="reportClick(setting.FeeReceipt, $event)">
+                    <div class="pull-left float-left">Fee Receipt Templates</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('PAYMENT_GATEWAY_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button"
+                    (click)="reportClick(setting.Payment, $event)">
+                    <div class="pull-left float-left">Payment Gateway Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>
+            <accordion-group>
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button"
+                    (click)="reportClick(setting.RazorPay, $event)">
+                    <div class="pull-left float-left">RazorPay Config</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>
+            <div *ngIf="securityRights('SALARY_COMPONENT_SETUP_VIEW')" class="report-title">
+                <span> Salary Settings</span>
+             </div>
+            <accordion-group *ngIf="securityRights('SALARY_COMPONENT_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button"
+                    (click)="reportClick(setting.Salary, $event)">
+                    <div class="pull-left float-left">Salary Components</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>
+            <div *ngIf="securityRights('BANK_ACCOUNT_SETUP_VIEW') || securityRights('OTHER_INCOME_EXPENSE_CATEGORY_VIEW')" class="report-title">
+                <span> Other Settings</span>
+             </div>
+            <accordion-group *ngIf="securityRights('BANK_ACCOUNT_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button"
+                    (click)="reportClick(setting.BankAccount, $event)">
+                    <div class="pull-left float-left">Bank Account Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('OTHER_INCOME_EXPENSE_CATEGORY_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button"
+                    (click)="reportClick(setting.OtherIncomeExpenseCategories, $event)">
+                    <div class="pull-left float-left">Other Income Expense Categories</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>
+        </accordion>
+    </div>
+</div>

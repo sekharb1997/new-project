@@ -1,0 +1,77 @@
+<form novalidate [formGroup]="frmRequest" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEditMode ? "Edit Subject" : "Add Subject" }}</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Subject Name</label>
+                <ng-select [items]="subjectList" formControlName="subjectId" placeholder="Select Subject"
+                    bindLabel="subjectName" bindValue="subjectId">
+                </ng-select>
+                <validation-message [control]="frmRequest.controls.subjectId" message="Subject"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row" formGroupName="teacher">
+            <div class="col-12 form-group">
+                <label>Teacher Name</label>
+                <ng-select [items]="employees" formControlName="employeeProfileId" placeholder="Select Teacher"
+                    bindLabel="fullName" bindValue="employeeProfileId">
+                </ng-select>
+                <validation-message [control]="teacherControl.controls.employeeProfileId" message="Given By"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label for="isOptionalSubject">Is Optional Subject</label>
+                <div id="isOptionalSubject">
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="isOptionalSubjectY" formControlName="isOptionalSubject"
+                            class="custom-control-input" value="Y" />
+                        <label class="custom-control-label" for="isOptionalSubjectY">Yes</label>
+                    </div>
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="isOptionalSubjectN" formControlName="isOptionalSubject"
+                            class="custom-control-input" value="N" />
+                        <label class="custom-control-label" for="isOptionalSubjectN">No</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label for="includeInExamSchedule">Include in Exam Schedule</label>
+                <div id="includeInExamSchedule">
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="includeInExamScheduleY" formControlName="includeInExam"
+                            class="custom-control-input" value="Y" />
+                        <label class="custom-control-label" for="includeInExamScheduleY">Yes</label>
+                    </div>
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="includeInExamScheduleN" formControlName="includeInExam"
+                            class="custom-control-input" value="N" />
+                        <label class="custom-control-label" for="includeInExamScheduleN">No</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been {{ isEditMode ? 'edited' : 'added' }} successfully." icon="success"
+    (close)="saveClose()">
+</swal>

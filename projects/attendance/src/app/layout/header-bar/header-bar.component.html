@@ -1,0 +1,31 @@
+<header class="header-menu">
+    <top-header-bar [apps]="apps"></top-header-bar>
+    <div class="bottom-header">
+        <div class="container-fluid wrapper_services">
+            <div class="tabs">
+                <ul>
+                    <li *ngIf="securityRights('EMPLOYEE_ATTENDANCE_ENTRY_VIEW') || securityRights('STUDENT_ATTENDANCE_ENTRY_VIEW')">
+                        <a [routerLink]="['/dashboard']" routerLinkActive="active">
+                            <i class="fa fa-calendar-check-o active" aria-hidden="true"></i>
+                            <i class="fa fa-calendar-check-o inactive" aria-hidden="true"></i>
+                            <span>Attendance Entry</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="actions">
+                <a *ngIf="securityRights('EMPLOYEE_SHIFT_SETUP_VIEW') || securityRights('STUDENT_SHIFT_SETUP_VIEW') || securityRights('BIOMETRIC_DEVICE_SETUP_VIEW') || securityRights('BIOMETRIC_USER_MAPPING_VIEW') || securityRights('BIOMETRIC_CONFIGURATION_VIEW')"
+                   href="javascript:void(0);" (click)="openSlider.emit()">
+                    <i class="fa fa-cog" aria-hidden="true"></i>
+                    <span>Settings</span>
+                </a>
+                <a *ngIf="securityRights('STUDENT_ATTENDANCE_REPORT') || securityRights('EMPLOYEE_ATTENDANCE_REPORT') || securityRights('BIOMETRIC_PUNCH_REPORT')"
+                    href="javascript:void(0);" (click)="openReport.emit()">
+                        <i class="fa fa-bar-chart" aria-hidden="true"></i>
+                        <span>Reports</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>

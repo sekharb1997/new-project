@@ -1,0 +1,71 @@
+table, th , td {
+  border: 1px solid grey;
+  border-collapse: collapse;
+  padding: 5px;
+}
+
+table tr:nth-child(odd) {
+  background-color: #f1f1f1;
+}
+
+table tr:nth-child(even) {
+  background-color: #ffffff;
+}
+
+.app-btn {
+    padding: 9px 10px;
+    img {
+        height: 18px;
+    }
+    span {
+        color: #ffffff;
+    }
+}
+
+.filter-payment-panel {
+  margin-bottom: 24px;
+  border-radius: 4px;
+}
+
+.padding-0{
+  flex: 0 0 0.333%;
+  max-width: 4.333%;
+}
+
+:host ::ng-deep app-accordion {
+    #accordion {
+        margin-bottom: 20px;
+    }
+}
+
+.b-m-20 {
+    margin-bottom: 20px;
+}
+
+.heading-center {
+    padding: 10px 24px;
+}
+
+.header {
+    font-size: small;
+}
+
+.empty-punch {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3em;
+
+    img {
+        width: 120px;
+        height: auto;
+        max-height: 100%;
+    }
+
+    p {
+        text-align: center;
+        margin-top: 2em;
+    }
+}

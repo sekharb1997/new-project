@@ -1,0 +1,17 @@
+.app-list-column {
+    background: #FFFFFF;
+    box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.1), 0px 12px 24px rgba(29, 59, 168, 0.4);
+    border-radius: 8px;
+    width: 100%;
+    position: absolute;
+    z-index: 1;
+    top: 38px;
+    min-width: 450px;
+    overflow-y: auto;
+    max-height: 600px;
+    right: 13px;
+    padding: 15px;
+}
+.column {
+    margin: 5px 0px;
+}

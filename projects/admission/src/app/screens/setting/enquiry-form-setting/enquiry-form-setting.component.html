@@ -1,0 +1,336 @@
+<section *ngIf="securityRights('ENQUIRY_FORM_SETTING_VIEW')">
+    <div class="container-fluid">
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Enquiry Form Setting</span>
+                </div>
+                <div class="col">
+                </div>
+            </div>
+            <!-- body -->
+            <div class="form-body">
+                <div class="row mt-2 mb-4">
+                    <div class="col-10">
+                        <p class="title">Personal Information</p>
+                    </div>
+                    <div class="col-2">
+                        <button type="submit" [ngClass]="{'disabled-button' : isUpdatePersonalOrder == true}" class="app-btn"
+                            (click)="updateList(personalData)"><i class="fa fa-refresh mr-2"
+                                aria-hidden="true"></i>Update Order</button>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-12">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th class="col-xs table-td" scope="col"></th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Is Required</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody cdkDropList (cdkDropListDropped)="personalDataDrop($event)">
+                                <!-- <ng-container> -->
+                                <tr *ngFor="let enq of personalData; let i = index;" cdkDrag cdkDragLockAxis="y"
+                                    role="button">
+                                    <ng-container>
+                                        <td class="col-xs table-body-td"><i class="fa fa-bars bars"
+                                                aria-hidden="true"></i></td>
+                                        <td>
+                                            <ng-container>
+                                                <input [(ngModel)]="enq.labelName" class="form-control" type="text"
+                                                    (keyup)="onNameChange(enq)" />
+                                                <div class="app-text-danger" *ngIf="enq.error">* Name is required
+                                                </div>
+                                            </ng-container>
+                                        </td>
+                                        <td>
+                                            <ng-container>
+                                                <input type="checkbox" [(ngModel)]="enq.isRequired"
+                                                    [checked]="enq.isRequired == 'Y' ? true : false" />
+                                            </ng-container>
+                                        </td>
+                                        <td>
+                                            <button *ngIf="securityRights('ENQUIRY_FORM_SETTING_EDIT')" type="button"
+                                                class="btn app-icon-button primary" (click)="saveSetting(i, enq)">
+                                                <i class="fa fa-floppy-o"></i>
+                                            </button>
+                                            <button *ngIf="securityRights('ENQUIRY_FORM_SETTING_DELETE')" type="button"
+                                                class="btn app-icon-button danger"
+                                                (click)="removeSetting('personal', i, enq)"><i class="fa fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </ng-container>
+                                </tr>
+                                <!-- </ng-container> -->
+                                <tr *ngIf="securityRights('ENQUIRY_FORM_SETTING_ADD')">
+                                    <td colspan="4"><a [ngClass]="{'disabled-div' : isAddPersonal == false}" href="#"
+                                            (click)="addNewRow('personal')"><i class="fa fa-plus"></i>&nbsp;Add
+                                            Custom Field</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <hr />
+                <div class="row mt-2 mb-4">
+                    <div class="col-10">
+                        <p class="title">Admission Information</p>
+                    </div>
+                    <div class="col-2">
+                        <button type="submit" [ngClass]="{'disabled-button' : isUpdateAdmissionOrder == true}" class="app-btn" (click)="updateList(admissionData)"><i
+                             class="fa fa-refresh mr-2" aria-hidden="true"></i>Update Order</button>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-12">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th class="col-xs table-td" scope="col"></th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Is Required</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody cdkDropList (cdkDropListDropped)="admissionDataDrop($event)">
+                                <!-- <ng-container> -->
+                                <tr *ngFor="let enq of admissionData; let i = index;" cdkDrag cdkDragLockAxis="y"
+                                    role="button">
+                                    <ng-container>
+                                        <td class="col-xs table-body-td"><i class="fa fa-bars bars"
+                                                aria-hidden="true"></i></td>
+                                        <td>
+                                            <ng-container>
+                                                <input [(ngModel)]="enq.labelName" class="form-control" type="text"
+                                                    (keyup)="onNameChange(enq)" />
+                                                <div class="app-text-danger" *ngIf="enq.error">* Name is required
+                                                </div>
+                                            </ng-container>
+                                        </td>
+                                        <td>
+                                            <ng-container>
+                                                <input type="checkbox" [(ngModel)]="enq.isRequired"
+                                                    [checked]="enq.isRequired === 'Y' ? 'true' : 'false'" />
+                                            </ng-container>
+                                        </td>
+                                        <td>
+                                            <button *ngIf="securityRights('ENQUIRY_FORM_SETTING_EDIT')" type="button"
+                                                class="btn app-icon-button primary" (click)="saveSetting(i, enq)">
+                                                <i class="fa fa-floppy-o"></i>
+                                            </button>
+                                            <button *ngIf="securityRights('ENQUIRY_FORM_SETTING_DELETE')" type="button"
+                                                class="btn app-icon-button danger"
+                                                (click)="removeSetting('admission', i, enq)"><i class="fa fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </ng-container>
+                                </tr>
+                                <!-- </ng-container> -->
+                                <tr *ngIf="securityRights('ENQUIRY_FORM_SETTING_ADD')">
+                                    <td colspan="4"><a href="#" [ngClass]="{'disabled-div' : isAddAdmission == false}"
+                                            (click)="addNewRow('admission')"><i class="fa fa-plus"></i>&nbsp;Add
+                                            Custom Field</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <hr />
+                <div class="row mt-2 mb-4">
+                    <div class="col-10">
+                        <p class="title">Other Information</p>
+                    </div>
+                    <div class="col-2">
+                        <button type="submit" [ngClass]="{'disabled-button' : isUpdateOtherOrder == true}"   class="app-btn" (click)="updateList(otherData)"><i
+                             class="fa fa-refresh mr-2" aria-hidden="true"></i>Update Order</button>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-12">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th class="col-xs table-td" scope="col"></th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Is Required</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody cdkDropList (cdkDropListDropped)="otherDataDrop($event)">
+                                <!-- <ng-container> -->
+                                <tr *ngFor="let enq of otherData; let i = index;" cdkDrag cdkDragLockAxis="y"
+                                    role="button">
+                                    <ng-container>
+                                        <td class="col-xs table-body-td"><i class="fa fa-bars bars"
+                                                aria-hidden="true"></i></td>
+                                        <td>
+                                            <ng-container>
+                                                <input [(ngModel)]="enq.labelName" class="form-control" type="text"
+                                                    (keyup)="onNameChange(enq)" />
+                                                <div class="app-text-danger" *ngIf="enq.error">* Name is required
+                                                </div>
+                                            </ng-container>
+                                        </td>
+                                        <td>
+                                            <ng-container>
+                                                <input type="checkbox" [(ngModel)]="enq.isRequired"
+                                                    [checked]="enq.isRequired === 'Y' ? 'true' : 'false'" />
+                                            </ng-container>
+                                        </td>
+                                        <td>
+                                            <button *ngIf="securityRights('ENQUIRY_FORM_SETTING_EDIT')" type="button"
+                                                class="btn app-icon-button primary" (click)="saveSetting(i, enq)">
+                                                <i class="fa fa-floppy-o"></i>
+                                            </button>
+                                            <button type="button" *ngIf="securityRights('ENQUIRY_FORM_SETTING_DELETE')"
+                                                class="btn app-icon-button danger"
+                                                (click)="removeSetting('other', i, enq)"><i class="fa fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </ng-container>
+                                </tr>
+                                <!-- </ng-container> -->
+                                <tr *ngIf="securityRights('ENQUIRY_FORM_SETTING_ADD')">
+                                    <td colspan="4"><a [ngClass]="{'disabled-div' : isAddOther == false}" href="#"
+                                            (click)="addNewRow('other')"><i class="fa fa-plus"></i>&nbsp;Add
+                                            Custom Field</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <hr />
+                <div class="row mt-2 mb-4">
+                    <div class="col-10">
+                        <p class="title">Primary Contact Information</p>
+                    </div>
+                    <div class="col-2">
+                        <button type="submit" [ngClass]="{'disabled-button' : isUpdatePrimaryOrder == true}"  class="app-btn" (click)="updateList(primaryData)"><i
+                             class="fa fa-refresh mr-2" aria-hidden="true"></i>Update Order</button>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-12">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th class="col-xs table-td" scope="col"></th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Is Required</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody cdkDropList (cdkDropListDropped)="primaryDataDrop($event)">
+                                <!-- <ng-container> -->
+                                <tr *ngFor="let enq of primaryData; let i = index;" cdkDrag cdkDragLockAxis="y"
+                                    role="button">
+                                    <ng-container>
+                                        <td class="col-xs table-body-td"><i class="fa fa-bars bars"
+                                                aria-hidden="true"></i></td>
+                                        <td>
+                                            <ng-container>
+                                                <input [(ngModel)]="enq.labelName" class="form-control" type="text"
+                                                    (keyup)="onNameChange(enq)" />
+                                                <div class="app-text-danger" *ngIf="enq.error">* Name is required
+                                                </div>
+                                            </ng-container>
+                                        </td>
+                                        <td>
+                                            <ng-container>
+                                                <input type="checkbox" [(ngModel)]="enq.isRequired"
+                                                    [checked]="enq.isRequired === 'Y' ? true : false" />
+                                            </ng-container>
+                                        </td>
+                                        <td>
+                                            <button *ngIf="securityRights('ENQUIRY_FORM_SETTING_EDIT')" type="button"
+                                                class="btn app-icon-button primary" (click)="saveSetting(i, enq)">
+                                                <i class="fa fa-floppy-o"></i>
+                                            </button>
+                                            <button type="button" *ngIf="securityRights('ENQUIRY_FORM_SETTING_DELETE')"
+                                                class="btn app-icon-button danger"
+                                                (click)="removeSetting('primary', i, enq)"><i class="fa fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </ng-container>
+                                </tr>
+                                <!-- </ng-container> -->
+                                <tr *ngIf="securityRights('ENQUIRY_FORM_SETTING_ADD')">
+                                    <td colspan="4"><a href="#" [ngClass]="{'disabled-div' : isAddPrimary == false}"
+                                            (click)="addNewRow('primary')"><i class="fa fa-plus"></i>&nbsp;Add
+                                            Custom Field</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <hr />
+                <div class="row mt-2 mb-4">
+                    <div class="col-10">
+                        <p class="title">Secondary Contact Information</p>
+                    </div>
+                    <div class="col-2">
+                        <button type="submit" [ngClass]="{'disabled-button' : isUpdateSecondaryOrder == true}"  class="app-btn" (click)="updateList(secondaryData)"><i
+                             class="fa fa-refresh mr-2" aria-hidden="true"></i>Update Order</button>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-12">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th class="col-xs table-td" scope="col"></th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Is Required</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody cdkDropList (cdkDropListDropped)="secondaryDataDrop($event)">
+                                <!-- <ng-container> -->
+                                <tr *ngFor="let enq of secondaryData; let i = index;" cdkDrag cdkDragLockAxis="y"
+                                    role="button">
+                                    <ng-container>
+                                        <td class="col-xs table-body-td"><i class="fa fa-bars bars"
+                                                aria-hidden="true"></i></td>
+                                        <td>
+                                            <ng-container>
+                                                <input [(ngModel)]="enq.labelName" class="form-control" type="text"
+                                                    (keyup)="onNameChange(enq)" />
+                                                <div class="app-text-danger" *ngIf="enq.error">* Name is required
+                                                </div>
+                                            </ng-container>
+                                        </td>
+                                        <td>
+                                            <ng-container>
+                                                <input type="checkbox" [(ngModel)]="enq.isRequired"
+                                                    [checked]="enq.isRequired === 'Y' ? 'true' : 'false'" />
+                                            </ng-container>
+                                        </td>
+                                        <td>
+                                            <button *ngIf="securityRights('ENQUIRY_FORM_SETTING_EDIT')" type="button"
+                                                class="btn app-icon-button primary" (click)="saveSetting(i, enq)">
+                                                <i class="fa fa-floppy-o"></i>
+                                            </button>
+                                            <button type="button" *ngIf="securityRights('ENQUIRY_FORM_SETTING_DELETE')"
+                                                class="btn app-icon-button danger"
+                                                (click)="removeSetting('secondary', i, enq)"><i class="fa fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </ng-container>
+                                </tr>
+                                <!-- </ng-container> -->
+                                <tr *ngIf="securityRights('ENQUIRY_FORM_SETTING_ADD')">
+                                    <td colspan="4"><a href="#" [ngClass]="{'disabled-div' : isAddSecondary == false}"
+                                            (click)="addNewRow('secondary')"><i class="fa fa-plus"></i>&nbsp;Add
+                                            Custom Field</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

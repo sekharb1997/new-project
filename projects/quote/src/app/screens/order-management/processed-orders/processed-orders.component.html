@@ -1,0 +1,55 @@
+<div class="row">
+    <div class="col-sm-12">
+        <accordion style="margin: 10px;" *ngIf="orders.length > 0;" [closeOthers]="true">
+            <accordion-group *ngFor="let supplier of orders; let i = index"
+            panelClass="panel-accordion-{{ (i + 1) % 9 }}" (click)="onAccordianClick(supplier)">
+                <div accordion-heading>
+                    <div class="row" style="justify-content: space-between;">
+                        <div class="col-sm-1">
+                            <p class="text-left text-uppercase mb-0">
+                                {{ supplier.orderId }}</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="text-left text-uppercase mb-0">
+                                {{ supplier.supplierName }}</p>
+                        </div>  
+                        <div class="col-sm-2">
+                            <p class="text-left text-uppercase mb-0">
+                                {{ supplier.status }}</p>
+                        </div>
+                        <div class="col-sm-1">
+                            <div style="float: right;">
+                                    <i class="fa" [ngClass]="!supplier.isOpen ? 'fa-chevron-right' : 'fa-chevron-down'"></i>
+                            </div>
+                        </div>   
+                    </div>
+                    
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex"
+                            [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                            [rows]="supplierDetails">
+                            <ngx-datatable-column [flexGrow]="0.4" name="S.No" prop="id">
+                                <ng-template let-row="row" ngx-datatable-cell-template
+                                    let-rowIndex="rowIndex">
+                                    {{ rowIndex + 1 }}
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column [flexGrow]="1.5" name="SKU"
+                                prop="sku">
+                            </ngx-datatable-column>   
+                            <ngx-datatable-column [flexGrow]="1" name="MRP"
+                                prop="mrp">
+                            </ngx-datatable-column>                                      
+                            <ngx-datatable-column [flexGrow]="1" name="QUANTITY"
+                                prop="quantity">
+                            </ngx-datatable-column>                                                      
+                        </ngx-datatable>
+                    </div>                    
+                </div>                
+            </accordion-group> 
+            
+        </accordion>
+    </div>
+</div>              

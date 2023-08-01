@@ -1,0 +1,192 @@
+<section>
+    <div class="container-fluid">
+        <!-- Filter area start -->
+        <form novalidate [formGroup]="userBiometricMappingForm" (submit)="getBiometricUserMappings(true)">
+            <div class="app-box filter-panel">
+                <div class="col-3">
+                    <ng-select [items]="profileTypeOptions" formControlName="profileType" bindLabel="profileType" bindValue="profileType"
+                               (change)="profileTypeChanged()" placeholder="Select Profile Type" [multiple]="false">
+                    </ng-select>
+                </div>
+                <div class="col-3" *ngIf="userBiometricMappingForm.value.profileType == studentProfileType">
+                    <app-single-classroom [(value)]="userBiometricMappingForm.value.classroomId" formControlName="classroomId" (valueChange)="classroomChangeEvent($event)">
+                    </app-single-classroom>
+                </div>
+                <div class="col-3" *ngIf="userBiometricMappingForm.value.profileType == employeeProfileType">
+                    <ng-select [items]="departmentOptions" formControlName="department" bindLabel="value" bindValue="value"
+                               placeholder="Select Department" [(ngModel)]="userBiometricMappingForm.value.department" aria-describedby="Department" multiple="true">
+                    </ng-select>
+                </div>
+                <div class="col-1">
+                    <button class="app-btn outline" type="submit"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+                </div>
+                <div class="col-8"></div>
+            </div>
+            <!-- Filter area end -->
+            <!-- Content start -->
+            <div class="app-box mb-5">
+                <div class="row title-row">
+                    <div class="col-sm-3">
+                        <span class="title">Biometric User Mapping</span>
+                    </div>
+                    <div class ="col-sm-5"></div>
+                    <div class="d-inline-flex">
+                    <div style="margin-right: 3vh;"
+                    *ngIf="userBiometricMappings && userBiometricMappings.length > 0 && isEdit">
+                        <ng-container *ngIf="userBiometricMappingForm.value.profileType == studentProfileType">
+                            <app-column-config tableName="STUDENT_BIOMETRIC_USER_MAPPING" (setColumnConfig)="setColumnConfig($event)">
+                            </app-column-config>
+                        </ng-container>
+                        <ng-container *ngIf="userBiometricMappingForm.value.profileType == employeeProfileType">
+                            <app-column-config tableName="EMPLOYEE_BIOMETRIC_USER_MAPPING" (setColumnConfig)="setColumnConfig($event)">
+                            </app-column-config>
+                        </ng-container>
+                    </div>
+                    <div class="d-inline-flex" style="margin-right: 3vh;"
+                         *ngIf="userBiometricMappings && userBiometricMappings.length > 0">
+                                <ng-container *ngIf = "isEdit">
+                                 <button type="button" class="app-btn" *ngIf="isEdit && securityRights('BIOMETRIC_USER_MAPPING_EDIT')"
+                                    (click)="edit()"><i class="fa fa-pencil"></i>&nbsp;Edit</button>
+                                </ng-container>
+                            <ng-container *ngIf = "!isEdit" >
+                                <button type="button" class="app-btn"  (click)="save()"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+                                <button type="button" class="app-btn outline" (click)="cancel()"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+                            </ng-container>
+                    </div>
+                    </div>
+                </div>
+                <div class="col" *ngIf="userBiometricMappings.length;else noData">
+                    <ng-container *ngIf="profileType === studentProfileType">
+                        <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex" [headerHeight]="50"
+                                    [footerHeight]="50" rowHeight="auto" [rows]="userBiometricMappings" [externalPaging]="false"
+                                    [externalSorting]="false"
+                                    [messages]="{emptyMessage: 'No Biometric Mappings to display'}"
+                                    formArrayName="userBiometricMappings">
+                                    
+                            <ngx-datatable-column name="S.No" [flexGrow]="1" [sortable]="false">
+                                <ng-template let-rowIndex="rowIndex" let-row="row" ngx-datatable-cell-template>
+                                    <strong>{{ rowIndex + 1 }}</strong>
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ng-container *ngFor="let column of columnMetaInfo">
+                                <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+                                    <ng-container *ngSwitchCase="'profile.rollNbr'">
+                                        <ngx-datatable-column [flexGrow]="1" [name]="column.displayName"
+                                            [prop]="column.columnName">
+                                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                                {{ row?.studentProfile?.rollNbr }}
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                    </ng-container>
+                                    <ng-container *ngSwitchCase="'profile.admissionNumber'">
+                                        <ngx-datatable-column [flexGrow]="1" [name]="column.displayName"
+                                            [prop]="column.columnName">
+                                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                                {{ row?.studentProfile?.admissionNumber }}
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                    </ng-container>
+                                    <ng-container *ngSwitchCase="'profile.firstName'">
+                                        <ngx-datatable-column [flexGrow]="1" [name]="column.displayName"
+                                            [prop]="column.columnName">
+                                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                                {{ row?.studentProfile?.firstName }}
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                    </ng-container>
+                                    <ng-container *ngSwitchCase="'profile.lastName'">
+                                        <ngx-datatable-column [flexGrow]="1" [name]="column.displayName"
+                                            [prop]="column.columnName">
+                                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                                {{ row?.studentProfile?.lastName }}
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                    </ng-container>
+                                    <ng-container *ngSwitchCase="'biometricId'">
+                                        <ngx-datatable-column [flexGrow]="1" [name]="column.displayName"
+                                            [prop]="column.columnName">
+                                            <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row" let-value="id">
+                                                <span *ngIf="!isEditMode">{{ row?.userBiometricId }}</span>
+                                                <input *ngIf="isEditMode" type="text"
+                                                       class="form-control" placeholder="Enter User Biometric Id" (change)="userBiometricIdChange(rowIndex, $event)"
+                                                    [value]="userBiometricMappingsFormArray.controls[rowIndex].value.userBiometricId"/>
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                    </ng-container>
+                                </ng-container>
+                            </ng-container>
+                        </ngx-datatable>
+                    </ng-container>
+
+                    <ng-container *ngIf="profileType === employeeProfileType">
+                        <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex" [headerHeight]="50"
+                                    [footerHeight]="50" rowHeight="auto" [rows]="userBiometricMappings" [externalPaging]="false"
+                                    [externalSorting]="false"
+                                    [messages]="{emptyMessage: 'No Biometric Mappings to display'}"
+                                    formArrayName="userBiometricMappings">
+                                    
+                            <ngx-datatable-column name="S.No" [flexGrow]="1" [sortable]="false">
+                                <ng-template let-rowIndex="rowIndex" let-row="row" ngx-datatable-cell-template>
+                                    <strong>{{ rowIndex + 1 }}</strong>
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ng-container *ngFor="let column of columnMetaInfo">
+                                <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+                                    <ng-container *ngSwitchCase="'profile.employeeId'">
+                                        <ngx-datatable-column [flexGrow]="1" [name]="column.displayName"
+                                            [prop]="column.columnName">
+                                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                                {{ row?.employeeProfile?.employeeProfileId }}
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                    </ng-container>
+                                    <ng-container *ngSwitchCase="'profile.fullName'">
+                                        <ngx-datatable-column [flexGrow]="1" [name]="column.displayName"
+                                            [prop]="column.columnName">
+                                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                                {{ row?.employeeProfile?.fullName }}
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                    </ng-container>
+                                    <ng-container *ngSwitchCase="'profile.designation'">
+                                        <ngx-datatable-column [flexGrow]="1" [name]="column.displayName"
+                                            [prop]="column.columnName">
+                                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                                {{ row?.employeeProfile?.designation }}
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                    </ng-container>
+                                    <ng-container *ngSwitchCase="'biometricId'">
+                                        <ngx-datatable-column [flexGrow]="1" [name]="column.displayName"
+                                            [prop]="column.columnName">
+                                            <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row" let-value="id">
+                                                <span *ngIf="!isEditMode">{{ row?.userBiometricId }}</span>
+                                                <input *ngIf="isEditMode" type="text"
+                                                       class="form-control" placeholder="Enter User Biometric Id" (change)="userBiometricIdChange(rowIndex, $event)"
+                                                    [value]="userBiometricMappingsFormArray.controls[rowIndex].value.userBiometricId"/>
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                    </ng-container>
+                                </ng-container>
+                            </ng-container>
+                        </ngx-datatable>
+                    </ng-container>
+
+                </div>
+                <ng-template #noData>
+                    <div class="app-box mb-5 empty-punch" *ngIf="biometricNotMappedMessage.show">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch"/>
+                        <p class="empty-message">{{biometricNotMappedMessage.message}} <b>
+                            <a href="javascript:void(0);" (click)="showNotMapped()">Click here</a></b> to configure users
+                        </p>
+                    </div>
+                    <div class="app-box mb-5 empty-punch" *ngIf="!biometricNotMappedMessage.show">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                        <p class="empty-message">No Details found for the given input</p>
+                    </div>
+                </ng-template>
+            </div>
+            <!-- Content end -->
+        </form>
+    </div>
+</section>

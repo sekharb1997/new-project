@@ -1,0 +1,47 @@
+<header class="header-menu">
+    <top-header-bar [apps]="apps"></top-header-bar>
+    <div class="bottom-header">
+        <div class="container-fluid wrapper_services">
+            <div class="tabs">
+                <ul>
+                    <li *ngIf="securityRights('STUDENT_SEARCH')">
+                        <a [routerLink]="['/student']" routerLinkActive="active">
+
+                            <i class="fa fa-id-badge active" aria-hidden="true"></i>
+                            <i class="fa fa-id-badge inactive" aria-hidden="true"></i>
+                            <span>Student Management</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="tabs">
+                <ul>
+                    <li *ngIf="securityRights('STUDENT_BULK_UPDATE')">
+                        <a [routerLink]="['/import/bulkupdate']" routerLinkActive="active">
+                            <i class="fa fa-list-ol active" aria-hidden="true"></i>
+                            <i class="fa fa-list-ol inactive" aria-hidden="true"></i>
+                            <span>Bulk Update</span>
+                        </a>
+                    </li>
+                    <li *ngIf="securityRights('STUDENT_IMPORT')">
+                        <a [routerLink]="['/import/student']" routerLinkActive="active">
+                            <i class="fa fa-upload active" aria-hidden="true"></i>
+                            <i class="fa fa-upload inactive" aria-hidden="true"></i>
+                            <span>Import</span>
+                        </a>
+                    </li>
+                    <li
+                        *ngIf="securityRights('STUDENT_BIRTHDAY_REPORT') || securityRights('STUDENT_CONTACT_REPORT') || securityRights('STUDENT_DROPOUT_REPORT')
+                    || securityRights('STUDENT_MISSING_INFO_REPORT') || securityRights('STUDENT_STRENGTH_REPORT') || securityRights('STUDENT_REPORT')">
+                        <a href="javascript:void(0);" (click)="openSlider.emit()" routerLinkActive="active">
+                            <i class="fa fa-bar-chart active" aria-hidden="true"></i>
+                            <i class="fa fa-bar-chart inactive" aria-hidden="true"></i>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</header>

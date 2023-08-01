@@ -1,0 +1,145 @@
+<div class="body">
+    <div class="app-box mb-5 page">
+
+        <div class="title-row" style="border:none;">
+            <span class="title">Student Strength</span>
+            
+            <div class="actions" >
+                <ng-container *ngIf="!isEditMode && strengthVersions.length > 0">
+                    <button type="button" class="btn app-btn" (click)="updateStrength()"><i class="fa fa-edit"></i>&nbsp;Update Strength</button>
+                </ng-container>
+                    <ng-container *ngIf="isEditMode">
+                    <div style="display: inline-flex"><button type="submit" class="app-btn" (click)="submit()"><i class="fa fa-floppy-o"
+                            aria-hidden="true"></i>&nbsp;Save</button>
+                    <button type="button" (click)="cancel()" class="app-btn outline"><i
+                            class="fa fa-times"></i>&nbsp;Cancel</button>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+
+        <div class="form-body">
+            <!-- <ng-container *ngIf="studentStrength && studentStrength.length > 0">
+                <ngx-datatable class="material" [virtualization]="false" [rows]="studentStrength" columnMode="flex" [loadingIndicator]="loading"
+                    [headerHeight]="50" [footerHeight]="50" [count]="studentStrength.length" [externalPaging]="false" rowHeight="auto">
+                    
+                    <ngx-datatable-column class="ml-5 pl-10" [flexGrow]="1" name="S.No">
+                        <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                            {{ rowIndex + 1 }} 
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="2" name="Class" prop="courseName">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row.courseName }} 
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="2" name="Boys">
+                        
+                            <ng-template  let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                <ng-container *ngIf="isEditMode">
+                                    <input type="number" [value]="row.boyStrength" (input) = "addStrength($event,'boys',rowIndex)"/>
+                                </ng-container>
+                                <ng-container *ngIf="!isEditMode">
+                                    {{ row.boyStrength }} 
+                                </ng-container>
+                            </ng-template>
+                        
+                        
+                           
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="2" name="Girls">
+                        <ng-template  let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                            <ng-container *ngIf="isEditMode">
+                                <input type="number" [value]="row.girlStrength" (input) = "addStrength($event,'girls',rowIndex)"/>
+                            </ng-container>
+                            <ng-container *ngIf="!isEditMode">
+                                {{ row.girlStrength }} 
+                            </ng-container>
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="2" name="Total">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row.courseStrength }} 
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+            </ng-container> -->
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <accordion style="margin: 10px;" *ngIf="strengthVersions.length > 0; else elseNoData" [closeOthers]="true">
+                        <accordion-group *ngFor="let version of strengthVersions; let i = index"
+                        panelClass="panel-accordion-{{ (i + 1) % 9 }}" (isOpenChange)="onAccordianClick($event, version)">
+                            <div accordion-heading>
+                                <div class="row" style="justify-content: space-between;">
+                                    <div class="col-sm-6">
+                                        <p class="text-left text-uppercase mb-0">
+                                            Student Strength as on {{ version.date }}</p>
+                                    </div>  
+                                    <div class="col-sm-1">
+                                        <div style="float: right;">
+                                            <i class="fa"
+                                            [ngClass]="!version.isOpen ? 'fa-chevron-right' : 'fa-chevron-down'"></i>
+                                        </div>
+                                    </div> 
+                                </div>                    
+                            </div>
+            
+                            <div class="row">
+                                <ng-container>                                
+                                <div class="col-sm-12">
+                                    
+                                    <ngx-datatable class="material" [virtualization]="false" [rows]="versionDetails" columnMode="flex" [loadingIndicator]="loading"
+                                    [headerHeight]="50" [footerHeight]="50" [count]="versionDetails.length" [externalPaging]="false" rowHeight="auto">
+                                    
+                                    <ngx-datatable-column class="ml-5 pl-10" [flexGrow]="1" name="S.No">
+                                        <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                            {{ rowIndex + 1 }} 
+                                        </ng-template>
+                                    </ngx-datatable-column>
+                                    <ngx-datatable-column [flexGrow]="2" name="Class" prop="courseName">
+                                        <ng-template let-row="row" ngx-datatable-cell-template>
+                                            {{ row.courseName }} 
+                                        </ng-template>
+                                    </ngx-datatable-column>
+                                    <!-- <ngx-datatable-column [flexGrow]="2" name="Boys">
+                                        
+                                            <ng-template  let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                                    {{ row.boyStrength }} 
+                                            </ng-template>
+                                    </ngx-datatable-column>
+                                    <ngx-datatable-column [flexGrow]="2" name="Girls">
+                                        <ng-template  let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                           
+                                                {{ row.girlStrength }} 
+                                            
+                                        </ng-template>
+                                    </ngx-datatable-column> -->
+                                    <ngx-datatable-column [flexGrow]="2" name="Total Strength">
+                                        <ng-template let-row="row" ngx-datatable-cell-template>
+                                            {{ row.courseStrength }} 
+                                        </ng-template>
+                                    </ngx-datatable-column>
+                                </ngx-datatable>
+                                </div>
+                            </ng-container>
+                                
+                            </div>
+                            
+                        </accordion-group> 
+                        
+                    </accordion>
+                    <ng-template #elseNoData>
+                        <div class="app-box mb-5 empty-punch">
+                            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                            <p class="empty-message">No Strength Details found. Please click pull strength from <b><a href="" (click)="getStrengthFromStudentModule()">Student Module</a></b> now.
+                        </div>
+                    </ng-template>
+                </div>
+            </div>              
+            
+            
+        </div>
+
+    </div>
+</div>

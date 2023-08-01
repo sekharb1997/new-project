@@ -1,0 +1,19 @@
+@import "styles/variables";
+
+.form-group {
+    margin-bottom: 0;
+}
+
+.form-body {
+    margin: 0;
+    padding: 0;
+}
+
+input {
+    border: 1px solid #000 !important;
+}
+
+.app-text-danger{
+    width: 100%;
+    margin-top: 0.25rem;
+}

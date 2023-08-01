@@ -1,0 +1,55 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="row">
+                <div class="col-10">
+                    <app-single-classroom [(value)]="classroomIdList" (valueChange)="classroomChanged($event)">
+                    </app-single-classroom>
+                </div>
+                <div class="col-2">
+                    <button class=" app-btn" (click)="get()" type="submit">
+                        <i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+                </div>
+            </div>
+            <!-- <a *ngIf="securityRights('REPORT_CARD_SETUP_ADD') && classroomIdList" href="javascript:void(0);" class="btn app-btn"
+                (click)="addEditReportCardSetup(null)">
+                <i class="fa fa-plus" aria-hidden="true"></i>
+                <span>Add Report Card Setup</span>
+            </a> -->
+        </div>
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Report Card Setup</span>
+                </div>
+            </div>
+            <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex" [headerHeight]="50"
+                [footerHeight]="50" rowHeight="auto" [rows]="resultData" [externalPaging]="false"
+                [externalSorting]="false">
+                <ngx-datatable-column name="S.No" [flexGrow]="1" [sortable]="false">
+                    <ng-template let-rowIndex="rowIndex" let-row="row" ngx-datatable-cell-template>
+                        <strong>{{ rowIndex + 1 }}</strong>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Exam Type" prop="examType"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Template Name" prop="templateName"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Display Name" prop="displayName"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Header Line 1" prop="headerLine1"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Header Line 2" prop="headerLine2"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Header Line 3" prop="headerLine3"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Change">
+                    <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                        <a (click)="changeTemplate(rowIndex, row)"><span class="badge badge-primary" style="font-size: 100%;">Change Template</span></a>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.2" name="Action" prop="reportCardSetupId" [sortable]="false">
+                    <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                        <button *ngIf="securityRights('REPORT_CARD_SETUP_EDIT')" class="app-icon-button outline" (click)="addEditReportCardSetup(rowIndex)">
+                            <i class="fa fa-pencil"></i>
+                        </button>
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+        </div>
+    </div>
+</section>

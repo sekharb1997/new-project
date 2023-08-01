@@ -1,0 +1,76 @@
+.page{
+    min-height: calc(90vh);
+}
+
+table, th, td {
+    border: 2px solid rgba(54, 54, 54, 0.1);
+    border-collapse: collapse;
+  }
+
+  th{
+  background-color:#e5e5e5;
+  }
+
+.row
+{
+    padding-left: 20px;
+}
+
+
+div,span {
+    font-family: 'Poppins';
+}
+
+table {
+    border-collapse: separate;
+    border-spacing: 0px;
+    border-width: 1px 0 0 1px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    width: 100%;
+    font-family: 'Poppins';
+      font-weight: 500;
+      font-size: 12px;
+      
+  }
+  
+  caption,
+  th,
+  td {
+      font-family: 'Poppins';
+      font-weight: 500;
+      font-size: 14px;
+    text-align: center;
+  }
+  
+  th {
+    border-width: 0 1px 1px 0;
+    font-weight: bold;
+    line-height: 24px;
+    display: table-cell;
+    vertical-align: middle;
+    text-align: center;
+    padding: 10px
+  }
+  
+  td {
+      font-family: 'Poppins';
+      font-weight: 500;
+      font-size: 12px;   
+    border-width: 0 1px 1px 0;
+    padding: 10px;
+  }
+  
+  .tb_col_checkbox {
+      margin-left: 8px;
+  }
+  
+  .table-kit
+  { 
+    display: flex;
+    justify-content: center;
+  }
+  
+  .modal-footer{
+    border: none;
+  }

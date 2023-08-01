@@ -1,0 +1,146 @@
+<section *ngIf="securityRights('CLASSROOM_SETUP_VIEW')">
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="col-sm-6 d-inline-flex">
+                <div class="search-panel">
+                    <div class="wrapper-input">
+                        <i class="fa fa-search" aria-hidden="true"></i>
+                        <input type="text" placeholder="Search here.." [(ngModel)]="searchClass" />
+                    </div>
+                </div>
+                <button class="app-btn outline" (click)="searchSelectionEvent()"><i
+                        class="fa fa-search"></i>&nbsp;Search</button>
+            </div>
+
+            <a *ngIf="securityRights('CLASSROOM_SETUP_ADD') && courseList.length==0" class="btn app-btn"
+                [routerLink]="['/class-section-creation']">
+                <span><i class="fa fa-bolt"></i>&nbsp;&nbsp;Quick Setup</span>
+            </a>
+            <a *ngIf="securityRights('CLASSROOM_SETUP_ADD')" class="btn app-btn" (click)="addClass()">
+                <i class="fa fa-plus" aria-hidden="true" style="color: white;" ></i>
+                <span>Add New Class</span>
+            </a>
+        </div>
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="title">
+                    Class & Section
+                </span>
+                <div class="col">
+                    <input type="checkbox" name="status" (change)="getCourses()" [(ngModel)]="showInactive" />
+                    <span style="padding-left: 5px;">Show Inactive Classes</span>
+                </div>
+            </div>
+            <div class="form-body mx-0" *ngIf="courseList && courseList.length > 0; else elseNoData">
+                <div class="row">
+                    <div class="col-3">
+                        <ul class="list-group app-ul-list" cdkDropList (cdkDropListDropped)="classDrop($event)">
+                            <li cdkDrag class="list-group-item" *ngFor="let item of courseList; let i = index"
+                                (click)="getSections(item)"
+                                [ngClass]="{ active: selectedCourse?.courseId === item.courseId }">
+                                {{ item.courseName }}
+                                <div class="dropdown" dropdown container="body">
+                                    <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true" dropdownToggle
+                                        placement="bottom right"></i>
+                                    <ul id="basic-link-dropdown" *dropdownMenu class="dropdown-menu dropdown-menu-right"
+                                        role="menu" aria-labelledby="basic-link">
+                                        <li *ngIf="securityRights('CLASSROOM_SETUP_EDIT')">
+                                            <button class="dropdown-item app-icon-button outline"
+                                                (click)="editClassFromList(item)">
+                                                <i class="fa fa-pencil"></i> Edit
+                                            </button>
+                                        </li>
+                                        <li *ngIf="securityRights('CLASSROOM_SETUP_DELETE')">
+                                            <button type="button" [swal]="deleteSwal"
+                                                (confirm)="deleteClassroom(deleteConfirmSwal, item)"
+                                                class="dropdown-item app-icon-button danger">
+                                                <i class="fa fa-trash"></i> Delete
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col pl-0" *ngIf="selectedCourse">
+                        <div class="title-row right_sec_title--border">
+                            <span class="title">
+                                <input type="checkbox" name="status" (change)="getSections(selectedCourse)"
+                                    [(ngModel)]="showInActiveSection" />
+                                <span style="padding-left: 5px;">Show Inactive Sections</span>
+                            </span>
+                            <!-- <span class="title">{{ selectedCourse.isActive ? "Active" : "In Active" }} Course : </span>
+                            <div class="d-inline-flex ml-4">
+                                <label class="switch mb-0">
+                                    <input type="checkbox" name="status" (change)="editClass()" [(ngModel)]="selectedCourse.isActive" />
+                                    <span class="slider round" [ngClass]="{ active: selectedCourse.isActive }"></span>
+                                </label>
+                            </div> -->
+                        </div>
+                        <div class="form-body right_sec_body--border mx-0 my-0">
+                            <div class="row">
+                                <div class="col-4">
+                                    <a *ngIf="securityRights('CLASSROOM_SETUP_ADD')"
+                                        [ngClass]="{'disabled-div' : showInactive == true}"
+                                        class="btn btn-block btn-add-school mb-3" (click)="addeditSection()">
+                                        <i class="fa fa-plus"></i> Add Section
+                                    </a>
+                                    <ul class="list-group app-ul-list" cdkDropList
+                                        (cdkDropListDropped)="sectionDrop($event)">
+                                        <li cdkDrag
+                                            class="list-group-item d-flex justify-content-between align-items-center"
+                                            *ngFor="let item of selectedCourse.classroomsList; let i = index"> {{
+                                            item.classroomName }}
+                                            <span class="dropdown" dropdown container="body">
+                                                <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true"
+                                                    dropdownToggle placement="bottom right"></i>
+                                                <ul id="basic-link-dropdown" *dropdownMenu
+                                                    class="dropdown-menu dropdown-menu-right" role="menu"
+                                                    aria-labelledby="basic-link">
+                                                    <li>
+                                                        <button class="dropdown-item app-icon-button outline"
+                                                            (click)="addeditSection(selectedCourse.classroomsList[i])">
+                                                            <i class="fa fa-pencil"></i> Edit
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button type="button" [swal]="deleteSwal"
+                                                            (confirm)="deleteSection(deleteConfirmSwal, selectedCourse.classroomsList[i])"
+                                                            class="dropdown-item app-icon-button danger">
+                                                            <i class="fa fa-trash"></i> Delete
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <ng-template #elseNoData>
+            <div class="app-box mb-5">
+                <!-- <div class="title-row">
+                    <span class="title">
+                        Class & Section
+                    </span>
+                </div> -->
+                <div class="empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">Class/Section doesn't exist.</p>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</section>
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [allowOutsideClick]="false" [focusCancel]="true" confirmButtonColor="#3085d6"
+    cancelButtonColor="#d33" confirmButtonText="Yes, delete it!">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Data has been deleted." icon="success">
+</swal>

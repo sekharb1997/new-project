@@ -1,0 +1,144 @@
+<section>
+    <div class="container-fluid">
+        <!-- <form novalidate [formGroup]="configForm" (submit)="save(issueSwal)"> -->
+        <div class="app-box mb-5">
+            <!-- Title Start -->
+            <div class="title-row">
+                <span class="title">Application Settings</span>
+                <div class="d-inline-flex">
+                    <button type="button" class="app-btn" *ngIf="!isEdit && securityRights('APPLICATION_SETTINGS_EDIT')"
+                        (click)="edit()"><i class="fa fa-pencil"></i>&nbsp;Edit</button>
+                    <button type="button" (click)="save(issueSwal)" class="app-btn" *ngIf="isEdit"><i
+                            class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+                    <button type="button" (click)="cancel()" class="app-btn outline" *ngIf="isEdit"><i
+                            class="fa fa-times"></i>&nbsp;Cancel</button>
+                </div>
+            </div>
+            <!-- Title End -->
+            <!-- Shift body Start -->
+            <div class="shift-body">
+                <div *ngIf="configs && configs.length > 0;">
+                    <!-- Main panel start -->
+                    <div *ngFor="let config of configs; let i = index;">
+                        <div *ngIf="config.name !== 'RESTRICTED_TEACHER_ROLES'">
+                            <div class="row class-selction-row">
+                                <div class="col-7">
+                                    <label>{{config.displayText}}</label>
+                                </div>
+                                <div class="col-5" *ngIf="config.name === 'DATATABLE_SETUP_ROLL_ADMN' && !isEdit">
+                                    <ng-container *ngIf="config.value">
+                                        <span *ngFor="let l of config.value">{{l == 'rollNbr' ? 'Roll Number ' : l ==
+                                            'admissionNumber' ? 'Admission Number ' : ''}}</span>
+                                    </ng-container>
+                                </div>
+                                <div class="col-5" *ngIf="config.name === 'DATATABLE_SETUP_ROLL_ADMN' && isEdit">
+                                    <!-- <ng-container *ngIf="config.value">
+                                        <ng-container *ngFor="let l of config.value"> -->
+                                    <label class="ml-3">
+                                        <input type="checkbox" [(ngModel)]="rollNbr" />
+                                        <span class="ml-1">Roll Number</span>
+                                    </label>
+                                    <label class="ml-3">
+                                        <input type="checkbox" [(ngModel)]="admissionNumber" />
+                                        <span class="ml-1">Admission Number</span>
+                                    </label>
+                                    <!-- </ng-container>
+                                        <label class="ml-3" *ngIf="!config.value.includes('rollNbr')">
+                                            <input type="checkbox" [(ngModel)]="rollNbr" [checked]="'false'" />
+                                            <span class="ml-1">Roll Number</span>
+                                        </label>
+                                        <label class="ml-3" *ngIf="!config.value.includes('admissionNumber')">
+                                            <input type="checkbox" [(ngModel)]="admissionNumber" [checked]="'false'" />
+                                            <span class="ml-1">Admission Number</span>
+                                        </label>
+                                    </ng-container> -->
+                                </div>
+                                <div class="col-5" *ngIf="config.name === 'AUTO_CREATE_PARENT_ACCOUNT' && !isEdit">
+                                    <ng-container *ngIf="config.value">
+                                        <span *ngFor="let l of config.value">{{l == 'Y' ? 'Yes' : 'No'}} </span>
+                                    </ng-container>
+                                </div>
+                                <div class="col-5" *ngIf="config.name === 'AUTO_CREATE_PARENT_ACCOUNT' && isEdit">
+                                    <div class="custom-control custom-radio custom-control-inline ml-3">
+                                        <input type="radio" name="autocreate" id="radioAutoYes"
+                                            [(ngModel)]="autoCreateParentAccount" class="custom-control-input"
+                                            [value]="'AutoYes'" />
+                                        <label class="custom-control-label" for="radioAutoYes">Yes</label>
+                                    </div>
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                        <input type="radio" name="autocreate" id="radioAutoNo"
+                                            [(ngModel)]="autoCreateParentAccount" class="custom-control-input"
+                                            [value]="'AutoNo'" />
+                                        <label class="custom-control-label" for="radioAutoNo">No</label>
+                                    </div>
+                                </div>
+                                <div class="col-5" *ngIf="config.name === 'RESTRICT_TEACHERS' && !isEdit">
+                                    <ng-container *ngIf="config.value">
+                                        <span *ngFor="let l of config.value">{{l == 'Y' ? 'Yes' : 'No'}} </span>
+                                    </ng-container>
+                                </div>
+                                <div class="col-5" *ngIf="config.name === 'RESTRICT_TEACHERS' && isEdit">
+                                    <div class="custom-control custom-radio custom-control-inline ml-3">
+                                        <input type="radio" name="restrict" id="radioYes" [(ngModel)]="restrictTeacher"
+                                            class="custom-control-input" [value]="'Yes'" />
+                                        <label class="custom-control-label" for="radioYes">Yes</label>
+                                    </div>
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                        <input type="radio" name="restrict" id="radioNo" [(ngModel)]="restrictTeacher"
+                                            class="custom-control-input" [value]="'No'" />
+                                        <label class="custom-control-label" for="radioNo">No</label>
+                                    </div>
+                                </div>
+                                <div class="col-5" *ngIf="config.name === 'SYNC_STUDENTS_WITH_ONLINE_STORE' && !isEdit">
+                                    <ng-container *ngIf="config.value">
+                                        <span *ngFor="let l of config.value">{{l == 'Y' ? 'Yes' : 'No'}} </span>
+                                    </ng-container>
+                                </div>
+                                <div class="col-5" *ngIf="config.name === 'SYNC_STUDENTS_WITH_ONLINE_STORE' && isEdit">
+                                    <div class="custom-control custom-radio custom-control-inline ml-3">
+                                        <input type="radio" name="sync" id="radioSyncYes" [(ngModel)]="syncStudent"
+                                            class="custom-control-input" [value]="'Yes'" />
+                                        <label class="custom-control-label" for="radioSyncYes">Yes</label>
+                                    </div>
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                        <input type="radio" name="sync" id="radioSyncNo" [(ngModel)]="syncStudent"
+                                            class="custom-control-input" [value]="'No'" />
+                                        <label class="custom-control-label" for="radioSyncNo">No</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="config.name === 'RESTRICTED_TEACHER_ROLES' && restrictTeacher === 'Yes'">
+                            <div class="row class-selction-row">
+                                <div class="col-7">
+                                    <label>{{config.displayText}}</label>
+                                </div>
+                                <div class="col-5" *ngIf="config.name === 'RESTRICTED_TEACHER_ROLES'  && !isEdit">
+                                    <ng-container *ngIf="config.value">
+                                        <span *ngFor="let l of config.value">{{l}} </span>
+                                    </ng-container>
+                                </div>
+                                <div class="col-5" *ngIf="config.name === 'RESTRICTED_TEACHER_ROLES' && isEdit">
+                                    <tag-input [onlyFromAutocomplete]="true" [placeholder]="'Enter a new Role'"
+                                        [secondaryPlaceholder]="'Enter Role'" [(ngModel)]="roles"
+                                        [modelAsStrings]="true" name="securityRoleList">
+                                        <tag-input-dropdown [autocompleteItems]="securityRoleList"
+                                            [showDropdownIfEmpty]="true" [dynamicUpdate]="false" [appendToBody]="false">
+                                        </tag-input-dropdown>
+                                    </tag-input>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Main panel end -->
+                </div>
+            </div>
+            <!-- Shift body End -->
+        </div>
+        <!-- </form> -->
+    </div>
+</section>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Application settings has been saved" icon="success"
+    (close)="saveClose()">
+</swal>

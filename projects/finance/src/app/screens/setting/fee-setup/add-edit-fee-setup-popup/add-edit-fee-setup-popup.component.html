@@ -1,0 +1,88 @@
+<form novalidate [formGroup]="feeSetupForm" (submit)="save(feeSetupSwal)">
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">{{feeSetup?.feeSetupId ? 'Edit' : 'Add'}} Fee Setup</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body">
+        <div class="form-row">
+            <!-- <div class="col-md-4 mb-3">
+                <label for="validationServer01">Select Academic Year</label>
+                <ng-select *ngIf="!feeSetupForm?.value?.feeSetupId" [items]="academicYears"
+                    formControlName="academicYear" bindLabel="value"
+                    bindValue="value" placeholder="Select Academic Year" [multiple]="false">
+                </ng-select>
+                <validation-message [control]="feeSetupForm.controls.academicYear" message="Academic year"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+                <br />
+                <span *ngIf="feeSetupForm?.value?.feeSetupId"><b>{{ feeSetupForm?.value?.academicYear }}</b></span>
+            </div> -->
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Select Class/Section</label>
+                <app-single-classroom [(value)]="classroomId"
+                    [ngClass]="feeSetupForm?.value?.feeSetupId ? 'readonly' : ''"
+                    (valueChange)="classroomChangeEvent($event)">
+                </app-single-classroom>
+                <div class="app-text-danger" *ngIf="isClassSection">* Class/Section is required</div>
+                <!-- <validation-message [control]="feeSetupForm.controls.classroomId" message="Class/Section"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message> -->
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Fee Category</label>
+                <ng-select *ngIf="!feeSetupForm?.value?.feeSetupId" [items]="categories" bindLabel="value"
+                    bindValue="value" formControlName="feeCategory" placeholder="Select Category" [multiple]="false">
+                </ng-select>
+                <validation-message [control]="feeSetupForm.controls.feeCategory" message="Fee category"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+                <br />
+                <span *ngIf="feeSetupForm?.value?.feeSetupId"><b>{{ feeSetupForm?.value?.feeCategory }}</b></span>
+            </div>
+
+        </div>
+        <div class="form-row">
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Fee Head - Term</label>
+                <app-single-head *ngIf="!feeSetupForm?.value?.feeSetupId" (valueChange)="headChangeEvent($event)">
+                </app-single-head>
+                <div class="app-text-danger" *ngIf="isFeeHead">* Fee Head-Term is required <a href="/setting/fee-heads?isTrusted=true" style="color: blue !important; cursor: pointer;"> Click here </a> to create</div>
+                <div *ngIf="feeSetup?.feeSetupId"><b>{{ feeSetup?.feeHead?.headName }}{{
+                    feeSetup?.feeTerm?.termName ? '-' + feeSetup?.feeTerm?.termName  : '' }}</b></div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Fee Amount</label>
+                <input type="number" class="form-control" oninput="this.value=this.value.replace(/[^0-9]/g,'');" formControlName="feeAmount" placeholder="Fee Amount" required>
+                <validation-message [control]="feeSetupForm.controls.feeAmount" message="Fee amount"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Due Date</label>
+                <div style="position: relative;">
+                    <input type="text" class="form-control" formControlName="dueDate" placeholder="Due Date"
+                        [bsConfig]="bsConfig" bsDatepicker required role="button">
+                    <div class="icon-box caledar-icon">
+                        <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <validation-message [control]="feeSetupForm.controls.dueDate" message="Due date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{error}}</div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+    <!-- Modal footer end -->
+</form>
+<swal #feeSetupSwal title="Saved!" [allowOutsideClick]="false" text="Fee setup has been saved" icon="success" (close)="saveClose()"> </swal>

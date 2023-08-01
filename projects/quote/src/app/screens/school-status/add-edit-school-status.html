@@ -1,0 +1,35 @@
+<form novalidate [formGroup]="addSchoolStatus" (submit)="submit()">
+<div class="modal-header">
+    <h5 class="modal-title">School Status</h5>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+        <span aria-hidden="true">&times;</span>
+    </button>        
+</div>
+<br/>
+<div class="modal-body">
+    <ng-container *ngIf="errorMessage">
+        <div class="app-text-danger">{{errorMessage}}</div>
+        <br/>
+    </ng-container>
+   
+    <div class="">
+        
+            <div class="form-group" style="position: relative;">
+                <span class="has-float-label">
+                    <ng-select [items]="schoolStatus" formControlName="status" 
+                    bindLabel="status" bindValue="status" 
+                    placeholder="Select Status" (change)="statusChanged($event)"></ng-select>
+                    <label for="Student">School Status</label>
+                </span>
+            </div><br/>   
+                   
+        <div class="modal-footer">
+            <button type="button" class="app-btn  outline" (click)="close()"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+            <button type="submit" class="app-btn">
+                    <i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save
+            </button>
+        </div>                
+    </div>
+   
+</div>
+</form>

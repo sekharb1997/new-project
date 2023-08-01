@@ -1,0 +1,12 @@
+.required:before {
+    content:" *";
+    color: red;
+  }
+  .disabled-div {
+    pointer-events: none;
+    background: #e9ecef;
+  }
+  .app-text-danger{
+    width: 100%;
+    margin-top: 0.25rem;
+}

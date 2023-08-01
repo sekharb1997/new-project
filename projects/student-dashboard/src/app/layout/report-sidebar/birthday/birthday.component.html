@@ -1,0 +1,27 @@
+<form class="row form-body " novalidate [formGroup]="reportForm" (ngSubmit)="generateReport()">
+    <div class="col-12 form-group">
+        <label>Report Type</label>
+        <ng-select [items]="reportTypeOptions" formControlName="reportType" placeholder="Select Report Type"
+             [multiple]="false">
+        </ng-select>
+    </div>
+    <!-- <div class="col-12 form-group my-2" *ngIf="reportForm.value.reportType === 'Date Range'">
+        <label>Start Date</label>
+        <input type="text" class="form-control" formControlName="fromDate" aria-describedby="Start Date"
+            [bsConfig]="bsConfig" placeholder="Start date" bsDatepicker #dp="bsDatepicker" />
+        <div class="icon-box">
+            <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+        </div>
+    </div>
+    <div class="col-12 form-group my-2" *ngIf="reportForm.value.reportType === 'Date Range'">
+        <label>End Date</label>
+        <input type="text" class="form-control" formControlName="toDate" aria-describedby="End date"
+            [bsConfig]="bsConfig" placeholder="End date" bsDatepicker  #dp1="bsDatepicker"/>
+        <div class="icon-box">
+            <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp1.toggle()"></i>
+        </div>
+    </div> -->
+    <div class="col-12 my-2 ">
+        <button class="app-btn float-right" [disabled]="reportForm.invalid" type="submit"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>

@@ -1,0 +1,23 @@
+<section>
+    <div class="container-fluid">
+        <div class="">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="app-box empty-punch">
+                        <img src="assets/icons/transaction.png" alt="Success" />
+                        <div *ngIf="this.transactionStatus == 'Completed'">
+                            <p class="empty-message" style="font-size: 30px; color: green;">{{message}}</p>
+                        </div>
+                        <div *ngIf="this.transactionStatus == 'Error'">
+                            <p class="empty-message" style="font-size: 30px; color: red;">{{message}}</p>
+                        </div>
+						<div class=""
+							>Transaction ID :
+							<span class="bold">{{ transactionId || 'N/A' }}</span></div>
+                </div>
+                    </div>
+                    
+            </div>
+        </div>
+    </div>
+</section>

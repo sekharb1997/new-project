@@ -1,0 +1,60 @@
+<section>
+    <div class="container-fluid mb-5">
+        <div class="app-box filter-panel">
+            <div class="col-sm-3 col-12 d-inline-flex">
+                <ng-select class="nb-select" [items]="suppliers" [(ngModel)]="supplierId" placeholder="Select Supplier"
+                    (change)="filterPurchaseData($event)" bindLabel="companyName" bindValue="supplierId">
+                </ng-select>
+            </div>
+            <div class="col-sm-2 d-inline-flex" *ngIf="securityRights('SUPPLIER_PROFILE_ADD')">
+                <a class="btn app-btn" (click)="addSupplier()">
+                    <i class="fa fa-plus" style="color: white;" aria-hidden="true"></i>
+                    <span>Add Supplier</span>
+                </a>
+            </div>
+        </div>
+        <div class="my-3 app-tab w-100">
+            <ul class="col nav nav-pills">
+                <li class="nav-item" id="purchase" *ngIf="supplierId && securityRights('PURCHASES_VIEW')">
+                    <a class="nav-link" href="#" [ngClass]="{'active' : tab == 'purchase'}"
+                        (click)="activeTabs('purchase')">
+                        Purchases
+                    </a>
+                </li>
+                <li class="nav-item" id="payment" *ngIf="supplierId && securityRights('PURCHASE_PAYMENTS_VIEW')">
+                    <a class="nav-link" href="#" [ngClass]="{'active' : tab == 'payment'}"
+                        (click)="activeTabs('payment')">
+                        Payments
+                    </a>
+                </li>
+                <li class="nav-item" id="supplier" *ngIf="supplierId == 0 && securityRights('SUPPLIER_PROFILE_VIEW')">
+                    <a class="nav-link" href="#" [ngClass]="{'active' : tab == 'supplier'}"
+                        (click)="activeTabs('supplier')">
+                        Supplier Profile
+                    </a>
+                </li>
+                <li class="nav-item" id="supplier" *ngIf="supplierId && securityRights('SUPPLIER_PROFILE_VIEW')">
+                    <a class="nav-link" href="#" [ngClass]="{'active' : tab == 'supplier'}"
+                        (click)="activeTabs('supplier')">
+                        Supplier Profile
+                    </a>
+                </li>
+            </ul>
+            <div class="w-100 mt-2 mb-5">
+                <app-purchases [supplierId]="supplierId" *ngIf="tab == 'purchase' && supplierId"
+                    (dateSelection)="dateChange($event)">
+                </app-purchases>
+                <app-payments [supplierId]="supplierId" *ngIf="tab == 'payment' && supplierId"
+                    (dateSelection)="dateChange($event)">
+                </app-payments>
+                <supplier-profile [supplierId]="supplierId" *ngIf="tab == 'supplier'"></supplier-profile>
+                <ng-container *ngIf="!supplierId && supplierId != 0">
+                    <div class="app-box mb-5 empty-punch">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                        <p class="empty-message">Please select the Supplier to view information.</p>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+    </div>
+</section>

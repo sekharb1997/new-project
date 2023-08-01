@@ -1,0 +1,57 @@
+<form novalidate [formGroup]="frmBusRoute" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Bus Stop</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+
+        <div class="row" *ngIf="!isEdit">
+            <div class="col-6 form-group">
+                <label class="required">Route Name</label>
+                <input type="text" class="form-control" formControlName="routeName" aria-describedby="Route Name"/>
+                
+                <validation-message [control]="frmBusRoute.controls.routeName" message="Route Name" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+            <div class="col-6 form-group">
+                <label class="required">Bus Stop Name</label>
+                <select class="form-control" formControlName="busStopId" aria-describedby="Bus Stop Name">
+                    <option [value]="item.busStopId"  *ngFor="let item of busStopsList; let i = index">{{item.stopName}}</option>
+                </select>
+                <validation-message [control]="frmBusRoute.controls.busStopId" message="Stop Name" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 form-group" *ngIf="busRoute.routeType=='Inward'">
+                <label class="required">Pickup Order</label>
+                <input type="text" class="form-control" formControlName="pickupOrder" aria-describedby="pickupOrder"/>
+                
+                <validation-message [control]="frmBusRoute.controls.pickupOrder" message="Pickup Order" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>  
+
+            <div class="col-6 form-group" *ngIf="busRoute.routeType=='Outward'">
+                <label class="required">Dropoff Order</label>
+                <input type="text" class="form-control" formControlName="pickupOrder" aria-describedby="pickupOrder"/>
+                
+                <validation-message [control]="frmBusRoute.controls.pickupOrder" message="Dropoff Order" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div> 
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;{{ isEdit ? "Save" : "Save" }}</button>
+    </div>
+</form>
+
+<swal #issueSwal (confirm)="saveClose()" [allowOutsideClick]="false" title="" text="Bus Route Config has been {{ isEdit ? 'edited' : 'added' }} successfully." icon="success">
+</swal>

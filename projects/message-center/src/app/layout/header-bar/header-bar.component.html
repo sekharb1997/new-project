@@ -1,0 +1,57 @@
+<header class="header-menu">
+    <top-header-bar [apps]="apps"></top-header-bar>
+    <div class="bottom-header">
+        <div class="container-fluid wrapper_services">
+            <div class="tabs">
+                <ul>
+                    <li *ngIf="securityRights('SEND_SMS_NOTIFICATION') || securityRights('SEND_EMAIL_NOTIFICATION') || securityRights('SEND_PUSH_MOBILE_NOTIFICATION')">
+                        <a [routerLink]="['/message']" routerLinkActive="active">
+                            <i class="far fa-comments active"></i>
+                            <i class="far fa-comments inactive"></i>
+
+                            <span>Send Message</span>
+                        </a>
+                    </li>
+                    <!-- Moved down below to reports and settings
+                    <li *ngIf="securityRights('SMS_TEMPLATES_VIEW') || securityRights('EMAIL_TEMPLATES_VIEW')">
+                        <a [routerLink]="['/templates']" routerLinkActive="active">
+                            <i class="fas fa-columns active"></i>
+                            <i class="fas fa-columns inactive"></i>
+                            <span>Templates</span>
+                        </a>
+                    </li>-->
+                    <!--<li *ngIf="securityRights('SMS_DELIVERY REPORT') || securityRights('EMAIL_DELIVERY REPORT')">
+                        <a [routerLink]="['/notification']" routerLinkActive="active">
+                            <i class="fa fa-bar-chart active" aria-hidden="true"></i>
+                            <i class="fa fa-bar-chart inactive" aria-hidden="true"></i>
+                            <span>Notification Report</span>
+                        </a>
+                    </li>-->
+                    <!--<li>
+                        <a [routerLink]="['/sms-setup']" routerLinkActive="active">
+                            <i class="fas fa-address-book active"></i>
+                            <i class="fas fa-address-book inactive"></i>
+                            <span>SMS Setup</span>
+                        </a>
+                    </li>-->
+                </ul>
+            </div>
+            <div class="actions">
+                <span>Available SMS Credits: {{ credits }}</span>
+                <a *ngIf="securityRights('ADD_CREDITS')" href="javascript:void(0);" (click)="addCredits()" style="font-size: 13px;">
+                    Add Credits
+                </a>
+                <ng-container *ngIf="securityRights('SMS_TEMPLATES_VIEW') || securityRights('EMAIL_TEMPLATES_VIEW') || securityRights('PUSH_NOTIFICATION_TEMPLATES_VIEW') || securityRights('SMS_SETUP_VIEW') || securityRights('EMAIL_SETUP_VIEW')">
+                    <a href="javascript:void(0);" (click)="openSlider.emit()">
+                        <i class="fa fa-cog" aria-hidden="true"></i>
+                        <span>Settings</span>
+                    </a>
+                </ng-container>
+                <a *ngIf="securityRights('SMS_DELIVERY_REPORT') || securityRights('EMAIL_DELIVERY_REPORT') || securityRights('PUSH_NOTIFICATION_DELIVERY_REPORT')" href="javascript:void(0);" (click)="openReport.emit()">
+                    <i class="fa fa-bar-chart" aria-hidden="true"></i>
+                    <span>Reports</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>

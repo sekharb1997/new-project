@@ -1,0 +1,90 @@
+.page{
+    min-height: calc(100vh);
+}
+
+.row
+{
+    padding-left: 20px;
+}
+
+
+table,
+th,
+td {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  font-family: 'Poppins';
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0px;
+  border-width: 1px 0 0 1px;
+  margin-top: 0px;
+  margin-bottom: 0px;
+  width: 100%;
+  font-family: 'Poppins';
+    font-weight: 500;
+    font-size: 12px;
+    
+}
+
+caption,
+th,
+td {
+  font-family: 'Poppins';
+    font-weight: 500;
+    font-size: 14px;
+  text-align: left;
+}
+
+th {
+  border-width: 0 1px 1px 0;
+  font-weight: bold;
+  font-family: 'Poppins';
+  line-height: 24px;
+  display: table-cell;
+  vertical-align: middle;
+  text-align: left;
+  padding: 10px
+}
+
+td {
+  font-family: 'Poppins';
+    font-weight: 500;
+    font-size: 12px;
+    
+  border-width: 0 1px 1px 0;
+  padding: 10px;
+}
+
+.tb_col_checkbox {
+    margin-left: 8px;
+}
+
+input{
+  font-family: 'Poppins';
+    font-weight: 500;
+    font-size: 14px;
+    color:#0E3E69;
+    border:1px solid #ccc;
+    border-radius: 4px; 
+}
+
+span{
+  font-family: 'Poppins';
+    font-weight: 500;
+    font-size: 14px;
+    
+}
+
+
+::ng-deep .nav .nav-item .nav-link span
+{
+  font-family: 'Poppins';
+    font-weight: 500;
+    font-size: 14px;
+}
+
+::ng-deep .nav{
+  margin-left: 10px;
+}

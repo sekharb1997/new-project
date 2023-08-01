@@ -1,0 +1,44 @@
+<header class="header-menu">
+    <top-header-bar [apps]="apps"></top-header-bar>
+    <div class="bottom-header px-5">
+        <div class="container-fluid wrapper_services">
+            <div class="tabs">
+                <ul>
+                    <li *ngIf="securityRights('ENQUIRY_VIEW') && securityRights('ENQUIRIES_SEARCH')">
+                        <a [routerLink]="['/admission']" routerLinkActive="active">
+                            <i class="fa fa-address-card active" aria-hidden="true"></i>
+                            <i class="fa fa-address-card inactive" aria-hidden="true"></i>
+                            <span>Enquiries</span>
+                        </a>
+                    </li>
+                    <li *ngIf="securityRights('MY_ENQUIRIES_VIEW')">
+                        <a [routerLink]="['/enquiry-assigned-to-me']" routerLinkActive="active">
+                            <i class="fa fa-pencil-square-o active" aria-hidden="true"></i>
+                            <i class="fa fa-pencil-square-o inactive" aria-hidden="true"></i>
+                            <span>My Enquiries</span>
+                        </a>
+                    </li>
+                    <li *ngIf="securityRights('BULK_ASSIGNMENT_VIEW')">
+                        <a [routerLink]="['/bulk-assignment']" routerLinkActive="active">
+                            <i class="fa fa-user-plus active" aria-hidden="true"></i>
+                            <i class="fa fa-user-plus inactive" aria-hidden="true"></i>
+                            <span>Bulk assignment</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="actions">
+                <a href="javascript:void(0);" (click)="openSlider.emit()">
+                    <i class="fa fa-cog" aria-hidden="true"></i>
+                    <span>Settings</span>
+                </a>
+                <a *ngIf="securityRights('ENQUIRY_STATISTICS_REPORT') || securityRights('ENQUIRIES_BY_ASSIGNEE_REPORT') || securityRights('ENQUIRIES_BY_DATE_RANGE_REPORT')"
+                    href="javascript:void(0);" (click)="openReport.emit()">
+                    <i class="fa fa-bar-chart" aria-hidden="true"></i>
+                    <span>Reports</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>

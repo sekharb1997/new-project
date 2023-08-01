@@ -1,0 +1,17 @@
+@import "styles/variables";
+
+.w-25 {
+    width: 25%;
+}
+
+.modal-body {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+th,
+td {
+    font-size: 14px;
+    line-height: 17px;
+}
+

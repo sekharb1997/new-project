@@ -1,0 +1,70 @@
+<form novalidate [formGroup]="scheduleForm" (submit)="save(issueSwal)">
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">Edit Examination</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body">
+        <div class="form-row">
+            <div class="col-md-12 mb-3">
+                <label for="validationServer01">Subject Name</label>
+                <input type="text" class="form-control" formControlName="subjectName" aria-describedby="Subject name" />
+                <validation-message [control]="scheduleForm.controls.subjectName" message="Subject name"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 mb-6">
+                <label for="validationServer01">Examination Date</label>
+                <input type="text" class="form-control" formControlName="date" aria-describedby="Examination date" [bsConfig]="bsConfig" #dp="bsDatepicker" placeholder="Select Date" bsDatepicker />
+                <div class="icon-box icon">
+                    <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                </div>
+                <validation-message [control]="scheduleForm.controls.date" message="Examination date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 mb-6">
+                <label for="validationServer01">Start Time</label>
+                <input type="time" class="form-control" formControlName="startTime" aria-describedby="Start time"
+                    step="2" placeholder="00:00:00" />
+                <validation-message [control]="scheduleForm.controls.startTime" message="Start time"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+                <div class="app-text-danger" *ngIf="scheduleForm.hasError('pattern','startTime')">
+                    Enter valid start time
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 mb-6">
+                <label for="validationServer01">Duration(min)</label>
+                <input type="number" class="form-control" formControlName="duration" aria-describedby="Duration"
+                    placeholder="Duration(min)" />
+                <validation-message [control]="scheduleForm.controls.duration" message="Duration"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{error}}</div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i
+                class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+    <!-- Modal footer end -->
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Examination schedule has been updated successfully."
+    icon="success" (close)="saveClose()">
+</swal>

@@ -1,0 +1,73 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel justify-content-start">
+            <div class="col-4">
+                <ng-select [items]="busTrips" bindLabel="tripName" bindValue="tripId" [(ngModel)]="tripId" placeholder="Select Trip">
+                    <ng-template ng-label-tmp let-item="item">
+                        <span>{{ item.tripName }}</span>
+                    </ng-template>
+                    <ng-template ng-option-tmp let-item="item" >
+                        <label style="display:inline-grid">
+                            <span>{{ item.tripName }}</span>
+                            <span style="font-size:11px;">
+                                <ng-container *ngIf="item?.route?.routeName">{{ item?.route?.routeName }} | </ng-container>
+                                <ng-container *ngIf="item?.route?.routeType">{{ item?.route?.routeType }} | </ng-container>
+                                <ng-container *ngIf="item?.busProfile?.busNumber">{{ item?.busProfile?.busNumber }}</ng-container>
+                            </span>
+                        </label>
+                    </ng-template>
+                </ng-select>
+            </div>
+            <div class="col-1">
+                <button class="app-btn outline" (click)="getTripwiseScheduleData()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+            </div>
+        </div>
+        <div class="app-box mb-5" *ngIf="scheduleData && scheduleData.length > 0; else elseNoData">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Bus Trip Schedule Report</span>
+                </div>
+                <div class="col">
+                    <div class="row filter-inputs justify-content-end">
+                        <div class="mr-3">
+                            <button class="app-btn" (click)="export()"> <i class="fa fa-download mr-1" aria-hidden="true"></i><span
+                                    class="ml-1">Download</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table  id="tripwise-schedule" class="table table-bordered table-responsive-sm table-scroll">
+                <thead>
+                    <tr>
+                        <th class="col-xs">S.No</th>                            
+                        <th class="col-xs">Stop Name</th>
+                        <th class="col-xs">Is Stop</th>                           
+                        <th class="col-xs">Arrival Time</th>
+                        <th class="col-xs">Departure Time</th>  
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let schedule of scheduleData; let i = index" [ngClass]="{ 'even-row': (i + 1) % 2 === 0 }">
+                            <td>{{ i + 1 }}</td>
+                            <td>{{ schedule?.busStop.stopName }}
+                            </td>                        
+                            <td>{{ schedule?.isStop }}
+                            </td>
+                            <td >{{ schedule?.arrivalTime }}
+                            </td>
+                            <td >{{ schedule?.departureTime }}
+                            </td>                       
+                         </tr>
+                    <br/>
+                    <tr class="rowCount" style="text-align: left; color:gray;">&nbsp;{{total}}&nbsp;&nbsp;total</tr>
+                </tbody>
+            </table>       
+        </div>
+        <ng-template #elseNoData>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Tripwise Schedule report doesn't exist.</p>
+            </div>
+        </ng-template>
+    </div>
+</section>

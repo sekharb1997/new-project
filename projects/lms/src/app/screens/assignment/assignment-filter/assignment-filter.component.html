@@ -1,0 +1,36 @@
+<div class="row filter" [formGroup]="group">
+    <div class="col-sm" *ngIf="!queryParamObj?.disableFilters?.academicYear">
+        <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year"
+             [multiple]="false" (valueChange)="academicYearChangeEvent()">
+        </ng-select>
+    </div>
+    <div class="col-sm">
+        <app-single-classroom [(value)]="group.value.classroomId" (valueChange)="classroomChanged($event)">
+        </app-single-classroom>
+    </div>
+    <div class="col-sm">
+        <ng-select *ngIf="group.value.classroomId" [items]="subjectsList" bindLabel="subjectName" bindValue="subjectId" formControlName="subjectId"
+            placeholder="Select Subject" (change)="subjectChangeEvent()">
+        </ng-select>
+    </div>
+    <div class="col-sm">
+        <ng-select *ngIf="group.value.subjectId" [items]="chapterList" bindLabel="chapterName" bindValue="chapterId" formControlName="chapterId"
+            placeholder="Select Chapter" (change)="chapterChangeEvent()">
+        </ng-select>
+    </div>
+    <div class="col-sm" *ngIf="group.value.academicYear && group.value.chapterId && !queryParamObj?.disableFilters?.assignmentId" >
+        <ng-select [items]="assignmentList" bindLabel="title" bindValue="assignmentId" formControlName="assignmentId"
+            placeholder="Select Assignment" >
+        </ng-select>
+    </div>
+    <div class="col-sm">
+        <button class="app-btn outline" (click)="filterChanged()" [disabled]="group.invalid"><i
+                class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+    <div class="col-sm float-right" *ngIf="securityRights('ASSIGNMENTS_DRAFT_ADD') && !queryParamObj?.disableFilters?.addAssignment">
+        <button type="button" class="btn app-btn float-right"  (click)="addAssignment()">
+            <i class="fa fa-plus" aria-hidden="true"></i>
+            <span>Add Assignment</span>
+        </button>
+    </div>
+</div>

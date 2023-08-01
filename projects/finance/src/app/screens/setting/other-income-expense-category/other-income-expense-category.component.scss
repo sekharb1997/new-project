@@ -1,0 +1,70 @@
+@import "styles/variables";
+
+.justify_content-left {
+    justify-content: left;
+}
+
+.right_sec_title--border {
+    border: 1px solid rgba(0, 0, 0, 0.125);
+    border-radius: 5px 5px 0 0;
+}
+.right_sec_body--border {
+    border: 1px solid rgba(0, 0, 0, 0.125);
+    border-top: none;
+}
+
+.app-btn {
+    span {
+        color: white;
+    }
+}
+
+.btn-add-school {
+    box-shadow: 0 0 5px #888;
+    background-color: #fff;
+    color: $app-color;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.list-group-item {
+    margin-top: 10px;
+    border-radius: 5px;
+    background-color: rgba(0, 0, 0, 0.05);
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    &.active {
+        background-color: $app-color;
+        border-color: $app-color;
+        margin-top: 10px;
+        z-index: 0;
+        -moz-box-shadow: 0 0 5px #888;
+        -webkit-box-shadow: 0 0 5px #888;
+        box-shadow: 0 0 5px #888;
+        &:after {
+            content: "";
+            position: absolute;
+            margin-top: -6px;
+            margin-left: -5px;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 12px solid $app-color;
+            transform: rotate(90deg);
+            right: -13px;
+            top: 21px;
+        }
+    }
+    &:first-child {
+        margin-top: 0px;
+    }
+}
+
+.dropdown {
+    cursor: pointer;
+}
+
+.disabled-div {
+    pointer-events: none;
+    background: #e9ecef;
+  }

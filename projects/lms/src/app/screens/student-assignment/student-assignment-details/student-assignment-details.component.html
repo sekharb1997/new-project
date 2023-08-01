@@ -1,0 +1,78 @@
+ <!-- Accordian start -->
+ <app-accordion>
+    <!-- Header content start -->
+    <div class="header">
+        <div class="col-12">Assignment Details</div>
+    </div>
+    <!-- Header content end -->
+    <!-- Body content start -->
+    <div class="body">
+        <form>
+            <div class="form-row">
+                <div class="col-md-12 mb-3">
+                    <label for="validationServer01" class="danger">Status:
+                        <span *ngIf="selectedAssignment?.status == 'REVIEWED' " class="badge  badge-success">REVIEWED</span>
+                        <span *ngIf="(selectedAssignment?.status == 'DUE'  || selectedAssignment?.status == 'INPROGRESS')" class="badge badge-danger">DUE</span>
+                        <span *ngIf="selectedAssignment?.status == 'SUBMITTED' " class="badge badge-warning">SUBMITTED</span>
+                    </label>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 mb-3">
+                    <label for="validationServer01">Title</label>
+                    <label class="form-control field_text">{{ selectedAssignment?.assignment?.title }}</label>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-6 mb-3">
+                    <label for="validationServer01">Due Date</label>
+                    <label class="form-control field_text">{{ selectedAssignment?.assignment?.dueDate }}</label>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="validationServer01">Max Marks</label>
+                    <label class="form-control field_text">{{ selectedAssignment?.assignment?.maxScore }}</label>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 mb-3">
+                    <label for="validationServer01">Description</label>
+                    <label class="form-control field_text">{{ selectedAssignment?.assignment?.description }}</label>
+                </div>
+            </div>
+            <div >
+                <div class="uploaded_files_list">
+                    <span>Uploaded Files</span>
+                </div>
+                <ngx-datatable #aksharTable class="material no-sort" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+                    [headerHeight]="50" [footerHeight]="50" rowHeight="auto"  [rows]="uploadedFiles"
+                        [count]="total" [loadingIndicator]="loading" >
+                    <ngx-datatable-column [flexGrow]="0.4" name="S.No">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ rowIndex + 1 }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="File Name">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row['name']}}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="File Type">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row['type']}}
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column [flexGrow]="1" name="Action">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            <button  class="app-icon-button outline" (click)="viewFile(row)">
+                                <i class="fa fa-eye"></i>View
+                            </button>
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+            </div>
+        </form>
+    </div>
+    <!-- Body content end -->
+</app-accordion>
+

@@ -1,0 +1,41 @@
+.title {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 17px;
+    color: #000000;
+}
+
+.author {
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 15px;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 15px;
+}
+
+
+.empty-punch {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3em;
+
+    img {
+        width: 120px;
+        height: auto;
+        max-height: 100%;
+    }
+
+    p {
+        text-align: center;
+        margin-top: 2em;
+    }
+}

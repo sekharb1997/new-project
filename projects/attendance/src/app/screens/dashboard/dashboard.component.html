@@ -1,0 +1,104 @@
+<section *ngIf="securityRights('STUDENT_SHIFT_SETUP_VIEW') || securityRights('EMPLOYEE_SHIFT_SETUP_VIEW')">
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="col-3">
+                <label>Profile Type</label>
+                <select class="form-control" [(ngModel)]="shiftSetupFor" (change)="shiftSetupForChanged()">
+                    <option value="">Select Profile Type</option>
+                    <option *ngIf="securityRights('STUDENT_SHIFT_SETUP_VIEW')" value="Student">Student</option>
+                    <option *ngIf="securityRights('EMPLOYEE_SHIFT_SETUP_VIEW')" value="Employee">Employee</option>
+                </select>
+                <!-- <ng-select [items]="profileTypeOptions" [(ngModel)]="shiftSetupFor" placeholder="Select Profile Type" [multiple]="false"
+                           (change)="shiftSetupForChanged()">
+                </ng-select> -->
+            </div>
+        </div>
+        <div class="app-box mb-5">
+            <!-- Title Start -->
+            <div class="title-row">
+                <span class="title">{{ shiftSetupFor }} Shift Setup</span>
+            </div>
+            <!-- Title End -->
+            <!-- Shift body Start -->
+            <div class="shift-body">
+                <div class="row" *ngIf="shifts && shifts.length > 0; else elseBlock">
+                    <!-- Left panel start -->
+                    <div class="col-3">
+                        <button
+                            *ngIf="securityRights('EMPLOYEE_SHIFT_SETUP_ADD') || securityRights('STUDENT_SHIFT_SETUP_ADD')"
+                            type="button" class="btn btn-block btn-add-school mb-3" (click)="add()"><i
+                                class="fa fa-plus"></i> Add new shift</button>
+                        <ul class="list-group app-ul-list shift-list">
+                            <li class="list-group-item"
+                                [ngClass]="{'active': shift?.shiftId === selectedShift?.shiftId}"
+                                *ngFor="let shift of shifts; index as i;" (click)="selectShift(shift)">{{ shift?.name }}
+                                <ng-container *ngIf="shift?.isActive === 'N'"> (Inactive)</ng-container>
+                                <div style="float: right">
+                                    <a type="button" class="list-icon" [tooltip]="timeTemplate"
+                                        (mouseenter)="setTimeTooltip(shift)" placement="bottom"><i class="fa fa-clock-o"
+                                            aria-hidden="true"></i></a>
+                                    <a type="button" class="list-icon" [tooltip]="typeTemplate"
+                                        (mouseenter)="setTypeTooltip(shift)" placement="bottom"><i
+                                            class="fa fa-users"></i></a>
+                                    <span dropdown container="body"
+                                        *ngIf="securityRights('STUDENT_SHIFT_SETUP_EDIT') || securityRights('EMPLOYEE_SHIFT_SETUP_EDIT')">
+                                        <a dropdownToggle (click)="actionButton($event)"
+                                            aria-controls="basic-link-dropdown" type="button" class="list-icon"><i
+                                                class="fa fa-ellipsis-v" aria-hidden="true"></i></a>
+                                        <ul *dropdownMenu class="dropdown-menu" role="menu"
+                                            aria-labelledby="basic-link">
+                                            <li>
+                                                <a class="dropdown-item app-icon-button outline" (click)="edit(shift)">
+                                                    <i class="fa fa-pencil"></i>Edit</a>
+                                            </li>
+                                        </ul>
+                                    </span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Left panel end -->
+                    <!-- Main panel start -->
+                    <div class="col-9">
+                        <div class="app-box" *ngIf="selectedShift; else elseEmptyShift">
+                            <div class="title-row">
+                                <span class="title">Shift Mapping</span>
+                            </div>
+                            <div class="card-body">
+                                <app-shift-detail [selectedShift]="selectedShift"></app-shift-detail>
+                                <app-employee-mapping *ngIf="selectedShift?.profileType === 'Employee'"
+                                    [selectedShift]="selectedShift"></app-employee-mapping>
+                                <app-student-mapping *ngIf="selectedShift?.profileType === 'Student'"
+                                    [selectedShift]="selectedShift"></app-student-mapping>
+                            </div>
+                        </div>
+                        <ng-template #elseEmptyShift>
+                            <div class="empty-punch">
+                                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                <p class="empty-message">Please select a shift to view details.</p>
+                            </div>
+                        </ng-template>
+                    </div>
+                    <!-- Main panel end -->
+                </div>
+                <ng-template #elseBlock>
+                    <div class="empty-punch">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                        <p class="empty-message">Shifts are not configured. Please <b><a
+                                    *ngIf="securityRights('EMPLOYEE_SHIFT_SETUP_ADD') || securityRights('STUDENT_SHIFT_SETUP_ADD')"
+                                    href="" (click)="add()">Add a
+                                    shift</a></b> now.</p>
+                    </div>
+                </ng-template>
+            </div>
+            <!-- Shift body End -->
+        </div>
+    </div>
+</section>
+
+<ng-template #timeTemplate>
+    <div [innerHtml]="timeToolTip"></div>
+</ng-template>
+<ng-template #typeTemplate>
+    <div [innerHtml]="typeToolTip"></div>
+</ng-template>

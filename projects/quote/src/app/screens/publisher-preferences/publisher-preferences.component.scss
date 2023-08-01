@@ -1,0 +1,100 @@
+.div-top{
+    margin-bottom: 20px;
+}
+
+.div-bottom{
+    margin-top: 25px;
+}
+
+.card-body{
+    padding: 0.5rem;
+}
+
+.card{
+    border:none;
+}
+.img-thumbnail
+{
+    border:none;
+}
+
+.card-body .img-thumbnail
+{
+    height: 30px;
+}
+
+.title
+{
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 20px;
+    /* identical to box height, or 100% */
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+    color: #0E3E69;
+}
+
+.description-text
+{
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 20px;
+    color: #5C7099;
+}
+
+.search-box
+{
+    box-sizing: border-box;
+    position: absolute;
+    width: 400px;
+    height: 38px;
+    left: 20px;
+    background: #FFFFFF;
+    border: 1px solid #D6E7CB;
+    border-radius: 8px;
+}
+
+
+.card-title {
+    font-family: 'Poppins';
+}
+
+.list
+{
+/* Sree Vidya Book Pvt Ltd */
+
+
+position: absolute;
+
+left: 176px;
+top: 260px;
+
+}
+
+.next-btn{
+   
+   /* Rectangle 97 */
+width: 40px;
+height: 30px;
+
+background: #175E9F;
+border:none;
+color: #FFFFFF;
+padding:5px;
+
+}
+
+
+.page{
+    min-height: calc(100vh);
+}
+
+
+.modal-footer{
+    border: none;
+}

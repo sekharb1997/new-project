@@ -1,0 +1,64 @@
+<form novalidate [formGroup]="frmSubjectSetup" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEditMode ? "Edit" : "Add" }} Subject</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Subject Name</label>
+                <input type="text" class="form-control" formControlName="subjectName" aria-describedby="Subject Name" />
+                <validation-message [control]="frmSubjectSetup.controls.subjectName" message="Subject Name"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Is Optional Subject</label>
+                <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="isOptionalSubjectY" class="custom-control-input" value="Y"
+                        formControlName="isOptionalSubject" />
+                    <label class="custom-control-label" for="isOptionalSubjectY">Yes</label>
+                </div>
+                <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="isOptionalSubjectN" class="custom-control-input" value="N"
+                        formControlName="isOptionalSubject" />
+                    <label class="custom-control-label" for="isOptionalSubjectN">No</label>
+                </div>
+                <validation-message [control]="frmSubjectSetup.controls.isOptionalSubject" message="is Optional Subject"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Active</label>
+                <div class="d-inline-flex ml-4">
+                    <label class="switch mb-0">
+                        <input type="checkbox" name="status" formControlName="isActive" />
+                        <span
+                            class="slider round"
+                            [ngClass]="{
+                                active: isActive
+                            }"
+                        ></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been {{ isEditMode ? 'edited' : 'added' }} successfully." icon="success"
+    (close)="saveClose()">
+</swal>

@@ -1,0 +1,26 @@
+<div>
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">Select Class & Section</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body">
+        <label for="validationServer01">Select Destination Class & Sections</label>
+        <app-multiple-classroom [(value)]="classroomIdList" (valueChange)="classroomChangedMultiple($event)">
+        </app-multiple-classroom>
+    </div>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="prev()" class="app-btn"><i class="fa fa-step-backward" aria-hidden="true"></i>&nbsp;Prev</button>
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" (click)="save(copyClassSwal)" class="app-btn"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+    <!-- Modal footer end -->
+</div>
+<swal #copyClassSwal title="Copied!" [allowOutsideClick]="false" text="Fee setup has been copied to selected classrooms." icon="success"
+    (close)="saveClose()"> </swal>

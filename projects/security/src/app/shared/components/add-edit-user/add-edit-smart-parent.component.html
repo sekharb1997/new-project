@@ -1,0 +1,69 @@
+<form novalidate [formGroup]="frmRequest" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">Add User</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Application Name</label>
+                <span>Smart Parent</span>
+            </div>          
+        </div>
+
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Classroom</label>
+                <app-single-classroom [(value)]="frmRequest.value.classroomId" (valueChange)="classroomChangeEvent($event)">
+                </app-single-classroom>
+            </div>    
+            <div class="col-6 form-group">
+                <label class="required">Student Name</label>
+                <ng-select [items]="parentsList" bindLabel="studentProfile.firstName"  formControlName="student" placeholder="Select Student" (change)="studentChanged($event)">
+                </ng-select>
+            </div>         
+        </div>
+        <div class="row">
+            <div class="col-6 form-group">
+            <label class="required">Parent Name</label>
+            <ng-select [items]="selectedStudentContact" bindLabel="primaryParentName"  formControlName="parent" placeholder="Select Parent" (change)="parentChanged($event)">
+                </ng-select>
+            </div>
+            <div class="col-6 form-group">
+                <label class="required">Primary Contact Number</label>     
+                <span> {{this.primaryParentMobile}}</span>           
+            </div>
+        </div>                 
+            
+        <div class="row">
+            <div class="col-12 form-group mt-4">
+                <div class="title-row justify_content-left">
+                    <span class="title">Active: </span>
+                    <div class="d-inline-flex ml-4">
+                        <label class="switch mb-0">
+                            <input type="checkbox" name="status" formControlName="isActive" />
+                            <span class="slider round" [ngClass]="{
+                                    active: isActive
+                                }"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp; Save</button>
+    </div>
+</form>
+
+<swal #issueSwal (confirm)="saveClose()" [allowOutsideClick]="false" title="" text="Profile has been successfully created." icon="success">
+</swal>

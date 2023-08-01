@@ -1,0 +1,39 @@
+<form novalidate [formGroup]="roleForm" (submit)="save(issueSwal)">
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">Add Security Role</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body">
+        <div class="form-row">
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Role Name</label>
+                <input type="text" class="form-control" formControlName="roleName" placeholder="Ex: SCHOOLCODE_ROLENAME" required>
+                <validation-message [control]="roleForm.controls.roleName" message="Role name"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row notes">
+            <div class="">
+                <ol>
+                    <li>Please add a prefix with your school code to avoid conflicts with default roles.</li>
+                    <li>Role name once given can not be modified.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+    <!-- Modal footer end -->
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Security role has been added successfully." icon="success" (close)="saveClose()">
+</swal>

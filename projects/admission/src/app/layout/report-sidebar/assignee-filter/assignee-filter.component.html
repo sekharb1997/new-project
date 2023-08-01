@@ -1,0 +1,24 @@
+<form class="row form-body " novalidate [formGroup]="reportForm" (ngSubmit)="generateReport()">
+    <div class="col-12 form-group my-2">
+        <label>Academic Year</label>
+        <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year"
+            [multiple]="false">
+        </ng-select>
+    </div>
+    <div class="col-12 form-group my-2" *ngIf="showEmployee">
+        <label>Select Employee</label>
+        <ng-select [items]="employees" bindLabel="fullName" formControlName="employee" placeholder="Select Employee">
+            <ng-template ng-label-tmp let-item="item">
+                {{ item.fullName }} ({{ item.employeeId }})
+            </ng-template>
+            <ng-template ng-option-tmp let-item="item">
+                <label>
+                    <b>{{ item.fullName }} ({{ item.employeeId }})</b>
+                </label>
+            </ng-template>
+        </ng-select>
+    </div>
+    <div class="col-12 my-2 ">
+        <button class="app-btn float-right" [disabled]="reportForm.invalid" type="submit"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>

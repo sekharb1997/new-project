@@ -1,0 +1,108 @@
+<div class="title-row">
+    <div class="title">
+        <i class="fa fa-times mr-3" (click)="close.emit()"></i>
+        Reports
+    </div>
+</div>
+<div class="row m-0">
+    <div class="col-12 px-0">
+        <accordion [isAnimated]="true" [closeOthers]="true">
+            <div class="report-title">
+                <span> Student Reports</span>
+            </div>
+            <accordion-group *ngIf="securityRights('STUDENT_FEE_SUMMARY_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Student Fee Summary</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <app-student-fee-summary-filter (reportClick)="reportClick(reports.FeeSummary, $event)">
+                </app-student-fee-summary-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('STUDENT_FEE_DUE_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Student Fee Due Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <app-student-fee-due-filter (reportClick)="reportClick(reports.FeeDue, $event)">
+                </app-student-fee-due-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('FEE_COLLECTION_SUMMARY_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Fee Collection Summary</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <app-fee-collection-summary-filter (reportClick)="reportClick(reports.FeeCollectionSummary, $event)">
+                </app-fee-collection-summary-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('FEE_PAYMENT_BY_STATUS_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Fee Payment Report By Status</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <fee-payment-status-filter (reportClick)="reportClick(reports.FeePaymentStatus, $event)">
+                </fee-payment-status-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('STUDENT_FEE_COLLECTION_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Fee Collections By Cashier</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <fee-collection-by-casier-filter (reportClick)="reportClick(reports.FeeCollectionsByCasier, $event)">
+                </fee-collection-by-casier-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('FEE_HEAD_WISE_COLLECTON_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Fee Head Wise Collection</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <app-feeheadwisefilter (reportClick)="reportClick(reports.FeeHeadWiseCollection, $event)">
+                </app-feeheadwisefilter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('CONCESSION_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Concession Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <concession-report-filter (reportClick)="reportClick(reports.ConcessionReport, $event)">
+                </concession-report-filter>
+            </accordion-group>
+            <div class="report-title">
+                <span> Employee Reports</span>
+            </div>
+            <accordion-group *ngIf="securityRights('VIEW_PAYROLL_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">View Payroll</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <view-payroll-filter (reportClick)="reportClick(reports.Payroll, $event)"></view-payroll-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('EMPLOYEE_SALARY_PAYMENT_REPORT')">
+                <button class="btn btn-link btn-block report-header clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Salary Payment Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <salary-payment-filter (reportClick)="reportClick(reports.Payment, $event)"></salary-payment-filter>
+            </accordion-group>
+            <div class="report-title">
+                <span> Other Reports</span>
+            </div>
+            <accordion-group *ngIf="securityRights('BANK_STATEMENT_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Bank Statement</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <bank-statement-filter (reportClick)="reportClick(reports.BankStatement, $event)">
+                </bank-statement-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('PURCHASE_PAYMENT_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Purchases & Payments Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <purchase-payment-filter (reportClick)="reportClick(reports.PurchasePayment, $event)">
+                </purchase-payment-filter>
+            </accordion-group>
+
+        </accordion>
+    </div>
+</div>

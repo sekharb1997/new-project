@@ -1,0 +1,51 @@
+<div class="title-row">
+    <div class="title">
+        <i class="fa fa-times mr-3" (click)="close.emit()"></i>
+        Settings
+    </div>
+</div>
+<div class="row m-0">
+    <div class="col-12 px-0">
+        <accordion [isAnimated]="true" [closeOthers]="true">
+            <div class="report-title">
+                <span> Shift Settings</span>
+            </div>
+            <accordion-group *ngIf="securityRights('EMPLOYEE_SHIFT_SETUP_VIEW') || securityRights('STUDENT_SHIFT_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Shift Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <profile-type-wise-setup-filter (reportClick)="reportClick(reports.Shift, $event)">
+                </profile-type-wise-setup-filter>
+            </accordion-group>
+            <div *ngIf="securityRights('BIOMETRIC_DEVICE_SETUP_VIEW') || securityRights('BIOMETRIC_USER_MAPPING_VIEW') || securityRights('BIOMETRIC_CONFIGURATION_VIEW')"> 
+                <div class="report-title">
+                    <span> Biometric Settings</span>
+                </div>
+                <accordion-group *ngIf="securityRights('BIOMETRIC_DEVICE_SETUP_VIEW')">
+                    <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button"
+                            (click)="reportClick(reports.Device, $event)">
+                        <div class="pull-left float-left">Biometric Device Setup</div>
+                        <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                    </button>
+                </accordion-group>
+                <accordion-group *ngIf="securityRights('BIOMETRIC_USER_MAPPING_VIEW')">
+                    <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                        <div class="pull-left float-left">Biometric User Mapping</div>
+                        <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                    </button>
+                    <biometric-user-mapping-filter (reportClick)="reportClick(reports.BiometricUserMapping, $event)">
+                    </biometric-user-mapping-filter>
+                </accordion-group>
+                <accordion-group *ngIf="securityRights('BIOMETRIC_CONFIGURATION_VIEW')">
+                    <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                        <div class="pull-left float-left">Biometric Configuration</div>
+                        <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                    </button>
+                    <profile-type-wise-setup-filter (reportClick)="reportClick(reports.BiometricConfig, $event)">
+                    </profile-type-wise-setup-filter>
+                </accordion-group>
+            </div>
+        </accordion>
+    </div>
+</div>

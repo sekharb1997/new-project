@@ -1,0 +1,130 @@
+<section>
+    <div class="container-fluid mb-5">
+        <div class="app-box doc-summary-row" [ngClass]="studentData?.recordStatus == 'DROPPED' ? 'dropped' : ''">
+            <div class="row">
+                <div class="col-2">
+                    <img appImgFallback [src]="studentData?.imageUrl || defaultImage" class="rounded"
+                        [alt]="studentData?.firstName" />
+                    <span [title]="studentData?.firstName + ' ' + studentData?.lastName" class="bold">
+                        {{ studentData?.firstName }} {{ studentData?.lastName }}
+                    </span>
+                </div>
+                <div class="col-2">
+                    <span class="ml-5 bold">Roll Number: </span> <span>{{ studentData?.rollNbr }}</span>
+                </div>
+                <div class="col-3">
+                    <ng-container *ngIf="isSchool">
+                        <span class="bold ml-5">Class: </span>
+                        <span>{{ studentData?.classroom?.courseName }} {{
+                            studentData?.classroom?.classroomName }}</span>
+                    </ng-container>
+                    <ng-container *ngIf="!isSchool">
+                        <span class="bold ml-5">Class:</span>
+                        <span>
+                            <ng-container *ngIf="studentData?.classroom.degreeName">
+                                {{studentData?.classroom.degreeName}}-</ng-container>
+                            <ng-container *ngIf="studentData?.classroom.deptName">{{studentData?.classroom.deptName}}-
+                            </ng-container>
+                            <ng-container *ngIf="studentData?.classroom?.courseName">
+                                {{studentData?.classroom?.courseName}}-</ng-container>
+                            <ng-container *ngIf="studentData?.classroom?.classroomName">{{
+                                studentData?.classroom?.classroomName }}</ng-container>
+                        </span>
+                    </ng-container>
+
+                </div>
+
+
+
+                <!-- <div class="col-3">
+                    <ng-select [items]="documentCategories" [(ngModel)]="category" placeholder="Select Category"
+                        (change)="categoryChanged()">
+                    </ng-select>
+                </div>
+                <div class="col-2">
+                    <button class="app-btn outline" *ngIf="category" (click)="generateDocument()"><i
+                            class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+                </div> -->
+            </div>
+        </div>
+        <ng-container *ngIf="documentCategories && documentCategories.length > 0">
+            <div class="row mt-3">
+                <div class="col" style="padding-right: 5px !important;"
+                    *ngFor="let item of documentCategories;let i = index;">
+                    <div class="card mb-3" role="button" (click)="generateDocument(item.name)">
+                        <div class="card-body">
+                            <div class="mx-auto" style="display: block; text-align: center;">
+                                <img [src]="item.url">
+                                <h6 class="card-title"
+                                    [ngStyle]="{color: category === item.name ? '#5B50FF' : '#000000'}">
+                                    {{item.name}}</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="title">Student Document</span>
+            </div>
+            <div class="empty-punch">
+                <img *ngIf="!studentDocument && !url" src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p *ngIf="!studentDocument && !url && category" class="empty-message">Document is not available for selected category.</p>
+                <p *ngIf="!category" class="empty-message">Please select a category above to generate the document.</p>
+                <div class="row mt-3" *ngIf="category && isSubmitted && url">
+                    <div class="col-12" style="display: grid; text-align: center;">
+                        <h5>{{category}}</h5>
+                        <span>
+                            Document has been
+                            generated
+                            successfully.
+                        </span>
+                    </div>
+                </div>
+                <div class="row" *ngIf="category && isSubmitted && url">
+                    <div class="col-12">
+                        <img src="assets/images/document-center-image/icon (5).svg">
+                        <h5 class="panel-text"><a (click)="openCertificate()">Download Now</a></h5>
+                    </div>
+                </div>
+                <div class="row mt-3" *ngIf="studentDocument && !(category && isSubmitted && url)">
+                    <div class="col-12" style="display: grid; text-align: center;">
+                        <h5>{{category}}</h5>
+                        <span>
+                            Document has been
+                            generated
+                        </span>
+                    </div>
+                </div>
+                <span *ngIf="studentDocument && !(category && isSubmitted && url)" class="center-divider"></span>
+                <div class="row" *ngIf="studentDocument && !(category && isSubmitted && url)">
+                    <div class="col-6">
+                        <div class="right-side">
+                            <img src="assets/images/document-center-image/icon (5).svg">
+                            <h5 class="panel-text"><a (click)="downloadNow()">Download Now</a></h5>
+                        </div>
+                    </div>
+                    <div class="col-6 vertical">
+                        <div class="left-side">
+                            <img src="assets/images/document-center-image/icon (6).svg">
+                            <h6><a class="panel-text" (click)="regenerateNew()">Regenerate New</a></h6>
+                        </div>
+                    </div>
+                </div>
+                <!-- <p *ngIf="category && !isSubmitted" class="empty-message">Please click on submit button to generate the
+                    document.</p>
+                <p *ngIf="category && isSubmitted && url" class="empty-message progress-report">Document has been
+                    generated
+                    successfully.<br /> Please <b><a class="cursor-pointer text-info" (click)="openCertificate()">Click
+                            Here</a></b> to view the
+                    document.</p>
+                <p class="empty-message progress-report" *ngIf="studentDocument && !(category && isSubmitted && url)">
+                    Document has already been been generated. <br>
+                    Would you like to <a class="cursor-pointer text-info" (click)="downloadNow()">Download Now</a> (or)
+                    <a class="cursor-pointer text-info" (click)="regenerateNew()">Regenerate new one</a>
+                </p> -->
+            </div>
+        </div>
+    </div>
+</section>

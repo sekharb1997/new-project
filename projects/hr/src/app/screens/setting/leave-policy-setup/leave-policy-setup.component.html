@@ -1,0 +1,100 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="col-sm-7 col-12 d-inline-flex"></div>
+            <a class="btn app-btn" (click)="addEditLeavePolicy(null)" *ngIf="securityRights('LEAVE_POLICY_SETUP_ADD')">
+                <i class="fa fa-plus" aria-hidden="true"></i>
+                <span>Add Leave Policy</span>
+            </a>
+        </div>
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <div class="col">
+                    <span class="title">Leave Policy Setup</span>
+                </div>
+            </div>
+            <div class="px-4 py-4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <accordion>
+                            <accordion-group *ngFor="let group of leavePolicyData; let i = index"
+                                panelClass="panel-accordion-leave-setup">
+                                <div accordion-heading>
+                                    <div class="row">
+                                        <div class="col-sm-4">
+                                            <p class="text-left text-truncate mb-0"><span class="accordian-div">Designation: </span>
+                                                {{ group.designation }}</p>
+                                        </div>
+                                        <div class="col-sm">
+                                            <p class="text-center mb-0"> <span class="accordian-div">Casual Leaves:
+                                                </span>{{group.leaves?.casual}}</p>
+                                        </div>
+                                        <div class="col-sm">
+                                            <p class="text-center mb-0"><span class="accordian-div">Sick Leaves:
+                                                </span>{{ group.leaves?.sick }}</p>
+                                        </div>
+                                        <div class="col-sm">
+                                            <p class="text-center mb-0"><span class="accordian-div">Earned Leaves:
+                                                </span> {{ group.leaves?.earned }}</p>
+                                        </div>
+                                        <!-- <div class="col-sm">
+                                            <p class="text-center mb-0"> {{ group.title ? group.leaves.casual + group.leaves.sick + group.leaves.earned : '' }} /  {{group.term ? group.term : ''}}</p>
+                                        </div> -->
+                                        <div class="col-sm-1">
+                                            <p class="text-right mb-0"><img src="assets/icons/arrow_bottom.svg" /></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex"
+                                    [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="group.data">
+                                    <!-- <ngx-datatable-column [flexGrow]="0.5" name="S.No." prop="employeeId">
+                                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                            {{ rowIndex + 1 }}
+                                        </ng-template>
+                                    </ngx-datatable-column> -->
+                                    <ngx-datatable-column [flexGrow]="1" name="Leave Type" prop="leaveType">
+                                    </ngx-datatable-column>
+                                    <ngx-datatable-column [flexGrow]="1" name="Term" prop="frequency">
+                                    </ngx-datatable-column>
+                                    <ngx-datatable-column [flexGrow]="1" name="Number Of Leaves" prop="numberOfLeaves">
+                                    </ngx-datatable-column>
+                                    <ngx-datatable-column [flexGrow]="1" name="Expiry Month">
+                                        <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                            {{row.expiryMonth ? row.expiryMonth : 'NA'}}
+                                        </ng-template>
+                                    </ngx-datatable-column>
+                                    <ngx-datatable-column [flexGrow]="1" name="Carry Forward">
+                                        <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                            {{row.carryForwardInd ? row.carryForwardInd : ''}}
+                                        </ng-template>
+                                    </ngx-datatable-column>
+                                    <ngx-datatable-column [flexGrow]="1.2" name="Edit/Delete" prop="employeeRequestId"
+                                        [sortable]="false">
+                                        <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                            <button class="app-icon-button outline" *ngIf="securityRights('LEAVE_POLICY_SETUP_EDIT')"
+                                                (click)="addEditLeavePolicy(rowIndex, i)">
+                                                <i class="fa fa-pencil"></i>
+                                            </button>
+                                            <button type="button" *ngIf="securityRights('LEAVE_POLICY_SETUP_DELETE')" [swal]="deleteSwal"
+                                                (confirm)="deleteLeavePolicy(deleteConfirmSwal, i, rowIndex, row.leaveSetupId)"
+                                                class="app-icon-button danger">
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        </ng-template>
+                                    </ngx-datatable-column>
+                                </ngx-datatable>
+                            </accordion-group>
+                        </accordion>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Leave Policy has been deleted." icon="success"> </swal>

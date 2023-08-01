@@ -1,0 +1,37 @@
+<form novalidate [formGroup]="gradeSKUForm" (submit)="save()">
+<div class="modal-header">
+    <h5 class="modal-title">{{isEdit ? "Edit" : "Add"}} Grade SKU Setup</h5>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+        <span aria-hidden="true">&times;</span>
+    </button>        
+</div>
+<br/>
+<div class="modal-body">
+    
+    <div class="">
+        <div class="form-group">
+            <span class="has-float-label">
+                <ng-select [items]="courseList" formControlName="grade" placeholder="Select Course"
+                        bindLabel="courseName" bindValue="courseName" (change) = "selectedCourse($event)">
+                    </ng-select>
+                <label for="subject">Course</label>
+            </span>
+        </div><br/>
+        <div class="form-group" style="position: relative;">
+            <span class="has-float-label">
+                <input type="text" class="form-control" formControlName="sku">
+                <label for="subject">SKU</label>                    
+            </span>                
+            <validation-message [control]="gradeSKUForm.controls.SKU"
+                                    message="SKU" [isFormSubmitted]="isFormSubmitted">
+                                </validation-message>
+        </div><br/>
+                   
+        <div class="modal-footer">
+            <button type="button" class="app-btn  outline" (click)="close()"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+            <button type="submit" class="app-btn" [disabled]="isFormSubmitted"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+        </div>                
+    </div>
+   
+</div>
+</form>

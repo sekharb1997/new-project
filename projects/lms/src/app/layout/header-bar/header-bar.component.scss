@@ -1,0 +1,93 @@
+@import "styles/variables";
+
+header {
+    position: sticky;
+    top: -56px;
+    z-index: 2;
+
+    .bottom-header {
+        background: white;
+        box-shadow: 0px 4px 8px rgba(91, 80, 255, 0.2);
+
+        .wrapper_services {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            .tabs {
+                display: flex;
+                align-items: center;
+
+                ul {
+                    display: flex;
+                    align-items: center;
+
+                    li {
+                        margin-right: 24px;
+
+                        a {
+                            text-decoration: none;
+                            padding: 12px;
+                            display: flex;
+                            align-items: center;
+                            position: relative;
+
+                            i {
+                                width: 32px;
+                                height: 32px;
+                                display: inline-flex;
+                                align-items: center;
+                                justify-content: center;
+                                border-radius: 50%;
+                                background: #F2F2F2;
+                                margin-right: 12px;
+
+                                &.active {
+                                    box-shadow: 0px 4px 10px rgba(255, 107, 135, 0.4);
+                                    background: white;
+                                    display: none;
+                                }
+                            }
+
+                            span {
+                                font-weight: 500;
+                                font-size: 14px;
+                                line-height: 17px;
+                                color: rgba(11, 10, 10, .5);
+
+                            }
+
+                            &.active {
+
+                                span {
+                                    color: #0B0A0A;
+                                }
+
+                                &:after {
+                                    position: absolute;
+                                    content: "";
+                                    height: 2px;
+                                    width: 100%;
+                                    background: #FF6B87;
+                                    bottom: 0;
+                                    left: 0;
+                                }
+
+                                i {
+                                    &.inactive {
+                                        display: none;
+                                    }
+
+                                    &.active {
+                                        display: inline-flex;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+        }
+    }
+}

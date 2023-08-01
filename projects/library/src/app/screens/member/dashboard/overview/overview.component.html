@@ -1,0 +1,21 @@
+<div class="row">
+    <div class="col-md-4 col-12">
+        <div class="mb-2">
+            <app-member-summary [summaryData]="memberSummaryData"></app-member-summary>
+        </div>
+        <div>
+            <app-member-subscription-info [data]="subscriptionData" [error]="subscriptionError"
+                [isLoaded]="subscriptionLoaded" (viewAllClicked)="setTab.emit(3)" (add)="addSubscription()"
+                (update)="updateSubsctiption()"></app-member-subscription-info>
+        </div>
+    </div>
+    <div class="col-md-4 col-12">
+        <app-member-check-in-info (viewAllClicked)="setTab.emit(1)" [punchData]="punchData" [fromDate]="fromDate"
+            [toDate]="toDate">
+        </app-member-check-in-info>
+    </div>
+    <div class="col-md-4 col-12">
+        <app-member-book-issued-info (viewAllClicked)="setTab.emit(2)" [transactions]="transactionData">
+        </app-member-book-issued-info>
+    </div>
+</div>

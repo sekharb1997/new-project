@@ -1,0 +1,104 @@
+<form novalidate [formGroup]="frmLeavePolicy" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Leave Policy</h4>
+        <!-- <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button> -->
+        <div>
+            <button type="submit" class="app-btn pull-right"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+            <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        </div>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-4 form-group">
+                <label>Designation</label>
+                <ng-select [items]="designationOptions" bindValue="value" bindLabel="value" formControlName="role"
+                    placeholder="Select Designation" [readonly]="isEdit"> </ng-select>
+                <validation-message [control]="frmLeavePolicy.controls.role" message="Role"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="card mt-3">
+            <div class="card-body" formArrayName="policySetup"
+                *ngFor="let policy of policySetup.controls; let i = index">
+                <div class="row" *ngIf="i > 0">
+                    <div class="col-12 mb-3"><button class="app-icon-button danger" (click)="removePolicySetup(i)"> <i
+                                class="fa fa-trash"></i> Remove Leave Type</button></div>
+                </div>
+                <div [formGroupName]="i">
+                    <div class="row">
+                        <div class="col-4 form-group">
+                            <label>Leave Type</label>
+                            <ng-select [items]="leaveOptions" bindValue="value" bindLabel="value"
+                                formControlName="leaveType" placeholder="Select Leave Type" [readonly]="isEdit">
+                            </ng-select>
+                            <validation-message [control]="policy.controls.leaveType" message="Leave Type"
+                                [isFormSubmitted]="isFormSubmitted"></validation-message>
+                        </div>
+                        <div class="col-4 form-group">
+                            <label>Term:</label>
+                            <ng-select [items]="termOptions" formControlName="frequency" placeholder="Select Term">
+                            </ng-select>
+                            <validation-message [control]="policy.controls.frequency" message="Term"
+                                [isFormSubmitted]="isFormSubmitted"></validation-message>
+                        </div>
+                        <div class="col-4 form-group">
+                            <label>Number of Leave</label>
+                            <input type="number" class="form-control" formControlName="numberOfLeaves"
+                                aria-describedby="Description" />
+                            <validation-message [control]="policy.controls.numberOfLeaves" message="Number of Leave"
+                                [isFormSubmitted]="isFormSubmitted"></validation-message>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <!-- <div class="-4 date-field form-group">
+                            <input type="text" class="form-control" placeholder="Expiry Month" formControlName="expiryMonth"
+                                aria-describedby="Expiry Month" [bsConfig]="bsConfig" bsDatepicker #dp1="bsDatepicker" />
+                            <div class="icon-box">
+                                <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp1.toggle()"></i>
+                            </div>
+                        </div> -->
+                        <div class="-4 form-group">
+                            <label>Expiry Month</label>
+                            <ng-select [items]="monthOptions" bindValue="value" bindLabel="value"
+                                formControlName="expiryMonth" placeholder="Select Expiry Month">
+                            </ng-select>
+                        </div>
+                        <div class="col-4 form-group">
+                            <label>Carry Forward</label>
+                            <div>
+                                <div *ngFor="let item of carryFarwardOptions"
+                                    class="custom-control custom-radio custom-control-inline">
+                                    <input type="radio" [id]="'radio' + item + i" formControlName="carryForwardInd"
+                                        class="custom-control-input" [value]="item" />
+                                    <label class="custom-control-label" [for]="'radio' + item + i">{{ item }}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer" *ngIf="!isEdit">
+                <div class="row">
+                    <div class="col-12">
+                        <button type="button" (click)="addPolicySetup()" class="btn">+ Add Leave Type</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-3" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger text-center">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn">{{ isEdit ? "Edit" : "Add" }} Request</button>
+    </div> -->
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been {{ isEdit ? 'edited' : 'added' }} successfully." icon="success"
+    (close)="saveClose()">
+</swal>

@@ -1,0 +1,62 @@
+<form novalidate [formGroup]="frmTerm" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add New" }} Term</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Fee Head Name : {{ feeData?.headName }}</label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Term Name</label>
+                <input type="text" class="form-control" formControlName="termName" aria-describedby="termName" />
+                <validation-message [control]="frmTerm.controls.termName" message="Term Name"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row" *ngIf="feeData?.transportFlag == 'Y'">
+            <div class="col-12 form-group">
+                <label>Split %</label>
+                <input type="number" min="1" max="100" oninput="this.value=this.value.replace(/[^0-9]/g,'');"
+                    class="form-control" formControlName="splitPercentatge" aria-describedby="Split %" 
+                    (keyup)="checkSplit($event)" />
+                <div class="app-text-danger" *ngIf="isSplit">* Split % is required.</div>
+                <div *ngIf="form.splitPercentatge.errors?.min || form.splitPercentatge.errors?.max"
+                    class="app-text-danger">
+                    Enter value between 1 to 100.
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <div class="title-row justify_content-left">
+                    <span class="title">Is Active: </span>
+                    <div class="d-inline-flex ml-4">
+                        <label class="switch mb-0">
+                            <input type="checkbox" name="status" formControlName="isActive" />
+                            <span class="slider round" [ngClass]="{active: frmTerm.value.isActive}"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false"
+    text="Request has been {{ isEdit ? 'updated' : 'saved' }} successfully." icon="success" (close)="saveClose()">
+</swal>

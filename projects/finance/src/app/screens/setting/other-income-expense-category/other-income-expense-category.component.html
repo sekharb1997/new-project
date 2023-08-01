@@ -1,0 +1,102 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="col-sm-6 d-inline-flex">
+                <div class="search-panel">
+                    <div class="wrapper-input">
+                        <i class="fa fa-search" aria-hidden="true"></i>
+                        <input type="text" placeholder="Search here.." [(ngModel)]="searchheadName" />
+                    </div>
+                </div>
+                <button class="app-btn outline" (click)="searchSelectionEvent()"><i class="fa fa-arrow-right"
+                    aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+        </div>
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="col-sm-3 title">Other Income Expense Categories</span>
+                <div class="col-sm-3">
+                    <input type="checkbox" name="status" (change)="getOtherIncomeExpenseCategories()" [(ngModel)]="showInactive" />
+                    <span style="padding-left: 5px;">Show Inactive Categories</span>
+                </div>
+                <div class="col-sm-6"></div>
+            </div>
+            <div class="form-body mx-0">
+                <div class="row">
+                    <div class="col-3">
+                        <a *ngIf="securityRights('OTHER_INCOME_EXPENSE_CATEGORY_ADD')" class="btn btn-block btn-add-school mb-3" (click)="addEditCategory(true)">
+                            <i class="fa fa-plus"></i>
+                            <span>Add Category</span>
+                        </a>
+                        <ul class="list-group">
+                            <li class="list-group-item d-flex justify-content-between align-items-center"
+                                *ngFor="let item of otherIncomeExpenseCategories; let i = index" (click)="getSubCategories(item)"
+                                [ngClass]="{ active: selectedCategory?.id === item.id }">
+                                {{ item.categoryName }}
+                                <span class="dropdown" dropdown container="body"
+                                    *ngIf="selectedCategory?.id === item.id">
+                                    <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true" dropdownToggle
+                                        placement="bottom right"></i>
+                                    <ul id="basic-link-dropdown" *dropdownMenu class="dropdown-menu dropdown-menu-right"
+                                        role="menu" aria-labelledby="basic-link">
+                                        <li *ngIf="securityRights('OTHER_INCOME_EXPENSE_CATEGORY_EDIT')">
+                                            <button class="dropdown-item app-icon-button outline"
+                                                (click)="addEditCategory(false)">
+                                                <i class="fa fa-pencil"></i> Edit
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col pl-0" *ngIf="selectedCategory">
+                        <div class="title-row right_sec_title--border justify_content-left">
+                            <span class="title">Sub Category Setup </span>
+                            <div class="d-inline-flex ml-4">
+                                <input type="checkbox" (change)="getSubCategories(selectedCategory)" [(ngModel)]="showInactiveSubCategory" />
+                                <label class="control-label" style="margin: -5px 0px 0px 10px;">Show Inactive Sub Categories</label>
+                            </div>
+                        </div>
+                        <div class="form-body mx-0 right_sec_body--border">
+                            <div class="row">
+                                <div class="col-4">
+                                    <a [ngClass]="{'disabled-div' : showInactive == true}" class="btn btn-block btn-add-school mb-3" (click)="addEditSubCategory()">
+                                        <i class="fa fa-plus"></i> Add Sub Category
+                                    </a>
+                                    <ul class="list-group">
+                                        <li class="list-group-item d-flex justify-content-between align-items-center"
+                                            *ngFor="let item of subCategoriesList; let i = index">
+                                            {{ item.subCategoryName }}
+                                            <span class="dropdown" dropdown>
+                                                <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true"
+                                                    dropdownToggle placement="bottom right"></i>
+                                                <ul id="basic-link-dropdown" *dropdownMenu
+                                                    class="dropdown-menu dropdown-menu-right" role="menu"
+                                                    aria-labelledby="basic-link">
+                                                    <li>
+                                                        <button class="dropdown-item app-icon-button outline"
+                                                            (click)="addEditSubCategory(subCategoriesList[i])">
+                                                            <i class="fa fa-pencil"></i> Edit
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Data has been deleted." icon="success"> </swal>

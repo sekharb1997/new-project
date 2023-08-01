@@ -1,0 +1,124 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel justify-content-start">
+            <div class="col-4">
+                <ng-select [items]="busTrips" bindLabel="tripName" bindValue="tripId" [(ngModel)]="tripId" placeholder="Select Trip">
+                    <ng-template ng-label-tmp let-item="item">
+                        <span>{{ item.tripName }}</span>
+                    </ng-template>
+                    <ng-template ng-option-tmp let-item="item" >
+                        <label style="display:inline-grid">
+                            <span>{{ item.tripName }}</span>
+                            <span style="font-size:11px;">
+                                <ng-container *ngIf="item?.route?.routeName">{{ item?.route?.routeName }} | </ng-container>
+                                <ng-container *ngIf="item?.route?.routeType">{{ item?.route?.routeType }} | </ng-container>
+                                <ng-container *ngIf="item?.busProfile?.busNumber">{{ item?.busProfile?.busNumber }}</ng-container>
+                            </span>
+                        </label>
+                    </ng-template>
+                </ng-select>
+            </div>
+            <div class="col-1">
+                <button class="app-btn outline" (click)="getTripwiseStudentData()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+            </div>
+        </div>
+        <div class="app-box mb-5" *ngIf="feeSummary && feeSummary.length > 0; else elseNoData">
+            <div class="row title-row">
+                <div class="col-sm-2.5">
+                    <span class="title">Transport Fee Due Report</span>
+                </div>    
+                <div class="col-sm-3"></div>
+                <div class="col">
+                    <div class="row filter-inputs justify-content-end">
+                    <div class="mr-3">
+                        <app-column-config [type]="'STUDENT_TRANSPORT_FEE_DUE'" (setColumnConfig)="setColumnConfig($event)">
+                        </app-column-config>
+                    </div>
+                    <div class="mr-3">
+                        <button class="app-btn" (click)="export()"> <i class="fa fa-download mr-1" aria-hidden="true"></i><span
+                                class="ml-1">Download</span></button>
+                    </div>
+                    </div>
+                </div>
+            </div>
+            
+        <table  id="transport_fee_due" class="table table-bordered table-responsive-sm table-scroll">
+            <thead>
+                <tr>
+                    <th [attr.colspan]="visibleColumnCount"></th>
+                    <ng-container class="col-xs" *ngFor="let feeYear of feeYears">
+                    <ng-container class="col-xs">
+                        <th [attr.colspan]="feeYearTerms[feeYear]?.length + 1">{{ feeYear }}</th>
+                    </ng-container>
+                    </ng-container>
+                </tr>
+                <tr>                    
+                    <th class="col-xs">S.No</th>
+                    <ng-container *ngFor="let col of columnMetaInfo; let i = index">
+                        <th class="col-xs" *ngIf="col?.isVisible" >{{ col?.displayName }}</th>
+                    </ng-container>
+                    <ng-container class="col-xs" *ngFor="let feeYear of feeYears">
+                    <ng-container class="col-xs" *ngFor="let f of feeYearTerms[feeYear]; let k = index">
+                        <th colspan="1">{{ f?.name }}</th>
+                    </ng-container>
+                    <th colspan="1">Total</th>
+                    </ng-container>
+                </tr>
+                <tr>
+                    <th [attr.colspan]="visibleColumnCount"></th>
+                    <ng-container class="col-xs" *ngFor="let feeYear of feeYears">
+                    <ng-container class="col-xs" *ngFor="let f of feeYearTerms[feeYear]">
+                        <th class="col-xs" scope="col">Due</th>
+                    </ng-container>
+                    <th class="col-xs" scope="col">Due</th>
+                    </ng-container>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let fee of feeSummary; let i = index" [ngClass]="{ 'even-row': (i + 1) % 2 === 0 }">
+                    <td class="col-xs">{{ i + 1 }}</td>
+                    <ng-container *ngFor="let col of columnMetaInfo; let i = index">
+                    <ng-container *ngIf="col?.isVisible">
+                        <ng-container [ngSwitch]="col?.columnName">
+                        <td *ngSwitchCase="'student.classroom.degreeName'">{{ fee?.student?.classroom?.degreeName }}
+                        </td>
+                        <td *ngSwitchCase="'student.classroom.deptName'">{{ fee?.student?.classroom?.deptName }}
+                        </td>
+                        <td *ngSwitchCase="'student.classroom.courseName'">{{ fee?.student?.classroom?.courseName }}
+                        </td>
+                        <td *ngSwitchCase="'student.classroom.classroomName'">{{
+                            fee?.student?.classroom?.classroomName }}</td>
+                        <td *ngSwitchCase="'student.firstName'">{{ fee?.student?.firstName }}</td>
+                        <td *ngSwitchCase="'student.lastName'">{{ fee?.student?.lastName }}</td>                        
+                        <td *ngSwitchCase="'student.rollNbr'">{{ fee?.student?.rollNbr }}</td>
+                        <td *ngSwitchCase="'student.admissionNumber'">{{ fee?.student?.admissionNumber }}</td>
+                        <td *ngSwitchCase="'student.studentContact.primaryParentName'">{{ fee?.student?.studentContact?.primaryParentName }}</td>
+                        <td *ngSwitchCase="'student.studentContact.primaryParentMobile'">{{ fee?.student?.studentContact?.primaryParentMobile}}</td>
+                        <td *ngSwitchCase="'pickupBusStop.stopName'">{{ fee?.pickupBusStop?.stopName}}</td>
+                        <td *ngSwitchCase="'dropBusStop.stopName'">{{ fee?.dropBusStop?.stopName}}</td>
+                        <td *ngSwitchDefault>{{ fee?.student?.admissionNumber }}</td>
+                        </ng-container>
+                    </ng-container>
+                    </ng-container>
+                    <ng-container class="col-xs"
+                    *ngFor="let fd of fee?.combinationArr[fee.student?.studentProfileId];let i=index">
+                    <ng-container class="col-xs" *ngFor="let l of fd?.list">
+                        <td class="col-xs">{{ l?.dueAmount || 0 }}</td>
+                    </ng-container>
+                    <td class="col-xs">{{ fd?.totalDueAmount || 0 }}</td>
+                    </ng-container>
+                </tr>
+                <br/>
+                <tr class="rowCount" style="text-align: left; color:gray;">&nbsp;{{feeSummary.length}}&nbsp;&nbsp;total</tr>
+            </tbody>
+        </table>
+
+        </div>
+        <ng-template #elseNoData>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Student Fee Due details doesn't exist.</p>
+            </div>
+        </ng-template>
+    </div>
+</section>

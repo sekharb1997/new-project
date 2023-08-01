@@ -1,0 +1,118 @@
+<section *ngIf="securityRights('PURCHASES_VIEW')">
+    <div class="container-fluid">
+        <div class="app-box filter-payment-panel">
+            <form class="form-body " novalidate [formGroup]="purchasesForm">
+                <div class="row">
+                    <div class="col-md-2 form-group">
+                        <input type="text" class="form-control" placeholder="Enter Start Date" formControlName="startDate" aria-describedby="Enter Start Date" #dp="bsDatepicker"
+                            [bsConfig]="bsConfig" (ngModelChange)="setDate()" bsDatepicker />
+                        <div class="icon-box">
+                            <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-2 form-group">
+                        <input type="text" class="form-control" placeholder="Enter End Date" formControlName="endDate" aria-describedby="Enter End Date" #dp1="bsDatepicker"
+                            [bsConfig]="bsConfig" bsDatepicker />
+                        <div class="icon-box">
+                            <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp1.toggle()"></i>
+                        </div>
+                    </div>
+                    <div class="col-sm-1 form-group">
+                        <button class="app-btn outline" (click)="filter()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+                    </div>
+                    <div class="col-sm-5"></div>
+                    <div class="col-sm-2 d-inline-flex form-group" *ngIf="securityRights('PURCHASES_ADD')">
+                        <a class="btn app-btn" (click)="addEditPurchases(null)">
+                            <i class="fa fa-plus" style="color: white;" aria-hidden="true"></i>
+                            <span>Add Purchase</span>
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="app-box mb-5" *ngIf="purchaseData && purchaseData.length > 0; else elseNoData">
+            <!-- <ngx-datatable #aksharTable class="material no-sort" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" [count]="total" rowHeight="auto"
+                [rows]="purchaseData" [externalPaging]="true" [count]="total" [offset]="search.page" [limit]="search.size" [externalSorting]="true" (sort)="onSort($event)"
+                (page)="setPage($event)"> -->
+                <ngx-datatable #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                [rows]="purchaseData" [externalPaging]="true" [count]="total" [offset]="search.page" [limit]="search.size" [externalSorting]="true" [loadingIndicator]="false"
+                (sort)="onSort($event)" (page)="setPage($event)">
+                <ngx-datatable-column [flexGrow]="0.5" name="S.No" prop="purchaseId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ page * 10 + rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Item" prop="itemType">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Company" prop="supplier.companyName">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Description" prop="description">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Purchase Date">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{row.purchaseDate | date: 'dd-MMM-yyyy'}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Amount">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{row.amount | currency:'INR':'symbol-narrow':'.0'}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Due Amount">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{row.dueAmount | currency:'INR':'symbol-narrow':'.0'}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Payment">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        <a *ngIf="securityRights('PURCHASES_MAKE_PAYMENT')" (click)="makePayment(row)"><span class="app-btn" style="font-size: 100%;">Make
+                                Payment</span></a>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.2" name="Actions" prop="purchaseId" [sortable]="false">
+                    <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                        <button *ngIf="securityRights('PURCHASES_EDIT')" class="app-icon-button outline" (click)="addEditPurchases(rowIndex)">
+                            <i class="fa fa-pencil"></i>
+                        </button>
+                        <button type="button" *ngIf="securityRights('PURCHASES_DELETE')" [swal]="deleteSwal" (confirm)="deletePurchses(deleteConfirmSwal, rowIndex, row.purchaseId)"
+                            class="app-icon-button danger">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-footer *ngIf="purchaseData?.length">
+                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage"
+                        let-offset="offset" let-isVisible="isVisible">
+                        <span class="pl-3">Displaying</span>&nbsp;
+                        <ng-container *ngIf="rowCount && rowCount > 0;else lessRows">
+                            <ng-select appendTo="ngx-datatable" class="col-1" placeholder="Page Size" [items]="pageSizes" dropdownPosition="top" [(ngModel)]="selectedPageSize"
+                                (ngModelChange)="selectedPageChange()">
+                            </ng-select>
+                        </ng-container>
+                        <ng-template #lessRows>
+                            <span>
+                                {{ rowCount }}
+                            </span>&nbsp;
+                        </ng-template>
+                        <span>of {{total?.toLocaleString()}} entries</span>
+                        <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'" [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                            [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize" [count]="total" [hidden]="false" (change)="table.onFooterPage($event)">
+                        </datatable-pager>
+                    </ng-template>
+                </ngx-datatable-footer>
+            </ngx-datatable>
+        </div>
+        <ng-template #elseNoData>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">No purchases are available for given supplier.</p>
+            </div>
+        </ng-template>
+    </div>
+</section>
+
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning" [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6"
+    cancelButtonColor="#d33" confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Purchses has been deleted." icon="success"> </swal>

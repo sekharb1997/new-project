@@ -1,0 +1,95 @@
+<!-- Mapping exist start -->
+<ng-container>
+    <div class="row my-3">
+        <div class="col-12"><b>Select Class & Section for this shift</b></div>
+    </div>
+    <!-- List of classrooms start -->
+    <div class="row class-selction-row" *ngFor="let cr of classroomResponse; index as i;">
+        <div class="col-3">
+            <label for="validationServer01">Class & Section</label>
+            <div>{{ cr?.courseName }} - {{ cr?.classroomName }}</div>
+        </div>
+        <div class="col-7">
+            <label for="validationServer01">Would you like to assign all the students to this shift</label>
+            <div *ngIf="securityRights('STUDENT_SHIFT_SETUP_STUDENT_MAPPING_ADD')">
+                <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" [id]="'Yes' + cr.classroomId" [name]="cr.classroomId"
+                        [(ngModel)]="cr.assignmentType" class="custom-control-input" value="Partial"
+                        (change)="updateStudentMappingToShift(cr)" />
+                    <label class="custom-control-label" [for]="'Yes' + cr.classroomId">Partial</label>
+                </div>
+                <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" [id]="'No' + cr.classroomId" [name]="cr.classroomId"
+                        [(ngModel)]="cr.assignmentType" class="custom-control-input" value="Full"
+                        (change)="updateStudentMappingToShift(cr)" />
+                    <label class="custom-control-label" [for]="'No' + cr.classroomId">Full</label>
+                </div>
+                <div class="form-check form-check-inline" *ngIf="cr.assignmentType === 'Partial'">
+                    <button type="button" class="btn btn-link" (click)="selectStudent(cr)">
+                        {{ cr?.mappedStudentCount ? cr?.mappedStudentCount : 0 }}
+                        students selected</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-2">
+            <button *ngIf="securityRights('STUDENT_SHIFT_SETUP_CLASSROOM_MAPPING_DELETE')" type="button"
+                class="btn app-icon-button danger"
+                [swal]="deleteSwal" (confirm)="deleteAllStudentMapping(deleteConfirmSwal, cr)"><i class="fa fa-trash"></i>
+                Delete</button>
+        </div>
+    </div>
+    <!-- List of classrooms end -->
+    <!-- Mapping exist end -->
+    <!-- Add new classroom action start -->
+    <!-- <div class="row add-section" *ngIf="isEditableRowVisible">
+        <div class="col-3">
+            <label for="validationServer01">Select Class & Section</label>
+            <app-single-classroom [(value)]="newClassroomId" (valueChange)="classroomChanged($event)">
+            </app-single-classroom>
+        </div>
+        <div class="col-6 add-button">
+            <div class="d-inline-flex">
+                <button type="submit" class="app-btn" (click)="addNewClassroom()">Add
+                    Classroom</button>
+                <button type="button" class="app-btn  outline" (click)="hideEditableRow()"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+            </div>
+        </div>
+        <div class="col-6 error" *ngIf="!isValidNewClassRoom">Selected classroom is already
+            exist</div>
+    </div>
+    <div class="row py-2" *ngIf="!isEditableRowVisible && securityRights('STUDENT_SHIFT_SETUP_CLASSROOM_MAPPING_ADD')">
+        <button type="button" class="btn app-icon-button" (click)="showEditableRow()"><i class="fa fa-plus"></i>
+            Add Class & Section</button>
+    </div> -->
+    <!-- Add new classroom action end -->
+</ng-container>
+<!-- No mapping exist : Add multiple classrooms action start -->
+<ng-container>
+    <div class="row" *ngIf="isEditableRowVisible">
+        <div class="col-3">
+            <label for="validationServer01">Select Class & Section</label>
+            <app-multiple-classroom [(value)]="classroomIdList" (valueChange)="classroomChangedMultiple($event)">
+            </app-multiple-classroom>
+        </div>
+        <div class="col-6 add-button">
+            <div class="d-inline-flex mt-3">
+                <button *ngIf="securityRights('STUDENT_SHIFT_SETUP_CLASSROOM_MAPPING_ADD')" type="submit"
+                    class="app-btn" (click)="addNewClassrooms()"><i class="fa fa-plus mr-1"></i>Add
+                    Classrooms</button>
+            </div>
+        </div>
+    </div>
+    <div class="row py-2" *ngIf="!isEditableRowVisible && securityRights('STUDENT_SHIFT_SETUP_CLASSROOM_MAPPING_ADD')">
+        <button type="button" class="btn btn-add-school mb-3" (click)="showEditableRow()"><i class="fa fa-plus"></i>
+            Add Class & Section</button>
+    </div>
+</ng-container>
+<!-- No mapping exist : Add multiple classrooms action end -->
+
+<swal #deleteSwal title="Are you sure?"
+    text="Deleting ‘Class-Section’ will delete all the Students Attendance Recorded to that shift’s Student."
+    icon="warning" [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Record has been deleted." icon="success"> </swal>

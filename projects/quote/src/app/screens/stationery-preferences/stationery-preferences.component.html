@@ -1,0 +1,54 @@
+
+    <div class="body">
+        <div class="app-box mb-5" [ngClass]="{page :!isAddMoreTab }">
+            <br/>
+             <ng-container *ngIf="!isAddMoreTab">
+            <div class="row">                
+                <div class="col-1" style="display:flex;justify-content:right;">
+                    <img src="/assets/NoteBooks.svg" class="img img-thumbnail icon-img" />
+                </div>
+                <div class="col-11">
+                    <div class="row">
+                        <span class="title">STATIONERY & OTHER ITEMS</span>
+                    </div> 
+                    <div class="row"><br/></div>                    
+                    <div class="row">
+                        <span class="description-text">We'll personalize your selection to place an order. Please choose the Stationery Items to get a better experience.</span>
+                    </div>
+                </div>
+            </div>
+            <br/>
+            <div class="row" style="display:flex;justify-content:end;">                
+                <div class="search-box">
+                    <input type="image" src="/assets/magnification_glass.svg" alt="Search" style="position: relative;top: 6px;padding: 5px;">
+                    <input type="text" (keyup) ="filterstationeries()" [(ngModel)] = "searchText" aria-describedby="Search Text" style="border:none;position: absolute;width: 350px;height: 25px;top:5px" />                    
+                </div>
+                <div style="display:inline-flex;margin-right: 25px;">
+                    <button type="button" class="app-btn  outline" (click)="back()"><i class="fa fa-step-backward" aria-hidden="true"></i>&nbsp;Back</button>
+                    <button type="submit" class="app-btn" (click)="submit()" [disabled]="isNextButtonDisabled"><i class="fa fa-step-forward mr-1" aria-hidden="true"></i>&nbsp;Next</button>
+                </div>
+            </div>
+            </ng-container>
+                <br/><br/>
+            <div class="row">
+                <br/><br/>
+                <div *ngFor="let tile of filteredList; let i = index" >
+                    <div class="card mb-3 addMore" role="button" (click)="selectedStationery(tile,i)">
+                        <div class="card-body" style="padding:0.5rem 1rem 0.5rem 1rem;" [ngStyle]="{background: tile.isSelected ? '#D6E7CB' : '#FFFFFF'}">
+                            <span class="card-title">{{tile.itemName}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <ng-container *ngIf="isAddMoreTab">
+                <div class="modal-footer">
+                    <div style="display:inline-flex;margin-right: 25px;">
+                        <button type="button" (click)="close()" class="app-btn outline pull-right"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+                        <button type="submit" class="app-btn pull-right" (click)="submit()"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Update</button>
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+        
+    </div>

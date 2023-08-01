@@ -1,0 +1,274 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel justify-content-start">
+            <div class="col-4">
+                <app-multiple-classroom [(value)]="classroomIdList" (valueChange)="classroomChanged($event)">
+                </app-multiple-classroom>
+            </div>
+            <div class="col-1">
+                <button class="app-btn outline" (click)="getStudentTripData()"><i class="fa fa-arrow-right"
+                        aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+            <div class="col-4"></div>
+            <!-- <div class="col-md-3 d-inline-flex" *ngIf="securityRights('STUDENT_TRIP_MAPPING_ADD')">
+                <a class="btn app-btn" (click)="addStudentTripMapping()">
+                    <i class="fas fa-male active" style="color: white;"></i>&nbsp;&nbsp;
+                    <span style="color: white;">Student Trip Assignment</span>
+                </a>
+            </div> -->
+        </div>
+
+        <div class="app-box mb-5" *ngIf="studentData && studentData.length > 0; else elseNoData">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Student Preferences</span>
+                </div>
+                <div class="col">
+                    <app-column-config tableName="STUDENT_TRIP_PREFERENCES" (setColumnConfig)="setColumnConfig($event)">
+                    </app-column-config>
+                </div>
+                <div class="d-inline-flex">
+                    <button *ngIf="isEdit && securityRights('STUDENT_PREFERENCES_EDIT')" class="app-btn" (click)="openDropDown()"> <i class="fa fa-pencil"></i><span
+                            class="ml-1">Edit</span></button>
+                    <button *ngIf="!isEdit" type="button" class="app-btn" (click)="editStudentTripMapping()"><i
+                            class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+                    <button *ngIf="!isEdit" type="button" class="app-btn outline" (click)="cancel()"><i
+                            class="fa fa-times"></i>&nbsp;Cancel</button>
+                </div>
+            </div>
+            <ngx-datatable #aksharTable class="material no-sort" [scrollbarH]="true" [headerHeight]="50"
+                [footerHeight]="50" rowHeight="auto" [rows]="studentData" [count]="total" [loadingIndicator]="loading">
+                <ngx-datatable-column name="S.No." prop="studentProfileId" [width]="70">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ng-container *ngFor="let column of columnMetaInfo">
+                    <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+                        <ng-container *ngSwitchCase="'busType'">
+                            <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                                <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row"
+                                    let-value="value">
+                                    <span *ngIf="!editing['-value']">
+                                        {{ row.busType }}
+                                    </span>
+                                    <ng-container *ngIf="editing['-value']" >
+                                        <ng-container *ngIf="!studentData[rowIndex].outwardTrip && !studentData[rowIndex].inwardTrip">
+                                            <ng-select [items]="busTypes" bindLabel="value" bindValue="value"
+                                                [(ngModel)]="busType[rowIndex]" placeholder="Select" [multiple]="false"
+                                                appendTo="body"
+                                                (change)="updateValue($event?.value, 'busType', rowIndex)">
+                                            </ng-select>
+                                        </ng-container>
+                                        <ng-container *ngIf="studentData[rowIndex].outwardTrip || studentData[rowIndex].inwardTrip">
+                                            <span>
+                                                {{ row.busType }}
+                                            </span>
+                                        </ng-container>
+                                    </ng-container> 
+                                    <!-- <select *ngIf="editing['-value']"
+                                        (change)="updateValue($event.target.value, 'busType', rowIndex)"
+                                        [value]="value">
+                                        <option value="">Select</option>
+                                        <option [value]="item.value" *ngFor="let item of busTypes; let i = index">
+                                            {{item.value}}</option>
+                                    </select> -->
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'inwardTimeSlot'">
+                            <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                                <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row"
+                                    let-value="value">
+                                    <span *ngIf="!editing['-value']">
+                                        {{ row.inwardTimeSlot }}
+                                    </span>
+                                    <ng-container *ngIf="editing['-value']">
+                                        <ng-container *ngIf="!studentData[rowIndex].outwardTrip && !studentData[rowIndex].inwardTrip">
+                                            <ng-select [items]="inwardTimeList" bindLabel="value" bindValue="value"
+                                                [(ngModel)]="inwardTime[rowIndex]" placeholder="Select" [multiple]="false"
+                                                appendTo="body"
+                                                (change)="updateValue($event?.value, 'inwardTimeSlot', rowIndex)">
+                                            </ng-select>
+                                        </ng-container>
+                                        <ng-container *ngIf="studentData[rowIndex].outwardTrip || studentData[rowIndex].inwardTrip">
+                                            <span>
+                                                {{ row.inwardTimeSlot }}
+                                            </span>
+                                        </ng-container>
+                                    </ng-container>
+                                    <!-- <select *ngIf="editing['-value']"
+                                        (change)="updateValue($event.target.value, 'inwardTimeSlot', rowIndex)"
+                                        [value]="value">
+                                        <option value="">Select</option>
+                                        <option [value]="item.timeSlot"
+                                            *ngFor="let item of inwardTimeList; let i = index">
+                                            {{item.timeSlot}}</option>
+                                    </select> -->
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'outwardTimeSlot'">
+                            <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                                <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row"
+                                    let-value="value">
+                                    <span *ngIf="!editing['-value']">
+                                        {{ row.outwardTimeSlot }}
+                                    </span>
+                                    <ng-container *ngIf="editing['-value']">
+                                        <ng-container *ngIf="!studentData[rowIndex].outwardTrip && !studentData[rowIndex].inwardTrip">
+                                            <ng-select [items]="outwardTimeList" bindLabel="value" bindValue="value"
+                                                [(ngModel)]="outwardTime[rowIndex]" placeholder="Select" [multiple]="false"
+                                                appendTo="body"
+                                                (change)="updateValue($event?.value, 'outwardTimeSlot', rowIndex)">
+                                            </ng-select>
+                                        </ng-container>
+                                        <ng-container *ngIf="studentData[rowIndex].outwardTrip || studentData[rowIndex].inwardTrip">
+                                            <span>
+                                                {{ row.outwardTimeSlot }}
+                                            </span>
+                                        </ng-container>
+                                    </ng-container>
+                                    <!-- <select *ngIf="editing['-value']"
+                                        (change)="updateValue($event.target.value, 'outwardTimeSlot', rowIndex)"
+                                        [value]="value">
+                                        <option value="">Select</option>
+                                        <option [value]="item.timeSlot"
+                                            *ngFor="let item of outwardTimeList; let i = index">
+                                            {{item.timeSlot}}</option>
+                                    </select> -->
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'pickUpBusStop.stopName'">
+                            <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                                <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row"
+                                    let-value="value">
+                                    <span *ngIf="!editing['-value']">
+                                        {{ row.pickUpBusStop?.stopName }}
+                                    </span>
+                                    <ng-container *ngIf="editing['-value']">
+                                        <ng-container *ngIf="!studentData[rowIndex].outwardTrip && !studentData[rowIndex].inwardTrip">
+                                            <ng-select [items]="busStopsList" bindLabel="stopName" bindValue="busStopId"
+                                                [(ngModel)]="pickupPoint[rowIndex]" placeholder="Select" [multiple]="false"
+                                                appendTo="body"
+                                                (change)="updateValue($event, 'pickUpBusStop', rowIndex)">
+                                            </ng-select>
+                                        </ng-container>
+                                        <ng-container *ngIf="studentData[rowIndex].outwardTrip || studentData[rowIndex].inwardTrip">
+                                            <span>
+                                                {{ row.pickUpBusStop?.stopName }}
+                                            </span>
+                                        </ng-container>
+                                    </ng-container>
+                                    <!-- <select *ngIf="editing['-value']"
+                                        (change)="updateValue($event.target.value, 'pickUpBusStop', rowIndex)"
+                                        [value]="value">
+                                        <option value="">Select</option>
+                                        <option [value]="item.busStopId"
+                                            *ngFor="let item of busStopsList; let i = index">
+                                            {{item.stopName}}</option>
+                                    </select> -->
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'dropOffBusStop.stopName'">
+                            <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                                <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row"
+                                    let-value="value">
+                                    <span *ngIf="!editing['-value']">
+                                        {{ row.dropOffBusStop?.stopName }}
+                                    </span>            
+                                    <ng-container *ngIf="editing['-value']">
+                                        <ng-container *ngIf="!studentData[rowIndex].outwardTrip && !studentData[rowIndex].inwardTrip">
+                                            <ng-select [items]="busStopsList" bindLabel="stopName" bindValue="busStopId"
+                                                [(ngModel)]="dropoffPoint[rowIndex]" placeholder="Select" [multiple]="false"
+                                                appendTo="body"
+                                                (change)="updateValue($event, 'dropOffBusStop', rowIndex)">
+                                            </ng-select>
+                                        </ng-container>
+                                        <ng-container *ngIf="studentData[rowIndex].outwardTrip || studentData[rowIndex].inwardTrip">
+                                            {{ row.dropOffBusStop?.stopName }}
+                                        </ng-container>
+                                    </ng-container>
+                                    <!-- <select *ngIf="editing['-value']"
+                                        (change)="updateValue($event.target.value, 'dropOffBusStop', rowIndex)"
+                                        [value]="value">
+                                        <option value="">Select</option>
+                                        <option [value]="item.busStopId"
+                                            *ngFor="let item of busStopsList; let i = index">
+                                            {{item.stopName}}</option>
+                                    </select> -->
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ng-container>
+                        <!-- <ng-container>
+                            <ng-container *ngSwitchCase="'inwardTrip.tripName'">
+                                <ngx-datatable-column *ngIf="isEdit" [flexGrow]="1" [name]="column.displayName"
+                                    [prop]="column.columnName">
+                                    <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row"
+                                        let-value="value">
+                                        {{ row.inwardTrip?.tripName }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                            </ng-container>
+                            <ng-container *ngSwitchCase="'outwardTrip.tripName'">
+                                <ngx-datatable-column *ngIf="isEdit" [flexGrow]="1" [name]="column.displayName"
+                                    [prop]="column.columnName">
+                                    <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row"
+                                        let-value="value">
+                                        {{ row.outwardTrip?.tripName }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                            </ng-container>
+                        </ng-container> -->
+                        <ng-container *ngSwitchDefault>
+                            <ngx-datatable-column [name]="column.displayName" [prop]="column.columnName">
+                            </ngx-datatable-column>
+                        </ng-container>
+                    </ng-container>
+                </ng-container>
+                <ngx-datatable-column name="Action" [flexGrow]="2">
+                    <ng-template let-row="row" let-rowIndex="rowIndex" let-value="value" ngx-datatable-cell-template>
+                        <div class="d-inline-flex" *ngIf="studentData[rowIndex]?.outwardTrip || studentData[rowIndex]?.inwardTrip">
+                            <button type="button" (click)="viewTrip(row)" class="text-center mb-0 app-icon-button info" style="text-decoration: underline;">View Trip</button>
+                        </div>
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+        </div>
+        <ng-template #elseNoData>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Student trip mapping not opted.</p>
+            </div>
+        </ng-template>
+    </div>
+</section>
+
+<ng-template #filterModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="exampleModalLongTitle">Auto Assign</h4>
+        <button type="button" id="modalClose" class="close" (click)="modalRef.hide()" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="form-section">
+            <input type="checkbox" name="status" [(ngModel)]="isOverRide" />
+            <span style="padding-left: 5px;">Override existing student trip mapping</span>
+        </div>
+        <div class="mt-2" style="font-size: small; ">
+            i. Select this to remove existing trip mapping for all existing students.
+        </div>
+        <div style="font-size: small;">
+            ii. Unselect this if you want to map trips to new students alone.
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="app-btn outline" (click)="modalRef.hide()"><i
+                class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="button" class="app-btn" (click)="saveAutoTrip()"><i class="fa fa-arrow-right"
+                aria-hidden="true"></i>&nbsp; Proceed</button>
+    </div>
+</ng-template>

@@ -1,0 +1,70 @@
+<div class="app-box">
+    <div class="title-row">
+        <span class="title">Device Details</span>
+        <div class="d-inline-flex">
+            <button type="submit" *ngIf="list?.length" class="app-btn" (click)="assignShifts()"><i class="fa fa-pencil-square" aria-hidden="true"></i>&nbsp; Assign Shifts</button>
+        </div>
+    </div>
+    <div class="card-body">
+        <form>
+            <div class="form-row">
+                <div class="col-md-4 mb-3">
+                    <label for="validationServer01">Device ID</label>
+                    <label class="form-control">{{ selectedDevice?.deviceId }}</label>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="validationServer01">Device Model</label>
+                    <label class="form-control">{{ selectedDevice?.deviceModel }}</label>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="validationServer01">Device Location</label>
+                    <label class="form-control">{{ selectedDevice?.deviceLocation }}</label>
+                </div>
+            </div>
+            <!-- <div class="form-row">
+                <div class="col-md-4 mb-3">
+                    <label for="validationServer01">Organization Code</label>
+                    <label class="form-control">{{ selectedDevice?.orgCd }}</label>
+                </div>
+            </div> -->
+
+        </form>
+        <!-- Data table start -->
+        <!-- <ngx-datatable *ngIf="list?.length; else elseBlock" class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50"
+            rowHeight="auto" [rows]="list" [loadingIndicator]="loading">
+            <ngx-datatable-column [flexGrow]="1" name="Sr No." prop="deviceProfileId">
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ rowIndex + 1 }}
+                </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column [flexGrow]="1" name="Mapping ID" prop="id"></ngx-datatable-column>
+            <ngx-datatable-column [flexGrow]="1" name="Shift Name" prop="name">
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ row?.shiftSetup?.name }}
+                </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column [flexGrow]="1" name="Profile Type" prop="profileType">
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ row?.shiftSetup?.profileType }}
+                </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column [flexGrow]="1" name="Start Time" prop="startTime">
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ row?.shiftSetup?.startTime }}
+                </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column [flexGrow]="1" name="End Time" prop="endTime">
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ row?.shiftSetup?.endTime }}
+                </ng-template>
+            </ngx-datatable-column>
+        </ngx-datatable> -->
+        <!-- Data table end -->
+        <ng-template #elseBlock>
+            <div class="empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Please Select a Device to view details.</p>
+            </div>
+        </ng-template>
+    </div>
+</div>

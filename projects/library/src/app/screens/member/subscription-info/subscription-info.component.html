@@ -1,0 +1,56 @@
+<div class="app-box ">
+    <div class=" title-row">
+        <span class="title">Subscription Information</span>
+        <div class="d-inline-flex" *ngIf="!error">
+            <a class="link" (click)="viewAllClicked.emit()" href="javascript:void(0)"><i class="fa fa-eye" aria-hidden="true"></i>View All</a>
+        </div>
+    </div>
+    <div class="form-body">
+        <ng-container *ngIf="isLoaded && !error && data">
+            <div class="row">
+                <div class="col-sm-6">
+                    <span>Plan: </span>
+                    <span class="font-weight-bold">{{data.planName || 'N/A'}}</span>
+                </div>
+                <div class="col-sm-6">
+                    <span>Features: </span>
+                    <span class="font-weight-bold">{{data.features || 'N/A' }}</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6">
+                    <span>Issue Date: </span>
+                    <span class="font-weight-bold">{{data.startDate | serverDisplayDate}}</span>
+                </div>
+                <div class="col-sm-6">
+                    <span>Expire Date: </span>
+                    <span class="font-weight-bold">{{data.expiryDate | serverDisplayDate}}</span>
+                </div>
+            </div>
+            <div class="row ">
+                <div class="col">
+                    <button type="button" class="btn app-btn float-right" (click)="update.emit()">Update
+                        Subscription</button>
+                </div>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="isLoaded && !error && !data">
+            <div class="row">
+                <div class="col">
+                    <span class="empty-message">We don't have any active subscription information</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <button type="button" class="btn app-btn float-right" (click)="add.emit()">Add Subscription</button>
+                </div>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="error">
+            <div class="unauthorized">
+                <img src="assets/icons/unauthorized.svg" alt="Unauthorized" />
+                <p class="empty-message">{{error}} </p>
+            </div>
+        </ng-container>
+    </div>
+</div>

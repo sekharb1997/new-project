@@ -1,0 +1,35 @@
+.title-row{
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+
+.mb-20{
+    margin-bottom: 20px;
+}
+
+.contact-rounded {
+    border-radius: 50%;
+}
+
+.required {
+    color: red;
+}
+.empty-punch {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3em;
+  
+    img {
+        width: 120px;
+        height: auto;
+        max-height: 100%;
+    }
+  
+    p {
+        text-align: center;
+        margin-top: 2em;
+    }
+  }

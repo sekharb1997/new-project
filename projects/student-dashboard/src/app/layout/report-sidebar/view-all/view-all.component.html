@@ -1,0 +1,47 @@
+<div class="row form-body" novalidate>
+    <div class="col-12">
+        <label>Classroom</label>
+        <app-multiple-classroom [(value)]="search.classroomId" (valueChange)="classroomChanged($event)">
+        </app-multiple-classroom>
+    </div>
+    <div class="col-12 col-2 mt-1">
+        <label for="">Type</label>
+        <ng-select [items]="typeList" bindLabel="value" bindValue="value" [(ngModel)]="search.type"
+            placeholder="Select Type"  [multiple]="false">
+        </ng-select>
+    </div>
+    <div class="col-12 my-2" *ngIf="search.type == 'By Boarding Type'">
+        <label for="">Boarding Type</label>
+        <ng-select [items]="boardingTypeList" bindLabel="value" bindValue="value" [(ngModel)]="search.boardingType"
+            placeholder="Select Boarding Type"  [multiple]="true">
+            <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                <input id="item-{{index}}" type="checkbox" [ngModel]="item$.selected" /> {{item.value}}
+            </ng-template>
+            <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                <div class="ng-value">
+                    <ng-container *ngIf="items.length === 1; else moreItems">
+                        <div class="ng-value" *ngFor="let item of items">
+                            <span class="ng-value-label">{{item.value ? item.value : item}}</span>
+                        </div>
+                    </ng-container>
+                    <ng-template #moreItems>
+                        <ng-container *ngIf="items.length === boardingTypeList.length;else all">
+                            <span class="ng-value-label">All selected</span>
+                        </ng-container>
+                        <ng-template #all>
+                            <span class="ng-value-label">{{items.length}} selected</span>
+                        </ng-template>
+                    </ng-template>
+                </div>
+            </ng-template>
+        </ng-select>
+
+        <!-- 
+        <ng-select [items]="boardingTypeList" bindLabel="value" bindValue="value" [(ngModel)]="search.boardingType"
+            placeholder="Select Boarding Type"  [multiple]="true">
+        </ng-select> -->
+    </div>
+    <div class="col-12 my-2">
+        <button class="app-btn float-right" (click)="generateReport()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</div>

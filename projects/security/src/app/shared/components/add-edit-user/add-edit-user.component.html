@@ -1,0 +1,128 @@
+<form novalidate [formGroup]="frmLeaveRequest" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} User</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Application Name</label>
+                <ng-select [items]="appName" (ngModelChange)="securityRole($event)" formControlName="appName" placeholder="Application">
+                </ng-select>
+                <validation-message [control]="frmLeaveRequest.controls.appName" message="Application" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+
+
+            <div class="col-6 form-group" formGroupName="employee" *ngIf="hide || securityUser.id">
+                <label class="required">Employee Name</label>
+                <p *ngIf="applyLeaveRequest">
+                    {{ fullName }}
+                </p>
+                <ng-select *ngIf="!isEdit && !applyLeaveRequest" [items]="employees" formControlName="employeeProfileId"
+                    placeholder="Select Employee" bindLabel="fullName" bindValue="employeeProfileId" (change)="onEmployeeChange($event)">
+                </ng-select>
+                <validation-message *ngIf="!isEdit && !applyLeaveRequest" [control]="employee.controls.employeeProfileId" message="Employee"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+                <p *ngIf="isEdit">
+                    {{ securityUser?.employee?.firstName }}
+                    {{ securityUser?.employee?.lastName }} ({{
+                    securityUser?.employee?.employeeId
+                    }})
+                </p>
+            </div>
+
+            <div class="col-6 form-group" *ngIf="!hide && !securityUser.id">
+                <label class="required">Student Name</label>
+                <p *ngIf="applyStudentRequest">
+                    {{ fullName }}
+                </p>
+                <ng-select *ngIf="!isEdit && !applyStudentRequest" [items]="student$ | async" [minTermLength]="2" [loading]="studentLoading"
+                    typeToSearchText="Search Student" [typeahead]="studentInput$" [trackByFn]="studentTrackByFn" aria-placeholder="Student"
+                    placeholder="Search student" (change)="setStudentBasicInfo($event)">
+                    <ng-template ng-label-tmp let-item="item">
+                        {{ item.firstName }} {{ item.lastName }} ({{ item.studentProfileId }})
+                    </ng-template>
+                    <ng-template ng-option-tmp let-item="item">
+                        <label>
+                            <b>{{ item.firstName }} {{ item.lastName }} ({{ item.studentProfileId }})
+                                ({{ item.department }}) </b>
+                        </label>
+                    </ng-template>
+                </ng-select>
+                <!-- <validation-message *ngIf="!isEdit && !applyStudentRequest"
+                    [control]="student.controls.studentProfileId" message="Student" [isFormSubmitted]="isFormSubmitted">
+                </validation-message> -->
+                <!-- <p *ngIf="isEdit">
+                    {{ securityUser?.student?.firstName }}
+                    {{ securityUser?.student?.lastName }} ({{
+                        securityUser?.student?.studentProfileId
+                    }})
+                </p> -->
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">User Name (Email)</label>
+                <input type="text" class="form-control" formControlName="username" aria-describedby="User Name" />
+                <div class="app-text-danger" *ngIf="isUserName">Update Email in Employee Profile</div>
+                <!-- <validation-message [control]="frmLeaveRequest.controls.username" message="User Name" [isFormSubmitted]="isFormSubmitted">
+                </validation-message> -->
+            </div>
+            <div class="col-6 form-group">
+                <label class="required">Mobile Number</label>
+                <input type="tel" class="form-control" formControlName="mobile" aria-describedby="Mobile Number" />
+                <div class="app-text-danger" *ngIf="isMobile">Update Mobile Number in Employee Profile</div>
+                <!-- <validation-message [control]="frmLeaveRequest.controls.mobile" message="Mobile Number" [isFormSubmitted]="isFormSubmitted">
+                </validation-message> -->
+            </div>
+        </div>
+        <div class="row" *ngIf="hide">
+            <div class="col-12 form-group">
+                <label class="required" for="validationServer01">Security Roles</label>
+                <tag-input [ngModel]="defaultSkill" [onlyFromAutocomplete]="true" [placeholder]="'Enter a new Role'"
+                    [secondaryPlaceholder]="'Enter Role'" name="securityRoleList" formControlName="securityRoleList">
+                    <tag-input-dropdown [autocompleteItems]="securityRoleList" [showDropdownIfEmpty]="true" [dynamicUpdate]="false"
+                        [appendToBody]="false">
+                    </tag-input-dropdown>
+                </tag-input>
+                <validation-message [control]="frmLeaveRequest.controls.securityRoleList" message="Security Role"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group mt-4">
+                <div class="title-row justify_content-left">
+                    <span class="title">Active: </span>
+                    <div class="d-inline-flex ml-4">
+                        <label class="switch mb-0">
+                            <input type="checkbox" name="status" formControlName="isActive" />
+                            <span class="slider round" [ngClass]="{
+                                    active: isActive
+                                }"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp; {{ isEdit ? "Save" : "Save" }}</button>
+    </div>
+</form>
+
+<swal #issueSwal (confirm)="saveClose()" [allowOutsideClick]="false" title="" text="Profile has been {{ isEdit ? 'edited' : 'added' }} successfully." icon="success">
+</swal>

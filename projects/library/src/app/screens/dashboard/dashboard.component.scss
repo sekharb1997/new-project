@@ -1,0 +1,99 @@
+.count-box {
+    .d-flex {
+        padding: 1em;
+    }
+
+    .title {
+        font-weight: 600;
+        font-size: 22px;
+        line-height: 27px;
+        color: #000000;
+    }
+
+    .sub-title {
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 17px;
+        color: #000000;
+        opacity: 0.5;
+    }
+
+    img {
+        height: 45px;
+        width: 45px;
+    }
+
+    .link-box {
+        padding: 5px 1em;
+        background: rgba(80, 140, 254, 0.1);
+
+        a,
+        a:hover {
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 17px;
+            text-align: center;
+            color: #4E8BFE;
+            opacity: 0.9;
+        }
+    }
+}
+
+.empty-punch {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3em;
+
+    img {
+        width: 120px;
+        height: auto;
+        max-height: 100%;
+    }
+
+    p {
+        text-align: center;
+        margin-top: 2em;
+    }
+}
+
+.d-inline-flex {
+    a {
+        text-transform: uppercase;
+
+        &+a {
+            margin-left: 10px;
+        }
+
+        &.active {
+            text-decoration: underline;
+        }
+    }
+}
+
+.app-list {
+
+    .title {
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 17px;
+        color: #000000;
+    }
+
+    .status-row {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 15px;
+    }
+
+
+    .author {
+        font-weight: normal;
+        font-size: 12px;
+        line-height: 15px;
+    }
+}

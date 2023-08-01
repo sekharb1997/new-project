@@ -1,0 +1,33 @@
+<div class="title-row">
+    <div class="title">
+        <i class="fa fa-times mr-3" (click)="close.emit()"></i>
+        Settings
+    </div>
+</div>
+<div class="row m-0">
+    <div class="col-12 px-0">
+        <accordion [isAnimated]="true" [closeOthers]="true" *ngIf="securityRights('CHAPTERS_TOPICS_VIEW')">
+            <div class="report-title">
+                <span> Curriculum Settings</span>
+            </div>
+<!--            <accordion-group >-->
+<!--                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button"-->
+<!--                    (click)="reportClick(setting.ChapterAndTopics, $event)">-->
+<!--                    <div class="pull-left float-left">Chapter and Topics</div>-->
+<!--                    &lt;!&ndash; <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i> &ndash;&gt;-->
+<!--                </button>-->
+<!--            </accordion-group>-->
+
+            <accordion-group >
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Chapters & Topics</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+<!--                <classwise-fee-setup-filter (reportClick)="reportClick(setting.Fees, $event)">-->
+<!--                </classwise-fee-setup-filter>-->
+
+                <app-chapter-topic-setup-filter (reportClick)="reportClick(setting.ChapterAndTopics, $event)">></app-chapter-topic-setup-filter>
+            </accordion-group>
+        </accordion>
+    </div>
+</div>

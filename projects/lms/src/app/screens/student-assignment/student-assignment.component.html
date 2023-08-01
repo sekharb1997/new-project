@@ -1,0 +1,62 @@
+
+<section>
+    <div class="container-fluid">
+        <!-- Filter area start -->
+        <div class="app-box filter-panel">
+            <div class="col">
+                <app-student-assignment-filter (filter)="filterData($event)">
+                </app-student-assignment-filter>
+            </div>
+        </div>
+        <div class="app-box mb-5">
+            <!-- Title Start -->
+            <div class="title-row">
+                <span class="title">Student Assignment</span>
+            </div>
+
+            <!-- Title End -->
+            <!-- Assignment body Start -->
+            <div class="assignment-body">
+                <div class="row" *ngIf="assignments && assignments.length > 0; else elseBlock">
+                    <!-- Left panel start -->
+                    <div class="col-3">
+                        <ul class="list-group app-ul-list assignment-list">
+                           <app-student-assignment-categories-accordion [idBodyVisible]="leftPannelAccordion.submitted" [studentsStatus]="'SUBMITTED'" [studentsList]="submittedStudentMappings" [selectedAssignment]="selectedAssignment" (filter)="selectAssignment($event)" (otherAccordionVisible) = "closeNonSubmittedAccordion()"> </app-student-assignment-categories-accordion>
+                           <app-student-assignment-categories-accordion [idBodyVisible]="leftPannelAccordion.due" [studentsStatus]="'DUE'" [studentsList]="dueStudentMappings"  [selectedAssignment]="selectedAssignment" (filter)="selectAssignment($event)" (otherAccordionVisible) = "closeNonDueAccordion()"> </app-student-assignment-categories-accordion>
+                            <app-student-assignment-categories-accordion [idBodyVisible]="leftPannelAccordion.reviewed" [studentsStatus]="'REVIEWED'" [studentsList]="reviewedStudentMappings" [selectedAssignment]="selectedAssignment" (filter)="selectAssignment($event)" (otherAccordionVisible) = "closeNonReviewedAccordion()"> </app-student-assignment-categories-accordion>
+                        </ul>
+                    </div>
+                    <!-- Left panel end -->
+                    <!-- Main panel start -->
+                    <div class="col-9">
+                        <div class="app-box" *ngIf="selectedAssignment; else elseEmptyAssignment">
+                            <!-- <div class="title-row">
+                                <span class="title">Assignment Mapping</span>
+                            </div> -->
+                            <div class="card-body">
+                                <app-student-assignment-details [selectedAssignment]="selectedAssignment" ></app-student-assignment-details>
+                                <app-student-assignment-answer   [selectedAssignment]="selectedAssignment" (feedBack)="updateStudentMappingList($event)"></app-student-assignment-answer>
+                                <app-student-teacher-remarks  *ngIf="selectedAssignment.status != 'DUE' && selectedAssignment.status != 'INPROGRESS'" [selectedAssignment]="selectedAssignment" ></app-student-teacher-remarks>
+                            </div>
+                        </div>
+                        <ng-template #elseEmptyAssignment>
+                            <div class="empty-punch">
+                                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                <p class="empty-message">Please select a assignment to view details.</p>
+                            </div>
+                        </ng-template>
+                    </div>
+                    <!-- Main panel end -->
+                </div>
+                <ng-template #elseBlock>
+                    <div class="empty-punch">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                        <p class="empty-message">{{emptyAssignmentMsg}}</p>
+                    </div>
+                </ng-template>
+            </div>
+            <!-- Assignment body End -->
+        </div>
+    </div>
+</section>
+

@@ -1,0 +1,142 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel" [formGroup]="assessmentForm">
+            <div class="col-2">
+                <ng-select [items]="areaList" formControlName="area" placeholder="Select Area" bindLabel="id"
+                    bindValue="value" (change)="filterChanged()">
+                </ng-select>
+            </div>
+            <!-- Filter button start -->
+            <!-- <div class="col-sm-1">
+                <button class="app-btn outline" (click)="filterChanged()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+            </div> -->
+        </div>
+        <div class="app-box mb-5">
+        <div class="title-row">
+            <span class="title">Assessment Category Setup</span>
+            <div class="col" *ngIf="isSubmitted">
+                <!-- <label class="switch mb-0 ml-4">
+                    <input type="checkbox" name="status" (change)="getCategories()"
+                        [(ngModel)]="showInactive" />
+                    <span class="slider round" [ngClass]="{
+                            active: showInactive
+                        }"></span>
+                </label> -->
+                <input type="checkbox" name="status" (change)="getCategories()" [(ngModel)]="showInactive"
+                    class="active-cat" />
+                <span style="padding-left: 5px;">Show Inactive Categories </span>
+            </div>
+
+        </div>
+        <ng-container *ngIf="isSubmitted; else elseBlock">
+            
+                <div class="form-body mx-0" *ngIf="categoriesList.length > 0; else elseNoData">
+                    <div class="row">
+                        <div class="col-3">
+                            <a *ngIf="securityRights('ASSESSMENT_CATEGORY_SETUP_ADD')"
+                                class="btn btn-block btn-add-school mb-3" (click)="addEditCategory(true)">
+                                <i class="fa fa-plus"></i> Add Category
+                            </a>
+                            <ul class="list-group app-ul-list">
+                                <li class="list-group-item" role="button"
+                                    *ngFor="let item of categoriesList; let i = index"
+                                    (click)="selectCategoryEvent(item)"
+                                    [ngClass]="{ active: selectedCategory?.categoryId === item.categoryId }">
+                                    {{ item.categoryName }}
+                                    <span class="dropdown" dropdown container="body">
+                                        <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true" dropdownToggle
+                                            placement="bottom right"></i>
+                                        <ul id="basic-link-dropdown" *dropdownMenu
+                                            class="dropdown-menu dropdown-menu-right" role="menu"
+                                            aria-labelledby="basic-link">
+                                            <li>
+                                                <button *ngIf="securityRights('ASSESSMENT_CATEGORY_SETUP_EDIT')"
+                                                    class="dropdown-item app-icon-button outline"
+                                                    (click)="addEditCategory(false)">
+                                                    <i class="fa fa-pencil"></i> Edit
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col pl-0" *ngIf="selectedCategory; else elseCategory">
+                            <div class="title-row right_sec_title--border">
+                                <span class="title">{{ selectedCategory?.categoryName }}</span>
+                                <div class="col">
+                                    <input type="checkbox" (change)="getSubCategories()"
+                                        [(ngModel)]="showInactiveSubCategory" />
+                                    <label class="control-label" style="margin: -5px 0px 0px 10px;">Show Inactive Sub
+                                        Categories</label>
+                                </div>
+                            </div>
+                            <div class="form-body right_sec_body--border mx-0 my-0">
+                                <div class="row" *ngIf="subCategoriesList?.length > 0; else elseSubCategory">
+                                    <div class="col-4">
+                                        <a [ngClass]="{'disabled-div' : (assessmentForm.value['area'] === 'Scholastic' && subCategoriesList.length >= 1) || showInactive == true}"
+                                            class="btn btn-block btn-add-school mb-3" (click)="addEditSubCategory()">
+                                            <i class="fa fa-plus"></i> Add Sub Category
+                                        </a>
+
+                                        <ul class="list-group app-ul-list">
+                                            <li class="list-group-item d-flex justify-content-between align-items-center"
+                                                *ngFor="let item of subCategoriesList; let i = index"
+                                                [ngClass]="{ active: selectedSubCategory?.subCategoryId === item.subCategoryId }">
+                                                {{ item.subCategoryName || item.subCategoryId }}
+
+                                                <span class="dropdown" dropdown container="body">
+                                                    <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true"
+                                                        dropdownToggle placement="bottom right"></i>
+                                                    <ul id="basic-link-dropdown" *dropdownMenu
+                                                        class="dropdown-menu dropdown-menu-right" role="menu"
+                                                        aria-labelledby="basic-link">
+                                                        <li>
+                                                            <button class="dropdown-item app-icon-button outline"
+                                                                (click)="addEditSubCategory(false,item)">
+                                                                <i class="fa fa-pencil"></i> Edit
+                                                            </button>
+                                                        </li>
+                                                    </ul>
+                                                </span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <ng-template #elseSubCategory>
+                                    <div class="mb-5 empty-punch">
+                                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                        <p class="empty-message">SubCategories are not configured for the selected
+                                            category. Please click <b
+                                                [ngClass]="{'disabled-div' : showInactive == true || showInactiveSubCategory == true}"><a href=""
+                                                    (click)="addEditSubCategory()">Add
+                                                    SubCategory</a></b> now.
+                                    </div>
+                                </ng-template>
+                            </div>
+                        </div>
+                        <ng-template #elseCategory>
+                            <div class="col mb-5 empty-punch">
+                                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                <p class="empty-message">Select a category to view sub-categories</p>
+                            </div>
+                        </ng-template>
+                    </div>
+                </div>
+            <ng-template #elseNoData>
+                <div class="app-box mb-5 empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">Categories are not configured for the given area. Please click <b><a
+                                href="" (click)="addEditCategory(true)">Add Category</a></b> now.
+                </div>
+            </ng-template>
+        </ng-container>
+        </div>
+        <ng-template #elseBlock>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Please enter filter to view the records.</p>
+            </div>
+        </ng-template>
+    </div>
+</section>

@@ -1,0 +1,203 @@
+<div class="row">
+    <div class="col-sm-12">
+        <accordion>
+            <ng-container *ngIf="selectedBusDetails && selectedBusDetails.bus">
+                <!-- Bus Module start -->
+                <accordion-group panelClass="panel-accordion-1">
+                    <!-- Module Header Start -->
+                    <div accordion-heading>
+                        <div class="row">
+                            <div class="col-sm-9">
+                                <p class="text-left text-truncate mb-0">Bus Profile</p>
+                            </div>
+
+                            <div class="col-sm-2" (click)="addEditBusConfig(false,selectedBusDetails)">
+                                <p class="text-center mb-0 app-icon-button info"><i class="fa fa-pencil"></i>Edit</p>
+                            </div>
+
+                            <div class="col-sm-1">
+                                <p class="text-right mb-0"><img src="assets/icons/arrow_bottom.svg" /></p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Module Header End -->
+                    <!-- Module Body Start -->
+
+                    <div class="row mb-4 mt-4">
+                        <div class="col-sm-6">
+                            <p class="text-left text-truncate mb-0">Bus Number :
+                                <b>{{selectedBusDetails.bus.busNumber}}</b>
+                            </p>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <p class="text-left text-truncate mb-0">Registered Number :
+                                <b>{{selectedBusDetails.bus.registeredNumber}}</b>
+                            </p>
+                        </div>
+
+                        <div class="col-sm-6 mt-3">
+                            <p class="text-left text-truncate mb-0">Bus Type : <b>{{selectedBusDetails.bus.busType}}</b>
+                            </p>
+                        </div>
+
+                        <div class="col-sm-6 mt-3">
+                            <p class="text-left text-truncate mb-0">Capacity :
+                                <b>{{selectedBusDetails.bus.capacity}}</b>
+                            </p>
+                        </div>
+
+                        <div class="col-sm-6 mt-3">
+                            <p class="text-left text-truncate mb-0">Brand Name :
+                                <b>{{selectedBusDetails?.bus?.brand}}</b>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Module Body End -->
+                </accordion-group>
+                <!-- Module end -->
+            </ng-container>
+        </accordion>
+
+        <accordion *ngIf="securityRights('BUS_INSURANCE_VIEW')">
+            <ng-container>
+                <!-- Bus Module start -->
+                <accordion-group panelClass="panel-accordion-2" (isOpenChange)="openInsurance($event)" is-open="false">
+                    <!-- Module Header Start -->
+                    <div accordion-heading>
+                        <div class="row">
+                            <div class="col-sm-9">
+                                <p class="text-left text-truncate mb-0">Insurance Information</p>
+                            </div>
+
+                            <div *ngIf="securityRights('BUS_INSURANCE_ADD')" class="col-sm-2"
+                                (click)="addEditBusConfigIns(true)">
+                                <p class="text-center mb-0 app-icon-button info">+ Add Insurance</p>
+                            </div>
+
+                            <div class="col-sm-1">
+                                <p class="text-right mb-0"><img src="assets/icons/arrow_bottom.svg" /></p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Module Header End -->
+                    <!-- Module Body Start -->
+
+                    <div class="mb-4 mt-4">
+                        <ngx-datatable #aksharTable class="material no-sort" [virtualization]="false"
+                            [scrollbarH]="true" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                            [rows]="selectedBusDetails.insurance" [externalPaging]="false" [reorderable]="reorderable">
+                            <ngx-datatable-column name="Insurance Company" prop="insuranceCompany">
+                            </ngx-datatable-column>
+                            <ngx-datatable-column name="Insurance Number" prop="insuranceNumber">
+                            </ngx-datatable-column>
+                            <ngx-datatable-column name="Insurance Amount" prop="insuranceAmount">
+                            </ngx-datatable-column>
+                            <ngx-datatable-column name="Effective Date" prop="insuranceEffectiveDate">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    {{ row.insuranceEffectiveDate | date : 'dd-MMM-yyyy' }}
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column name="Expiry Date" prop="insuranceExpirationDate">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    {{ row.insuranceExpirationDate | date : 'dd-MMM-yyyy' }}
+                                </ng-template>
+                            </ngx-datatable-column>
+
+                            <ngx-datatable-column name="Actions" prop="id" [sortable]="false">
+                                <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                    <button *ngIf="securityRights('BUS_INSURANCE_EDIT')" class="app-icon-button info"
+                                        (click)="addEditBusConfigIns(false,row)">
+                                        <i class="fa fa-pencil"></i>
+                                    </button>
+                                    <button *ngIf="securityRights('BUS_INSURANCE_DELETE')" type="button"
+                                        [swal]="deleteSwal"
+                                        (confirm)="deleteBusIns(deleteConfirmSwal, rowIndex, row.insuranceId)"
+                                        class="app-icon-button danger">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                </ng-template>
+                            </ngx-datatable-column>
+
+                        </ngx-datatable>
+                    </div>
+
+                    <!-- Module Body End -->
+                </accordion-group>
+                <!-- Module end -->
+            </ng-container>
+        </accordion>
+
+        <accordion *ngIf="securityRights('BUS_MAINTENANCE_VIEW')">
+            <ng-container>
+                <!-- Bus Module start -->
+                <accordion-group panelClass="panel-accordion-3" (isOpenChange)="openMaintanance($event)"
+                    is-open="false">
+                    <!-- Module Header Start -->
+                    <div accordion-heading>
+                        <div class="row">
+                            <div class="col-sm-9">
+                                <p class="text-left text-truncate mb-0">Maintenance History</p>
+                            </div>
+
+                            <div *ngIf="securityRights('BUS_MAINTENANCE_ADD')" class="col-sm-2"
+                                (click)="addEditBusConfigMain(true)">
+                                <p class="text-center mb-0 app-icon-button info">+ Add Maintenance</p>
+                            </div>
+
+                            <div class="col-sm-1">
+                                <p class="text-right mb-0"><img src="assets/icons/arrow_bottom.svg" /></p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Module Header End -->
+                    <!-- Module Body Start -->
+                    <div class="mb-4 mt-4">
+                        <ngx-datatable #aksharTable class="material no-sort" [virtualization]="false"
+                            [scrollbarH]="true" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                            [rows]="selectedBusDetails.maintenance" [externalPaging]="false"
+                            [reorderable]="reorderable">
+
+                            <ngx-datatable-column name="Maintenance Date" prop="maintenanceDate">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    {{ row.maintenanceDate | date : 'dd-MMM-yyyy' }}
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column name="Maintenance Mileage" prop="maintenanceMileage">
+                            </ngx-datatable-column>
+                            <ngx-datatable-column name="Maintenance Cost" prop="maintenanceCost">
+                            </ngx-datatable-column>
+
+                            <ngx-datatable-column name="Actions" prop="id" [sortable]="false">
+                                <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                    <button *ngIf="securityRights('BUS_MAINTENANCE_EDIT')" class="app-icon-button info"
+                                        (click)="addEditBusConfigMain(false,row)">
+                                        <i class="fa fa-pencil"></i>
+                                    </button>
+                                    <button *ngIf="securityRights('BUS_MAINTENANCE_DELETE')" type="button"
+                                        [swal]="deleteSwal"
+                                        (confirm)="deleteBusMain(deleteConfirmSwal, rowIndex, row.maintenanceHistoryId)"
+                                        class="app-icon-button danger">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                </ng-template>
+                            </ngx-datatable-column>
+
+                        </ngx-datatable>
+                    </div>
+                    <!-- Module Body End -->
+                </accordion-group>
+                <!-- Module end -->
+            </ng-container>
+        </accordion>
+    </div>
+</div>
+
+
+<swal #deleteSwal title="Are you sure?" [allowOutsideClick]="false" text="You won't be able to revert this!"
+    icon="warning" [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!">
+</swal>
+
+<swal #deleteConfirmSwal> </swal>

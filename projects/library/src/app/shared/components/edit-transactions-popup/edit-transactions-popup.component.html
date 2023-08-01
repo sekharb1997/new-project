@@ -1,0 +1,56 @@
+<form novalidate [formGroup]="frmTransaction" (submit)="save()">
+    <div class="modal-header">
+        <h4 class="title">Edit Transactions</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Issue Date</label>
+                <input type="text" class="form-control" formControlName="issueDate" aria-describedby="Issue Date"
+                    [bsConfig]="bsConfig" bsDatepicker>
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                </div>
+                <validation-message [control]="frmTransaction.controls.issueDate" message="Issue Date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Expected Return Date</label>
+                <input type="text" class="form-control" formControlName="expectedReturnDate"
+                    aria-describedby="Expected Return Date" [bsConfig]="bsConfig" bsDatepicker>
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                </div>
+                <validation-message [control]="frmTransaction.controls.expectedReturnDate"
+                    message="Expected Return Date" [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Return Date</label>
+                <input type="text" class="form-control" formControlName="actualReturnDate"
+                    aria-describedby="Return Date" [bsConfig]="bsConfig" bsDatepicker>
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                </div>
+                <validation-message [control]="frmTransaction.controls.actualReturnDate" message="Return Date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Remark</label>
+                <textarea formControlName="remarks" class="form-control" rows="3"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>

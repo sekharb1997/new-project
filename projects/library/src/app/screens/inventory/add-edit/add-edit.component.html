@@ -1,0 +1,198 @@
+<section>
+    <div class="container-fluid">
+        <!-- <app-breadcrumb [breadcrumbs]="breadcrumbs"></app-breadcrumb> -->
+        <form novalidate [formGroup]="frmBook" (submit)="save()">
+            <div class="app-box  mb-5">
+                <div class=" title-row">
+                    <span class="title">{{isEditMode ? 'Edit' : 'Add'}} Book Detail</span>
+                    <div class="d-inline-flex">
+                        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+                        <button type="button" (click)="cancel()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="row ">
+                        <div class="col-9">
+                            <div class="row">
+                                <div class="col-sm-9 form-group">
+                                    <label>Title</label>
+                                    <input type="text" class="form-control" formControlName="title"
+                                        aria-describedby="Title">
+                                    <validation-message [control]="frmBook.controls.title" message="Title"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                                <div class="col-sm-3 form-group">
+                                    <label>ISBN</label>
+                                    <input type="text" class="form-control" formControlName="isbn"
+                                        aria-describedby="ISBN">
+                                    <validation-message [control]="frmBook.controls.isbn" message="ISBN"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4 form-group">
+                                    <label>Author</label>
+                                    <input type="text" class="form-control" formControlName="author"
+                                        aria-describedby="Author">
+                                    <validation-message [control]="frmBook.controls.author" message="Author"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+
+                                <div class="col-sm-4 form-group">
+                                    <label>Edition</label>
+                                    <input type="text" class="form-control" formControlName="edition"
+                                        aria-describedby="Edition">
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <label>Member Type</label>
+                                    <div>
+                                        <div *ngFor="let item of memberTypeData"
+                                            class="custom-control custom-radio custom-control-inline">
+                                            <input type="radio" [id]="'bookship' + item" formControlName="memberType"
+                                                class="custom-control-input" [value]="item">
+                                            <label class="custom-control-label"
+                                                [for]="'bookship' + item">{{item}}</label>
+                                        </div>
+                                    </div>
+                                    <validation-message [control]="frmBook.controls.memberType" message="Member Type"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-3 py-2 text-center">
+                            <app-image-upload [imageUrl]="image" (uploadedFile)="uploadedFile($event)">
+                            </app-image-upload>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-3 form-group">
+                            <label>Actual Qty</label>
+                            <input type="number" class="form-control" formControlName="actualQty"
+                                aria-describedby="Actual Qty">
+                            <validation-message [control]="frmBook.controls.actualQty" message="Actual Qty"
+                                [isFormSubmitted]="isFormSubmitted"></validation-message>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <label>Available Qty</label>
+                            <input type="number" class="form-control" formControlName="availableQty"
+                                aria-describedby="Available Qty">
+                            <validation-message [control]="frmBook.controls.availableQty" message="Available Qty"
+                                [isFormSubmitted]="isFormSubmitted"></validation-message>
+                        </div>
+                        <div class="col-sm-3">
+                            <app-select-box customFields='' label="Publisher" controlName="publisher" [group]="frmBook"
+                                [isFormSubmitted]="isFormSubmitted" [categoryName]="lookupCategory.Publisher"
+                                [displayName]="'Publisher'"
+                                [allowAdd]="true">
+                            </app-select-box>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <label>Publisher Year</label>
+                            <input type="text" class="form-control" formControlName="publishedYear"
+                                aria-describedby="Publisher Year">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <app-select-box customFields='' label="Subject" controlName="subject" [group]="frmBook"
+                                [isFormSubmitted]="isFormSubmitted" [categoryName]="lookupCategory.Subject"
+                                [displayName]="'Subject'"
+                                [allowAdd]="true">
+                            </app-select-box>
+                        </div>
+                        <div class="col-sm-3">
+                            <app-select-box customFields='' label="Language" controlName="language" [group]="frmBook"
+                                [isFormSubmitted]="isFormSubmitted" [categoryName]="lookupCategory.Language"
+                                [displayName]="'Language'"
+                                [allowAdd]="true">
+                            </app-select-box>
+                        </div>
+                        <div class="col-sm-3">
+                            <app-select-box customFields='' label="Supplier" controlName="supplier" [group]="frmBook"
+                                [isFormSubmitted]="isFormSubmitted" [categoryName]="lookupCategory.Supplier"
+                                [displayName]="'Supplier'"
+                                [allowAdd]="true">
+                            </app-select-box>
+                        </div>
+                        <div class="col-sm-3">
+                            <app-select-box customFields='' label="Type" controlName="category" [group]="frmBook"
+                                [isFormSubmitted]="isFormSubmitted" [categoryName]="lookupCategory.Booktype"
+                                [displayName]="'BookType'"
+                                [allowAdd]="true">
+                            </app-select-box>
+                        </div>
+                        <!-- <div class="col-sm-3">
+                                <app-select-box customFields='' label="Section" controlName="section" [group]="frmBook"
+                                    [isFormSubmitted]="isFormSubmitted" [categoryName]="lookupCategory.Section"
+                                     [displayName]="'Section'"
+                                    [allowAdd]="true">
+                                </app-select-box>
+                            </div> -->
+                    </div>
+
+                    <div class="row mt-2 mb-4">
+                        <div class="col-12">
+                            <p class="title">Additional Information</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-3 form-group">
+                            <label>Price</label>
+                            <input type="number" class="form-control" formControlName="price" aria-describedby="Price">
+                            <validation-message [control]="frmBook.controls.price" message="Price"
+                                [isFormSubmitted]="isFormSubmitted"></validation-message>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <label>Page Count</label>
+                            <input type="number" class="form-control" formControlName="pageCount"
+                                aria-describedby="Page Count">
+                            <validation-message [control]="frmBook.controls.pageCount" message="Page Count"
+                                [isFormSubmitted]="isFormSubmitted"></validation-message>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <label>Reading Time(in minutes)</label>
+                            <input type="number" class="form-control" formControlName="readingTimeInMin"
+                                aria-describedby="Reading Time(in minutes)">
+                            <validation-message [control]="frmBook.controls.readingTimeInMin" message="Reading Time"
+                                [isFormSubmitted]="isFormSubmitted"></validation-message>
+                        </div>
+                        <div class="col-sm-3 form-group align-self-center">
+                            <div class="form-check">
+                                <input formControlName="isFinable" class="form-check-input" type="checkbox" value=""
+                                    id="isFinable">
+                                <label class="form-check-label" for="isFinable">
+                                    Finable
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Tags</label>
+                                <ng-select [items]="[]" [addTag]="true" [multiple]="true" [selectOnTab]="true"
+                                    [isOpen]="false" formControlName="tags">
+                                </ng-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row ">
+                        <div class="col-6 form-group">
+                            <label>Description</label>
+                            <textarea class="form-control" rows="3" formControlName="description"
+                                aria-describedby="description">
+                                </textarea>
+                        </div>
+                        <div class="col-6 form-group">
+                            <label>Remarks</label>
+                            <textarea class="form-control" rows="3" formControlName="remarks"
+                                aria-describedby="Remarks">
+                            </textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>

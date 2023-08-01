@@ -1,0 +1,14 @@
+
+.title {
+  font-weight: 600;
+}
+
+.required:before {
+  content:" *";
+  color: red;
+}
+
+.disabled-div {
+  pointer-events: none;
+  background: #e9ecef;
+}

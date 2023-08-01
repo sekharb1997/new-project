@@ -1,0 +1,35 @@
+.empty-punch {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3em;
+
+    img {
+        width: 120px;
+        height: auto;
+        max-height: 100%;
+    }
+
+    p {
+        text-align: center;
+        margin-top: 2em;
+    }
+}
+
+.table-scroll {
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-size: 12px;
+}
+tr {
+  text-align: center;
+}
+thead {
+  background-color: #f2f2f2
+}
+.even-row {
+  background-color: #f9f9f9;
+}

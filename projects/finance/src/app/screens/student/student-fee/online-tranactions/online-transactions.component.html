@@ -1,0 +1,80 @@
+<div>
+
+    <div class="">
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-sm-2">
+                    <span class="title">Online Transactions</span>
+                </div>                
+            </div>
+            <br/>
+            <div *ngIf="transactionData && transactionData.length > 0 else elseNoData">
+                <ngx-datatable #onlineTransactionTable columnMode="flex" class="material" [virtualization]="false" [scrollbarH]="true" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="transactionData"
+                         [externalPaging]="false" [externalSorting]="false"
+                        >
+                        <ngx-datatable-column [flexGrow]="1" name="S.No" prop="studentProfileId">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ rowIndex + 1 }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="3" name="Customer Name" prop="custName">
+        
+                        </ngx-datatable-column>              
+                        <ngx-datatable-column [flexGrow]="3" name="Transaction Amount" prop="transactionAmount" >
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column [flexGrow]="3" name="Transaction Date">         
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ row.createdTs | date : 'dd-MMM-yyyy HH:mm:ss'}}  
+                            </ng-template>                 
+                        </ngx-datatable-column>
+                        
+                        <ngx-datatable-column [flexGrow]="3" name="Transaction Status" prop="transactionStatus">
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column [flexGrow]="2" name="Is Fee Recorded" prop="paymentStatus">
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column [flexGrow]="2" name="Payment Mode" prop="paymentMode">
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column [flexGrow]="3" name="Bank Reference Number" prop="bankRefNumber">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="2" name="Bank Name" prop="bankName">
+                            
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="2" name="Card Number" prop="cardNumber">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="2" name="Card Type" prop="cardType">
+                        </ngx-datatable-column>
+                    <ngx-datatable-footer *ngIf="transactionData?.length">
+                        <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage"
+                            let-offset="offset" let-isVisible="isVisible">
+                            <span class="pl-3">Displaying</span>&nbsp;
+                            <ng-container *ngIf="rowCount && rowCount > 10;else lessRows">
+                                                </ng-container>
+                            <ng-template #lessRows>
+                                <span>
+                                    {{ rowCount }}
+                                </span>&nbsp;
+                            </ng-template>
+                            <span>of {{rowCount?.toLocaleString()}} entries</span>
+                            <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'" [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                                [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize" [count]="rowCount" [hidden]="false" >
+                            </datatable-pager>
+                        </ng-template>
+                    </ngx-datatable-footer>
+                </ngx-datatable>
+            </div>
+        </div>
+        <ng-template #elseNoData>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                
+                <ng-container *ngIf="transactionData && transactionData.length == 0">
+                    <p class="empty-message">No Online Transactions Found.</p>
+                </ng-container>
+            </div>
+        </ng-template>
+    </div>
+</div>

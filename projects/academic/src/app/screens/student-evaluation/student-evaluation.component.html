@@ -1,0 +1,73 @@
+<section class="title-box-o" *ngIf="securityRights('MARKS_ENTRY_VIEW')">
+    <div class="container-fluid">
+        <div class="app-box">
+            <div class="col">
+                <!-- Header area start -->
+                <div class="title-row">
+                    <div class="title">Student evaluation</div>
+                    <!-- Student evaluation selection start -->
+                    <div *ngIf="securityRights('MARKS_ENTRY_VIEW')"
+                        class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="marksEntry" [(ngModel)]="studentEvaluation" class="custom-control-input"
+                            value="Marks Entry" />
+                        <label class="custom-control-label" for="marksEntry">Marks Entry</label>
+                    </div>
+                    <div *ngIf="securityRights('TEACHER_REMARKS_VIEW')"
+                        class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="teacherRemarks" [(ngModel)]="studentEvaluation"
+                            class="custom-control-input" value="Teacher Remarks" />
+                        <label class="custom-control-label" for="teacherRemarks">Teacher Remarks</label>
+                    </div>
+                    <div *ngIf="securityRights('RESULTS_ENTRY_VIEW')"
+                        class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="resultEntry" [(ngModel)]="studentEvaluation"
+                            class="custom-control-input" value="Result Entry" />
+                        <label class="custom-control-label" for="resultEntry">Result Entry</label>
+                    </div>
+                    <!-- Student evaluation selection end -->
+                    <!-- Action button start -->
+                    <!-- <div class="d-inline-flex" *ngIf="isFilledTable">
+                        <button
+                            *ngIf="!editable && (securityRights('TEACHER_REMARKS_EDIT') || securityRights('MARKS_ENTRY_EDIT') || securityRights('RESULTS_ENTRY_EDIT'))"
+                            type="button" class="btn app-btn outline" (click)="makeEditable()"><i
+                                class="fa fa-edit"></i>
+                            Edit</button>
+                        <button type="button" class="btn app-btn" *ngIf="editable" (click)="saveAll()"><i
+                                class="fa fa-edit"></i>
+                            Save</button>
+                        <button type="button" class="btn app-btn outline" *ngIf="editable" (click)="makeDisabled()"><i
+                                class="fa fa-trash"></i>
+                            Cancel</button>
+                    </div> -->
+                    <!-- Action button end -->
+                </div>
+                <!-- Header area end -->
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Content start -->
+<section *ngIf="securityRights('MARKS_ENTRY_VIEW')">
+    <div class="container-fluid">
+        <app-marks-entry *ngIf="studentEvaluation === 'Marks Entry' && securityRights('MARKS_ENTRY_VIEW')"
+            [editable]="editable" [queryParamObj]="queryParamObj" (makeDisabled)="makeDisabled()"
+            (filledTableChanged)="filledTableChanged($event)" #marksEntryComponent>
+        </app-marks-entry>
+        <app-teacher-remarks *ngIf="studentEvaluation === 'Teacher Remarks' && securityRights('TEACHER_REMARKS_VIEW')"
+            [editable]="editable" [queryParamObj]="queryParamObj" (makeDisabled)="makeDisabled()"
+            (filledTableChanged)="filledTableChanged($event)" #teacherRemarksComponent>
+        </app-teacher-remarks>
+        <app-result-entry *ngIf="studentEvaluation === 'Result Entry' && securityRights('RESULTS_ENTRY_VIEW')"
+            [editable]="editable" [queryParamObj]="queryParamObj" (makeDisabled)="makeDisabled()"
+            (filledTableChanged)="filledTableChanged($event)" #resultEntryComponent>
+        </app-result-entry>
+        <ng-container
+            *ngIf="studentEvaluation != 'Marks Entry' && studentEvaluation != 'Teacher Remarks' && studentEvaluation != 'Result Entry'">
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Please Select One among Above options.</p>
+            </div>
+        </ng-container>
+    </div>
+</section>
+<!-- Content end -->

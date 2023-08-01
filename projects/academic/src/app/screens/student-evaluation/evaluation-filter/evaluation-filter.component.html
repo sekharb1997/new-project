@@ -1,0 +1,18 @@
+<div class="row filter" [formGroup]="group">
+    <!-- Classroom component start -->
+    <div class="col-sm-2">
+        <app-single-classroom [(value)]="group.value.classroomId" (valueChange)="classroomChanged($event)">
+        </app-single-classroom>
+    </div>
+    <!-- Classroom component end -->
+    <!-- Exam component start -->
+    <div class="col-sm-2" *ngIf="group.value.classroomId">
+        <ng-select [items]="examList" formControlName="examId" placeholder="Select Exam" bindLabel="examName" bindValue="examId" [addTag]="true">
+        </ng-select>
+    </div>
+    <!-- Exam component end -->
+    <!-- Filter button start -->
+    <div class="col-sm-1">
+        <button class="app-btn outline" (click)="filterChanged()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</div>

@@ -1,0 +1,33 @@
+<form class="row form-body " novalidate [formGroup]="frmPayrollReport" (ngSubmit)="viewBankStatement()">
+    <div class="col-12 form-group my-2">
+        <ng-select [items]="bankaccounts" bindLabel="bankName" bindValue="bankAccountId" formControlName="bankAccount"
+            placeholder="Select Bank Account" (change)="onBankAccountChange($event)">
+        </ng-select>
+    </div>
+    <div class="col-12 form-group my-2">
+        <label>Date Range</label>
+        <input type="text" class="form-control" formControlName="dateRange" aria-describedby="Duration"
+            [bsConfig]="bsConfig" placeholder="Duration" [minDate]="minStartDate" [maxDate]="maxDate" placement="left"
+            #dp="bsDaterangepicker" bsDaterangepicker />
+        <div class="icon-box">
+            <i class="fa fa-calendar-o" aria-hidden="true"></i>
+        </div>
+        <!-- <input type="text" class="form-control" placeholder="Enter Start Date" formControlName="startDate"
+            aria-describedby="Enter Start Date" #dp="bsDatepicker" [minDate]="minStartDate" [bsConfig]="bsConfig"
+            bsDatepicker />
+        <div class="icon-box">
+            <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+        </div> -->
+    </div>
+    <!-- <div class="col-12 form-group my-2">
+        <input type="text" class="form-control" placeholder="Enter End Date" formControlName="endDate"
+            aria-describedby="Enter End Date" #dp1="bsDatepicker" [maxDate]="maxDate" [bsConfig]="bsConfig"
+            bsDatepicker />
+        <div class="icon-box">
+            <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp1.toggle()"></i>
+        </div>
+    </div> -->
+    <div class="col-12 my-2 ">
+        <button class="app-btn float-right" [disabled]="frmPayrollReport.invalid" type="submit"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>

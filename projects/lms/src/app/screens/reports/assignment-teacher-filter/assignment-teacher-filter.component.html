@@ -1,0 +1,24 @@
+<form class="row form-body " novalidate [formGroup]="group" (ngSubmit)="generateReport()">
+    <div class="col-12 form-group my-2">
+        <label>Academic Year</label>
+        <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year"
+        [multiple]="false" (ngModelChange)="onChangeAcadamicYear()">
+        </ng-select>
+    </div>
+    <div class="col-12 form-group my-2">
+        <label>Class Room</label>
+        <app-single-classroom [(value)]="group.value.classroomId" (valueChange)="classroomChanged($event)">
+        </app-single-classroom>
+    </div>
+   <div class="col-12 form-group my-2" *ngIf="group.value.classroomId && group.value.academicYear">
+        <label>Teacher Name</label>
+        <ng-select [items]="teacherData" formControlName="employeeId" placeholder="Select Teacher" bindLabel="fullName" bindValue="employeeProfileId"
+                   [multiple]="false">
+        </ng-select>
+
+
+    </div>
+    <div class="col-12 my-2 ">
+        <button class="app-btn float-right" [disabled]="group.invalid" type="submit"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>

@@ -1,0 +1,53 @@
+<div class="app-box">
+    <div class=" title-row">
+        <div>
+            <span class="title">Check In / Check Out</span>
+        </div>
+        <div class="form-body">
+            <div>
+                <button class="btn app-btn" type="button" (click)="download()">
+                    <i class="fa fa-download mr-1" aria-hidden="true"></i> Download
+                </button>
+            </div>
+            <div class="form-group">
+                <ng-select [items]="months" bindValue="id" bindLabel="text" [(ngModel)]="currentMonth"
+                    [clearable]="false" placeholder="Select Month" (change)="monthChanged()" >
+                </ng-select>
+            </div>
+            <div class="form-group">
+                <input type="text" [bsConfig]="bsConfig" placeholder="Select date" class="form-control"
+                    [(ngModel)]="date" bsDaterangepicker (bsValueChange)="dateChanged($event)" placement="left">
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="force" [headerHeight]="50"
+                [externalPaging]="true" [count]="total" [offset]="search.page" [limit]="search.size"
+                [externalSorting]="true" [loadingIndicator]="loading" (sort)="onSort($event)" (page)="setPage($event)"
+                [footerHeight]="50" rowHeight="auto" [rows]="punchData">
+                <ngx-datatable-column name="Date" prop="date">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{row.date | serverDisplayDate}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Day" prop="date">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{row.day}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Check In" prop="checkInTime">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{row.checkInTime | displayTime}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Check Out" prop="checkOutTime">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{row.checkOutTime | displayTime}}
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,78 @@
+<section>
+    <div class="container-fluid mb-5">
+        <div class="app-box summary-row" [ngClass]="studentData?.recordStatus == 'DROPPED' ? 'dropped' : ''">
+            <div>
+                <img appImgFallback [src]="image || defaultImage" class="rounded" [alt]="studentData?.firstName" />
+                <span [title]="studentData?.firstName + ' ' + studentData?.lastName" class="bold">
+                    {{ studentData?.firstName }} {{ studentData?.lastName }} {{studentData?.recordStatus == "DROPPED" ? '(DROPPED)' : ''}}
+                </span>
+                <button *ngIf="securityRights('STUDENT_PROFILE_EDIT')" class="app-icon-button outline" [routerLink]="['/student', 'profile', studentProfileId]">
+                    <i class="fa fa-pencil"></i> Edit
+                </button>
+                <span class="ml-5 bold">Roll Number: </span> <span>{{ studentData?.rollNbr }}</span>
+                <span class="ml-5 bold">Class: </span> <span>{{ studentData?.classroom?.degreeName }} {{
+                    studentData?.classroom?.deptName }} {{ studentData?.classroom?.courseName }} {{
+                    studentData?.classroom?.classroomName }}</span>
+                <span class="bold ml-5">Fee Category: </span>
+                <span>
+                    {{ feeCategory ? feeCategory : 'Select Category' }}
+                </span>
+                <button *ngIf="securityRights('STUDENT_PROFILE_EDIT')" class="app-icon-button outline" (click)="editCategory()">
+                    <i class="fa fa-pencil"></i>
+                </button>
+                <span class="bold ml-5">House Name:</span>
+                <span>
+                    {{ houseName ? houseName : 'Select HouseName' }}
+                </span>
+                <button *ngIf="securityRights('STUDENT_PROFILE_EDIT')" class="app-icon-button outline" (click)="editHouseName()">
+                    <i class="fa fa-pencil"></i> </button>
+                
+            </div>
+            <div class="actions" *ngIf="studentData?.studentProfileId">
+                <span class="ml-5 bold" [tooltip]="'Student ID'" placement="bottom" content="body"
+                >{{ studentData?.studentProfileId }}</span>
+            </div>
+        </div>
+        <div class="my-3 app-tab">
+            <ul class="nav nav-pills">
+                <li class="nav-item" *ngIf="securityRights('STUDENT_OVERVIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['overview']">Overview</a>
+                </li>
+                <li class="nav-item" *ngIf="securityRights('STUDENT_CONTACT_VIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['contact-details']">
+                        Contact Details
+                    </a>
+                </li>
+                <li class="nav-item" *ngIf="securityRights('STUDENT_ATTENDANCE_VIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['attendance']">
+                        Attendance
+                    </a>
+                </li>
+                <li class="nav-item" *ngIf="securityRights('STUDENT_FEEDBACK_VIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['feedback']">
+                        FeedBack
+                    </a>
+                </li>
+                <li class="nav-item" *ngIf="securityRights('STUDENT_MARKS_VIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['marks']">
+                        Marks
+                    </a>
+                </li>
+                <li class="nav-item" *ngIf="securityRights('STUDENT_ASSIGNMENTS_VIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['assignments']">
+                        Assignments
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</section>
+
+<swal #deleteSwal title="Are you sure?" [allowOutsideClick]="false" text="You won't be able to revert this!" icon="warning" [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6"
+    cancelButtonColor="#d33" confirmButtonText="Yes, delete it!">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Profile has been deleted." icon="success"> </swal>

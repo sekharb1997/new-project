@@ -1,0 +1,45 @@
+<header class="header-menu">
+    <top-header-bar [apps]="apps"></top-header-bar>
+
+
+    <div class="bottom-header">
+        <div class="container-fluid wrapper_services">
+            <div class="tabs">
+                <ul>
+                    <li>
+                        <a [routerLink]="['/dashboard']" routerLinkActive="active">
+                            <i class="active"> <img src="assets/icons/dashboard_active.svg" alt="Icon" /></i>
+                            <i class="inactive"> <img src="assets/icons/dashboard.svg" alt="Icon" /></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a [routerLink]="['/member']" routerLinkActive="active">
+                            <i class="active"> <img src="assets/icons/member_red.svg" alt="Icon" /></i>
+                            <i class="inactive"> <img src="assets/icons/member.svg" alt="Icon" /></i>
+                            <span>Member Management</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a [routerLink]="['/inventory']" routerLinkActive="active">
+                            <i class="active"> <img src="assets/icons/inventory_active.svg" alt="Icon" /></i>
+                            <i class="inactive"> <img src="assets/icons/inventory.svg" alt="Icon" /></i>
+                            <span>Inventory Management</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="actions">
+                <a href="javascript:void(0);">
+                    <i class="fa fa-cog" aria-hidden="true"></i>
+                    <span>Settings</span>
+                </a>
+                <a [routerLink]="['/reports']">
+                    <i class="fa fa-bar-chart" aria-hidden="true"></i>
+                    <span>Reports</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>

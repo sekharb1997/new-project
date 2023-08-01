@@ -1,0 +1,135 @@
+.app-box {
+    margin-left: 3rem;
+    margin-right: 3rem;
+    margin-top: 2rem;
+  }
+  
+  .title {
+    font-weight: 600;
+  }
+
+  .col-xs {
+    width: 2%;  
+  }
+  
+  .col-sm {
+    width: 10%;  
+  }
+  
+  .col-md {
+    width: 20%;  
+  }
+
+  .col-ss {
+      width: 15%;
+  }
+
+  .table-td {
+    font-family: Poppins,sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    white-space: nowrap;
+    text-align: center;
+    background-color: #f2f2f2;
+  }
+  
+  .table-body-td, .rowCount {
+    font-family: Poppins,sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    white-space: nowrap;
+    text-align: center;
+  }
+  
+  .table-body-td label{
+    margin-bottom :0 !important;
+  }
+
+  .has-float-label{
+    display:block;
+    position:relative
+}
+.has-float-label label.label,.has-float-label>span.label{
+    position:absolute;
+    cursor:text;
+    font-size:75%;
+    opacity:1;
+    -webkit-transition:all .2s;
+    transition:all .2s;
+    top:-.5em;
+    left:.75rem;
+    z-index:auto;
+    line-height:1;
+    padding:0 2px;
+    background:white;
+}
+.has-float-label label.label::after,.has-float-label>span.label::after{
+    content:" ";
+    display:block;
+    position:absolute;
+    background:#fff;
+    height:2px;
+    top:50%;
+    left:-.2em;
+    right:-.2em;
+    z-index:-1
+}
+.has-float-label .form-control::-webkit-input-placeholder{
+    opacity:1;
+    -webkit-transition:all .2s;
+    transition:all .2s
+}
+.has-float-label .form-control::-moz-placeholder{
+    opacity:1;
+    transition:all .2s
+}
+.has-float-label .form-control:-ms-input-placeholder{
+    opacity:1;
+    transition:all .2s
+}
+.has-float-label .form-control::placeholder{
+    opacity:1;
+    -webkit-transition:all .2s;
+    transition:all .2s
+}
+.has-float-label .form-control:placeholder-shown:not(:focus)::-webkit-input-placeholder{
+    opacity:0
+}
+.has-float-label .form-control:placeholder-shown:not(:focus)::-moz-placeholder{
+    opacity:0
+}
+.has-float-label .form-control:placeholder-shown:not(:focus):-ms-input-placeholder{
+    opacity:0
+}
+.has-float-label .form-control:placeholder-shown:not(:focus)::placeholder{
+    opacity:0
+}
+.has-float-label .form-control:placeholder-shown:not(:focus)+*{
+    font-size:100%;
+    color: #6c757d;
+    opacity: 1;
+    top:.3em
+}
+.input-group .has-float-label{
+    -webkit-box-flex:1;
+    -webkit-flex-grow:1;
+    -ms-flex-positive:1;
+    flex-grow:1;
+    margin-bottom:0;
+    display:-webkit-box;
+    display:-webkit-flex;
+    display:-ms-flexbox;
+    display:flex;
+    -webkit-box-orient:vertical;
+    -webkit-box-direction:normal;
+    -webkit-flex-direction:column;
+    -ms-flex-direction:column;
+    flex-direction:column;
+    -webkit-box-pack:center;
+    -webkit-justify-content:center;
+    -ms-flex-pack:center;
+    justify-content:center
+}
+.has-float-label .form-control:placeholder-shown:not(:focus) + * {
+    margin-top: 6px;
+}

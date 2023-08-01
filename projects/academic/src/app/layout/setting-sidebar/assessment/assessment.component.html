@@ -1,0 +1,21 @@
+<form class="row form-body " novalidate [formGroup]="assessmentForm" (ngSubmit)="generateReport()">
+    <div class="col-12 form-group my-2">
+        <ng-select [items]="areaList" formControlName="area" placeholder="Select Area" (change)="areaChangeEvent()"
+             bindLabel="id" bindValue="value">
+        </ng-select>
+    </div>
+    <div class="col-12 form-group my-2" *ngIf="assessmentForm.value.area === 'Scholastic' || assessmentForm.value.area === 'CoScholastic' || assessmentForm.value.area === 'Discipline'">
+        <app-single-classroom formControlName="classroomId" (valueChange)="classroomChangeEvent($event)">
+        </app-single-classroom>
+    </div>
+
+    <div class="col-12 form-group my-2" *ngIf="assessmentForm.value.area === 'Scholastic'">
+        <ng-select [items]="subjectsList" bindLabel="subjectName" bindValue="subjectId" formControlName="subject"
+            placeholder="Select subject" >
+        </ng-select>
+    </div>
+    <div class=" col-12 my-2 ">
+        <button class=" app-btn float-right" [disabled]="assessmentForm.invalid" type="submit">
+            <i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>

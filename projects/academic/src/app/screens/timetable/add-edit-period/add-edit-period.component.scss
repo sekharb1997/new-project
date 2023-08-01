@@ -1,0 +1,38 @@
+.subject-box {
+    border: 1px solid lightblue;
+    background-color: aliceblue;
+    text-align: center;
+    font-size: smaller;
+}
+.period-box {
+    border: 1px solid green;
+    border-radius: 50%;
+    margin: 10px;
+    background-color: green;
+    color: white;
+    padding: 5px;
+}
+
+.override-row {
+    margin-left: 0px;
+    margin-right: 0px;
+}
+
+.override-col {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+.assigned-period {
+    border: 1px solid orangered;
+    background-color: orangered;
+    color: white;
+}
+
+.selected-period {
+    border: 1px solid blue;
+    background-color: blue;
+    color: white;
+}
+.natTemplate {
+    width: 150px;
+}

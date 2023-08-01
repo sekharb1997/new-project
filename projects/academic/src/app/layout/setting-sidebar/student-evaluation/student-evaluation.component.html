@@ -1,0 +1,78 @@
+<form class="row form-body " novalidate [formGroup]="frmRequest" (ngSubmit)="generateReport()">
+    <div class="col-12 form-group my-2">
+        <div class="custom-control custom-radio custom-control-inline">
+            <input type="radio" id="marksEntry" class="custom-control-input" value="Marks Entry"
+                formControlName="value" />
+            <label class="custom-control-label" for="marksEntry">Marks Entry</label>
+        </div>
+        <div class="custom-control custom-radio custom-control-inline">
+            <input type="radio" id="teacherRemarks" class="custom-control-input" value="Teacher Remarks"
+                formControlName="value" />
+            <label class="custom-control-label" for="teacherRemarks">Teacher Remarks</label>
+        </div>
+        <div class="custom-control custom-radio custom-control-inline">
+            <input type="radio" id="resultEntry" class="custom-control-input" value="Result Entry"
+                formControlName="value" />
+            <label class="custom-control-label" for="resultEntry">Result Entry</label>
+        </div>
+
+        <div *ngIf="frmRequest.value.value === 'Result Entry' || frmRequest.value.value === 'Teacher Remarks'">
+            <div>
+                <app-single-classroom [(value)]="frmRequest.value.classroomId" (valueChange)="classroomChanged($event)">
+                </app-single-classroom>
+            </div>
+            <!-- Classroom component end -->
+            <!-- Exam component start -->
+            <div *ngIf="frmRequest.value.classroomId">
+                <ng-select [items]="examList" formControlName="examId" placeholder="Select Exam" 
+                    bindLabel="examName" bindValue="examId" [addTag]="true">
+                </ng-select>
+            </div>
+        </div>
+        <div *ngIf="frmRequest.value.value === 'Marks Entry'">
+            <div>
+                <app-single-classroom [(value)]="frmRequest.value.classroomId" (valueChange)="classroomChanged($event)">
+                </app-single-classroom>
+            </div>
+            <!-- Classroom component end -->
+            <!-- Examination/Test component start -->
+            <div *ngIf="frmRequest.value.classroomId">
+                <app-multiple-test [classroomId]="frmRequest.value.classroomId" [(value)]="frmRequest.value.examination"
+                    (valueChange)="examinationChanged($event)">
+                </app-multiple-test>
+            </div>
+            <!-- Examination/Test component end -->
+            <!-- Area component start -->
+            <div *ngIf="examinationFilled">
+                <ng-select [items]="areaList" formControlName="area" placeholder="Select Area" 
+                    bindLabel="id" bindValue="value" (change)="areaChangeEvent()">
+                </ng-select>
+            </div>
+            <!-- Area component end -->
+            <!-- Subject component start -->
+            <div *ngIf="frmRequest.value.area === 'Scholastic'">
+                <ng-select [items]="subjectsList" formControlName="subject" placeholder="Select Subject" 
+                    bindLabel="subjectName" bindValue="subjectId" (change)="subjectChangeEvent()"
+                    [multiple]="!(examinationFilled > 1)">
+                </ng-select>
+            </div>
+            <!-- Subject component end -->
+            <!-- Skill component start -->
+            <div
+                *ngIf="(frmRequest.value.area === 'CoScholastic' || (frmRequest.value.area === 'Scholastic' && frmRequest.value.subject)) && (skills && skills.length > 0)">
+                <app-single-skill *ngIf="frmRequest.value.subject.length > 1 || examinationFilled > 1; else elseSkill"
+                    [skills]="skills" [(value)]="frmRequest.value.skills" (valueChange)="skillChanged($event)">
+                </app-single-skill>
+                <ng-template #elseSkill>
+                    <app-multiple-skill [skills]="skills" [(value)]="frmRequest.value.skills"
+                        (valueChange)="skillChanged($event)">
+                    </app-multiple-skill>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+    <div class=" col-12 my-2 ">
+        <button class=" app-btn float-right" [disabled]="frmRequest.invalid" type="submit" (click)="generateReport()">
+            <i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>

@@ -1,0 +1,49 @@
+<form novalidate [formGroup]="frmBusRoute" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Bus Route</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Route Name</label>
+                <input type="text" class="form-control" formControlName="routeName" aria-describedby="Route Name" />
+                <!-- <select class="form-control" formControlName="routeName" aria-describedby="Route Name">
+                    <option [value]="item.stopName"  *ngFor="let item of busStopsList; let i = index">{{item.stopName}}</option>
+                </select> -->
+                <validation-message [control]="frmBusRoute.controls.routeName" message="Route Name" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+            <div class="col-6 form-group">
+                <label for="routeType" class="required">Route Type</label>
+                <div id="routeType">
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="routeTypeRadioY" formControlName="routeType" class="custom-control-input" value="Inward" />
+                        <label class="custom-control-label" for="routeTypeRadioY">Inward</label>
+                    </div>
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="routeTypeRadioN" formControlName="routeType" class="custom-control-input" value="Outward" />
+                        <label class="custom-control-label" for="routeTypeRadioN">Outward</label>
+                    </div>
+                </div>
+                <validation-message [control]="frmBusRoute.controls.routeType" message="Route Type" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;{{ isEdit ? "Save" : "Save" }}</button>
+    </div>
+</form>
+
+<swal #issueSwal (confirm)="saveClose()" [allowOutsideClick]="false" title="" text="Bus Route has been {{ isEdit ? 'edited' : 'added' }} successfully." icon="success">
+</swal>

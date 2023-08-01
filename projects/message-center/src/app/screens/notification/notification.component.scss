@@ -1,0 +1,41 @@
+@import "styles/variables";
+
+
+:host ::ng-deep .card-body {
+    padding: 0rem 1.25rem !important;
+    border: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+.screen-row {
+    padding: 10px 0px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+    padding-left: 10px;
+}
+.selection {
+    width: 17px;
+    height: 17px;
+}
+.empty-punch {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3em;
+
+    img {
+        width: 120px;
+        height: auto;
+        max-height: 100%;
+    }
+
+    p {
+        text-align: center;
+        margin-top: 2em;
+    }
+}
+.caledar-icon {
+    position: absolute;
+    bottom: 7px;
+    right: 7px;
+}

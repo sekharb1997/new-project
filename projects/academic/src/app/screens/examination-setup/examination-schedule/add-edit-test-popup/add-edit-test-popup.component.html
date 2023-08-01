@@ -1,0 +1,52 @@
+<form novalidate [formGroup]="testForm" (submit)="save(issueSwal)">
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">{{ test?.testId ? 'Edit' : 'Add' }} Test</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body">
+        <div class="form-row">
+            <div class="col-md-6 mb-3">
+                <label for="validationServer01">Test Name</label>
+                <input type="text" class="form-control" formControlName="testName" aria-describedby="Test name"
+                    required />
+                <validation-message [control]="testForm.controls.testName" message="Test name"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <!-- <div class="col-md-6 mb-3">
+                <label for="isActive">Is Active</label>
+                <div id="isActive">
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="isActiveRadioY" formControlName="isActive" class="custom-control-input"
+                            value="Y" />
+                        <label class="custom-control-label" for="isActiveRadioY">Active</label>
+                    </div>
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="isActiveRadioN" formControlName="isActive" class="custom-control-input"
+                            value="N" />
+                        <label class="custom-control-label" for="isActiveRadioN">Inactive</label>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{error}}</div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+    <!-- Modal footer end -->
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Test has been updated successfully." icon="success" (close)="saveClose()">
+</swal>

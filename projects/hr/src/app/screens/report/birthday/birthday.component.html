@@ -1,0 +1,99 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-payment-panel">
+            <form class="row form-body" [formGroup]="employeeForm">
+                <div class="col-sm-3">
+                    <ng-select [items]="reportTypeOptions" formControlName="reportType" placeholder="Select Report Type" [multiple]="false" (change)="onChangeReportType($event)">
+                    </ng-select>
+                </div>
+                <div class="col-md-2 form-group" style="cursor: pointer;" *ngIf="reportType === 'Monthly Report'">
+                    <input type="text" class="form-control" placeholder="Month" formControlName="fromMonth" aria-describedby="Month" #dp="bsDatepicker" [minDate]="minDate"
+                        [maxDate]="maxDate" [bsConfig]="bsConfig" bsDatepicker />
+                    <div class="icon-box">
+                        <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                    </div>
+                </div>
+                <!-- <ng-container *ngIf="reportType === 'Date Range'">
+                    <div class="col-sm-3 date-field">
+                        <input type="text" class="form-control" formControlName="fromDate" aria-describedby="Start Date" [bsConfig]="bsConfig" placeholder="Start date" bsDatepicker
+                            #dp="bsDatepicker" />
+                        <div class="icon-box">
+                            <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 date-field" *ngIf="reportType === 'Date Range'">
+                        <input type="text" class="form-control" formControlName="toDate" aria-describedby="End date" [bsConfig]="bsConfig" placeholder="End date" bsDatepicker
+                            #dp1="bsDatepicker" />
+                        <div class="icon-box">
+                            <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp1.toggle()"></i>
+                        </div>
+                    </div>
+                    <div class="col-sm-1" *ngIf="reportType === 'Date Range'">
+                        <button class="app-btn outline" (click)="statusChanged()">View</button>
+                    </div>
+                </ng-container> -->
+                <div class="col-sm-1">
+                    <button class="app-btn outline" (click)="statusChanged()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+                </div>
+            </form>
+        </div>
+        <div class="app-box mb-5">
+            <div class="title-row justify-content-between">
+                <div class="col-3">
+                    <span class="title">Employee Birthdays</span>
+                </div>
+                <div class="col-3">
+                    <app-column-config [type]="'BIRTHDAY_REPORT'" (setColumnConfig)="setColumnConfig($event)">
+                    </app-column-config>
+                    <button class="app-btn" (click)="export()"> <i class="fa fa-download mr-1" aria-hidden="true"></i><span class="ml-1">Download</span></button>
+                </div>
+                
+            </div>
+            <ngx-datatable #aksharTable class="material no-sort" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                [rows]="employeeBirthdayData" [externalPaging]="true" [count]="total" [offset]="search.page" [limit]="search.size" [externalSorting]="true"
+                [loadingIndicator]="false" (sort)="onSort($event)" (page)="setPage($event)">
+                <ngx-datatable-column [flexGrow]="0.3" name="S.No.">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ search.page * 10 + rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ng-container *ngFor="let column of columnMetaInfo">
+                    <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+                        <ng-container *ngSwitchCase="'birthday'">
+                            <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    {{ row['birthday'] | date : 'dd-MMM-yyyy' }}
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ng-container>
+                        <ng-container *ngSwitchDefault>
+                            <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                            </ngx-datatable-column>
+                        </ng-container>
+                    </ng-container>
+                </ng-container>
+                
+                <ngx-datatable-footer *ngIf="employeeBirthdayData?.length">
+                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage"
+                        let-offset="offset" let-isVisible="isVisible">
+                        <span class="pl-3">Displaying</span>&nbsp;
+                        <ng-container *ngIf="rowCount && rowCount > 0;else lessRows">
+                            <ng-select appendTo="ngx-datatable" class="col-1" placeholder="Page Size" [items]="pageSizes" dropdownPosition="top" [(ngModel)]="selectedPageSize"
+                                (ngModelChange)="selectedPageChange()">
+                            </ng-select>
+                        </ng-container>
+                        <ng-template #lessRows>
+                            <span>
+                                {{ rowCount }}
+                            </span>&nbsp;
+                        </ng-template>
+                        <span>of {{rowCount?.toLocaleString()}} entries</span>
+                        <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'" [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                            [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize" [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
+                        </datatable-pager>
+                    </ng-template>
+                </ngx-datatable-footer>
+            </ngx-datatable>
+        </div>
+    </div>
+</section>

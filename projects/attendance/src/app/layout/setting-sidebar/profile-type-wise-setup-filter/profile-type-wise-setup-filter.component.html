@@ -1,0 +1,15 @@
+<form class="row form-body " novalidate [formGroup]="group" (ngSubmit)="view()">
+    <div class="col-12 form-group">
+        <!-- <ng-select [items]="profileTypeOptions" formControlName="profileType" placeholder="Select Profile Type"
+                   [multiple]="false">
+        </ng-select> -->
+        <select class="form-control" formControlName="profileType">
+            <option value="">Select Profile Type</option>
+            <option *ngIf="securityRights('STUDENT_SHIFT_SETUP_VIEW')" value="Student">Student</option>
+            <option *ngIf="securityRights('EMPLOYEE_SHIFT_SETUP_VIEW')" value="Employee">Employee</option>
+        </select>
+    </div>
+    <div class="col-12 my-2 ">
+        <button class="app-btn float-right" [disabled]="group.invalid" type="submit"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>

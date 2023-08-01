@@ -1,0 +1,84 @@
+<section>
+    <div class="container-fluid mb-5">
+        <div class="app-box summary-row">
+            <div>
+                <img appImgFallback [src]="image || defaultImage" class="rounded" [alt]="employeeData?.firstName" />
+                <span [title]="employeeData?.firstName + ' ' + employeeData?.lastName" class="bold">
+                    {{ employeeData?.firstName }} {{ employeeData?.lastName }}
+                </span>
+                <span class="ml-5 bold">Employee Id : </span><span>{{ employeeData?.employeeId }}</span>
+                <span class="bold ml-5">Designation : </span><span>{{ employeeData?.designation }}</span>
+                <span class="bold ml-5">Status : </span><span>{{ employeeData?.isActive == 'Y' ? 'Active' : 'Inactive'
+                    }}</span>
+                <button class="app-icon-button outline" *ngIf="securityRights('EMPLOYEE_PROFILE_EDIT')"
+                    [routerLink]="['/employee', 'profile', employeeProfileId]">
+                    <i class="fa fa-pencil"></i> Edit
+                </button>
+                <!-- <button type="button" [swal]="deleteSwal" (confirm)="deleteEmployeeProfile(deleteConfirmSwal)"
+                    class="app-icon-button danger">
+                    <i class="fa fa-trash"></i> Delete
+                </button> -->
+            </div>
+            <!-- <div class="col-4 form-group">
+                <label class="bold">Status : </label>
+                <span>employeeForm.controls.isActive.value</span>
+                <label class="switch">
+                    <input type="checkbox" formControlName="isActive" />
+                    <span
+                        class="slider round"
+                        [ngClass]="{
+                            active: employeeForm.controls.isActive.value
+                        }"
+                    ></span>
+                </label>
+            </div> -->
+            <a *ngIf="securityRights('EMPLOYEE_LEAVE_REQUESTS_ADD')" class="btn app-btn"
+                (click)="addEditLeaveRequest()">
+                <i class="fa fa-plus" aria-hidden="true" style="color: white;" ></i>
+                <div class="text-white">Apply Leave</div>
+            </a>
+        </div>
+        <div class="my-3 app-tab pl-pr-10">
+            <ul class="nav nav-pills">
+                <li class="nav-item" *ngIf="securityRights('EMPLOYEE_OVERVIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['overview']">Overview</a>
+                </li>
+                <li class="nav-item" *ngIf="securityRights('EMPLOYEE_ATTENDANCE_VIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['attendance']">
+                        Attendance
+                    </a>
+                </li>
+                <li class="nav-item" *ngIf="securityRights('EMPLOYEE_LEAVE_REQUESTS_VIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['leave-request']">
+                        Leave Requests
+                    </a>
+                </li>
+                <li class="nav-item" *ngIf="securityRights('EMPLOYEE_LEAVE_TRANSACTIONS_VIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['leave-transaction']">
+                        Leave Transactions
+                    </a>
+                </li>
+                <li class="nav-item" *ngIf="securityRights('EMPLOYEE_TIMETABLE_VIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['timetable']">
+                        Timetable
+                    </a>
+                </li>
+                <li class="nav-item" *ngIf="securityRights('EMPLOYEE_ASSIGNED_CLASSES_SUBJECTS_VIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['assigned-classes-subjects']">
+                        Assigned Classes & Subjects
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="mt-2 pl-pr-10">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</section>
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Profile has been deleted." icon="success">
+</swal>

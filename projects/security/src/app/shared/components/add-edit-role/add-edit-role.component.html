@@ -1,0 +1,59 @@
+<form novalidate [formGroup]="frmLeaveRequest" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Role</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-12 form-group home-container">
+                <tag-input [ngModel]="defaultSkill" [onlyFromAutocomplete]="true" [placeholder]="'Enter a new Role'"
+                    [secondaryPlaceholder]="'Enter Role'" name="role" formControlName="role">
+                    <tag-input-dropdown [autocompleteItems]="items" [showDropdownIfEmpty]="true" [dynamicUpdate]="false"
+                        [appendToBody]="false">
+                    </tag-input-dropdown>
+                </tag-input>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 form-group" formGroupName="employee">
+                <label>Employee Name</label>
+                <p *ngIf="applyLeaveRequest">
+                    {{ fullName }}
+                </p>
+                <ng-select *ngIf="!isEdit && !applyLeaveRequest" [items]="employee$ | async"
+                    bindValue="employeeProfileId" [minTermLength]="2" [loading]="employeeLoading"
+                    typeToSearchText="Search Employee" [typeahead]="employeeInput$" formControlName="employeeProfileId"
+                    [trackByFn]="employeeTrackByFn" aria-placeholder="Employee" placeholder="Search employee"
+                    (change)="setEmployeeBasicInfo($event)">
+                    <ng-template ng-label-tmp let-item="item">
+                        {{ item.firstName }} {{ item.lastName }} ({{ item.employeeProfileId }})
+                    </ng-template>
+                    <ng-template ng-option-tmp let-item="item">
+                        <label>
+                            <b>{{ item.firstName }} {{ item.lastName }} ({{ item.employeeProfileId }}) </b>
+                        </label>
+                    </ng-template>
+                </ng-select>
+                <validation-message *ngIf="!isEdit && !applyLeaveRequest"
+                    [control]="employee.controls.employeeProfileId" message="Employee"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+                <p *ngIf="isEdit">
+                    {{ securityUserData?.employee?.firstName }}
+                    {{ securityUserData?.employee?.lastName }} ({{
+                    securityUserData?.employee?.employeeProfileId
+                }})
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn">{{ isEdit ? "Edit" : "Add" }} Request</button>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been {{ isEdit ? 'edited' : 'added' }} successfully." icon="success"
+    (close)="saveClose()">
+</swal>

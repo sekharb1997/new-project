@@ -1,0 +1,20 @@
+<div class="row">
+    <div class="col-md-4 col-12">
+        <div class="mb-3">
+            <app-book-summary [summaryData]="bookSummaryData"></app-book-summary>
+        </div>
+        <div>
+            <app-book-purchase-history (viewAllClicked)="setTab.emit(3)" [purchaseHistoryData]="purchaseHistoryData">
+            </app-book-purchase-history>
+        </div>
+    </div>
+    <div class="col-md-4 col-12">
+        <app-book-issued-info (viewAllClicked)="setTab.emit(1)" (returnBook)="returnBook($event)"
+            [transactions]="transactions">
+        </app-book-issued-info>
+    </div>
+    <div class="col-md-4 col-12">
+        <app-book-waiting-list-info (viewAllClicked)="setTab.emit(2)" [waitingList]="waitingListData">
+        </app-book-waiting-list-info>
+    </div>
+</div>

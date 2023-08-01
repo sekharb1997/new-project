@@ -1,0 +1,26 @@
+<section>
+    <div class="container-fluid mb-5">
+        <div class="app-tab pl-pr-4" style="padding-bottom: 10px;">
+            <ul class="nav nav-pills">
+                <li class="nav-item" *ngIf="securityRights('PRINT_HALL_TICKETS')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['print-hall-tickets']">
+                        Print Hall Tickets
+                    </a>
+                </li>
+                <li class="nav-item" *ngIf="securityRights('HALL_TICKET_NUMBERS_VIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['assign-hall-ticket-numbers']">
+                        Assign Hall Ticket Numbers
+                    </a>
+                </li>
+                <!-- <li class="nav-item">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['template-setup']">
+                        Template Setup
+                    </a>
+                </li> -->
+            </ul>
+        </div>
+        <div class="mt-2 pl-pr-4">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</section>

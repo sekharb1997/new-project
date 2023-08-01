@@ -1,0 +1,74 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="row filter-inputs form-body" [formGroup]="studentForm">
+                <div class="col-sm-8 form-group">
+                    <ng-select [items]="academicYearOptions" formControlName="academicYear" placeholder="Select Academic Year" [multiple]="false" [clearable]="false">
+                    </ng-select>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <button class="app-btn outline" (click)="statusChanged()"> <i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+                </div>
+
+            </div>
+        </div>
+        <div class="app-box mb-5" *ngIf="studentDropOutData && studentDropOutData.length > 0; else elseNoData">
+            <div class="title-row">
+                <div class="col-sm-3">
+                    <span class="title">Drop Out Report</span>
+                </div>
+                <div class="col">
+                    <app-column-config [type]="'STUDENT_DROPOUT_REPORT'" (setColumnConfig)="setColumnConfig($event)">
+                    </app-column-config>
+                </div>
+                <div class="col-sm-1 form-group" style="margin-right: 28px;">
+                    <button class="app-btn" [disabled]="studentForm.invalid" (click)="export()"> <i class="fa fa-download mr-1" aria-hidden="true"></i><span
+                            class="ml-1">Download</span></button>
+                </div>
+            </div>
+            <ngx-datatable #aksharTable class="material no-sort" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="studentDropOutData"
+                [externalPaging]="true" [count]="studentDropOutDataResponse.totalElements" [offset]="studentDropOutDataResponse.pageable.offset"
+                [limit]="studentDropOutDataResponse.pageable.pageSize" (page)="getStudentDropOutData($event.offset)">
+                <ngx-datatable-column [flexGrow]="0.5" name="S.No.">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ng-container *ngFor="let column of columnMetaInfo">
+                    <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+                        <ng-container *ngSwitchDefault>
+                            <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                            </ngx-datatable-column>
+                        </ng-container>
+                    </ng-container>
+                </ng-container>
+                <ngx-datatable-footer *ngIf="studentDropOutData?.length">
+                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage"
+                        let-offset="offset" let-isVisible="isVisible">
+                        <span class="pl-3">Displaying</span>&nbsp;
+                        <ng-container *ngIf="rowCount && rowCount > 0;else lessRows">
+                            <ng-select appendTo="ngx-datatable" class="col-1" placeholder="Page Size" [items]="pageSizes" dropdownPosition="top" [(ngModel)]="selectedPageSize"
+                                (ngModelChange)="selectedPageChange()">
+                            </ng-select>
+                        </ng-container>
+                        <ng-template #lessRows>
+                            <span>
+                                {{ rowCount }}
+                            </span>&nbsp;
+                        </ng-template>
+                        <span>of {{rowCount?.toLocaleString()}} entries</span>
+                        <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'" [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                            [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize" [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
+                        </datatable-pager>
+                    </ng-template>
+                </ngx-datatable-footer>
+            </ngx-datatable>
+        </div>
+        <ng-template #elseNoData>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Drop out report doesn't exist.</p>
+            </div>
+        </ng-template>
+    </div>
+</section>

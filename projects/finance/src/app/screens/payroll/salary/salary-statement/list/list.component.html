@@ -1,0 +1,106 @@
+<div class="row" *ngIf="securityRights('EMPLOYEE SALARY_STATEMENT_VIEW')">
+    <div class="col-12">
+        <div class="app-box mb-3">
+            <form class="row form-body " novalidate [formGroup]="salaryStatementForm">
+                <div class="col-md-2 form-group" style="cursor: pointer;">
+                    <input type="text" class="form-control" placeholder="From Month" formControlName="fromMonth"
+                        aria-describedby="From Month" #dp="bsDatepicker" [bsConfig]="bsConfig" bsDatepicker />
+                    <div class="icon-box">
+                        <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                    </div>
+                </div>
+                <div class="col-md-2 form-group">
+                    <input type="text" class="form-control" placeholder="To Month" formControlName="toMonth"
+                        aria-describedby="To Month" [bsConfig]="bsConfig" bsDatepicker #dp1="bsDatepicker" />
+                    <div class="icon-box">
+                        <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp1.toggle()"></i>
+                    </div>
+                </div>
+                <div class="col-md-2 form-group">
+                    <button class="app-btn outline" (click)="filterSalaryStatement()"><i class="fa fa-arrow-right"
+                        aria-hidden="true"></i>&nbsp;Submit</button>
+                </div>
+                <div class="col-md-6"></div>
+            </form>
+        </div>
+        <div class="app-box mb-5">
+            <div class="px-4 py-4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <accordion>
+                            <accordion-group *ngFor="let group of salaryStatementData; let i = index"
+                                panelClass="panel-accordion-principal">
+                                <div accordion-heading>
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <p class="text-left text-uppercase text-truncate mb-0">
+                                                {{ group.payrollMonth | date: 'MMM-yyyy' }}</p>
+                                        </div>
+                                        <div class="col-sm">
+                                            <p class="text-center mb-0">Earnings: {{ group.totalEarnings }}</p>
+                                        </div>
+                                        <div class="col-sm">
+                                            <p class="text-center mb-0">Deductions: {{ group.totalDeductions }}</p>
+                                        </div>
+                                        <div class="col-sm">
+                                            <p class="text-center mb-0">Net Payable: {{ group.netPayable }}</p>
+                                        </div>
+                                        <div class="col-sm-1">
+                                            <p class="text-right mb-0"><img src="assets/icons/arrow_bottom.svg" /></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class="col-md-3 d-inline-flex">
+                                        <a *ngIf="securityRights('EMPLOYEE SALARY_STATEMENT_ADD')" class="btn app-btn" (click)="addEditSalaryStatement(null, null, group)">
+                                            <i class="fa fa-plus" style="color: white;" aria-hidden="true"></i>
+                                            <span>Add Salary Component</span>
+                                        </a>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button class="app-btn" (click)="getPaySlip(group.payrollMonth)"><i class="fa fa-download mr-1" aria-hidden="true"></i><span class="ml-2">Payslip</span></button>
+                                    </div>
+                                </div>
+                                <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex"
+                                    [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="group.componentList">
+                                    <ngx-datatable-column [flexGrow]="0.5" name="S.No" prop="employeeId">
+                                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                            {{ rowIndex + 1 }}
+                                        </ng-template>
+                                    </ngx-datatable-column>
+                                    <ngx-datatable-column [flexGrow]="1" name="Component Name" prop="component.componentName">
+                                    </ngx-datatable-column>
+                                    <ngx-datatable-column [flexGrow]="1" name="Type" prop="component.componentType">
+                                    </ngx-datatable-column>
+                                    <ngx-datatable-column [flexGrow]="1" name="Amount" prop="amount">
+                                    </ngx-datatable-column>
+                                    <ngx-datatable-column [flexGrow]="1.2" name="Actions" prop="employeeRequestId"
+                                        [sortable]="false">
+                                        <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                            <button *ngIf="securityRights('EMPLOYEE SALARY_STATEMENT_EDIT')" class="app-icon-button outline"
+                                                (click)="addEditSalaryStatement(rowIndex, i, group)">
+                                                <i class="fa fa-pencil"></i>
+                                            </button>
+                                            <button *ngIf="securityRights('EMPLOYEE SALARY_STATEMENT_DELETE')" type="button" [swal]="deleteSwal"
+                                                (confirm)="deleteSalaryStatement(deleteConfirmSwal, rowIndex, i, group)"
+                                                class="app-icon-button danger">
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        </ng-template>
+                                    </ngx-datatable-column>
+                                </ngx-datatable>
+                            </accordion-group>
+                        </accordion>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Salary Statement has been deleted." icon="success"> </swal>

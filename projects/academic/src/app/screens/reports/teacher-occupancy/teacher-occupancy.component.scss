@@ -1,0 +1,122 @@
+.empty-punch {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3em;
+
+    img {
+        width: 120px;
+        height: auto;
+        max-height: 100%;
+    }
+
+    p {
+        text-align: center;
+        margin-top: 2em;
+    }
+}
+
+table.fixed {
+    table-layout: fixed;
+    width: 100%;  
+  }
+
+  table {
+    border-collapse: collapse;
+    border: 1px solid lightgray;
+  } 
+  
+  th,td {
+    border: 1px solid lightgray;
+  }
+
+  tr.header {
+    background-color: aliceblue;
+    height: 60px;
+    text-align: center;
+  }
+
+  td:first-child {
+    background-color: aliceblue;
+    text-align: center;
+  }
+
+  th.period-header {
+    background-color: lightskyblue;
+  }
+
+tr {
+    height: 100px;
+}
+
+.tt-cell {
+    font-size: 13px;
+    padding: 5px;
+    margin: 5px;
+}
+
+.tt-cell-1 {
+    background-color: antiquewhite;
+    border-left: 4px solid orange;
+}
+
+.tt-cell-2 {
+    background-color: lightcyan;
+    border-left: 4px solid lightblue;
+}
+
+.tt-cell-3 {
+    background-color: whitesmoke;
+    border-left: 4px solid lightgray;
+}
+
+.tt-cell-4 {
+  background-color: greenyellow;
+  border-left: 4px solid green;
+}
+
+.tt-cell-5 {
+  background-color: aquamarine;
+  border-left: 4px solid cadetblue;
+}
+
+.tt-cell-6 {
+  background-color: thistle;
+  border-left: 4px solid purple;
+}
+
+.tt-cell-7 {
+  background-color: khaki;
+  border-left: 4px solid darkkhaki;
+}
+
+.tt-cell-8 {
+  background-color: beige;
+  border-left: 4px solid rebeccapurple;
+}
+
+.tt-cell-9 {
+  background-color: cadetblue;
+  border-left: 4px solid cyan;
+}
+
+.tt-cell-10 {
+  background-color: slategrey;
+  border-left: 4px solid darkgrey;
+}
+
+.add-button {
+  border-radius: 50%;
+  padding: 3px;
+  margin: 3px;
+  font-size: 25px;
+  font-weight: 100;
+  color: grey;
+  border: 1px solid grey;
+}
+
+.filter-panel {
+  justify-content: left;
+}

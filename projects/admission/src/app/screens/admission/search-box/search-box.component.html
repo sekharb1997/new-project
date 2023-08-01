@@ -1,0 +1,16 @@
+<div class="search-panel">
+    <div class="wrapper-input">
+        <i class="fa fa-search" aria-hidden="true"></i>
+        <input type="text" [(ngModel)]="searchStr" placeholder="Search here.." (focus)="toggleSearchItems()" outSideClick
+            (outsideClicked)="isToggleItems = false;" (keyup)="enquiryInput$.next($event)" />
+    </div>
+    <div class="serach-items " [ngClass]="{'d-none' : !isToggleItems}">
+        <ul>
+            <li *ngFor="let item of enquiry$ | async">
+                <a href="javascript:void(0);" (click)="itemClicked($event,item)">
+                    <label>{{ item.studentFirstName }} {{item.studentLastName}}</label>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>

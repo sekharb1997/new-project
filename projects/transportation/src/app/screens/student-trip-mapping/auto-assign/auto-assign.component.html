@@ -1,0 +1,25 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="title">Auto Assign</span>
+            </div>
+            <div class="form-body">
+                <div class="form-section">
+                    <input type="checkbox" name="status" [(ngModel)]="isOverRide" />
+                    <span style="padding-left: 5px;">Override existing student trip mapping</span>
+                </div>
+                <div class="mt-2" style="padding-left: 5px;">
+                    i. Select this to remove existing trip mapping for all existing students.
+                </div>
+                <div class="mt-2" style="padding-left: 5px;">
+                    ii. Unselect this if you want to map trips to new students alone.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="app-btn" (click)="saveAutoTrip()"><i class="fa fa-arrow-right"
+                        aria-hidden="true"></i>&nbsp; Proceed</button>
+            </div>
+        </div>
+    </div>
+</section>

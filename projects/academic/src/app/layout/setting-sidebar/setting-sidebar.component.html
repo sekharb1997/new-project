@@ -1,0 +1,120 @@
+<div class="title-row">
+    <div class="title">
+        <i class="fa fa-times mr-3" (click)="close.emit()"></i>
+        Settings
+    </div>
+</div>
+<div class="row m-0">
+    <div class="col-12 px-0">
+        <accordion [isAnimated]="true" [closeOthers]="true">
+            <div class="report-title">
+                <span> Marks Settings</span>
+            </div>
+            <accordion-group *ngIf="securityRights('ASSESSMENT_CATEGORY_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Assessment Category Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <assessment-category-setting-filter (reportClick)="reportClick(reports.AssessmentCategory, $event)">
+                </assessment-category-setting-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('ASSESSMENT_SKILL_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Assessment Skill Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <assessment-setting-filter (reportClick)="reportClick(reports.Assessment, $event)">
+                </assessment-setting-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('TEACHER_REMARKS_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix"
+                    (click)="reportClick(reports.Remark, $event)" accordion-heading type="button">
+                    <div class="pull-left float-left">Teacher Remarks Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <!-- <remark-setting-filter (reportClick)="reportClick(reports.Remark, $event)">
+                </remark-setting-filter> -->
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('RESULT_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" (click)="reportClick(reports.Result, {})"
+                    accordion-heading type="button">
+                    <div class="pull-left float-left">Student Result Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <!-- <result-setting-filter >
+                </result-setting-filter> -->
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('GRADE_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Grade Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <grade-setting-filter (reportClick)="reportClick(reports.GradeSetup, $event)">
+                </grade-setting-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('REPORT_CARD_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Report Card Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <report-card-setting-filter (reportClick)="reportClick(reports.ReportCardSetup, $event)">
+                </report-card-setting-filter>
+            </accordion-group>
+            <div class="report-title">
+                <span> Academics Settings</span>
+            </div>
+            <accordion-group *ngIf="securityRights('ACADEMIC_YEAR_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix"
+                    (click)="reportClick(reports.AcadenicYearSetup, {})" accordion-heading type="button">
+                    <div class="pull-left float-left">Academic Year Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('SUBJECT_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix"
+                    (click)="reportClick(reports.SubjectSetup, {})" accordion-heading type="button">
+                    <div class="pull-left float-left">Subject Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>
+            
+            <accordion-group *ngIf="securityRights('SUBJECT_TEACHER_MAPPING_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Classwise Subject & Teacher Mapping</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <subject-teacher-mapping-setting-filter
+                    (reportClick)="reportClick(reports.SubjectTeacherMapping, $event)">
+                </subject-teacher-mapping-setting-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('STUDENT_SUBJECT_MAPPING_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Student Elective Subject Mapping</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <student-subject-mapping-filter (reportClick)="reportClick(reports.StudentSubjectMapping, $event)">
+                </student-subject-mapping-filter>
+            </accordion-group>
+            <div class="report-title">
+                <span> Other Settings</span>
+            </div>
+            <accordion-group *ngIf="securityRights('STUDENT_HOUSE_MAPPING_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Student House Mapping</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <student-house-mapping-setting-filter (reportClick)="reportClick(reports.StudentHouseMapping, $event)">
+                </student-house-mapping-setting-filter>
+            </accordion-group>
+            <!-- <accordion-group>
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Student Evaluation</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <student-evaluation-setting-filter (reportClick)="reportClick(reports.StudentEvaluation, $event)">
+                </student-evaluation-setting-filter>
+            </accordion-group> -->
+
+        </accordion>
+    </div>
+</div>

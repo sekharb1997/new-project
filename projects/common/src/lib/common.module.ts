@@ -1,0 +1,132 @@
+import { NgModule } from '@angular/core';
+import {
+	ValidationMessage,
+	ValidationLinkMessage,
+	ImageUploadComponent,
+	SpinnerBoxComponent,
+	TopHeaderBarComponent,
+	ProgressComponent,
+	LookupComponent,
+	SelectBoxComponent,
+	SingleClassroomComponent,
+	MultipleClassroomComponent,
+	MultipleTestComponent,
+	MultipleSkillComponent,
+	SingleSkillComponent,
+	AccordionComponent,
+	SingleHeadComponent,
+	MultipleHeadComponent,
+	SingleTestComponent,
+	SchoolChangePopupComponent,
+	SingleYearHeadComponent,
+	ColumnConfigComponent
+} from './components';
+import {
+	HrefPreventDefaultDirective,
+	ImagePreviewDirective,
+	FocusFirstInvalidFieldDirective,
+	OutsideClickDirective,
+	ImageFallbackDirective,
+} from './directives';
+import {
+	ObjectToArrayPipe,
+	DisplayDatePipe,
+	DisplayTimePipe,
+	ServerDisplayDatePipe
+} from './pipes';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { ToastrModule } from 'ngx-toastr';
+import { HttpClientModule } from '@angular/common/http';
+import { NgxSpinnerModule } from 'ngx-spinner';
+import { CommonModule } from '@angular/common';
+import { ModalModule } from 'ngx-bootstrap/modal';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
+import { TreeviewModule } from 'ngx-treeview';
+import { PreviewComponent } from './components/preview/preview.component';
+import { ChangeTemplateComponent } from './components/change-template/change-template.component';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
+
+const components = [
+	ValidationMessage,
+	ValidationLinkMessage,
+	ImageUploadComponent,
+	SpinnerBoxComponent,
+	TopHeaderBarComponent,
+	ProgressComponent,
+	SelectBoxComponent,
+	LookupComponent,
+	SingleClassroomComponent,
+	MultipleClassroomComponent,
+	MultipleTestComponent,
+	MultipleSkillComponent,
+	SingleSkillComponent,
+	AccordionComponent,
+	SingleHeadComponent,
+	MultipleHeadComponent,
+	SingleTestComponent,
+	SchoolChangePopupComponent,
+	SingleYearHeadComponent,
+	ColumnConfigComponent,
+	PreviewComponent,
+	ChangeTemplateComponent
+];
+
+const directives = [
+	HrefPreventDefaultDirective,
+	ImagePreviewDirective,
+	FocusFirstInvalidFieldDirective,
+	OutsideClickDirective,
+	ImageFallbackDirective
+];
+
+const pipes = [
+	ObjectToArrayPipe,
+	DisplayDatePipe,
+	DisplayTimePipe,
+	ServerDisplayDatePipe
+];
+
+
+const modules = [
+	HttpClientModule,
+	NgSelectModule,
+	NgxSpinnerModule,
+	CommonModule,
+	ReactiveFormsModule,
+	FormsModule,
+	SweetAlert2Module
+]
+
+const entryComponents = [
+	LookupComponent,
+	SchoolChangePopupComponent
+]
+
+@NgModule({
+	declarations: [
+		...components,
+		...directives,
+		...pipes
+	],
+	imports: [
+		...modules,
+		ModalModule.forRoot(),
+		BsDropdownModule.forRoot(),
+		ToastrModule.forRoot({
+			preventDuplicates: true,
+		}),
+		TreeviewModule.forRoot()
+	],
+	entryComponents: [
+		...entryComponents
+	],
+	exports: [
+		...components,
+		...directives,
+		...pipes,
+		...entryComponents,
+		...modules
+	],
+})
+export class AppCommonModule { }

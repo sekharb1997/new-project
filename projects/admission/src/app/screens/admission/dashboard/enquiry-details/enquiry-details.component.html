@@ -1,0 +1,457 @@
+<div class="" [class.show]="securityRights('ENQUIRY_VIEW')">
+    <form novalidate [formGroup]="profileForm" (submit)="save()">
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="title">{{ isEditMode ? "Edit" : "Add" }} Enquiry Detail</span>
+                <div class="d-inline-flex">
+                    <button type="button" class="app-btn"
+                        *ngIf="enquiryId != 0 && isEditButton && securityRights('ENQUIRY_EDIT')"
+                        (click)="enableDiv()"><i class="fa fa-pencil mr-1"></i>Edit</button>
+                    <button type="submit" class="app-btn danger" [swal]="deleteSwal"
+                        *ngIf="enquiryId != 0 && !isEditButton && securityRights('ENQUIRY_DELETE')"
+                        (confirm)="delete()"><i class="fa fa-trash mr-1"></i>Delete</button>
+                    <button type="submit" class="app-btn" *ngIf="!isEditButton"><i class="fa fa-floppy-o"
+                            aria-hidden="true"></i>&nbsp;Save</button>
+                    <button type="button" (click)="cancel()" class="app-btn outline" *ngIf="!isEditButton"><i
+                            class="fa fa-times"></i>&nbsp;Cancel</button>
+                </div>
+            </div>
+            <fieldset disabled #myFieldSet>
+                <div class="form-body">
+                    <div class="row mt-2 mb-4">
+                        <div class="col-12">
+                            <p class="title">Personal Information</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-9">
+                            <div class="row">
+                                <div class="col-3 form-group">
+                                    <label>First Name<span class="required">*</span></label>
+                                    <input type="text" class="form-control" formControlName="studentFirstName"
+                                        aria-describedby="First Name" />
+                                    <validation-message [control]="profileForm.controls.studentFirstName"
+                                        message="First Name" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Last Name<span class="required">*</span></label>
+                                    <input type="email" class="form-control" formControlName="studentLastName"
+                                        aria-describedby="Last Name" />
+                                    <validation-message [control]="profileForm.controls.studentLastName"
+                                        message="Last Name" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Gender<span class="required">*</span></label>
+                                    <div>
+                                        <div *ngFor="let item of genderData"
+                                            class="custom-control custom-radio custom-control-inline">
+                                            <input type="radio" [id]="'radio' + item" formControlName="gender"
+                                                class="custom-control-input" [value]="item" />
+                                            <label class="custom-control-label" [for]="'radio' + item">{{ item
+                                                }}</label>
+                                        </div>
+                                        <validation-message [control]="profileForm.controls.gender" message="Gender"
+                                            [isFormSubmitted]="isFormSubmitted">
+                                        </validation-message>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3 form-group">
+                                    <label>Aadhar Number</label>
+                                    <input type="text" class="form-control" formControlName="aadharNbr"
+                                        aria-describedby="Aadhar Number" />
+                                </div>
+                                <div class="col-3 form-group date-field">
+                                    <label>Date Of Birth<span class="required">*</span></label>
+                                    <div class="position-relative">
+                                        <input type="text" class="form-control" formControlName="dateOfBirth"
+                                            aria-describedby="Date Of Birth" [bsConfig]="bsConfig" bsDatepicker
+                                            #dp1="bsDatepicker" />
+                                        <div class="icon-box">
+                                            <i class="fa fa-calendar-o" (click)="dp1.toggle()" aria-hidden="true"></i>
+                                        </div>
+                                    </div>
+                                    <validation-message [control]="profileForm.controls.dateOfBirth"
+                                        message="Date Of Birth" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Blood Group</label>
+                                    <app-select-box [ngClass]="{'disabled-div' : isEditButton}" module="ADMISSIONS"
+                                        customFields="" controlName="bloodGroup" [group]="profileForm"
+                                        displayName="Blood Group" [isFormSubmitted]="isFormSubmitted"
+                                        [categoryName]="lookupCategory.BLOOD_GROUP" [allowAdd]="true">
+                                    </app-select-box>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3 form-group" *ngFor="let personal of personalRow1Data; let i = index;">
+                                    <label>{{personal.labelName}}<span *ngIf="personal.isRequired === 'Y'"
+                                            class="required">*</span></label>
+                                    <input type="text" class="form-control"
+                                        formControlName="{{personal.attributeName}}" />
+                                    <validation-message *ngIf="personal.isRequired === 'Y'"
+                                        [control]="profileForm.controls[personal.attributeName]"
+                                        message="{{personal.labelName}}" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3 form-group" *ngFor="let personal of personalRow2Data; let i = index;">
+                                    <label>{{personal.labelName}}<span *ngIf="personal.isRequired === 'Y'"
+                                            class="required">*</span></label>
+                                    <input type="text" class="form-control"
+                                        formControlName="{{personal.attributeName}}" />
+                                    <validation-message *ngIf="personal.isRequired === 'Y'"
+                                        [control]="profileForm.controls[personal.attributeName]"
+                                        message="{{personal.labelName}}" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-3 py-2 text-center">
+                            <app-image-upload [isEditMode]="isEditButton" [imageUrl]="image"
+                                (uploadedFile)="uploadedFile($event)">
+                            </app-image-upload>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-2 mb-4">
+                        <div class="col-12">
+                            <p class="title">Enquiry Information</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-3 form-group">
+                                    <label>Enquiry Date<span class="required">*</span></label>
+                                    <div class="position-relative">
+                                        <input type="text" class="form-control" formControlName="enquiryDate"
+                                            aria-describedby="Enquiry Date" [bsConfig]="bsConfig" #dp="bsDatepicker"
+                                            bsDatepicker />
+                                        <div class="icon-box">
+                                            <i class="fa fa-calendar-o" (click)="dp.toggle()" aria-hidden="true"></i>
+                                        </div>
+                                    </div>
+                                    <validation-message [control]="profileForm.controls.enquiryDate"
+                                        message="Enquiry Date" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                    <validation-message [control]="profileForm.controls.enquiryDate"
+                                        message="Enquiry Date" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Enquiry Status<span class="required">*</span></label>
+                                    <ng-select [ngClass]="{'disabled-div' : isAdd || isEditButton}"
+                                        [items]="enquiryStatuses" formControlName="enquiryStatus" bindLabel="value"
+                                        bindValue="value" placeholder="Select Enquiry Status">
+                                    </ng-select>
+                                    <validation-message [control]="profileForm.controls.enquiryStatus"
+                                        message="Enquiry Status" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Assign To</label>
+                                    <ng-select [ngClass]="{'disabled-div' : isEditButton}" [items]="employees"
+                                        bindLabel="fullName" formControlName="assignedTo"
+                                        placeholder="Select Assigned To">
+                                        <ng-template ng-label-tmp let-item="item">
+                                            <span *ngIf="item?.employeeProfileId">
+                                                {{ item.fullName }} ({{ item.employeeId }})
+                                            </span>
+                                            <span *ngIf="!item?.employeeProfileId">Select Assigned To</span>
+                                        </ng-template>
+                                        <ng-template ng-option-tmp let-item="item">
+                                            <label *ngIf="item?.employeeProfileId">
+                                                <b>{{ item.fullName }} ({{ item.employeeId }})</b>
+                                            </label>
+                                        </ng-template>
+                                    </ng-select>
+                                    <validation-message *ngIf="!isEdit" [control]="profileForm.controls.assignedTo"
+                                        message="Employee" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                    <p *ngIf="isEdit">
+                                        {{ enquiryData?.assignedTo?.fullName }} ({{
+                                        enquiryData?.assignedTo?.employeeId
+                                        }})
+                                    </p>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Next Followup Date</label>
+                                    <div class="position-relative">
+                                        <input type="text" class="form-control" formControlName="nextFollowUpDate"
+                                            aria-describedby="Next Followup Date" [bsConfig]="bsConfig" bsDatepicker />
+                                        <div class="icon-box">
+                                            <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <!-- <div class="col-3 form-group">
+                                    <label>Enquiry Status<span class="required">*</span></label>
+                                    <app-select-box module="ADMISSIONS" [ngClass]="{'disabled-div' : isEditButton}" customFields="" controlName="enquiryStatus"
+                                        [group]="profileForm" displayName="Enquiry Status" [isFormSubmitted]="isFormSubmitted" [categoryName]="lookupCategory.ENQUIRY_STATUS"
+                                        [allowAdd]="true" (change)="enquiryStatusChange($event)">
+                                    </app-select-box>
+                                </div> -->
+                                <div class="col-3 form-group" *ngIf="isDropOut">
+                                    <label>Drop Date</label>
+                                    <input type="text" class="form-control" formControlName="dropDate"
+                                        aria-describedby="Drop Date" [bsConfig]="bsConfig" bsDatepicker />
+                                    <div class="icon-box">
+                                        <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                                <div class="col-3 form-group" *ngIf="isDropOut">
+                                    <label>Drop Out Reason</label>
+                                    <input type="text" class="form-control" formControlName="dropOutReason"
+                                        aria-describedby="Drop Reason" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-2 mb-4">
+                        <div class="col-12" style="display: flex;">
+                            <p class="title mr-3">Admission Information</p> <span style="font-size: 14px;">Admitted
+                                Section
+                                and Admitted Date are required only when enquiry is converted to admission.</span>
+                            <!-- <p class="title">Admission Information</p> -->
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-3 form-group">
+                                    <label>Academic Year<span class="required">*</span></label>
+                                    <ng-select [ngClass]="{'disabled-div' : isEditButton}" [items]="academicYears"
+                                        formControlName="academicYear" placeholder="Select Academic Year">
+                                    </ng-select>
+                                    <validation-message [control]="profileForm.controls.academicYear"
+                                        message="Academic Year" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                </div>
+                                <div class="col-3 form-group date-field">
+                                    <label>Admitted Date</label>
+                                    <input type="text" class="form-control" formControlName="admittedDate"
+                                        aria-describedby="Admitted Date" #dp1="bsDatepicker" [bsConfig]="bsConfig"
+                                        bsDatepicker />
+                                    <div class="icon-box-dob">
+                                        <i class="fa fa-calendar-o" (click)="dp1.toggle()" aria-hidden="true"></i>
+                                    </div>
+                                    <div class="app-text-danger" *ngIf="isAdmittedDate">*Admitted Date is required</div>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Class of Admission<span class="required">*</span></label>
+                                    <app-select-box [ngClass]="{'disabled-div' : isEditButton}" module="ADMISSIONS"
+                                        customFields="" controlName="admittedClass" [group]="profileForm"
+                                        displayName="Class of Admission" [isFormSubmitted]="isFormSubmitted"
+                                        [categoryName]="lookupCategory.CLASS_OF_ADMISSION" [allowAdd]="true">
+                                    </app-select-box>
+                                    <!-- <app-select-course [ngClass]="{'disabled-div' : isEditButton}" [(value)]="courseId" controlName="courseId"
+                                        (valueChange)="courseChangeEvent($event)">
+                                    </app-select-course> -->
+                                    <div class="app-text-danger" *ngIf="isCourse">*Class of Admission is required</div>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Admitted Section</label>
+                                    <app-single-classroom [ngClass]="{'disabled-div' : isEditButton}"
+                                        [(value)]="classroomId" (valueChange)="sectionChangeEvent($event)">
+                                    </app-single-classroom>
+                                    <div class="app-text-danger" *ngIf="isAdmittedSection">*Admitted Section is required
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+
+                                <div class="col-3 form-group">
+                                    <label>Boarding Type</label>
+                                    <app-select-box module="ADMISSIONS" customFields=""
+                                        [ngClass]="{'disabled-div' : isEditButton}" controlName="boardingType"
+                                        [group]="profileForm" [isFormSubmitted]="isFormSubmitted"
+                                        displayName="Boarding Type" [categoryName]="lookupCategory.BoardingType"
+                                        [allowAdd]="true">
+                                    </app-select-box>
+                                    <!-- <validation-message [control]="profileForm.controls.boardingType"
+                                        message="Boarding Type" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message> -->
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Previous School</label>
+                                    <input type="text" class="form-control" formControlName="previousSchool"
+                                        aria-describedby="Previous School" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3 form-group"
+                                    *ngFor="let admission of admissionRow1Data; let i = index;">
+                                    <label>{{admission.labelName}}<span *ngIf="admission.isRequired === 'Y'"
+                                            class="required">*</span></label>
+                                    <input type="text" class="form-control"
+                                        formControlName="{{admission.attributeName}}" />
+                                    <validation-message *ngIf="admission.isRequired === 'Y'"
+                                        [control]="profileForm.controls[admission.attributeName]"
+                                        message="{{admission.labelName}}" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3 form-group"
+                                    *ngFor="let admission of admissionRow2Data; let i = index;">
+                                    <label>{{admission.labelName}}<span *ngIf="admission.isRequired === 'Y'"
+                                            class="required">*</span></label>
+                                    <input type="text" class="form-control"
+                                        formControlName="{{admission.attributeName}}" />
+                                    <validation-message *ngIf="admission.isRequired === 'Y'"
+                                        [control]="profileForm.controls[admission.attributeName]"
+                                        message="{{admission.labelName}}" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-2 mb-4">
+                        <div class="col-12">
+                            <p class="title">Lead Information</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-3 form-group">
+                                    <label>Campaign Area</label>
+                                    <app-select-box [ngClass]="{'disabled-div' : isEditButton}" module="ADMISSIONS"
+                                        customFields="" controlName="campaignArea" [group]="profileForm"
+                                        displayName="Campaign Area" [isFormSubmitted]="isFormSubmitted"
+                                        [categoryName]="lookupCategory.CAMPAIGN_AREA" [allowAdd]="true">
+                                    </app-select-box>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Lead Source</label>
+                                    <app-select-box [ngClass]="{'disabled-div' : isEditButton}" module="ADMISSIONS"
+                                        customFields="" controlName="leadSource" [group]="profileForm"
+                                        displayName="Lead Source" [isFormSubmitted]="isFormSubmitted"
+                                        [categoryName]="lookupCategory.LEAD_SOURCE" [allowAdd]="true">
+                                    </app-select-box>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Channel</label>
+                                    <app-select-box [ngClass]="{'disabled-div' : isEditButton}" module="ADMISSIONS"
+                                        customFields="" controlName="channel" [group]="profileForm"
+                                        displayName="Channel" [isFormSubmitted]="isFormSubmitted"
+                                        [categoryName]="lookupCategory.ENQUIRY_CHANNEL" [allowAdd]="true">
+                                    </app-select-box>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Referred By</label>
+                                    <input type="text" class="form-control" formControlName="referredBy"
+                                        aria-describedby="Referred By" placeholder="Enter Referred By" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <hr />
+                    <div class="row mt-2 mb-4">
+                        <div class="col-12">
+                            <p class="title">Other Information</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="row">
+                                <!-- <div class="col-3 form-group">
+                                    <ng-select [items]="nationalities" formControlName="nationality" placeholder="Select Nationality" bindLabel="value" bindValue="value">
+                                    </ng-select>
+                                </div> -->
+                                <div class="col-3 form-group">
+                                    <label>Nationality</label>
+                                    <app-select-box [ngClass]="{'disabled-div' : isEditButton}" module="ADMISSIONS"
+                                        customFields="" controlName="nationality" [group]="profileForm"
+                                        displayName="Nationality" [isFormSubmitted]="isFormSubmitted"
+                                        [categoryName]="lookupCategory.NATIONALITY" [allowAdd]="true">
+                                    </app-select-box>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Religion</label>
+                                    <app-select-box [ngClass]="{'disabled-div' : isEditButton}" module="ADMISSIONS"
+                                        customFields="" controlName="religion" [group]="profileForm"
+                                        displayName="Religion" [isFormSubmitted]="isFormSubmitted"
+                                        [categoryName]="lookupCategory.RELIGION" [allowAdd]="true">
+                                    </app-select-box>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Caste</label>
+                                    <app-select-box [ngClass]="{'disabled-div' : isEditButton}" module="ADMISSIONS"
+                                        customFields="" controlName="caste" [group]="profileForm" displayName="Caste"
+                                        [isFormSubmitted]="isFormSubmitted" [categoryName]="lookupCategory.CASTE"
+                                        [allowAdd]="true">
+                                    </app-select-box>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Sub Caste</label>
+                                    <input type="text" class="form-control" formControlName="subCaste"
+                                        aria-describedby="Sub Caste" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3 form-group">
+                                    <label>Mother Tongue</label>
+                                    <input type="text" class="form-control" formControlName="motherTongue"
+                                        aria-describedby="Mother Tongue" />
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Parent Annual Income</label>
+                                    <input type="text" class="form-control" formControlName="parentAnualIncome"
+                                        aria-describedby="Parent Annual Income" />
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Transportation Facility</label>
+                                    <ng-select [ngClass]="{'disabled-div' : isEditButton}" bindLabel="displayName"
+                                        bindValue="value" [items]="transportationFacilities"
+                                        formControlName="transportationFacility"
+                                        placeholder="Select Transportation Facility">
+                                    </ng-select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3 form-group" *ngFor="let other of otherRow1Data; let i = index;">
+                                    <label>{{other.labelName}}<span *ngIf="other.isRequired === 'Y'"
+                                            class="required">*</span></label>
+                                    <input type="text" class="form-control" formControlName="{{other.attributeName}}" />
+                                    <validation-message *ngIf="other.isRequired === 'Y'" message="{{other.labelName}}"
+                                        [control]="profileForm.controls[other.attributeName]"
+                                        [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3 form-group" *ngFor="let other of otherRow2Data; let i = index;">
+                                    <label>{{other.labelName}}<span *ngIf="other.isRequired === 'Y'"
+                                            class="required">*</span></label>
+                                    <input type="text" class="form-control" formControlName="{{other.attributeName}}" />
+                                    <validation-message *ngIf="other.isRequired === 'Y'" message="{{other.labelName}}"
+                                        [control]="profileForm.controls[other.attributeName]"
+                                        [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </form>
+</div>
+
+<swal #deleteSwal title="Are you sure?" text="Once deleted, you will not be able to recover this enquiry!"
+    icon="warning" [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" cancelButtonText="No, cancel pls!" [allowOutsideClick]="false">
+</swal>

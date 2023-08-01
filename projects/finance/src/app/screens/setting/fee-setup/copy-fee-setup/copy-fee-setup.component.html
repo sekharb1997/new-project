@@ -1,0 +1,32 @@
+<div>
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">Copy to</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body">
+        <div class="custom-control custom-radio custom-control-inline">
+            <input type="radio" id="allStudent" [(ngModel)]="copyTo" class="custom-control-input"
+                value="ToAllStudent" />
+            <label class="custom-control-label" for="allStudent">Copy this fee setup to all students of class/section
+                who belongs to selected category</label>
+        </div>
+        <br /><br />
+        <div class="custom-control custom-radio custom-control-inline">
+            <input type="radio" id="otherClass" [(ngModel)]="copyTo" class="custom-control-input"
+                value="ToOtherClass" />
+            <label class="custom-control-label" for="otherClass">Copy this fee setup to other classes/sections</label>
+        </div>
+    </div>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" (click)="saveClose()" class="app-btn"><i class="fa fa-step-forward" aria-hidden="true"></i>&nbsp;Next</button>
+    </div>
+    <!-- Modal footer end -->
+</div>

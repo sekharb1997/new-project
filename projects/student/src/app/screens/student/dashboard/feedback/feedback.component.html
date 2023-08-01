@@ -1,0 +1,67 @@
+<div *ngIf="securityRights('STUDENT_FEEDBACK_VIEW')">
+    <div class="app-box filter-panel">
+        <div class="col-sm-3">
+            <ng-select [items]="classrooms" bindLabel="classroomName" bindValue="classroomId" [multiple]="false" [(ngModel)]="classroomId" placeholder="Select Class"
+                (change)="getStudentFeedback()">
+            </ng-select>
+        </div>
+        <div class="col-sm-7 col-12 d-inline-flex">
+        </div>
+        <a *ngIf="securityRights('STUDENT_FEEDBACK_ADD')" class="btn app-btn" href="javascript:void(0);" (click)="addEditLeaveRequest()">
+            <i class="fa fa-plus" aria-hidden="true"></i>
+            <span>Add Feedback</span>
+        </a>
+    </div>
+    <div class="app-box mb-5" *ngIf="feedbackRequestData && feedbackRequestData.length > 0; else elseNoData">
+        <div class="row m-0 title-row">
+            <div class="col-3">
+                <span class="title">Feedback</span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50"
+                    [footerHeight]="50" rowHeight="auto" [rows]="feedbackRequestData" [externalPaging]="true"
+                    [count]="total" [offset]="search.page" [limit]="search.size" [externalSorting]="true"
+                    [loadingIndicator]="loading" (sort)="onSort($event)" (page)="setPage($event)">
+                    <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="studentProfileId">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ search.page * 10 + rowIndex + 1 }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Date" prop="startDate">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row.feedbackGivenDate | date: "dd-MMM-yyyy" }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Category" prop="category"> </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="3" name="Message" prop="message"> </ngx-datatable-column>
+
+                    <ngx-datatable-column [flexGrow]="1.2" name="Edit/Delete" prop="feedbackId" [sortable]="false">
+                        <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                            <button *ngIf="securityRights('STUDENT_FEEDBACK_EDIT')" class="app-icon-button outline" (click)="addEditLeaveRequest(rowIndex)">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                            <button type="button" *ngIf="securityRights('STUDENT_FEEDBACK_DELETE')" [swal]="deleteSwal"
+                                (confirm)="deleteLeaveRequest(deleteConfirmSwal, rowIndex, row.feedbackId)" class="app-icon-button danger">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+            </div>
+        </div>
+    </div>
+    <ng-template #elseNoData>
+        <div class="app-box mb-5 empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+            <p class="empty-message">Feedback doesn't exist.</p>
+        </div>
+    </ng-template>
+</div>
+
+<swal #deleteSwal [allowOutsideClick]="false" title="Are you sure?" text="You won't be able to revert this!" icon="warning" [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6"
+    cancelButtonColor="#d33" confirmButtonText="Yes, delete it!">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Feedback has been deleted." icon="success"> </swal>

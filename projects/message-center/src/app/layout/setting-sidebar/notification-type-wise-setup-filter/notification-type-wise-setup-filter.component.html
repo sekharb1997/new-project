@@ -1,0 +1,10 @@
+<form class="row form-body " novalidate [formGroup]="group" (ngSubmit)="view()">
+    <div class="col-12 form-group">
+        <ng-select [items]="notificationTypeOptions" formControlName="notificationType" placeholder="Select Notification Type"
+                   [multiple]="false">
+        </ng-select>
+    </div>
+    <div class="col-12 my-2 ">
+        <button class="app-btn float-right" [disabled]="group.invalid" type="submit"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>

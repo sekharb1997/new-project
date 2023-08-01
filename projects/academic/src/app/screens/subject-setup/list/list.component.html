@@ -1,0 +1,80 @@
+<section>
+    <div class="container-fluid" [formGroup]=frmRequest>
+        <div class="row title-row">
+            <div class="col-12">
+                <div class="alert alert-primary" role="alert">
+                    <i class="fa fa-info-circle"></i>&nbsp;Subjects once added can not be deleted. Please mark any subject as Inactive to hide from the Below table.
+                  </div>
+            </div>
+        </div>
+        <div class="app-box filter-panel">           
+            <div class="d-inline-flex">
+                <a *ngIf="securityRights('SUBJECT_SETUP_ADD')" class="btn app-btn" href="javascript:void(0);" (click)="addSubjectSetup()">
+                    <i class="fa fa-plus" aria-hidden="true"></i>
+                    <span>Add Subject</span>
+                </a>
+            </div>        
+        </div>
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col p-0">
+                    <span class="title">Subject Setup</span>
+                    &nbsp;&nbsp;<input type="checkbox" name="status" (change)="statusChanged()"
+                                formControlName="showInactive" />
+                    <span style="padding-left: 5px;">Show Inactive Subjects </span>
+                </div>                
+            </div>
+
+            <!-- <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="force" [headerHeight]="50"
+                [footerHeight]="50" rowHeight="auto" [rows]="data" [loadingIndicator]="loading">
+                <ngx-datatable-column name="Sr No" prop="displayOrder"> </ngx-datatable-column>
+                <ngx-datatable-column name="Subject Name" prop="subjectName">
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Is Optional" prop="isOptionalSubject">
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Actions" prop="fullName">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        <button class="app-icon-button outline" (click)="editSubjectSetup(row)">
+                            <i class="fa fa-pencil"></i>
+                        </button>
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable> -->
+            <div *ngIf="data.length > 0; else elseSubjectSetup" class="table-body">
+                <table class="table">
+                    <thead>
+                      <tr>
+                        <th class="col-xs table-td" scope="col"></th>
+                        <th class="col-md table-td" scope="col">S.No</th>
+                        <th class="col-md table-td" scope="col">Subject Name</th>
+                        <th class="col-md table-td" scope="col">Is Optional</th>
+                        <th class="col-ss table-td" scope="col">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody cdkDropList (cdkDropListDropped)="subjectSetupDrop($event)">
+                      <tr *ngFor="let d of data; let i = index" cdkDrag cdkDragLockAxis="y">
+                        <td class="col-xs table-body-td"><i class="fa fa-bars bars" aria-hidden="true"></i></td>
+                        <td class="col-md table-body-td">{{ i + 1 }}</td>
+                        <td class="col-md table-body-td">{{ d?.subjectName }}</td>
+                        <td class="col-md table-body-td">{{ d?.isOptionalSubject }}</td>
+                        <td class="col-ss table-body-td">
+                            <button *ngIf="securityRights('SUBJECT_SETUP_EDIT')" class="app-icon-button outline" (click)="editSubjectSetup(d)">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                        </td>
+                      </tr>
+                      <tr class="rowCount">{{data.length}}&nbsp;&nbsp;total</tr>
+                    </tbody>
+                  </table>
+            </div>
+              <ng-template #elseSubjectSetup>
+                <div class="empty-punch">
+                  <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                  <p class="empty-message">Subject setup doesn't exist.</p>
+                  <button type="button" *ngIf="securityRights('SUBJECT_SETUP_ADD')" class="btn app-btn" (click)="addSubjectSetup()"><i
+                      class="fa fa-plus"></i>&nbsp;Add Subject Setup</button>
+                </div>
+              </ng-template>
+        </div>
+    </div>
+</section>

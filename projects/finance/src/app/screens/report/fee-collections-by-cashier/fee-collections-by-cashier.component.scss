@@ -1,0 +1,53 @@
+.empty-punch {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3em;
+
+    img {
+        width: 120px;
+        height: auto;
+        max-height: 100%;
+    }
+
+    p {
+        text-align: center;
+        margin-top: 2em;
+    }
+}
+
+.card-cash {
+    background-color: lightseagreen;
+}
+
+.card-cheque {
+    background-color: darkolivegreen;
+}
+
+.card-debit {
+    background-color: darkorange;
+}
+
+.card-online {
+    background-color: orchid;
+}
+
+.card-paytm {
+    background-color: peru;
+}
+
+.card-payu {
+    background-color: green;
+}
+
+.card-money {
+    background-color: mediumorchid;
+}
+
+.date-field .icon-box{
+    position: absolute;
+    right: 28px;
+    top: 5px;
+}

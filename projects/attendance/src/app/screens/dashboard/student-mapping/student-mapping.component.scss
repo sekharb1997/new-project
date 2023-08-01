@@ -1,0 +1,28 @@
+@import "styles/variables";
+
+.add-button {
+    text-align: center;
+    padding-top: 15px;
+}
+
+.add-section {
+    margin-top: 30px;
+}
+
+.class-selction-row {
+    border-bottom: 1px solid $app-input-background;
+    padding: 1em 0px;
+}
+.app-btn {
+    span {
+        color: white;
+    }
+}
+
+.btn-add-school {
+    box-shadow: 0 0 5px #888;
+    background-color: #fff;
+    color: $app-color;
+    font-size: 0.9rem;
+    font-weight: 600;
+}

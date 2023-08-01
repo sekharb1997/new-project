@@ -1,0 +1,53 @@
+<div
+    class="row filter-inputs justify-content-end form-body"
+    [formGroup]="group"
+>
+    <!-- <div class="col-sm-2">
+        <button class="btn app-btn" type="button" (click)="download.emit()">
+           <i class="far fa-file-excel mr-2"></i> Download
+        </button>
+    </div> -->
+    <div class="col-sm-2 form-group">
+        <ng-select
+            [items]="statusData"
+            formControlName="requestStatus"
+            placeholder="Select Status"
+            (change)="statusChanged()"
+            
+        >
+        </ng-select>
+    </div>
+    <div class="col-sm-3 form-group">
+        <input
+            type="text"
+            class="form-control"
+            formControlName="startDate"
+            aria-describedby="Start Date"
+            [bsConfig]="bsConfig"
+            placeholder="Start date"
+            bsDatepicker
+        />
+        <div class="icon-box">
+            <i class="fa fa-calendar-o" aria-hidden="true"></i>
+        </div>
+    </div>
+    <div class="col-sm-3 form-group">
+        <input
+            type="text"
+            class="form-control"
+            formControlName="endDate"
+            aria-describedby="End date"
+            [bsConfig]="bsConfig"
+            placeholder="End date"
+            bsDatepicker
+        />
+        <div class="icon-box">
+            <i class="fa fa-calendar-o" aria-hidden="true"></i>
+        </div>
+    </div>
+    <div class="col-sm-1">
+        <a class="btn filter-btn" (click)="statusChanged()">
+            <i class="fa fa-filter" aria-hidden="true"></i>
+        </a>
+    </div>
+</div>

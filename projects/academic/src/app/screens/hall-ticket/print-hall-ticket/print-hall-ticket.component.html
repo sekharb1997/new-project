@@ -1,0 +1,75 @@
+<div>
+    <div class="">
+        <div class="app-box filter-panel">
+            <div class="col-sm-2">
+                <app-single-classroom [(value)]="classroomId" (valueChange)="classroomChangeEvent($event)">
+                </app-single-classroom>
+            </div>
+            <div class="col-sm-3">
+                <ng-select [items]="examinations" [(ngModel)]="examinationId" placeholder="Select Examination" bindLabel="examName" bindValue="examId" [disabled]="!classroomId">
+                </ng-select>
+            </div>
+            <div class="col-sm-1">
+                <button class="app-btn outline" (click)="getAllStudentData()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+        </div>
+        <ng-container *ngIf="studentData.length;else noTicket">
+            <div class="app-box mb-5">
+                <div class="row title-row">
+                    <div class="col-sm-3">
+                        <span class="title">Hall Ticket List</span>
+                    </div>
+                    <div class="col">
+                        <div class="row filter-inputs justify-content-end">
+                            <div class="col-sm-2">
+                                <app-column-config [tableName]="'HALL_TICKET_DOWNLOAD'" (setColumnConfig)="setColumnConfig($event)">
+                                </app-column-config>
+                            </div>
+                            <div class="col-sm-2">
+                                <button class="app-btn" (click)="getHallTicket()">
+                                    <i class="fa fa-print mr-2"></i> Print</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                    [rows]="studentData" [selected]="selected" [selectionType]="SelectionType.checkbox" [selectAllRowsOnPage]="true">
+                    <!-- <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false" [draggable]="false" [resizeable]="false">
+                        <ng-template ngx-datatable-header-template let-value="value" let-allRowsSelected="allRowsSelected" let-selectFn="selectFn">
+                            <input type="checkbox" [checked]="allRowsSelected" (change)="selectFn(!allRowsSelected)" />
+                        </ng-template>
+                        <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected" let-onCheckboxChangeFn="onCheckboxChangeFn">
+                            <input type="checkbox" [checked]="isSelected" (change)="onCheckboxChangeFn($event)" />
+                        </ng-template>
+                    </ngx-datatable-column> -->
+                    <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="studentProfileId">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ rowIndex + 1 }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ng-container *ngFor="let column of columnMetaInfo">
+                        <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+                            <ng-container *ngSwitchDefault>
+                                <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                                </ngx-datatable-column>
+                            </ng-container>
+                        </ng-container>
+                    </ng-container>
+                </ngx-datatable>
+            </div>
+        </ng-container>
+        <ng-template #noTicket>
+            <div class="app-box mb-5 content-row">
+                <div class="empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <ng-container *ngIf="!classroomId || !examinationId;else proceedSubmitting">
+                        <p class="empty-message">Please select classroom and examination.</p>
+                    </ng-container>
+                    <ng-template #proceedSubmitting>
+                        <p class="empty-message">Please click on submit button to get student data.</p>
+                    </ng-template>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</div>

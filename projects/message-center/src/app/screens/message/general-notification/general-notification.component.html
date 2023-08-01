@@ -1,0 +1,268 @@
+<div class="title-row right_sec_title--border">
+    <span class="title">
+        <span>{{selectedCategory?.name}}</span>
+    </span>
+</div>
+<div class="form-body right_sec_body--border mx-0 my-0">
+    <div class="row" *ngIf="profileType !== 'Other'">
+        <div class="col-4">
+            <ng-container *ngIf="reportType === 'General Notification'">
+                <div class="form-group" *ngIf="profileType=='Student'">
+                    <ng-template [ngTemplateOutlet]="classroomIdListRTempl"></ng-template>
+                </div>
+                <div class="form-group" *ngIf="profileType=='Employee'">
+                    <span class="has-float-label">
+                        <ng-select [items]="empdepartments" [(ngModel)]="empdepartment" placeholder="Select Department"
+                            [multiple]="true" (change)="onEmpDepartmentChanged()">
+                        </ng-select>
+                        <label>Department</label>
+                    </span>
+                </div>
+                <div class="row pull-right mr-0">
+                    <button class="app-btn outline" (click)="filter()"> <i class="fa fa-arrow-right mr-1"
+                            aria-hidden="true"></i>Submit</button>
+                </div>
+            </ng-container>
+        </div>
+        <div class="vertical col-8">
+            <div *ngIf="this.isFiltered || reportType === 'General Notification'">
+                <div class="row mb-3" *ngIf="isFiltered && (classroomIdList?.length > 0 || empdepartment?.length > 0)">
+                    <div class="col-md-9">
+                        <div class="btn-group btn-group-toggle" data-toggle="buttons"
+                            *ngIf="reportType === 'General Notification'">
+                            <label class="btn btn-first btn-spec" [ngClass]="notificationType == 'SMS' ? 'active' : ''">
+                                <input type="radio" [(ngModel)]="notificationType" (change)="notificationTypeChanged()"
+                                    name="options" id="sms" autocomplete="off" checked
+                                    *ngIf="securityRights('SEND_SMS_NOTIFICATION')" value="SMS">
+                                SMS
+                            </label>
+                            <label class="btn btn-spec" [ngClass]="notificationType == 'EMAIL' ? 'active' : ''">
+                                <input type="radio" [(ngModel)]="notificationType" (change)="notificationTypeChanged()"
+                                    name="options" id="email" *ngIf="securityRights('SEND_EMAIL_NOTIFICATION')"
+                                    value="EMAIL" autocomplete="off"> Email
+                            </label>
+                            <label class="btn btn-last btn-spec"
+                                [ngClass]="notificationType == 'PUSH_MOBILE' ? 'active' : ''">
+                                <input type="radio" [(ngModel)]="notificationType" (change)="notificationTypeChanged()"
+                                    name="options" id="app" autocomplete="off"
+                                    *ngIf="securityRights('SEND_PUSH_MOBILE_NOTIFICATION')" value="PUSH_MOBILE">
+                                App Notification
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mt-1">
+                        <ng-container style="justify-content: right;" class="d-inline-flex col-sm-1.1">
+                            <div *ngIf="reportType === 'General Notification'">
+                                <a *ngIf="textToDisplay" href="javascript:void(0);" (click)="showDetails()"
+                                    style="font-size: 13px;">
+                                    {{textToDisplay}}({{list?.length}})
+                                </a>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+                <div *ngIf="reportType !== ''; else elseBlock">
+                    <ng-container
+                        *ngIf="isFiltered && reportType === 'General Notification' && (classroomIdList?.length > 0 || empdepartment?.length >0)">
+                        <div
+                            *ngIf=" !(notificationType === '' || (templates?.length == 0 && !isNoTemplate));else showTemplateFilterMsg">
+                            <ng-container *ngIf="!isNoTemplate; else noData">
+                                <ng-template [ngTemplateOutlet]="showMessageBody"></ng-template>
+                            </ng-container>
+                        </div>
+                    </ng-container>
+                </div>
+                <div *ngIf="profileType=='Student' && reportType=='General Notification'">
+                    <div *ngIf="classroomIdList.length == 0 || !isFiltered">
+                        <ng-template [ngTemplateOutlet]="showTemplateFilterMsg"></ng-template>
+                    </div>
+                </div>
+                <div *ngIf="profileType=='Employee' && reportType=='General Notification'">
+                    <div *ngIf="empdepartment?.length == 0 || !isFiltered">
+                        <ng-template [ngTemplateOutlet]="showTemplateFilterMsg"></ng-template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="profileType === 'Other'">
+        <div class="col-12">
+            <div class="row mb-3">
+                <div class="col-md-9">
+                    <div class="btn-group btn-group-toggle" data-toggle="buttons"
+                        *ngIf="reportType === 'General Notification'">
+                        <label class="btn btn-first btn-spec" [ngClass]="notificationType == 'SMS' ? 'active' : ''">
+                            <input type="radio" [(ngModel)]="notificationType" (change)="notificationTypeChanged()"
+                                name="options" id="sms" autocomplete="off" checked
+                                *ngIf="securityRights('SEND_SMS_NOTIFICATION')" value="SMS">
+                            SMS
+                        </label>
+                        <label class="btn btn-spec" [ngClass]="notificationType == 'EMAIL' ? 'active' : ''">
+                            <input type="radio" [(ngModel)]="notificationType" (change)="notificationTypeChanged()"
+                                name="options" id="email" *ngIf="securityRights('SEND_EMAIL_NOTIFICATION')"
+                                value="EMAIL" autocomplete="off"> Email
+                        </label>
+                        <!-- <label class="btn btn-last btn-spec"
+                            [ngClass]="notificationType == 'PUSH_MOBILE' ? 'active' : ''">
+                            <input type="radio" [(ngModel)]="notificationType" (change)="notificationTypeChanged()"
+                                name="options" id="app" autocomplete="off"
+                                *ngIf="securityRights('SEND_PUSH_MOBILE_NOTIFICATION')" value="PUSH_MOBILE">
+                            App Notification
+                        </label> -->
+                    </div>
+                </div>
+                <div class="col-md-3 mt-1">
+                    <ng-container style="justify-content: right;" class="d-inline-flex col-sm-1.1">
+                        <div *ngIf="reportType === 'General Notification'">
+                            <a *ngIf="textToDisplay" href="javascript:void(0);" (click)="showDetails()"
+                                style="font-size: 13px;">
+                                {{textToDisplay}}({{list?.length}})
+                            </a>
+                        </div>
+                    </ng-container>
+                </div>
+            </div>
+            <div *ngIf="reportType !== ''; else elseBlock">
+                <ng-container *ngIf="profileType === 'Other' && reportType === 'General Notification'">
+                    <div
+                        *ngIf=" !(notificationType === '' || (templates?.length == 0 && !isNoTemplate));else showTemplateFilterMsg">
+                        <ng-container *ngIf="!isNoTemplate; else noData">
+                            <ng-template [ngTemplateOutlet]="showMessageBody"></ng-template>
+                        </ng-container>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template #classroomIdListRTempl>
+    <app-multiple-classroom [(value)]="classroomIdList" (valueChange)="classroomChangedMultiple($event)">
+    </app-multiple-classroom>
+</ng-template>
+<ng-template #showTemplateFilterMsg>
+    <div class="app-box mb-5 content-row">
+        <div class="empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+            <p class="empty-message">Please select input filters to view the records.</p>
+        </div>
+    </div>
+</ng-template>
+<ng-template #noData>
+    <div class="app-box mb-5 content-row" *ngIf="notificationType !== ''">
+        <div class="empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+            <p class="empty-message">No Template is found for the given type and/or category and/or template name</p>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #showMessageBody>
+    <div class="row mt-4" *ngIf="reportType === 'General Notification' && !isNoTemplate">
+        <div class="col-sm-12">
+            <span class="has-float-label">
+                <ng-select [items]="templates" bindLabel="templateName" bindValue="templateName"
+                    placeholder="Select Template Name" [(ngModel)]="templateId" (change)="templateNameChange($event)">
+                </ng-select>
+                <label>Message Template</label>
+            </span>
+            <div class="app-text-danger" *ngIf="submitted && (templateId === null || templateId === '')">Message
+                Template is required
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4" *ngIf="notificationType === 'SMS'">
+        <div class="col-sm-12">
+            <span class="has-float-label">
+                <input [(ngModel)]="dltTemplateId" [ngClass]="{'disabled-div' :true}" class="form-control"
+                    placeholder="Enter DLT Template Id" />
+                <label>DLT Template Id</label>
+            </span>
+            <div class="app-text-danger" *ngIf="submitted && dltTemplateId === ''">DLT
+                Template
+                is required</div>
+        </div>
+    </div>
+    <div class="row mt-4" *ngIf="!(notificationType === 'SMS')">
+        <div class="col-sm-12">
+            <span class="has-float-label">
+                <input [(ngModel)]="subject" class="form-control" placeholder="Enter Subject" />
+                <label>Subject</label>
+            </span>
+            <div class="app-text-danger" *ngIf="submitted && isSubject">Subject is required
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4" *ngIf="notificationType === 'SMS' || notificationType === 'PUSH_MOBILE'">
+        <div class="col-sm-12">
+            <span class="has-float-label">
+                <div *ngIf="!hasVariables">
+                    <textarea rows="4" [(ngModel)]="messageBody" placeholder="Enter Message Content"
+                        style="border: 1px solid #ccc; border-radius: 4px;width: 100%;" readonly></textarea>
+                    <div class="app-text-danger" *ngIf="submitted && messageBody === ''">
+                        Message
+                        Content is required</div>
+                </div>
+                <div *ngIf="hasVariables">
+                    <div style="border: 1px solid #ccc; border-radius: 4px; width: 100%;">
+                        <br />
+                        &nbsp;<fill-in-blank [textline]="messageBody" [fields]="this.variables"
+                            (valueChanged)="printValue($event)"></fill-in-blank>
+                        <br />
+                        <br />
+                    </div>
+                    <br />
+                </div>
+                <label>Message Content </label>
+            </span>
+        </div>
+    </div>
+    <div class="row mt-4" *ngIf="notificationType === 'EMAIL'">
+        <div class="col-sm-12">
+            <span class="has-float-label">
+                <angular-editor [(ngModel)]="messageBody" [config]="config">
+                </angular-editor>
+            </span>
+            <div class="app-text-danger" *ngIf="submitted && isMessageBody">Message Content
+                is
+                required</div>
+        </div>
+    </div>
+    <div class="row mt-4" *ngIf="profileType=='Other' && notificationType === 'SMS'">
+        <div class="col-sm-12">
+            <span class="has-float-label">
+                <tag-input minimumTextLength="10" [(ngModel)]="recipientList" placeholder="Enter Mobile Numbers"
+                    secondaryPlaceholder="Enter Mobile Numbers" [errorMessages]="asyncErrorMessages"
+                    [errorMessages]="asyncLengthErrorMessages" [asyncValidators]="asyncValidators"
+                    [separatorKeyCodes]="[188]">
+                </tag-input>
+                <label>Recipients</label>
+            </span>
+            <div class="app-text-danger" *ngIf="submitted && isMobileNumber">Recipients is required</div>
+        </div>
+    </div>
+    <div class="row mt-4" *ngIf="profileType=='Other' && notificationType === 'EMAIL'">
+        <div class="col-sm-12">
+            <span class="has-float-label">
+                <tag-input minimumTextLength="10" [(ngModel)]="recipientList" placeholder="Enter e-mail ids"
+                    secondaryPlaceholder="Enter e-mail ids" [separatorKeyCodes]="[188]">
+                </tag-input>
+                <label>Recipients</label>
+            </span>
+            <div class="app-text-danger" *ngIf="submitted && isMobileNumber">Recipients is required</div>
+        </div>
+    </div>
+    <div class="row mt-4" *ngIf="reportType === 'General Notification'">
+        <div class="col-sm-8"></div>
+        <div class="col-sm-4">
+            <button type="button" class="btn app-btn outline" [disabled]="isNoTemplate" (click)="sendMessage()"><i
+                    class="fa fa-mail"></i>
+                {{ scheduleMessage ? 'Schedule Message' : 'Send Message'}}</button>
+        </div>
+    </div>
+</ng-template>
+<ng-template #elseBlock>
+    <div class="empty-punch">
+        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+        <p class="empty-message">Please select report type.</p>
+    </div>
+</ng-template>

@@ -1,0 +1,36 @@
+<form novalidate [formGroup]="templateForm" (submit)="updateTemplate(docSwal)">
+    <div class="modal-header">
+        <h4 class="title">Edit Document Template</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Header Line 1</label>
+                <input type="text" class="form-control" formControlName="headerLine1" placeholder="Header Line 1" />
+                <validation-message [control]="templateForm.controls.headerLine1" message="Header Line 1"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Header Line 2</label>
+                <input type="text" class="form-control" formControlName="headerLine2" placeholder="Header Line 2" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Header Line 3</label>
+                <input type="text" class="form-control" formControlName="headerLine3" placeholder="Header Line 3" />
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>
+<swal #docSwal title="" [allowOutsideClick]="false" text="Template has been updated successfully." icon="success" (close)="saveClose()">
+</swal>

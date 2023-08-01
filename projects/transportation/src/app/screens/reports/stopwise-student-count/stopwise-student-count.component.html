@@ -1,0 +1,66 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box mb-5" *ngIf="data && data.length > 0; else elseNoData">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Stopwise Student Count Report</span>
+                </div>
+                <div class="col">
+                    <div class="row filter-inputs justify-content-end">
+                        <div class="mr-3">
+                             <button class="app-btn" (click)="export()"> <i class="fa fa-download" aria-hidden="true"></i>&nbsp;<span
+                              class="ml-1">Download</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <table  id="stopwise-student-report" class="table table-bordered table-responsive-sm table-scroll">
+                    <thead>
+                        <tr>
+                            <th class="col-xs" [attr.colspan]="2"></th>
+                            <th  colspan="2">Inward Count</th>                           
+                            <th colspan="2">Outward Count</th>
+                        </tr>
+                        <tr>
+                            <th class="col-xs">S.No</th>                            
+                            <th class="col-xs">Stop Name</th>
+                            <th class="col-xs">With Trip</th>                           
+                            <th class="col-xs">Without Trip</th>
+                            <th class="col-xs">With Trip</th>                           
+                            <th class="col-xs">Without Trip</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let studentdata of data; let i = index" [ngClass]="{ 'even-row': (i + 1) % 2 === 0 }">
+                            <td>{{ i + 1 }}</td>
+                                <td>{{ studentdata?.busstop?.stopName }}
+                                </td>
+                                <td >{{ studentdata?.studentsWithInwardTripCount }}
+                                </td>
+                                <td >{{ studentdata?.studentsWithNoInwardTripCount }}
+                                </td>                       
+                                <td >{{ studentdata?.studentWithOutwardTripCount }}
+                                </td>
+                                <td >{{ studentdata?.studentWithNoOutwardTripCount }}
+                                </td>                       
+                             </tr>
+                        <br/>
+                        <tr class="rowCount" style="text-align: left; color:gray;">&nbsp;{{total}}&nbsp;&nbsp;total</tr>
+                    </tbody>
+                </table>       
+        </div>
+        <ng-template #elseNoData>
+            <div class="app-box card">
+                <div class="row title-row">
+                  <div class="col-sm-3">
+                    <span class="title">Student Fee Due Report</span>
+                  </div>
+                </div>
+               <div class="empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Stopwise student count report doesn't exist.</p>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</section>

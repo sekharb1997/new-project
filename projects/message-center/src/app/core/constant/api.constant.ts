@@ -1,0 +1,46 @@
+import { environment } from "../../../environments/environment";
+
+const apiPath = environment.apiPath;
+
+export const APIConstant = {
+    basePath: apiPath,
+    message: `${apiPath}/message`,
+    shiftsV2: `${apiPath}/attendance/shifts/v2`,
+    attendanceNotifications: `${apiPath}/message-center/notifications/attendance`,
+    studentAbsentReport: `${apiPath}/attendance/students/absent-report`,
+    employeeAbsentReport: `${apiPath}/attendance/employees/absent-report`,
+    employeeLateEntryReport: `${apiPath}/attendance/employees/lateEntry-report`,
+    studentLateEntryReport: `${apiPath}/attendance/students/lateEntry-report`,
+    generalNotifications: `${apiPath}/message-center/notifications/general-notification`,
+    employeeDepartments: `${apiPath}/employees/departments`,
+    employeesByDept: `${apiPath}/employees/byDept`,
+    studentReport: `${apiPath}/students/report`,
+    dueReport: `${apiPath}/finance/fees/due-report`,
+    mobileStudents: `${apiPath}/mobile/students`,
+    template: `${apiPath}/message-center/notifications/templates`,
+    categories: `${apiPath}/message-center/notifications/templates/categories`,
+    credits: `${apiPath}/message-center/notifications/credits`,
+    templateVariable: `${apiPath}/message-center/notifications/templates/variables`,
+    templateDefault: `${apiPath}/message-center/notifications/templates/default`,
+    notificationReport: `${apiPath}/message-center/notifications/report`,
+    notifications: `${apiPath}/message-center/notifications/byMessageRefId`,
+    notificationCategory: `${apiPath}/message-center/notifications/by-date-category-recipientType`,
+    smsPackages: `${apiPath}/message-center/notifications/sms-packages`,
+    schoolProfile: `${apiPath}/school/profile`,
+    redirectProperties: `${apiPath}/pg/get-redirect-properties`,
+    smsSetup: `${apiPath}/message-center/notifications/setup`,
+    emailSetup: `${apiPath}/message-center/notifications/setup/email`,
+    paymentGateway: `${apiPath}/pg/post-payment`,
+    processPayment: `${apiPath}/pg/process-payment`,
+    feeHeads: `${apiPath}/finance/fee-setup/by-classroom-list`,
+    departments: `${apiPath}/hr/employees/departments`,
+    employeesByDepartments: `${apiPath}/hr/employees/byDept`,
+    templateByTemplateId: `${apiPath}/message-center/notifications/templates/dltTempalteId`,
+    yearWiseDueReport: `${apiPath}/finance/fees/year-wise-due-report`,
+    exams: `${apiPath}/academics/exams`,
+    communicationSetup: `${apiPath}/message-center/communications`,
+    daySummarycommunicationSetup: `${apiPath}/message-center/communications/by-subscription-type`,
+    createCommunicationSetup:`${apiPath}/message-center/communications/create-from-default-setup`,
+};
+
+export const PublicAPI = [];

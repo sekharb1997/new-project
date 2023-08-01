@@ -1,0 +1,45 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box mb-5">
+            <div class="row  title-row">
+                <div class="col-sm-2">
+                    <span class="title">Books Due today</span>
+                </div>
+                <div class="col">
+                    <div class="row filter-inputs justify-content-end form-body m-0 p-0">
+                        <div class="col-sm-2">
+                            <button class="btn app-btn" type="button" (click)="download()">
+                                <i class="fa fa-download mr-1" aria-hidden="true"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="force" [headerHeight]="50"
+                [footerHeight]="50" rowHeight="auto" [rows]="transactions" [externalPaging]="true" [count]="total"
+                [offset]="search.page" [limit]="search.size" [externalSorting]="true" [loadingIndicator]="loading"
+                (sort)="onSort($event)" (page)="setPage($event)">
+                <ngx-datatable-column name="ISBN" prop="book.isbn"></ngx-datatable-column>
+                <ngx-datatable-column name="Title" prop="book.title">
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Author" prop="book.author"></ngx-datatable-column>
+                <ngx-datatable-column name="Membership Id" prop="member.membershipId"></ngx-datatable-column>
+                <ngx-datatable-column name="Member Name" prop="member.firstName">
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                        {{row.member.firstName}} {{row.member.lastName}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Issued Date" prop="issueDate">
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                        {{value | serverDisplayDate}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Expected Return Date" prop="expectedReturnDate">
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                        {{value | serverDisplayDate}}
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+        </div>
+    </div>
+</section>

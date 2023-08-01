@@ -1,0 +1,38 @@
+<header class="header-menu">
+    <top-header-bar [apps]="apps"></top-header-bar>
+    <div class="bottom-header">
+        <div class="container-fluid wrapper_services">
+            <div class="tabs">
+                <ul *ngIf="securityRights('ASSIGNMENTS_VIEW')">
+                    <li>
+                        <a  [routerLink]="['/assignment']" routerLinkActive="active">
+                            <i class="fas fa-file-signature active"></i>
+                            <i class="fas fa-file-signature inactive"></i>
+                            <span>Assignments</span>
+                        </a>
+                    </li>
+                </ul>
+                <ul *ngIf="securityRights('WP_ASSIGNMENTS_VIEW')">
+                    <li>
+                        <a  [routerLink]="['/student-assignment']" routerLinkActive="active">
+                            <i class="fas fa-file-signature active"></i>
+                            <i class="fas fa-file-signature inactive"></i>
+                            <span>Assignments</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="actions">
+                <a *ngIf="securityRights('CHAPTERS_TOPICS_VIEW')" href="javascript:void(0);" (click)="openSetting.emit()">
+                    <i class="fa fa-cog" aria-hidden="true"></i>
+                    <span>Settings</span>
+                </a>
+
+                <a *ngIf="securityRights('ASSIGNMENTS_CLASS_REPORT') || securityRights('ASSIGNMENTS_TEACHER_REPORT') || securityRights('ASSIGNMENT_WISE_REPORT')" href="javascript:void(0);" (click)="openReport.emit()">
+                    <i class="fa fa-bar-chart" aria-hidden="true"></i>
+                    <span>Reports</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>

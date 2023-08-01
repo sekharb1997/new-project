@@ -1,0 +1,65 @@
+<!-- Accordian start -->
+<app-accordion>
+    <!-- Header content start -->
+    <div class="header">
+        <div class="col-12">Student Work
+            <span [tooltip]="'Submitted'" placement="top" content="body"
+                class="badge badge-warning status_count">{{submittedStudentMappings.length}}</span>
+            <span [tooltip]="'Due'" placement="top" content="body"
+                class="badge badge-danger status_count">{{dueStudentMappings.length}}</span>
+            <span [tooltip]="'Reviewed'" placement="top" content="body"
+                class="badge  badge-success status_count">{{reviewedStudentMappings.length}}</span>
+        </div>
+    </div>
+    <!-- Header content end -->
+    <!-- Body content start -->
+    <div class="body">
+        <div class="row">
+            <!-- Left panel start -->
+            <div class="col-3">
+                <app-student-categories-accordion [idBodyVisible]="leftPannelAccordion.submitted"
+                    [studentsStatus]="'SUBMITTED'" [studentsList]="submittedStudentMappings"
+                    [selectedStudent]="selectedStudent" (filter)="selectedStudentInfo($event)"
+                    (otherAccordionVisible)="closeNonSubmittedAccordion()"> </app-student-categories-accordion>
+                <app-student-categories-accordion [idBodyVisible]="leftPannelAccordion.due" [studentsStatus]="'DUE'"
+                    [studentsList]="dueStudentMappings" [selectedStudent]="selectedStudent"
+                    (filter)="selectedStudentInfo($event)" (otherAccordionVisible)="closeNonDueAccordion()">
+                </app-student-categories-accordion>
+                <app-student-categories-accordion [idBodyVisible]="leftPannelAccordion.reviewed"
+                    [studentsStatus]="'REVIEWED'" [studentsList]="reviewedStudentMappings"
+                    [selectedStudent]="selectedStudent" (filter)="selectedStudentInfo($event)"
+                    (otherAccordionVisible)="closeNonReviewedAccordion()"> </app-student-categories-accordion>
+            </div>
+            <!-- Left panel end -->
+            <!-- Main panel start -->
+            <div class="col-9 app-box">
+                <div *ngIf="selectedStudent; else elseEmptyStudentMapping">
+                    <!-- <div class="title-row">
+                        <span class="title">Assignment Mapping</span>
+                    </div> -->
+                    <div *ngIf="selectedStudent.status != 'DUE' && selectedStudent.status != 'INPROGRESS'"
+                        class="card-body">
+                        <app-student-work-assignment-answer [selectedStudent]="selectedStudent" [isEdit]="false">
+                        </app-student-work-assignment-answer>
+                        <app-student-work-teacher-remarks [selectedStudent]="selectedStudent"
+                            (feedBack)="updateStudentMappingList($event)"></app-student-work-teacher-remarks>
+                    </div>
+                    <div *ngIf="(selectedStudent.status == 'DUE' || selectedStudent.status == 'INPROGRESS')">
+                        <div class="empty-punch">
+                            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                            <p class="empty-message">Student is not submitted yet.</p>
+                        </div>
+                    </div>
+                </div>
+                <ng-template #elseEmptyStudentMapping>
+                    <div class="empty-punch">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                        <p class="empty-message">Please select a student assignment to view details.</p>
+                    </div>
+                </ng-template>
+            </div>
+            <!-- Main panel end -->
+        </div>
+    </div>
+    <!-- Body content end -->
+</app-accordion>

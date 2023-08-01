@@ -1,0 +1,96 @@
+<form novalidate [formGroup]="frmBusStop" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Trip</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Trip Name</label>
+                <input type="text" class="form-control" formControlName="tripName" aria-describedby="" />
+                <validation-message [control]="frmBusStop.controls.tripName" message="Trip Name"
+                    [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+            <div class="col-6 form-group">
+                <label class="required">Route Name(Route Type)</label>
+                <input type="text" class="form-control" formControlName="routeName" aria-describedby="" />
+                <!-- <select class="form-control" formControlName="routeId" aria-describedby="Bus Stop Name">
+                    <option [value]="item.routeId"  *ngFor="let item of busRouteList; let i = index">{{item.routeName}}</option>
+                </select> -->
+                <validation-message [control]="frmBusStop.controls.routeId" message="Route"
+                    [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Bus Number(Capacity)</label>
+                <!-- <input type="number" class="form-control" formControlName="availableSeats" aria-describedby="Bus number/capacity" /> -->
+                <ng-select [items]="buses" bindLabel="label" bindValue="busProfileId" placeholder="Select"
+                    formControlName="busProfileId"></ng-select>
+                <validation-message [control]="frmBusStop.controls.availableSeats" message="Bus number/capacity"
+                    [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+            <div class="col-6 form-group">
+                <label></label>    
+                <ng-container *ngIf="trip.routeType == 'Inward'">            
+                    <app-select-box module="TRANSPORT" label="Time Slot" controlName="timeSlot" [displayName]="'Time Slot'"
+                        [allowAdd]="true" [categoryName]="lookupCategory.INWARD_TIME_SLOT" [group]="frmBusStop" [addAsterisk]="true">
+                    </app-select-box>
+                </ng-container>
+                <ng-container *ngIf="trip.routeType == 'Outward'">            
+                    <app-select-box module="TRANSPORT" label="Time Slot" controlName="timeSlot" [displayName]="'Time Slot'"
+                        [allowAdd]="true" [categoryName]="lookupCategory.OUTWARD_TIME_SLOT" [group]="frmBusStop" [addAsterisk]="true">
+                    </app-select-box>
+                </ng-container>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Driver Name</label>
+                <!-- <input type="text" class="form-control" formControlName="driverProfile" aria-describedby="Driver Name" /> -->
+                <ng-select [items]="employees" bindLabel="fullName" bindValue="employeeProfileId" placeholder="Select"
+                    formControlName="driverProfile"></ng-select>
+                <!-- <select class="form-control" formControlName="driverProfile" aria-describedby="Driver Name">
+                    <option [value]="item.employeeProfileId" *ngFor="let item of employees; let i = index">
+                        {{item.fullName}}</option>
+                </select> -->
+                <validation-message [control]="frmBusStop.controls.driverProfile" message="Driver Name"
+                    [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+
+            <div class="col-6 form-group">
+                <label class="required">Helper Name</label>
+                <!-- <input type="text" class="form-control" formControlName="cleanerProfile" aria-describedby="Cleaner Name" /> -->
+                <ng-select [items]="employees" bindLabel="fullName" bindValue="employeeProfileId" placeholder="Select"
+                    formControlName="cleanerProfile"></ng-select>
+                <!-- <select class="form-control" formControlName="cleanerProfile" aria-describedby="Helper Name">
+                    <option [value]="item.employeeProfileId" *ngFor="let item of employees; let i = index">
+                        {{item.fullName}}</option>
+                </select> -->
+                <validation-message [control]="frmBusStop.controls.cleanerProfile" message="Helper Name"
+                    [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;{{ isEdit ? "Save"
+            : "Save" }} </button>
+    </div>
+</form>
+
+<swal #issueSwal (confirm)="saveClose()" [allowOutsideClick]="false" title=""
+    text="Trip has been {{ isEdit ? 'edited' : 'added' }} successfully." icon="success">
+</swal>

@@ -1,0 +1,71 @@
+<section>
+    <div class="container-fluid mb-5">
+        <div class="app-box doc-summary-row">
+            <form class="row" novalidate [formGroup]="progressForm" (ngSubmit)="getProgressReport()">
+                <div class="col-3 my-2 ">
+                    <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year"
+                        [multiple]="false" (change)="onYearChange();">
+                    </ng-select>
+                </div>
+                <div class="col-3 my-2 ">
+                    <app-single-classroom [(value)]="progressForm.value.classroomId"
+                        (valueChange)="classroomChange($event, 'html')">
+                    </app-single-classroom>
+                </div>
+                <div class=" col-3 my-2 ">
+                    <ng-select [items]="exams" formControlName="examId" bindLabel="examName" bindValue="examId"
+                        placeholder="Select exam" (change)="examChange($event)">
+                    </ng-select>
+                </div>
+                <div class=" col-auto my-2 ">
+                    <button class=" app-btn float-right" [disabled]="progressForm.invalid" type="submit"><i
+                            class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+                </div>
+            </form>
+        </div>
+        <!-- <div class="bg-light title empty-punch">
+    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+    <p>
+        <ng-container *ngIf="progressReport?.URL || progressReport?.value;else noProgressReport">
+            Progress Report has already been generated. <br>
+            would you like to <a class="cursor-pointer text-info" (click)="showProgressReport()">Download Now</a>
+            <span *ngIf="securityGroups?.includes('REGENERATE_PROGRESS_REPORT')"> (or) <a
+                    class="cursor-pointer text-info" (click)="generateProgressReport()">Regenerate new
+                    one</a>
+            </span>
+        </ng-container>
+        <ng-template #noProgressReport>
+            Please {{progressForm.invalid ? 'select class and exam' : 'click on submit'}} to generate the progress
+            report
+        </ng-template>
+    </p>
+</div> -->
+        <div class="app-box mb-5 content-row">
+            <div class="title-row">
+                <span class="title">Progress Reports</span>
+            </div>
+            <div class="empty-punch">
+                <img *ngIf="!progressReport?.URL && !progressReport?.value" src="assets/images/empty-punch.png"
+                    alt="Empty Punch" />
+                <p class="empty-message progress-report" *ngIf="(progressReport?.URL || progressReport?.value) && !url">
+                    Progress Report has already been generated. <br>
+                    Would you like to <a class="cursor-pointer text-info" (click)="showProgressReport()">Download
+                        Now</a>
+                    <span class="progress-report" *ngIf="securityGroups?.includes('REGENERATE_PROGRESS_REPORT')"> (or)
+                        <a class="cursor-pointer text-info" (click)="generateProgressReport()">Regenerate new one</a>
+                    </span>
+                </p>
+                <p *ngIf="url" class="empty-message progress-report">Document has been generated
+                    successfully.<br /> Please <b><a class="cursor-pointer text-info"
+                            (click)="showProgressReport()">Click Here</a></b> to view
+                    the
+                    document.</p>
+                <p class="empty-message" *ngIf="!progressReport?.URL && !progressReport?.value && !url"> Please
+                    {{progressForm.invalid ? 'select class and exam' : 'click on
+                    submit'}} to
+                    generate the progress
+                    report</p>
+            </div>
+        </div>
+    </div>
+</section>

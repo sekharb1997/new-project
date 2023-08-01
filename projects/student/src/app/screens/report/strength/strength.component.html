@@ -1,0 +1,37 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel" [formGroup]="studentForm">
+            <div class="col-sm-2 form-group">
+                <ng-select [items]="academicYearOptions" formControlName="academicYear" placeholder="Select Academic Year" [multiple]="false">
+                </ng-select>
+            </div>
+            <div class="col-sm-2 form-group">
+                <ng-select [items]="filtertype" formControlName="selectedType" placeholder="Group By" [multiple]="true" [multiple]="false">
+                </ng-select>
+            </div>
+            <div class="col-sm-2 form-group">
+                <button class="app-btn outline" (click)="statusChanged()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+            </div>
+            <div class="col-sm-6 form-group"></div>
+        </div>
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <div class="col-sm-3">
+                    <span class="title">Student Strength Report</span>
+                </div>
+                <div class="col">
+                    <div class="row filter-inputs justify-content-end form-body">
+                        <div class="col-sm-2 form-group">
+                            <button class="btn app-btn" type="button" (click)="download()">
+                                <i class="fa fa-download mr-1" aria-hidden="true"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ngx-datatable #aksharTable class="material no-sort" [scrollbarH]="true" [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="'auto'"
+                [loadingIndicator]="loading" [rows]="myArray.length > 0 ? myArray: []" [columns]="columns" (page)="onFooterPage($event)">
+            </ngx-datatable>
+        </div>
+    </div>
+</section>

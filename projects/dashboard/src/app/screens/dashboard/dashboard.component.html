@@ -1,0 +1,229 @@
+<section>
+    <div class="container-fluid" *ngIf="securityRights('APP_DASHBOARD_VIEW')">
+        <ng-container
+            *ngIf="studentStrength?.length || employeeStrength?.length || studentAttendance?.length || employeeAttendance?.length; else elseSummary">
+            <div class="row">
+                <div class="col-sm-3">
+                    <div class="card card-student-count text-white mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Student Count</h5>
+                            <div class="tiles-data" *ngIf="studentStrength; else elseStudentCount">
+                                <div class="tiles-data-item" *ngIf="studentStrength[0]">
+                                    <h6 class="card-text">{{studentStrength[0]?.strength}}</h6>
+                                    <p class="card-text">{{ studentStrength[0]?.gender }}</p>
+                                </div>
+                                <div class="tiles-data-item" *ngIf="studentStrength[1]">
+                                    <h6 class="card-text">{{studentStrength[1]?.strength}}</h6>
+                                    <p class="card-text">{{ studentStrength[1]?.gender }}</p>
+                                </div>
+                                <div class="tiles-data-item" *ngIf="studentStrength[2]">
+                                    <h6 class="card-text">{{studentStrength[2]?.strength}}</h6>
+                                    <p class="card-text">{{ studentStrength[2]?.gender }}</p>
+                                </div>
+                            </div>
+                            <ng-template #elseStudentCount>
+                                <div class="tiles-data">
+                                    N/A
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="card card-employee-count text-white mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Employee Count</h5>
+                            <div class="tiles-data" *ngIf="employeeStrength; else elseEmployeeCount">
+                                <div class="tiles-data-item" *ngIf="employeeStrength[0]">
+                                    <h6 class="card-text">{{employeeStrength[0]?.strength}}</h6>
+                                    <p class="card-text">{{ employeeStrength[0]?.gender }}</p>
+                                </div>
+                                <div class="tiles-data-item" *ngIf="employeeStrength[1]">
+                                    <h6 class="card-text">{{employeeStrength[1]?.strength}}</h6>
+                                    <p class="card-text">{{ employeeStrength[1]?.gender }}</p>
+                                </div>
+                                <div class="tiles-data-item" *ngIf="employeeStrength[2]">
+                                    <h6 class="card-text">{{employeeStrength[2]?.strength}}</h6>
+                                    <p class="card-text">{{ employeeStrength[2]?.gender }}</p>
+                                </div>
+                            </div>
+                            <ng-template #elseEmployeeCount>
+                                <div class="tiles-data">
+                                    N/A
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="card card-student-attendance text-white mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Student Attendance</h5>
+                            <div class="tiles-data" *ngIf="studentAttendanceForToday; else elseStudentAttendance">
+                                <div class="tiles-data-item">
+                                    <h6 class="card-text">{{studentAttendanceForToday?.presentCount ?
+                                        studentAttendanceForToday?.presentCount : 0}}</h6>
+                                    <p class="card-text">Present</p>
+                                </div>
+                                <div class="tiles-data-item">
+                                    <h6 class="card-text">{{studentAttendanceForToday?.absentCount ?
+                                        studentAttendanceForToday?.absentCount : 0}}</h6>
+                                    <p class="card-text">Absent</p>
+                                </div>
+                                <div class="tiles-data-item">
+                                    <h6 class="card-text">{{studentAttendanceForToday?.leaveCount ?
+                                        studentAttendanceForToday?.leaveCount : 0}}</h6>
+                                    <p class="card-text">Leave</p>
+                                </div>
+                                <div class="tiles-data-item">
+                                    <h6 class="card-text">{{studentAttendanceForToday?.percentage ?
+                                        studentAttendanceForToday?.percentage : 0}}</h6>
+                                    <p class="card-text">Percentage</p>
+                                </div>
+                            </div>
+                            <ng-template #elseStudentAttendance>
+                                <div class="tiles-data">
+                                    N/A
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="card card-employee-attendance text-white mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Employee Attendance</h5>
+                            <div class="tiles-data" *ngIf="employeeAttendanceForToday; else elseEmployeeAttendance">
+                                <div class="tiles-data-item">
+                                    <h6 class="card-text">{{employeeAttendanceForToday?.presentCount ?
+                                        employeeAttendanceForToday?.presentCount : 0}}</h6>
+                                    <p class="card-text">Present</p>
+                                </div>
+                                <div class="tiles-data-item">
+                                    <h6 class="card-text">{{employeeAttendanceForToday?.absentCount ?
+                                        employeeAttendanceForToday?.absentCount : 0}}</h6>
+                                    <p class="card-text">Absent</p>
+                                </div>
+                                <div class="tiles-data-item">
+                                    <h6 class="card-text">{{employeeAttendanceForToday?.leaveCount ?
+                                        employeeAttendanceForToday?.leaveCount : 0}}</h6>
+                                    <p class="card-text">Leave</p>
+                                </div>
+                                <div class="tiles-data-item">
+                                    <h6 class="card-text">{{employeeAttendanceForToday?.percentage ?
+                                        employeeAttendanceForToday?.percentage : 0}}</h6>
+                                    <p class="card-text">Percentage</p>
+                                </div>
+                            </div>
+                            <ng-template #elseEmployeeAttendance>
+                                <div class="tiles-data">
+                                    N/A
+                                    <p></p>
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+        <ng-template #elseSummary>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">There is something wrong.</p>
+            </div>
+        </ng-template>
+        <div class="row">
+            <div class="col-md-6 col-12">
+                <div class="app-box" style="margin-bottom: 20px; border-radius: 10px;">
+                    <div class="title-row">
+                        <span class="title">Student Attendance</span>
+                    </div>
+                    <div class="app-list">
+                        <div #containerRef *ngIf="studentGroupChart && studentGroupChart.length > 0; else elseStudentAttendanceChart">
+                            <ngx-charts-bar-vertical-2d [view]="[containerRef.offsetWidth, 300]" [customColors]="customColors" [results]="studentGroupChart"
+                                [xAxis]="'true'" [yAxis]="'true'" 
+                                [showXAxisLabel]="'true'" [showYAxisLabel]="'true'"
+                                [xAxisLabel]="'Date'" [yAxisLabel]="'Attendance'">
+                            </ngx-charts-bar-vertical-2d>
+                        </div>
+                        <!-- <ngx-charts-line-chart [view]="view" [showXAxisLabel]="showXAxisLabel"
+                            [showYAxisLabel]="showYAxisLabel" [xAxis]="xAxis" [yAxis]="yAxis"
+                            [yAxisTicks]="[0, 25, 50, 75, 100]" [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel"
+                            yScaleMin="0" yScaleMax="100" [results]="studentGraph">
+                            <ng-template #tooltipTemplate let-model="model">
+                                <div style="padding: 10px;">Attendance: {{model?.value}}%</div>
+                            </ng-template>
+                            <ng-template #seriesTooltipTemplate let-model="model">
+                                <div style="padding: 10px;">Attendance: {{model && model[0] && model[0].value}}%</div>
+                            </ng-template>
+                        </ngx-charts-line-chart> -->
+                        <ng-template #elseStudentAttendanceChart>
+                            <div class="empty-punch">
+                                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                <p class="empty-message">Student attendance doesn't exist.</p>
+                            </div>
+                        </ng-template>
+                    </div>
+                </div>
+                <div class="app-box" style="margin-bottom: 20px; border-radius: 10px;">
+                    <div class="title-row">
+                        <span class="title">Employee Attendance</span>
+                    </div>
+                    <div class="app-list">
+                        <div #containerRef *ngIf="employeeGroupChart && employeeGroupChart.length > 0; else elseEmployeeAttendanceChart">
+                            <ngx-charts-bar-vertical-2d [view]="[containerRef.offsetWidth, 300]" [customColors]="customColors" [results]="employeeGroupChart"
+                                [xAxis]="'true'" [yAxis]="'true'"
+                                [showXAxisLabel]="'true'" [showYAxisLabel]="'true'"
+                                [xAxisLabel]="'Date'" [yAxisLabel]="'Attendance'">
+                            </ngx-charts-bar-vertical-2d>
+                        </div>
+                        <!-- <ngx-charts-line-chart [view]="view" [showXAxisLabel]="showXAxisLabel"
+                            [showYAxisLabel]="showYAxisLabel" [xAxis]="xAxis" [yAxis]="yAxis"
+                            [yAxisTicks]="[0, 25, 50, 75, 100]" [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel"
+                            yScaleMin="0" yScaleMax="100" [results]="employeeGraph">
+                            <ng-template #tooltipTemplate let-model="model">
+                                <div style="padding: 10px;">Attendance: {{model?.value}}%</div>
+                            </ng-template>
+                            <ng-template #seriesTooltipTemplate let-model="model">
+                                <div style="padding: 10px;">Attendance: {{model && model[0] && model[0].value}}%</div>
+                            </ng-template>
+                        </ngx-charts-line-chart> -->
+                        <ng-template #elseEmployeeAttendanceChart>
+                            <div class="empty-punch">
+                                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                <p class="empty-message">Employee attendance doesn't exist.</p>
+                            </div>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-12">
+                <div style="min-height: 600px; border-radius: 10px;">
+                    <!-- <div class="title-row">
+                        <span class="title">Applications</span>
+                    </div> -->
+                    <div class="app-list" style="max-height: 900px;">
+                        <div *ngIf="apps?.length; else elseApps" class="row apps"
+                            style="margin-left: 0px; margin-right: 0px;">
+                            <div class="col-3 mb-2   text-center" style="padding-left: 6px !important; padding-right: 6px !important;" *ngFor="let item of apps">
+                                <div class="border rounded box box-icon" (click)="redirect(item)"
+                                    >
+                                    <!-- [ngClass]="item.moduleName.replace(' ', '_')" -->
+                                    <img [src]="item.image" class="img img-thumbnail icon-img" />
+                                    <div class="icon-text">{{item.moduleName}}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <ng-template #elseApps>
+                            <div class="empty-punch">
+                                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                <p class="empty-message">Applications doesn't exist.</p>
+                            </div>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>

@@ -1,0 +1,35 @@
+<div class="app-box">
+    <div class=" title-row">
+        <span class="title">Waiting List</span>
+        <div class="d-inline-flex">
+            <a class="link" (click)="viewAllClicked.emit()" href="javascript:void(0)"><i class="fa fa-eye" aria-hidden="true"></i>View All</a>
+        </div>
+    </div>
+    <div class="app-list" *ngIf="waitingList && waitingList.length > 0;else elseBlock">
+        <div class="list-item" *ngFor="let item of waitingList">
+            <div class="row m-0 w-100">
+                <div class="col-12 px-0 title d-inline-flex align-items-center justify-content-between">
+                    {{item.member.firstName}} {{item.member.lastName}} ({{item.member.membershipId}})
+                </div>
+                <div class="col-12 px-0 author mt-1">
+                    <ng-container *ngIf="item.member.designation;else studentBlock">{{item.member.designation}}
+                    </ng-container>
+                    <ng-template #studentBlock>
+                        {{item.member.degree}}/{{item.member.department}}/{{item.member.className}}/{{item.member.section}}
+                    </ng-template>
+                </div>
+                <div class="col-12 px-0 status-row mt-2">
+                    <span>
+                        {{item.entryDate | displayDate}}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <ng-template #elseBlock>
+        <div class="empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+            <p class="empty-message">We don’t have any transactions for this book. </p>
+        </div>
+    </ng-template>
+</div>

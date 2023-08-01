@@ -1,0 +1,100 @@
+<div class="row">
+    <div class="col-sm-4">
+        <div class="card card-leave text-white mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Casual Leaves</h5>
+                <p class="card-text">{{leaveBalance.Casual}}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="card card-leave text-white mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Earned Leaves</h5>
+                <p class="card-text">{{leaveBalance.Earned}}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="card card-leave text-white mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Sick Leaves</h5>
+                <p class="card-text">{{leaveBalance.Sick}}</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <div class="col-sm-3">
+                    <span class="title">Leave Transactions</span>
+                </div>
+            </div>
+            <ngx-datatable #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="leaveData"
+                [externalPaging]="true" [count]="total" [offset]="0" [limit]="search.size" [externalSorting]="true" (sort)="onSort($event)" (page)="setPage($event)">
+                <ngx-datatable-column [flexGrow]="1.0" name="S.No" prop="leaveRequest.leaveRequestId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ 0 * 10 + rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Transaction Date" prop="transactionDate">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Leave Type" prop="leaveType">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="2.5" name="Credit" prop="credit"> </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="2.5" name="Debit" prop="debit">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="3.5" name="Remarks" prop="remarks"> </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="2.5" name="View Request">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        <a><span [tooltip]="popTemplate" placement="top" content="body" class="btn app-btn">View
+                                Request</span></a>
+                        <ng-template #popTemplate>
+                            <div *ngIf="row.leaveRequest != null">
+                                <b>Leave Type:</b> {{row.leaveRequest.leaveType}}<br>
+                                <b>Leave Status:</b> {{row.leaveRequest.requestStatus}}<br>
+                                <b>Start Date:</b> {{row.leaveRequest.startDate}}<br>
+                                <b>End Date:</b> {{row.leaveRequest.endDate}}<br>
+                                <b>Description:</b> {{row.leaveRequest.description}}<br>
+                                <b>Comments:</b> {{row.leaveRequest.comments}}
+                            </div>
+                            <div *ngIf="row.leaveRequest == null">
+                                No leave request available.
+                            </div>
+                        </ng-template>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.2" name="Edit" prop="id" [sortable]="false">
+                    <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                        <button *ngIf="row.debit <= 0" class="app-icon-button outline"
+                            (click)="addEditLeaveTransaction(rowIndex)">
+                            <i class="fa fa-pencil"></i>
+                        </button>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-footer *ngIf="leaveData?.length">
+                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage"
+                        let-offset="offset" let-isVisible="isVisible">
+                        <span class="pl-3">Displaying</span>&nbsp;
+                        <ng-container *ngIf="rowCount && rowCount > 0;else lessRows">
+                            <ng-select appendTo="ngx-datatable" class="col-1" placeholder="Page Size" [items]="pageSizes" dropdownPosition="top" [(ngModel)]="selectedPageSize"
+                                (ngModelChange)="selectedPageChange()">
+                            </ng-select>
+                        </ng-container>
+                        <ng-template #lessRows>
+                            <span>
+                                {{ rowCount }}
+                            </span>&nbsp;
+                        </ng-template>
+                        <span>of {{rowCount?.toLocaleString()}} entries</span>
+                        <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'" [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                            [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize" [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
+                        </datatable-pager>
+                    </ng-template>
+                </ngx-datatable-footer>
+            </ngx-datatable>
+        </div>
+    </div>
+</div>

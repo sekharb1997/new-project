@@ -1,0 +1,4 @@
+<img [src]="imageUrl" class="img app-image rounded" />
+<input type="file" accept="image/*" #file (change)="handleFileInput($event.target.files)">
+<div *ngIf="error" class="app-text-danger my-2">{{error}}</div>
+<button type="button" [ngClass]="{'disabled-div' : isEditMode}" (click)="file.click()" class="app-btn outline medium my-2 mx-auto"><i class="fa fa-picture-o" aria-hidden="true"></i>&nbsp;Change</button>

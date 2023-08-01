@@ -1,0 +1,56 @@
+<form novalidate [formGroup]="classroomForm" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add New" }} Class</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Class Name</label>
+                <input type="text" class="form-control" formControlName="courseName" aria-describedby="courseName" />
+                <validation-message [control]="classroomForm.controls.courseName" message="Class Name"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Master Name</label>
+                <ng-select [items]="defaultCourses" formControlName="masterName" bindLabel="courseName" bindValue="courseName">
+                    </ng-select>
+                <validation-message [control]="classroomForm.controls.masterName" message="Master Name"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <div class="title-row justify_content-left">
+                    <span class="title">Active: </span>
+                    <div class="d-inline-flex ml-4">
+                        <label class="switch mb-0">
+                            <input type="checkbox" name="status" formControlName="isActive" />
+                            <span class="slider round" [ngClass]="{
+                                    active: isActive
+                                }"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;{{ isEdit ? "Save" : "Save" }} </button>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been {{ isEdit ? 'updated' : 'saved' }} successfully." icon="success"
+    (close)="saveClose()">
+</swal>

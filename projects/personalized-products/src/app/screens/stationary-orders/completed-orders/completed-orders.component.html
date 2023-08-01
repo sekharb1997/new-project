@@ -1,0 +1,181 @@
+<div>
+    <div class="">
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-sm-4">
+                    <span class="title">Processing/Completed Orders</span>
+                </div>
+                <div class="col-3 mr-3">
+                    <ng-select [items]="schoolColumns" bindLabel="name" bindValue="name" [(ngModel)]="school"
+                        placeholder="Select School" [multiple]="true" [closeOnSelect]="false" (change)="filterChange()"
+                        groupBy="selectedAllGroup" [selectableGroup]="true" [selectableGroupAsModel]="false">
+                        <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index">
+                            <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> Select All
+                        </ng-template>
+                        <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                            <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> {{item.name ?
+                            item.name :
+                            item}}
+                        </ng-template>
+                        <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                            <div class="ng-value">
+                                <ng-container *ngIf="items.length === 0; else moreItems">
+                                    <div class="ng-value" *ngFor="let item of items">
+                                        <span class="ng-value-label">{{item.name ? item.name : item}}</span>
+                                    </div>
+                                </ng-container>
+                                <ng-template #moreItems>
+                                    <ng-container *ngIf="items.length === schoolColumns.length;else all">
+                                        <span class="ng-value-label">All selected</span>
+                                    </ng-container>
+                                    <ng-template #all>
+                                        <span class="ng-value-label">{{items.length}} selected</span>
+                                    </ng-template>
+                                </ng-template>
+                            </div>
+                        </ng-template>
+                    </ng-select>
+                </div>
+            </div>
+            <ng-container *ngIf="orderData && orderData.length > 0; else elseNoData">
+                <accordion [closeOthers]="true">
+                    <accordion-group panelClass="customClass" class="mb-3"
+                        *ngFor="let order of orderData;let i = index;"  (isOpenChange)="onAccordianClick(order)">
+                        <button class="btn btn-block justify-content-between d-flex w-100  shadow-none"
+                            accordion-heading type="button">
+                            <div class="header">
+                                <div class="row">
+                                    <div class="col heading-center">
+                                        <span class="mr-3">
+                                            <b>{{order.schoolProfile?.schoolName}}</b></span>
+                                        <span class="mr-3">Order Id :<b>{{order.orderId}}</b></span>
+                                        <span class="mr-3"><b> {{order.orderStatus}}</b></span>
+                                        <span class="mr-3">Quantity Ordered : <b>{{order.quantityOrdered}}</b></span>
+                                        
+                                        <ng-container>
+                                            <span class="mr-3" *ngIf="order.quantityCompleted > 0">Quantity Completed : <b>
+                                                    {{order.quantityCompleted}}</b></span>
+                                            <span class="mr-3" *ngIf="order.quantityReordered > 0">Quantity Reordered : <b>
+                                                    {{order.quantityReordered}}</b></span>
+                                        </ng-container>
+                                        <span class="mr-3">Order Date : <b>{{order.createdTs | date }}</b></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="float: right"><i class="fa"
+                                    [ngClass]="!order.isOpen ? 'fa-chevron-right' : 'fa-chevron-down'"></i></div>
+                        </button>
+                        <div class="">
+                            <div class="row col-sm-12" style="display:flex; justify-content:flex-end;" >
+                                <ng-container *ngIf="order.orderStatus == 'Processing'">
+                                    <div>
+                                        <button class="app-btn" (click)="reOrder($event, order)">Reorder</button>
+                                    </div>
+                                </ng-container>
+                                &nbsp;&nbsp;
+                                <div >
+                                    <button class="accordian-btn " (click)="download($event, order)"><i
+                                        class="fa fa-download mr-1" aria-hidden="true"></i>Download</button>
+                                </div>
+                            </div>
+                            <br/>
+                            <ngx-datatable columnMode="flex" #orderHistoryTable class="material"
+                                [virtualization]="false" [scrollbarH]="true" [headerHeight]="50" [footerHeight]="50"
+                                rowHeight="auto" [rows]="orderDetails" [externalPaging]="false"
+                                [externalSorting]="false" [loadingIndicator]="loading" [selected]="selected"
+                                [selectionType]="SelectionType.checkbox" [selectAllRowsOnPage]="true"
+                                (select)="onSelect($event)">
+                                <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false"
+                                    [draggable]="false" [resizeable]="false" *ngIf="order.orderStatus == 'Processing'">
+                                    <ng-template ngx-datatable-header-template let-value="value"
+                                        let-allRowsSelected="allRowsSelected" let-selectFn="selectFn">
+                                        <input type="checkbox" [checked]="allRowsSelected"
+                                            (change)="selectFn(!allRowsSelected)" />
+                                    </ng-template>
+                                    <ng-template ngx-datatable-cell-template let-value="value"
+                                        let-isSelected="isSelected" let-onCheckboxChangeFn="onCheckboxChangeFn">
+                                        <input type="checkbox" [checked]="isSelected"
+                                            (change)="onCheckboxChangeFn($event)" />
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="1.5" name="S.No" prop="orderId">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ rowIndex + 1 }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="4" name="Student Name" prop="firstName">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.student?.firstName }} {{ row?.student?.lastName }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="3" name="Roll Number" prop="rollNbr">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.student?.rollNbr }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="4" name="Class">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.student?.classroom?.courseName }}&nbsp; {{
+                                        row?.student?.classroom?.classroomName }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+
+                                <ngx-datatable-column [flexGrow]="4" name="Parent Name">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.student?.studentContact?.primaryParentName }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="3" name="Mobile">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.student?.studentContact?.primaryParentMobile }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column  [flexGrow]="6"
+                                    name="Action">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        <ng-container *ngIf="row.orderStatus == 'Processing'">
+                                        <a href (click)="changeStudentOrder($event, row, order)">Change
+                                            status to completed</a>
+                                            </ng-container>
+                                            <ng-container *ngIf="row.orderStatus !== 'Processing'">
+                                                {{row.orderStatus}}
+                                            </ng-container>
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-footer *ngIf="orderDetails?.length">
+                                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount"
+                                        let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage"
+                                        let-offset="offset" let-isVisible="isVisible">
+                                        <span class="pl-3">Displaying</span>&nbsp;
+                                        <ng-container *ngIf="rowCount && rowCount > 10;else lessRows">
+                                        </ng-container>
+                                        <ng-template #lessRows>
+                                            <span>
+                                                {{ rowCount }}
+                                            </span>&nbsp;
+                                        </ng-template>
+                                        <span>of {{rowCount?.toLocaleString()}} entries</span>
+                                        <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'"
+                                            [pagerRightArrowIcon]="'datatable-icon-right'"
+                                            [pagerPreviousIcon]="'datatable-icon-prev'"
+                                            [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize"
+                                            [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
+                                        </datatable-pager>
+                                    </ng-template>
+                                </ngx-datatable-footer>
+                            </ngx-datatable>
+                        </div>
+                    </accordion-group>
+                </accordion>
+            </ng-container>
+            <ng-template #elseNoData>
+                <div class="app-box mb-5 empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <ng-container *ngIf="!orderData || orderData.length == 0">
+                        <p class="empty-message">No Processing/Completed Orders data found.</p>
+                    </ng-container>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</div>

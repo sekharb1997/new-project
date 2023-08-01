@@ -1,0 +1,114 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="col-sm-2">
+                <select class="form-control" [(ngModel)]="productType" aria-describedby="Status">
+                    <option value="">Select Product Type</option>
+                    <option value="IdCard">ID Card</option>
+                    <option value="ProgressReport">Progress Report</option>
+                    <option value="File">File</option>
+                    <option value="Calendar">Calendar</option>
+                </select>
+            </div>
+            <div class="col-sm-1">
+                <button class="app-btn outline" (click)="getPersonalizedProductTemplatesBySchool()"><i
+                        class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+            </div>
+        </div>
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <div class="col-sm-2">
+                    <span class="title">Default Template Setup</span>
+                </div>
+                <div class="col-sm-8"></div>
+                <div class="col-sm-2">
+                    <button type="button" class="app-btn" (click)="addEditTemplateSetup(null)"><i class="fa fa-plus"
+                            aria-hidden="true"></i>&nbsp;Add Template</button>
+                </div>
+            </div>
+            <ng-container *ngIf="productDesigns && productDesigns.length > 0; else noData">
+                <div class="">
+                    <ngx-datatable columnMode="force" #designTable class="material" [virtualization]="false"
+                        [scrollbarH]="false" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                        [rows]="productDesigns" [externalPaging]="false" [externalSorting]="false"
+                        [loadingIndicator]="loading">
+                        <ngx-datatable-column [flexGrow]="0.5" name="S.No" prop="id">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ rowIndex + 1 }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1.5" name="Template Name" prop="templateName">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1.5" name="Display Name" prop="displayName">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1.5" name="Records Per Page" prop="recordsPerPage">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1.5" name="Template" prop="templateUrl">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                <a href (click)="upload(row , 'upload', 'template')">Upload</a> <span
+                                    *ngIf="row.templateUrl">/</span> <a href *ngIf="row.templateUrl"
+                                    (click)="upload(row , 'view', 'template')">View</a>
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1.5" name="Preview" prop="previewUrl">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                <a href (click)="upload(row , 'upload', 'preview')">Upload</a> <span
+                                    *ngIf="row.previewUrl">/</span> <a href *ngIf="row.previewUrl"
+                                    (click)="upload(row , 'view', 'preview')">View</a>
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1.5" name="Actions">
+                            <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                <button class="app-icon-button outline" (click)="addEditTemplateSetup(rowIndex)">
+                                    <i class="fa fa-pencil"></i>
+                                </button>
+                                <button type="button" [swal]="deleteSwal"
+                                    (confirm)="deleteTemplateSetup(deleteConfirmSwal, rowIndex, row.templateId)"
+                                    class="app-icon-button danger">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-footer *ngIf="productDesigns?.length">
+                            <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
+                                let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset"
+                                let-isVisible="isVisible">
+                                <span class="pl-3">Displaying</span>&nbsp;
+                                <ng-container *ngIf="rowCount && rowCount > 10;else lessRows">
+                                </ng-container>
+                                <ng-template #lessRows>
+                                    <span>
+                                        {{ rowCount }}
+                                    </span>&nbsp;
+                                </ng-template>
+                                <span>of {{rowCount?.toLocaleString()}} entries</span>
+                                <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'"
+                                    [pagerRightArrowIcon]="'datatable-icon-right'"
+                                    [pagerPreviousIcon]="'datatable-icon-prev'" [pagerNextIcon]="'datatable-icon-skip'"
+                                    [page]="curPage" [size]="pageSize" [count]="rowCount" [hidden]="false"
+                                    (change)="table.onFooterPage($event)">
+                                </datatable-pager>
+                            </ng-template>
+                        </ngx-datatable-footer>
+                    </ngx-datatable>
+                </div>
+            </ng-container>
+            <ng-template #noData>
+                <div class="app-box mb-5 empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <ng-container *ngIf="productDesigns && productDesigns.length == 0">
+                        <p class="empty-message">No Templates found. </p>
+                    </ng-container>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</section>
+
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Default Template Setup has been deleted."
+    icon="success"> </swal>

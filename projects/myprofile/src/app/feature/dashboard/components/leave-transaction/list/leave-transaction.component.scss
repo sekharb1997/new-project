@@ -1,0 +1,45 @@
+.card-title {
+    display: inline;
+}
+
+.card-text {
+    display: inline;
+    font-size: x-large;
+    font-weight: bold;
+    float: right;
+}
+
+.card-leave {
+    background: #726BDF;
+    max-width: 35rem;
+}
+
+.app-btn {
+    padding: 9px 10px;
+    img {
+        height: 18px;
+    }
+    span {
+        color: #ffffff;
+    }
+}
+
+.empty-punch {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3em;
+  
+    img {
+        width: 120px;
+        height: auto;
+        max-height: 100%;
+    }
+  
+    p {
+        text-align: center;
+        margin-top: 2em;
+    }
+  }

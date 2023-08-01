@@ -1,0 +1,128 @@
+<div class="modal-header">
+    <h4 class="title">Week Offs</h4>
+</div>
+<div class="modal-body">
+    <table id="myTable" class="table table-bordered table-responsive-sm table-scroll">
+        <thead>
+            <tr>
+                <th>Week Day</th>
+                <th class="col-xs">Title</th>
+                <th class="col-xs">Week 1</th>
+                <th class="col-xs">Week 2</th>
+                <th class="col-xs">Week 3</th>
+                <th class="col-xs">Week 4</th>
+                <th>Week 5</th>
+                <th>Classroom</th>
+                <th class="col-xs">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let row of weekOffList; let i = index" [ngClass]="{ 'even-row': (i + 1) % 2 === 0 }">
+                <td>
+                    <select *ngIf="!row.isEdit" [(ngModel)]="row.day" autofocus class="form-control"
+                        (change)="updateValue($event, 'day', i)">
+                        <option value="">Select Week Day *</option>
+                        <option [value]="item" *ngFor="let item of days; let i = index">
+                            {{item}}</option>
+                    </select>
+                    <!-- <input *ngIf="!row.isEdit" autofocus class="form-control" (blur)="updateValue($event, 'day', i)"
+                        type="text" [value]="row.day" /> -->
+                    <span *ngIf="row.isEdit">{{row.day}}</span>
+                </td>
+                <td>
+                    <input *ngIf="!row.isEdit" autofocus class="form-control" (blur)="updateValue($event, 'name', i)"
+                        type="text" [value]="row.name" />
+                    <span *ngIf="row.isEdit">{{row.name}}</span>
+                </td>
+                <td>
+                    <input *ngIf="!row.isEdit" type="checkbox" [checked]="row.week1 === 'Y' ? true : false"
+                        (change)="updateValue($event, 'week1', i)" />
+                    <span *ngIf="row.isEdit">{{row.week1}}</span>
+                </td>
+                <td>
+                    <input *ngIf="!row.isEdit" type="checkbox" [checked]="row.week2 === 'Y' ? true : false"
+                        (change)="updateValue($event, 'week2', i)" />
+                    <span *ngIf="row.isEdit">{{row.week2}}</span>
+                </td>
+                <td>
+                    <input *ngIf="!row.isEdit" type="checkbox" [checked]="row.week3 === 'Y' ? true : false"
+                        (change)="updateValue($event, 'week3', i)" />
+                    <span *ngIf="row.isEdit">{{row.week3}}</span>
+                </td>
+                <td>
+                    <input *ngIf="!row.isEdit" type="checkbox" [checked]="row.week4 === 'Y' ? true : false"
+                        (change)="updateValue($event, 'week4', i)" />
+                    <span *ngIf="row.isEdit">{{row.week4}}</span>
+                </td>
+                <td>
+                    <input *ngIf="!row.isEdit" type="checkbox" [checked]="row.week5 === 'Y' ? true : false"
+                        (change)="updateValue($event, 'week5', i)" />
+                    <span *ngIf="row.isEdit">{{row.week5}}</span>
+                </td>
+                <td>
+                    <app-multiple-classroom *ngIf="!row.isEdit" [(value)]="classroomIdList"
+                        (valueChange)="classroomChanged($event)">
+                    </app-multiple-classroom>
+                    <span *ngIf="row.isEdit">{{row.classrooms && row.classrooms.length > 0 ? row.classrooms.length : 0}}
+                        Selected</span>
+                </td>
+                <td>
+                    <ng-container>
+                        <button *ngIf="row.isEdit" class="btn btn-sm btn-outline-primary mr-2" (click)="onEdit(row)">
+                            <i class="fa fa-pencil" aria-hidden="true" title="Edit"></i>
+                        </button>
+                        <button *ngIf="!row.isEdit" class="btn btn-sm btn-outline-primary" (click)="save(i)">
+                            <i class="fa fa-floppy-o" aria-hidden="true" title="Add"></i>
+                        </button>
+                        <button *ngIf="!row.isEdit" class="btn btn-sm btn-outline-danger" (click)="delete(row, i)">
+                            <i class="fa fa-trash" aria-hidden="true" title="Delete"></i>
+                        </button>
+                    </ng-container>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <select autofocus class="form-control" [(ngModel)]="newDay">
+                        <option value="">Select Week Day *</option>
+                        <option [value]="item" *ngFor="let item of days; let i = index">
+                            {{item}}</option>
+                    </select>
+                    <!-- <input autofocus placeholder="Week Day *" class="form-control" [(ngModel)]="newDay" type="text" /> -->
+                </td>
+                <td>
+                    <input autofocus placeholder="Title *" class="form-control" [(ngModel)]="newName" type="text" />
+                </td>
+                <td>
+                    <input [(ngModel)]="newWeek1" type="checkbox" />
+                </td>
+                <td>
+                    <input [(ngModel)]="newWeek2" type="checkbox" />
+                </td>
+                <td>
+                    <input [(ngModel)]="newWeek3" type="checkbox" />
+                </td>
+                <td>
+                    <input [(ngModel)]="newWeek4" type="checkbox" />
+                </td>
+                <td>
+                    <input [(ngModel)]="newWeek5" type="checkbox" />
+                </td>
+                <td>
+                    <app-multiple-classroom [(value)]="newClassroomIdList" (valueChange)="newClassroomChanged($event)">
+                    </app-multiple-classroom>
+                </td>
+                <td>
+                    <ng-container>
+                        <button class="btn btn-sm btn-outline-primary" (click)="add()">
+                            <i class="fa fa-floppy-o" aria-hidden="true" title="Add"></i>
+                        </button>
+                    </ng-container>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div class="modal-footer">
+    <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i
+            class="fa fa-times"></i>&nbsp;Cancel</button>
+</div>

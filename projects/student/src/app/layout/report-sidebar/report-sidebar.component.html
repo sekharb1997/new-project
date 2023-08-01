@@ -1,0 +1,57 @@
+<div class="title-row">
+    <div class="title">
+        <i class="fa fa-times mr-3" (click)="close.emit()"></i>
+        Reports
+    </div>
+</div>
+<div class="row m-0">
+    <div class="col-12 px-0">
+        <accordion [isAnimated]="true" [closeOthers]="true">
+            <accordion-group *ngIf="securityRights('STUDENT_BIRTHDAY_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Student Birthday Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <birthday-report-filter (reportClick)="reportClick(reports.Birthday, $event)"></birthday-report-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('STUDENT_CONTACT_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Student Contact Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <contact-report-filter (reportClick)="reportClick(reports.Contact, $event)"></contact-report-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('STUDENT_DROPOUT_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Student Dropout Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <dropout-report-filter (reportClick)="reportClick(reports.Dropout, $event)"
+                    [academicYears]="academicYears"></dropout-report-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('STUDENT_MISSING_INFO_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Missing Information Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <missing-information-report-filter (reportClick)="reportClick(reports.MissingInfo, $event)">
+                </missing-information-report-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('STUDENT_STRENGTH_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Student Strength Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <strength-report-filter (reportClick)="reportClick(reports.Strength, $event)"
+                    [academicYears]="academicYears"></strength-report-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('STUDENT_REPORT_VIEW_ALL')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">View All Student Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <view-all-report-filter (reportClick)="reportClick(reports.ViewAll, $event)"></view-all-report-filter>
+            </accordion-group>
+        </accordion>
+    </div>
+</div>

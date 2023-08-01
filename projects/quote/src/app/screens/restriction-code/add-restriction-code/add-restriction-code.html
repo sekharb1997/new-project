@@ -1,0 +1,72 @@
+<form novalidate [formGroup]="addRestrictionCodeForm" (submit)="submit()">
+<div class="modal-header">
+    <h5 class="modal-title">{{ isEdit ? "Edit":"Add"}} Restriction Code</h5>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+        <span aria-hidden="true">&times;</span>
+    </button>        
+</div>
+<br/>
+<div class="modal-body">
+    <ng-container *ngIf="errorMessage">
+        <div class="app-text-danger">{{errorMessage}}</div>
+        <br/>
+    </ng-container>
+   
+    <div class="">
+        <div class="form-group" [ngClass]="{'disabled-div' : isEdit}">
+            <app-single-classroom [(value)]="addRestrictionCodeForm.value.classroomId" (valueChange)="classroomChangeEvent($event)">
+            </app-single-classroom>
+        </div><br/>
+        <ng-container *ngIf="type == 'studentwise'">
+            <div class="form-group" style="position: relative;" [ngClass]="{'disabled-div' : isEdit}">
+                <span class="has-float-label">
+                    <ng-select [items]="studentdata" formControlName="studentId" 
+                    bindLabel="fullName" bindValue="studentProfileId" 
+                    placeholder="Select Student" (change)="studentChanged($event)"></ng-select>
+                    <label for="Student">Student</label>
+                </span>
+            </div><br/>            
+        </ng-container>     
+                   
+        <div class="form-group" style="position: relative;">
+            <span class="has-float-label">
+                <ng-select [items]="products" formControlName="productSku" 
+                bindLabel="productName" bindValue="productSku" 
+                placeholder="Select Product" (change)="productChanged($event)"></ng-select>
+                <label for="Product">Product</label>
+            </span>
+        </div><br/>
+        <div class="form-group" style="position: relative;">
+            <label  for="restrictionCode">Restriction Code Generation</label><br/>
+            <div   class="custom-control  custom-radio custom-control-inline">
+                <input type="radio" id="useAdmissionNumberY" formControlName="useAdmissionNumber" class="custom-control-input" value="Y" (change)="changePreference()"/>
+                <label class="custom-control-label" for="useAdmissionNumberY">Use Admission Number</label>
+            </div>
+            <div  class="custom-control custom-radio custom-control-inline">
+                <input type="radio" id="useAdmissionNumberN" formControlName="useAdmissionNumber" class="custom-control-input" value="N" (change)="changePreference()"/>
+                <label class="custom-control-label" for="useAdmissionNumberN">Generate Code</label>
+            </div>
+        </div>
+        <ng-container *ngIf="type == 'studentwise'">
+            <div class="form-group" style="position: relative;" *ngIf="addRestrictionCodeForm?.value?.restrictionCode">
+                <span class="has-float-label">
+                    <input type="text" class="form-control" formControlName="restrictionCode">
+                    <label for="subject">Restriction Code</label>
+                </span>
+            </div><br/> 
+        </ng-container>
+        <div class="modal-footer">
+            <button type="button" class="app-btn  outline" (click)="close()"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+            <button type="submit" class="app-btn">
+                <ng-container *ngIf="!isEdit">
+                    <i class="fa fa-plus" aria-hidden="true"></i>&nbsp;Add
+                </ng-container>
+                <ng-container *ngIf="isEdit">
+                    <i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save
+                </ng-container>
+            </button>
+        </div>                
+    </div>
+   
+</div>
+</form>

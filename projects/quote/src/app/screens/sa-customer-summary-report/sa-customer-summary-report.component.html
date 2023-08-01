@@ -1,0 +1,54 @@
+<div class="body">
+  <br />
+  <div class="app-box filter-panel">
+    <div class="col-4">
+      <ng-select [items]="orders" 
+            bindLabel="value" bindValue="optionId" placeholder="Select School" (change)="schoolChanged($event)">
+      </ng-select>
+    </div>
+  </div>
+  <div class="app-box mb-5 page">
+    <div class="title-row" style="border:none;">
+      <span class="title">CustomerWise Summary Report</span>
+
+      <div class="actions" *ngIf="orderData && orderData.length>0;">
+        <button class="btn app-btn" type="button" (click)="download()">
+          <i class="fa fa-download mr-1" aria-hidden="true"></i> Download
+        </button>
+      </div>
+    </div>
+    <br />
+
+  <!-- start-->
+  <div class="table-kit">
+    <br />
+    <br />
+    <ng-container *ngIf="orderData && orderData.length>0; else noData">
+      <table id="academic-kit-table" style="width: 90%">
+      
+          <tr>
+            <th colspan="1">S.No</th>
+            
+            <th colspan="1">Status</th>
+            <th colspan="1">Total</th>   
+          </tr>
+          <ng-container *ngFor="let item of orderData;let index=index">
+            <tr style="text-align:center;">
+              <td>{{index+1}}</td>
+              
+              <td>{{item.status}}</td>
+              <td>{{item.count? item.count : 0}}</td>
+            </tr>
+          </ng-container>
+      </table>
+      <br/>
+    </ng-container>
+    <ng-template #noData>
+      <div class="empty-punch">
+          <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+              <p class="empty-message">No Details Found.</p>
+      </div>
+    </ng-template>
+  </div>
+  <br/>
+</div>

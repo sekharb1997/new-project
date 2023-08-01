@@ -1,0 +1,163 @@
+<div class="row">
+    <div class="col-sm-12">
+        <accordion>
+            <ng-container *ngIf="trips && trips.length>0">
+                <ng-container *ngFor="let item of trips; let i = index">
+                    <!-- Bus Module start -->
+                    <accordion-group panelClass="panel-accordion-{{i}}">
+                        <!-- Module Header Start -->
+                        <div accordion-heading>
+                            <div class="row">
+                                <div class="col-sm-10">
+                                    <p class="text-left text-truncate mb-0">{{item.tripName}}</p>
+                                </div>
+
+                                <div *ngIf="securityRights('BUS_TRIP_EDIT')" class="col-sm-0"
+                                    (click)="addEditBusTrip(true,i)">
+                                    <p class="text-center mb-0 app-icon-button info"><i class="fa fa-pencil"></i></p>
+                                </div>
+
+                                <div *ngIf="securityRights('BUS_TRIP_DELETE')" class="col-sm-0" [swal]="deleteSwal"
+                                    (confirm)="deleteBusTrip(deleteConfirmSwal, 0, item.tripId)">
+                                    <p class="text-center mb-0 app-icon-button danger"><i class="fa fa-trash"></i></p>
+                                </div>
+
+                                <div class="col-sm-1">
+                                    <p class="text-right mb-0"><img src="assets/icons/arrow_bottom.svg" /></p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Module Header End -->
+                        <!-- Module Body Start -->
+
+                        <div class="row mb-4 mt-4">
+                            <div class="col-sm-12">
+                                <p class="text-left text-truncate mb-0">Bus Number(Capacity) :
+                                    <b>{{item.busProfile.busNumber}}({{item.busProfile.capacity}})</b>
+                                </p>
+                            </div>
+
+                            <div class="col-sm-6 mt-3">
+                                <p class="text-left text-truncate mb-0">Time Slot : <b>{{item.timeSlot}}</b></p>
+                            </div>
+
+                            <div class="col-sm-6 mt-3">
+                                <p class="text-left text-truncate mb-0">Available Capacity :
+                                    <b>{{item.busProfile.capacity}}</b>
+                                </p>
+                            </div>
+                            <div class="col-sm-6 mt-3">
+                                <p class="text-left text-truncate mb-0">Driver Name :
+                                    <b>{{item.driverProfile.fullName}}</b>
+                                </p>
+                            </div>
+
+                            <div class="col-sm-6 mt-3">
+                                <p class="text-left text-truncate mb-0">Helper Name :
+                                    <b>{{item.cleanerProfile.fullName}}</b>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="row mb-4 mt-4" style="justify-content: flex-end;">
+                            <!-- <div class="col-sm-9"></div> -->
+                            <div class="d-inline-flex mr-3">
+                                <button type="button" class="app-btn"
+                                    *ngIf="isEdit && securityRights('BUS_TRIP_SCHEDULE_EDIT')" (click)="edit(i)"><i
+                                        class="fa fa-pencil"></i>&nbsp;Edit</button>
+                                <button type="button" class="app-btn" *ngIf="!isEdit" (click)="save(i)"><i
+                                        class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+                                <button type="button" class="app-btn outline" *ngIf="!isEdit" (click)="cancel()"><i
+                                        class="fa fa-times"></i>&nbsp;Cancel</button>
+                            </div>
+                        </div>
+                        <div *ngIf="securityRights('BUS_TRIP_SCHEDULE_VIEW')" class="mb-4 mt-4">
+                            <ngx-datatable #aksharTable class="material  no-sort" [rows]="item.scheduleList"
+                                columnMode="flex" [externalPaging]="false" [columns]="columns" [headerHeight]="50"
+                                [footerHeight]="50" rowHeight="auto" [reorderable]="reorderable">
+                                <ngx-datatable-column class="ml-5 pl-10" [flexGrow]="2" name="S.No" prop="id">
+                                    <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                        {{ rowIndex + 1 }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="2" name="Bus Stop" prop="busStop.stopName">
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="2" name="Is Stop" prop="isStop">
+                                    <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                        <input type="checkbox" [checked]="row.isStop=='Y'?true:false"
+                                            [disabled]="isEdit?true:false"
+                                            (change)="onIsStopClick($event, row, rowIndex, i)" />
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="2" name="Arrival Time" prop="arrivalTime">
+                                    <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row"
+                                        let-value="value">
+                                        <span *ngIf="!editing['-value']">
+                                            {{ row.arrivalTime ? row.arrivalTime : 'Enter Arrival Time' }}
+                                        </span>
+                                        <input *ngIf="editing['-value']" type="time" [(ngModel)]="row.arrivalTime"
+                                            [disabled]="row.isStop == 'N'?true:false" />
+                                    </ng-template>
+                                    <!-- <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                        <input type="time" [(ngModel)]="row.arrivalTime"
+                                            [disabled]="!row.isEdit?true:false" />
+                                    </ng-template> -->
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="2" name="Departure Time" prop="departureTime">
+                                    <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row"
+                                        let-value="value">
+                                        <span *ngIf="!editing['-value']">
+                                            {{ row.departureTime ? row.departureTime : 'Enter Departure Time' }}
+                                        </span>
+                                        <input *ngIf="editing['-value']" type="time" [(ngModel)]="row.departureTime"
+                                            [disabled]="row.isStop == 'N'?true:false" />
+                                    </ng-template>
+                                    <!-- <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                        <input type="time" [(ngModel)]="row.departureTime"
+                                            [disabled]="!row.isEdit?true:false" />
+                                    </ng-template> -->
+                                </ngx-datatable-column>
+                                <!-- <ngx-datatable-column [flexGrow]="2" name="Actions" prop="id" [sortable]="false">
+                                <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                    <ng-container *ngIf="!row.isEdit">
+                                    <button class="app-icon-button info" (click)="editBusSchedule(false,i,rowIndex)">
+                                        <i class="fa fa-pencil"></i>
+                                    </button>
+                                    <button type="button" [swal]="deleteSwal"
+                                        (confirm)="delete(deleteConfirmSwal, rowIndex, row.busTripScheduleId)" class="app-icon-button danger">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                    </ng-container>
+
+                                    <ng-container *ngIf="row.isEdit">
+                                    <button class="app-icon-button info" (click)="saveBusSchedule(i)">
+                                        <i class="fa fa-floppy-o"></i>
+                                    </button>
+                                    <button type="button"
+                                        (click)="editBusSchedule(false,i,rowIndex)" class="app-icon-button danger">
+                                        <i class="fa fa-times"></i>
+                                    </button>
+                                    </ng-container>
+                                </ng-template>
+                            </ngx-datatable-column> -->
+
+                            </ngx-datatable>
+                        </div>
+
+                        <!-- Module Body End -->
+                    </accordion-group>
+                    <!-- Module end -->
+                </ng-container>
+            </ng-container>
+
+        </accordion>
+
+    </div>
+</div>
+
+
+<swal #deleteSwal title="Are you sure?" [allowOutsideClick]="false" text="You won't be able to revert this!"
+    icon="warning" [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!">
+</swal>
+
+<swal #deleteConfirmSwal> </swal>

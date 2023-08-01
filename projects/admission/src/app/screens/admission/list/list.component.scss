@@ -1,0 +1,14 @@
+@import "styles/variables";
+
+.form-body .form-group {
+    margin-bottom: 0px;
+}
+
+.form-body {
+    margin: 0px;
+    margin-bottom: 24px;
+}
+
+ngx-datatable datatable-row-wrapper datatable-body-row datatable-body-cell {
+    word-break: break-all;
+}

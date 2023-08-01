@@ -1,0 +1,291 @@
+<div class="modal-body">
+    <br/>
+    <div class="row title-row">
+        <div class="col-sm-12">
+            <span class="title">{{title}}</span>
+        </div>
+    </div>
+    <br/>
+    <ng-container *ngIf="reportType === 'Absent Notification' || reportType === 'Late Entry Notification'">
+        <div *ngIf="basicList?.length > 0; else elseAbsentBlock">            
+            <div class="row">
+                <div class="col-sm-12">
+                    <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true"
+                                   columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                                   [rows]="basicList" [loadingIndicator]="loading">
+                        <ngx-datatable-column [flexGrow]="0.5" [sortable]="false" name="S.No"
+                                              prop="attendaceId">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ rowIndex + 1 }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column *ngFor="let prop of profileWiseProps; let i = index"
+                                              [flexGrow]="1" [sortable]="false" [name]="prop.displayText"
+                                              prop="prop.propNames[0]">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                               {{prop.propNames.length > 1 ? row[prop.propNames[0]][prop.propNames[1]]
+                                        : (prop.propNames[0] === 'firstName') ? row.firstName + " " + row.lastName: row[prop.propNames[0]] }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                    </ngx-datatable>
+                </div>
+            </div>
+        </div>
+        <ng-template #elseAbsentBlock>
+            <!--<div class="empty-punch" *ngIf="reportType === 'Absent Notification'">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">No absentees found for the given date.</p>
+            </div>
+            <div class="empty-punch" *ngIf="reportType === 'Late Entry Notification'">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">No late comers found for the given date.</p>
+            </div>-->
+        </ng-template>
+    </ng-container>
+    <ng-container
+        *ngIf="reportType === 'Fee Over Due Notification' || reportType === 'Fee Reminder Notification' || reportType === 'Overdue Report'">
+        <div class="row" *ngIf="feeSummary && feeSummary.length > 0; else elseDueBlock">
+            <div class="col-sm-12">
+                <table id="classroom_wise_due"
+                       class="table table-bordered table-responsive-sm table-scroll">
+                    <thead>
+                    <tr>
+                        <th class="table-td" colspan="5"></th>
+                        <ng-container class="col-xs" *ngFor="let feeYear of feeYears">
+                            <ng-container class="col-xs">
+                              <th [attr.colspan]="feeYearTerms[feeYear]?.length + 1"  class ="table-td">{{ feeYear }}</th>
+                            </ng-container>
+                          </ng-container>
+                    </tr>
+                    <tr>
+                        <th class="table-td" rowspan="2">S.No</th>
+                        <th class="table-td" rowspan="2">Student Name</th>
+                        <ng-container class="col-xs">
+                            <th class="table-td" rowspan="2">Class</th>
+                        </ng-container>
+                        <ng-container class="col-xs">
+                            <th class="table-td" rowspan="2">Section</th>
+                        </ng-container>
+                        <ng-container class="col-xs">
+                            <th class="table-td" rowspan="2">Roll Number</th>
+                        </ng-container>
+                        <ng-container class="col-xs" *ngFor="let feeYear of feeYears">
+                            <ng-container class="col-xs" *ngFor="let f of feeYearTerms[feeYear]; let k = index">
+                              <th class="table-td" colspan="1">{{ f?.name }}</th>
+                            </ng-container>
+                            <th colspan="1" class="table-td">Total</th>
+                          </ng-container>
+                    </tr>
+                    <tr>
+                        <ng-container class="col-xs" *ngFor="let feeYear of feeYears">
+                          <ng-container class="col-xs" *ngFor="let f of feeYearTerms[feeYear]">
+                            <th class="table-td" scope="col">Due</th>
+                          </ng-container>
+                          <th class="table-td" scope="col">Due</th>
+                        </ng-container>
+                      </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let fee of feeSummary; let i = index"
+                        [ngClass]="{ 'even-row': (i + 1) % 2 === 0 }">
+                        <td class="col-xs table-body-td">{{ i + 1 }}</td>
+                        <td class="table-body-td" *ngIf="'student.firstName'">{{
+                            fee?.student?.firstName }} {{
+                            fee?.student?.lastName }}
+                        </td>
+                        <td class="table-body-td" *ngIf="'student.courseName'">{{
+                            fee?.courseName }}
+                        </td>
+                        <td class="table-body-td" *ngIf="'student.classroomName'">{{
+                            fee?.classroomName }}</td>
+                        <td class="table-body-td" *ngIf="'student.rollNbr'">{{
+                            fee?.student?.rollNbr }}</td>
+                        <ng-container class="col-xs"
+                            *ngFor="let fd of fee?.combinationArr[fee.student?.studentProfileId];let i=index">
+                            <ng-container class="col-xs" *ngFor="let l of fd?.list">
+                              <td class="table-body-td">{{ l?.dueAmount || 0 }}</td>
+                            </ng-container>
+                            <td class="table-body-td">{{ fd?.totalDueAmount || 0 }}</td>
+                        </ng-container>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <ng-template #elseDueBlock>
+            <div class="empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">No {{reportType === 'Fee Over Due Notification' ? 'fee due ' :
+                    reportType === 'Fee Reminder Notification' ? 'fee reminder ' : 'fee due ' }}
+                    found for the given date.</p>
+            </div>
+        </ng-template>
+    </ng-container>
+    <ng-container *ngIf="reportType === 'Marks Report'">
+        <div>
+            <div class="row" *ngIf="students?.length > 0">
+                <div class="col-sm-12">
+                    <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true"
+                                   columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                                   [rows]="students" [loadingIndicator]="loading"
+                                   [selectionType]="SelectionType.checkbox" [selected]="selectedStudent"
+                                   (select)="onSelectStudent($event)">
+                        <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false"
+                                              [draggable]="false" [resizeable]="false">
+                            <ng-template ngx-datatable-header-template let-value="value"
+                                         let-allRowsSelected="allRowsSelected" let-selectFn="selectFn">
+                                <input type="checkbox" [checked]="allRowsSelected"
+                                       (change)="selectFn(!allRowsSelected)" />
+                            </ng-template>
+                            <ng-template ngx-datatable-cell-template let-value="value"
+                                         let-isSelected="isSelected" let-onCheckboxChangeFn="onCheckboxChangeFn">
+                                <input type="checkbox" [checked]="isSelected"
+                                       (change)="onCheckboxChangeFn($event)" />
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="0.5" [sortable]="false" name="Sr No."
+                                              prop="attendaceId">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ rowIndex + 1 }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="0.5" name="Roll Number" prop="rollNbr">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ row?.rollNbr ? row?.rollNbr : row?.admissionNumber }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1" name="Name" prop="fullName">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column *ngIf="!isAllMobileExist" [flexGrow]="1" name=""
+                                              prop="fullName">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                <h6 *ngIf="row?.primaryPhoneList?.length <= 0"><span
+                                    class="badge badge-danger">Mobile
+                                                    number is not available</span></h6>
+                            </ng-template>
+                        </ngx-datatable-column>
+                    </ngx-datatable>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+    <ng-container *ngIf="reportType === 'Employee Notification'">
+        <div *ngIf="employeeList?.length > 0; else elseEmployeeList">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true"
+                                   columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                                   [rows]="employeeList" [loadingIndicator]="loading"
+                                   [selectionType]="SelectionType.checkbox" [selected]="selectedEmployee"
+                                   (select)="onSelect($event)">
+                        <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false"
+                                              [draggable]="false" [resizeable]="false">
+                            <ng-template ngx-datatable-header-template let-value="value"
+                                         let-allRowsSelected="allRowsSelected" let-selectFn="selectFn">
+                                <input type="checkbox" [checked]="allRowsSelected"
+                                       (change)="selectFn(!allRowsSelected)" />
+                            </ng-template>
+                            <ng-template ngx-datatable-cell-template let-value="value"
+                                         let-isSelected="isSelected" let-onCheckboxChangeFn="onCheckboxChangeFn">
+                                <input type="checkbox" [checked]="isSelected"
+                                       (change)="onCheckboxChangeFn($event)" />
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="0.5" [sortable]="false" name="Sr No."
+                                              prop="attendaceId">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ rowIndex + 1 }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="0.5" name="Employee Id" prop="employeeId">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1" name="Name" prop="fullName">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column *ngIf="!isAllMobileExist" [flexGrow]="1" name=""
+                                              prop="fullName">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                <h6 *ngIf="row?.primaryPhoneList?.length <= 0"><span
+                                    class="badge badge-danger">Mobile
+                                                    number is not available</span></h6>
+                            </ng-template>
+                        </ngx-datatable-column>
+                    </ngx-datatable>
+                </div>
+            </div>
+        </div>
+        <ng-template #elseEmployeeList>
+            <div class="empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Please select department to get the employees.</p>
+            </div>
+        </ng-template>
+    </ng-container>
+    <ng-container *ngIf="reportType === 'Student Notification'">
+        <div>
+            <!--<div class="row" *ngIf="isFiltered && classroomIdList && classroomIdList.length > 1">
+                <div class="col-sm-12" style="text-align: center;padding-bottom: 20px;">
+                                <span style="color: red;">{{ studentCount }} student will get the notification. Click on
+                                    download button to check the student list.</span>
+                    <button type="button" class="btn app-btn outline" style="margin: 10px 50%;"
+                            (click)="downloadStudents()"><i class="fa fa-download"
+                                                            aria-hidden="true"></i>&nbsp;Download</button>
+                </div>
+            </div>-->
+            <div class="row" *ngIf="students?.length > 0">
+                <div class="col-sm-12">
+                    <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true"
+                                   columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                                   [rows]="students" [loadingIndicator]="loading"
+                                   [selectionType]="SelectionType.checkbox" [selected]="selectedStudent"
+                                   (select)="onSelectStudent($event)" [externalPaging]="true"
+                                   [count]="students.length"
+                                   [externalSorting]="true"
+                                   [loadingIndicator]="loading">
+                        <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false"
+                                              [draggable]="false" [resizeable]="false">
+                            <ng-template ngx-datatable-header-template let-value="value"
+                                         let-allRowsSelected="allRowsSelected" let-selectFn="selectFn">
+                                <input type="checkbox" [checked]="allRowsSelected"
+                                       (change)="selectFn(!allRowsSelected)" />
+                            </ng-template>
+                            <ng-template ngx-datatable-cell-template let-value="value"
+                                         let-isSelected="isSelected" let-onCheckboxChangeFn="onCheckboxChangeFn">
+                                <input type="checkbox" [checked]="isSelected"
+                                       (change)="onCheckboxChangeFn($event)" />
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="0.5" [sortable]="false" name="Sr No."
+                                              prop="attendaceId">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ rowIndex + 1 }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="0.5" name="Roll Number" prop="rollNbr">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="0.5" name="Admission Number"
+                                              prop="admissionNumber">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="0.5" name="Class" prop="classroom.courseName">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="0.5" name="Section"
+                                              prop="classroom.classroomName">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1" name="Name" prop="fullName">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column *ngIf="!isAllMobileExist" [flexGrow]="1" name=""
+                                              prop="fullName">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                <h6 *ngIf="row?.primaryPhoneList?.length <= 0"><span
+                                    class="badge badge-danger">Mobile
+                                                    number is not available</span></h6>
+                            </ng-template>
+                        </ngx-datatable-column>
+                    </ngx-datatable>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</div>
+<div class="modal-footer">
+    <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Close</button>
+</div>

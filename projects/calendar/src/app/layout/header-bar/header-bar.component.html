@@ -1,0 +1,19 @@
+<header class="header-menu">
+    <top-header-bar [apps]="apps"></top-header-bar>
+    <div class="bottom-header">
+        <div class="container-fluid wrapper_services">
+            <div class="tabs">
+                <ul>
+                    <li *ngIf="securityRights('CALENDAR_VIEW')">
+                        <a [routerLink]="['/dashboard']" routerLinkActive="active">
+                            <i class="fa fa-calendar active" aria-hidden="true"></i>
+                            <i class="fa fa-calendar inactive" aria-hidden="true"></i>
+                            <span>Calendar</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</header>

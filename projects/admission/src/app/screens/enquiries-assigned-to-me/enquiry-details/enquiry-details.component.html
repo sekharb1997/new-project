@@ -1,0 +1,152 @@
+<div>
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">Enqury details</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body" *ngIf="enquiry; else elseEnquiry">
+        <div class="app-box app-box-enquiry mb-4">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Student Details</span>
+                </div>
+                <div class="col">
+                </div>
+            </div>
+            <div class="col body-section">
+                <div class="form-row">
+                    <div class="col-md-4 mb-3">
+                        <label for="validationServer01">Student Name</label><br />
+                        <b>{{ enquiry?.studentFirstName }} {{ enquiry?.studentLastName }}</b>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="validationServer01">Class Of Admission</label><br />
+                        <b>{{ enquiry?.admittedClass }}</b>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="validationServer01">Status</label>
+                        <ng-select [items]="enquiryStatus" [(ngModel)]="enquiry.enquiryStatus" placeholder="Select Enquiry status" bindLabel="value" bindValue="value"
+                            (change)="enquiryChangeEvent()">
+                        </ng-select>
+                    </div>
+                    <div class="col-3 form-group" *ngIf="showAdmittedSection">
+                        <label>Admitted Section</label>
+                        <app-single-classroom [(value)]="classroomId" (valueChange)="enquiryChangeEvent()">
+                        </app-single-classroom>
+                        <div class="app-text-danger" *ngIf="isAdmittedSection">*Admitted Section is required</div>
+                    </div>
+                </div>
+                <!-- <div class="form-row">
+                    <div class="col-md-4 mb-3">
+                        <label for="validationServer01">Next Followup Date</label>
+                        <input type="text" class="form-control" [bsValue]="nextFollowUpDate" aria-describedby="Enquiry date"
+                            [bsConfig]="bsConfig" bsDatepicker (bsValueChange)="nextFollowupDateChangeEvent($event)" />
+                    </div>
+                </div> -->
+            </div>
+        </div>
+        <div class="app-box app-box-enquiry mb-4">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Contact Details</span>
+                </div>
+                <div class="col">
+                </div>
+            </div>
+            <table *ngIf="enquiry?.contactDTO; else elseContact" class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">S.No</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Mobile</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Preference</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>{{ enquiry?.contactDTO?.primaryName }}</td>
+                        <td>{{ enquiry?.contactDTO?.primaryMobile }}</td>
+                        <td>{{ enquiry?.contactDTO?.primaryEmail }}</td>
+                        <td>Primary</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>{{ enquiry?.contactDTO?.secondaryName }}</td>
+                        <td>{{ enquiry?.contactDTO?.secondaryMobile }}</td>
+                        <td>{{ enquiry?.contactDTO?.secondaryEmail }}</td>
+                        <td>Secondary</td>
+                    </tr>
+                </tbody>
+            </table>
+            <ng-template #elseContact>
+                <div class="empty-punch" style="min-height: auto;">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">Contact Details are not available.</p>
+                </div>
+            </ng-template>
+        </div>
+        <div class="app-box app-box-enquiry mb-4">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Notes</span>
+                </div>
+                <div class="col">
+                </div>
+
+            </div>
+            <table class="table">
+                <thead *ngIf="notesList?.length > 0">
+                    <tr>
+                        <th scope="col">S.No.</th>
+                        <th scope="col">Description</th>
+                        <th scope="col">Created Date</th>
+                        <th scope="col">Next Follow Up Date</th>
+                        <th scope="col">Created By</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngIf="notesList?.length > 0">
+                        <tr *ngFor="let note of notesList; let i = index">
+                            <td>{{ i + 1 }}</td>
+                            <td>{{ note?.description }}</td>
+                            <td>{{ note?.auditFields?.createdTs | date : 'dd-MMM-yyyy HH:mm:ss' }}</td>
+                            <td>{{ note.nextFollowUpDate | date : 'dd-MMM-yyyy' }}</td>
+                            <td>{{ note?.auditFields?.createdBy }}</td>
+                        </tr>
+                    </ng-container>
+                    <tr>
+                        <td colspan="3">
+                            <textarea class="form-control" rows="3" [(ngModel)]="noteDescription"></textarea>
+                        </td>
+                        <td colspan="1" class="date-field">
+                            <input type="text" class="form-control cursor-pointer" [(ngModel)]="nextFollowUpDate" aria-describedby="From Date" [bsConfig]="bsConfig" bsDatepicker
+                                #dp="bsDatepicker" />
+                            <span class="icon-box cursor-pointer" aria-hidden="true">
+                                <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                            </span>
+                        </td>
+                        <td *ngIf="securityRights('MY_ENQUIRIES_ADD_NOTE')"><button class="app-btn float-right" (click)="addEnquriesNotes()"><i class="fa fa-plus"></i>Add Note</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <ng-template #elseEnquiry>
+        <div class="empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+            <p class="empty-message">Enquiry detail not available.</p>
+        </div>
+    </ng-template>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+    </div>
+    <!-- Modal footer end -->
+</div>

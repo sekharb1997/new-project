@@ -1,0 +1,106 @@
+import { Component, OnInit } from '@angular/core';
+import { BsModalRef } from 'ngx-bootstrap/modal';
+import { Transaction, Book } from 'models';
+import { Subject, Observable, concat, of } from 'rxjs';
+import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { TransactionsService, BookService } from '@library-core';
+import { BsDatepickerConfig } from 'ngx-bootstrap/datepicker';
+import { distinctUntilChanged, tap, switchMap, catchError, debounceTime, filter } from 'rxjs/operators';
+import { DateUtility, DefaultDateOption, } from 'projects/common/src/public-api';
+
+@Component({
+    templateUrl: './issue-book-popup.component.html',
+    styleUrls: ['issue-book-popup.component.scss']
+})
+
+export class MemberIssueBookPopupComponent implements OnInit {
+
+    memberId: number;
+    onClose: Subject<boolean> = new Subject();
+    frmTransaction: FormGroup;
+    isFormSubmitted: boolean;
+    bsConfig: Partial<BsDatepickerConfig> = {
+        ...DefaultDateOption
+    };
+    book$: Observable<Book[]>;
+    bookLoading = false;
+    bookInput$ = new Subject<string>();
+    error: string;
+
+    constructor(private formBuilder: FormBuilder, private bsModalRef: BsModalRef,
+        private transactionService: TransactionsService, private bookService: BookService) {
+        this.createForm();
+    }
+
+    ngOnInit() {
+        this.loadBook();
+    }
+
+
+
+    private createForm() {
+        this.frmTransaction = this.formBuilder.group({
+            issueDate: [new Date(), [Validators.required]],
+            expectedReturnDate: [null, [Validators.required]],
+            book: this.formBuilder.group({
+                bookId: [null, [Validators.required]]
+            })
+        })
+    }
+
+    get bookGroup(): FormGroup {
+        return this.frmTransaction.get('book') as FormGroup;
+    }
+
+    private loadBook() {
+        this.book$ = concat(
+            of([]), // default items
+            this.bookInput$.pipe(
+                filter(res => (res || '').length > 0),
+                debounceTime(500),
+                distinctUntilChanged(),
+                tap(() => this.bookLoading = true),
+                switchMap(search => this.bookService.smartsearch(search).pipe(
+                    catchError(() => of([])),
+                    tap(() => this.bookLoading = false)
+                ))
+            )
+        );
+    }
+
+    trackByFn(item: Book) {
+        return item.bookId;
+    }
+
+    close() {
+        this.bsModalRef.hide();
+    }
+
+    saveClose() {
+        this.onClose.next(true);
+        this.bsModalRef.hide();
+    }
+
+    save(modal: any) {
+        this.isFormSubmitted = true;
+        if (this.frmTransaction.invalid) {
+            return;
+        }
+        const formValue = this.frmTransaction.value;
+        const transactions: Transaction = Object.assign(formValue, {
+            issueDate: DateUtility.dateToString(formValue.issueDate),
+            expectedReturnDate: DateUtility.dateToString(formValue.expectedReturnDate),
+            member: {
+                memberId: this.memberId
+            }
+        })
+        this.transactionService.issueBook(transactions).subscribe(() => {
+            modal.fire();
+        }, (error) => {
+            if (error.status === 400) {
+                this.error = error.message;
+            }
+        });
+    }
+
+}

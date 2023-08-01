@@ -1,0 +1,199 @@
+<section>
+    <div class="container-fluid">
+        <!-- Filter box start -->
+        <div class="app-box filter-panel" [formGroup]="group">
+            <div class="col-sm-2 form-group">
+                <ng-select [items]="profileTypeOptions" formControlName="profileType" placeholder="Select Profile Type" [multiple]="false">
+                </ng-select>
+            </div>
+            <div class="col-sm-2 form-group" *ngIf="group?.value?.profileType === 'Student'">
+                <app-multiple-classroom [(value)]="group.value.classroomIdList" (valueChange)="classroomChangedMultiple($event)">
+                </app-multiple-classroom>
+            </div>
+
+
+            <div class="col-sm-2 form-group" *ngIf="group?.value?.profileType === 'Employee'">
+                <ng-select [items]="departmentOptions" formControlName="departmentList" bindValue="value" bindLabel="value" groupBy="selectedAllGroup" [selectableGroup]="true"
+                    [selectableGroupAsModel]="false" [closeOnSelect]="false" [multiple]="true" placeholder="Select Department">
+                    <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index">
+                        <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> Select All
+                    </ng-template>
+                    <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                        <input type="checkbox" [checked]="item$.selected">
+                        {{item.value}}
+                    </ng-template>
+                    <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                        <div class="ng-value">
+                            <ng-container *ngIf="items.length === 1; else moreItems">
+                                <div class="ng-value" *ngFor="let item of items">
+                                    <span class="ng-value-label">{{item.value ? item.value : item}}</span>
+                                </div>
+                            </ng-container>
+                            <ng-template #moreItems>
+                                <ng-container *ngIf="items.length === departmentOptions.length;else all">
+                                    <span class="ng-value-label">All selected</span>
+                                </ng-container>
+                                <ng-template #all>
+                                    <span class="ng-value-label">{{items.length}} selected</span>
+                                </ng-template>
+                            </ng-template>
+                        </div>
+                    </ng-template>
+                </ng-select>
+            </div>
+            <div class="col-sm-2 form-group">
+                <ng-select [items]="devices" formControlName="deviceIdList" bindValue="deviceId" bindLabel="deviceLocation" [closeOnSelect]="false" [multiple]="true"
+                    placeholder="Select Device" groupBy="selectedAllGroup" [selectableGroup]="true" [selectableGroupAsModel]="false">
+                    <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index">
+                        <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> Select All
+                    </ng-template>
+                    <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                        <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" />
+                        {{item.deviceLocation}}({{item.deviceId}})
+                    </ng-template>
+                    <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                        <div class="ng-value">
+                            <ng-container *ngIf="items.length === 1; else moreItems">
+                                <div class="ng-value" *ngFor="let item of items">
+                                    <span class="ng-value-label">{{item.deviceLocation ? item.deviceLocation : item}}({{item.deviceId}})</span>
+                                </div>
+                            </ng-container>
+                            <ng-template #moreItems>
+                                <ng-container *ngIf="items.length === devices.length;else all">
+                                    <span class="ng-value-label">All selected</span>
+                                </ng-container>
+                                <ng-template #all>
+                                    <span class="ng-value-label">{{items.length}} selected</span>
+                                </ng-template>
+                            </ng-template>
+                        </div>
+                    </ng-template>
+                </ng-select>
+            </div>
+            <div class="col-sm-3 form-group">
+                <input type="text" class="form-control" formControlName="dateRange" [bsConfig]="bsConfig" placeholder="Select Date" [maxDate]="maxDate" #dp="bsDaterangepicker"
+                    bsDaterangepicker placement="left" />
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                </div>
+            </div>
+            <div class="col-sm-1 form-group">
+                <button class="app-btn outline" (click)="filter()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+            <div class="col-sm-1"></div>
+        </div>
+        <!-- Filter box end -->
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Biometric Punch Report</span>
+                </div>
+                <div class="col">
+                    <div class="row filter-inputs justify-content-end" *ngIf="punchRecords?.length">
+                        <div class="col-sm-2">
+                            <button class="btn app-btn" type="button" (click)="download()">
+                                <i class="fa fa-download mr-1" aria-hidden="true"></i>Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Data table start -->
+            <div *ngIf="punchRecords?.length; else elseBlock">
+                <div class="body" style="overflow: scroll;padding: 5px;">
+                    <table id="punch-table" class="table table-bordered table-responsive-sm table-scroll"
+                    >
+                        <thead>
+                            <tr>
+                                <th scope="col" class="table-td" rowspan="2">S.No</th>
+                                <th scope="col" class="table-td" rowspan="2">First Name</th>
+                                <th scope="col" class="table-td" rowspan="2">Last Name</th>
+                                <th scope="col" class="table-td" rowspan="2">Gender</th>
+                                <ng-container *ngIf="punchRecords[0].student">
+                                    <th scope="col" class="table-td" rowspan="2">Roll Number</th>
+                                    <th scope="col" class="table-td" rowspan="2">Class</th>
+                                    <th scope="col" class="table-td" rowspan="2">Section</th>
+                                </ng-container>
+                                <ng-container *ngIf="punchRecords[0].employee">
+                                    <th scope="col" class="table-td" rowspan="2">Department</th>
+                                    <th scope="col" class="table-td" rowspan="2">Designation</th>
+                                </ng-container>
+                                <ng-container *ngFor="let column of columnMetaInfo">
+                                    <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+                                        <ng-container *ngSwitchDefault>
+                                            <th scope="col" class="table-td" rowspan="2">{{ column.displayName }}</th>
+                                        </ng-container>
+                                    </ng-container>
+                                </ng-container>
+                                <th scope="col" style="text-align: center;" colspan="3" *ngFor="let punchDate of punchRecords[0].punchList;">{{ punchDate?.date | date :
+                                    'dd-MM-yyyy' }}</th>
+                            </tr>
+                            <tr>
+                                <ng-container *ngFor="let punchDateV of punchRecords[0].punchList;">
+                                    <th scope="col" class="table-td" style="min-width: 105px;">Check-In</th>
+                                    <th scope="col" class="table-td" style="min-width: 118px;">Check-Out</th>
+                                    <th scope="col" class="table-td">Punch Records</th>
+                                </ng-container>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let record of punchRecords; index as i;">
+                                <td class="table-body-td">{{ i + 1 }}</td>
+                                <ng-container *ngIf="record.student">
+                                    <td class="table-body-td">{{ record.student.firstName }}</td>
+                                    <td class="table-body-td">{{ record.student.lastName }}</td>
+                                    <td class="table-body-td">{{ record.student.gender }}</td>
+                                    <td class="table-body-td">{{ record.student.rollNbr }}</td>
+                                    <td class="table-body-td">{{ record.student.classroom.courseName }}</td>
+                                    <td class="table-body-td">{{ record.student.classroom.classroomName }}</td>
+                                </ng-container>
+                                <ng-container *ngIf="record.employee">
+                                    <td class="table-body-td">{{ record.employee.firstName }}</td>
+                                    <td class="table-body-td">{{ record.employee.lastName }}</td>
+                                    <td class="table-body-td">{{ record.employee.gender}}</td>
+                                    <td class="table-body-td">{{ record.employee.department}}</td>
+                                    <td class="table-body-td">{{ record.employee.designation}}</td>
+                                </ng-container>
+                                <ng-container *ngFor="let column of columnMetaInfo">
+                                    <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+                                        <ng-container *ngSwitchCase="'classroom.classroomName'">
+                                            <td class="table-body-td">{{ record?.student?.classroom?.classroomName }}</td>
+                                        </ng-container>
+                                        <ng-container *ngSwitchCase="'classroom.courseName'">
+                                            <td class="table-body-td">{{ record?.student?.classroom?.courseName }}</td>
+                                        </ng-container>
+                                        <ng-container *ngSwitchDefault>
+                                            <td class="table-body-td">
+                                                <span *ngIf="selectedProfileType === 'Student'">{{ record?.student[column.columnName] }}</span>
+                                                <span *ngIf="selectedProfileType === 'Employee'">{{ record?.employee[column.columnName] }}</span>
+                                            </td>
+                                        </ng-container>
+                                    </ng-container>
+                                </ng-container>
+                                <ng-container *ngFor="let punchDateV of record?.punchList;">
+                                    <td class="table-body-td">{{ punchDateV.checkInTime }}</td>
+                                    <td class="table-body-td">{{ punchDateV.checkoutTime }}</td>
+                                    <td class="table-body-td">{{ punchDateV.punchList.join(', ') }}</td>
+                                </ng-container>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <ng-template #elseBlock>
+                <div class="empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">Punch records are not available or you have not filtered data yet.</p>
+                </div>
+            </ng-template>
+            <!-- Data table end -->
+        </div>
+    </div>
+</section>
+
+<ng-template *ngIf="noData">
+    <div class="app-box mb-5 empty-punch">
+        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+        <p class="empty-message">Biometric Punch report doesn't exist.</p>
+    </div>
+</ng-template>

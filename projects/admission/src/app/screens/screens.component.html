@@ -1,0 +1,18 @@
+<ng-sidebar-container>
+    <ng-sidebar #sidebar mode="over" [showBackdrop]="true" [animate]="true" position="right" [autoFocus]="true"
+        sidebarClass="app-box sidebarClass" [(opened)]="sidebarOpened">
+        <setting-sidebar *ngIf="sidebarOpened" (close)="sidebar.close()"></setting-sidebar>
+    </ng-sidebar>
+
+    <ng-sidebar #sidebarReport mode="over" [showBackdrop]="true" [animate]="true" position="right" [autoFocus]="true"
+        sidebarClass="app-box sidebarClass" [(opened)]="sidebarReportOpened">
+        <report-sidebar *ngIf="sidebarReportOpened" (close)="sidebarReport.close()"></report-sidebar>
+    </ng-sidebar>
+
+    <!-- Page content -->
+    <div ng-sidebar-content>
+        <header-bar (openSlider)="sidebar.open()" (openReport)="sidebarReport.open()"></header-bar>
+        <router-outlet></router-outlet>
+    </div>
+
+</ng-sidebar-container>

@@ -1,0 +1,89 @@
+<section>
+    
+    <div class="container-fluid"  >
+        <form novalidate [formGroup]="subcriptionForm" (submit)="submit()">
+            <div class="app-box mb-5"> 
+                <div class="title-row">
+                    <span class="title">Communication Setup</span>
+                    <div class="d-inline-flex" *ngIf="setup">
+                        <ng-container  *ngIf="!editMode" >
+                            <button type="button" class="app-btn" (click)="edit()"><i class="fa fa-pencil"></i>
+                                     &nbsp;Edit</button>
+                        </ng-container>
+                        <ng-container  *ngIf="editMode" >
+                            <button type="submit" class="app-btn"><i class="fa fa-floppy-o"
+                                    aria-hidden="true"></i>&nbsp;Save</button>
+                            <button type="button" class="app-btn outline" (click)="cancel()"><i
+                                    class="fa fa-times"></i>&nbsp;Cancel</button>
+                        </ng-container>
+                    </div>
+                </div>
+
+                <div class="form-body">
+                    <div class="row"  *ngIf="setup">
+                        <div class="col-3 form-group">
+                            <h6>Day Summary</h6>    
+
+                        </div>
+                        <div class ="col-5"></div>
+                        <div class ="col-4" style="display: flex;">
+                                <div class="col-3">
+                                    <ng-container *ngIf="editMode">
+                                        <input type="checkbox" name="allselected" formControlName="sms" />
+                                    </ng-container>
+                                    
+                                    <ng-container *ngIf="!editMode  && this.setup">
+                                        <input type="checkbox" disabled [checked]="setup.sms === 'Y'" />
+                                    </ng-container>                                    
+                                    <label>SMS</label>
+                                </div>
+                                <div class="col-3">
+                                    <ng-container *ngIf="editMode">
+                                        <input type="checkbox" name="allselected" formControlName="email" />
+                                    </ng-container>
+                                    <ng-container *ngIf="!editMode && this.setup">
+                                        <input type="checkbox" disabled [checked]="setup.email === 'Y'" />
+                                    </ng-container> 
+                                    <label>Email</label>
+                                </div>
+                                <div class="col-6">
+                                    <ng-container *ngIf="editMode">
+                                        <input type="checkbox" name="allselected" formControlName="pushNotification" />
+                                    </ng-container>
+                                    <ng-container *ngIf="!editMode && this.setup">
+                                        <input type="checkbox" disabled [checked]="setup.pushNotification === 'Y'" />
+                                    </ng-container> 
+                                    <label>Push Notification</label>
+                                </div>
+                        </div>
+                    </div>
+                    <ng-container *ngIf="setup else noData">
+                        <div class="row">
+                            <div *ngIf="editMode" class="col-12 form-group" style="display:contents">
+                                <tag-input [onlyFromAutocomplete]="true" [placeholder]="'Select Employee'"
+                                    [secondaryPlaceholder]="'Select Employee'" name="fullName" formControlName="selectedEmployees" style="flex-wrap: nowrap;
+                                    display: inline-flex;">
+                                    <tag-input-dropdown [autocompleteItems]="filteredList" [showDropdownIfEmpty]="true" [dynamicUpdate]="false"
+                                        [appendToBody]="false">
+                                    </tag-input-dropdown>
+                                </tag-input>
+                            </div>
+                            <div *ngIf="!editMode" class="col-12">
+                                <textarea rows="3" style="width :100%" [value]="inputNames" disabled ></textarea>
+                            </div>
+                        </div>
+                    </ng-container>
+                    <ng-template #noData>
+                        <div class="app-box mb-5 empty-punch">
+                            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                            <ng-container *ngIf="!setup">
+                                <p class="empty-message">No Communication Setup found. <span>Please <b><a href="" (click)="createCommunicationSetup()">Add Communication Setup</a></b> now.</span></p>
+                              </ng-container>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+        </form>
+    </div>
+    
+</section>

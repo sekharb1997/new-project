@@ -1,0 +1,35 @@
+<div class="app-box">
+    <div class=" title-row">
+        <span class="title">Books Issued</span>
+        <div class="d-inline-flex">
+            <a class="link" (click)="viewAllClicked.emit()" href="javascript:void(0)"><i class="fa fa-eye" aria-hidden="true"></i>View All</a>
+        </div>
+    </div>
+    <div class="app-list" *ngIf="transactions && transactions.length > 0;else elseBlock">
+        <div class="list-item" *ngFor="let item of transactions">
+            <div class="row m-0 w-100">
+                <div class="col-12 px-0 title">
+                    {{item.book.title}}
+                </div>
+                <div class="col-12 px-0 author mt-1">
+                    Author: {{item.book.author}}
+                </div>
+                <div class="col-12 px-0 status-row mt-2">
+                    <span>
+                        {{item.issueDate | displayDate}} ->
+                        {{(item.actualReturnDate || item.expectedReturnDate) | displayDate}}
+                    </span>
+                    <span [ngClass]="getStatusStyle(item)">
+                        {{item.txnStatus}}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <ng-template #elseBlock>
+        <div class="empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+            <p class="empty-message">We don’t have any transactions for past 90 days. </p>
+        </div>
+    </ng-template>
+</div>

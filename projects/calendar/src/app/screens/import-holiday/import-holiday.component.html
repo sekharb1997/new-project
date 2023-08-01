@@ -1,0 +1,38 @@
+<div class="modal-header">
+    <h4 class="title">Import Holidays</h4>
+</div>
+<div class="modal-body">
+    <div class="row justify-content-center">
+        <div class="col instruction-block">
+            <h5>Please read this before importing.</h5>
+            <li>Make sure file extension should be .csv only.</li>
+            <li>Download the sample format of csv file <a href="javascript:void(0)" (click)="getHolidaysTemplate()">Click
+                    Here</a></li>
+            <li>Please Fill-in all the details in that file.</li>
+            <li>Make sure the holidays are not previously imported.</li>
+        </div>
+    </div>
+    <div class="row justify-content-center" *ngIf="isUpload">
+        <div class="col">
+            <div class="container">
+                <div class="form-group">
+                    <input type="file" #fileDropRef id="fileDropRef" name="fileDrop" (change)="fileChangeListener($event)" required />
+                </div>
+                <img src="assets/icons/upload.svg" *ngIf="!uploaded" />
+                <img width="50px" height="50px" src="assets/images/excel.png" *ngIf="uploaded" />
+
+                <h5 *ngIf="!uploaded">Drag and drop file here</h5>
+                <h5 *ngIf="uploaded">{{fileName}}</h5>
+                <h3>or</h3>
+                <label for="fileDropRef" *ngIf="!uploaded"><i class="fa fa-upload mr-1" aria-hidden="true"></i>Browse for file</label>
+                <label for="fileDropRef" *ngIf="uploaded"><i class="fa fa-upload mr-1" aria-hidden="true"></i>Change the file</label>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" (click)="importHolidays()" class="app-btn pull-right mr-2"><i
+        class="fa fa-upload"></i>&nbsp;Import</button>
+    <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i
+            class="fa fa-times"></i>&nbsp;Cancel</button>
+</div>

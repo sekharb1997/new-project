@@ -1,0 +1,44 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box mb-5">
+            <div class="row  title-row">
+                <div class="col-sm-3">
+                    <span class="title">Member List</span>
+                </div>
+                <div class="col">
+                    <app-member-filter-box [group]="frmSearch" (download)="download()" (change)="filterChanged()">
+                    </app-member-filter-box>
+                </div>
+            </div>
+            <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50"
+                [footerHeight]="50" rowHeight="auto" [rows]="memberData" [externalPaging]="true" [count]="total"
+                [offset]="search.page" [limit]="search.size" [externalSorting]="true" [loadingIndicator]="loading"
+                (sort)="onSort($event)" (page)="setPage($event)">
+                <ngx-datatable-column [flexGrow]="1" name="ID" prop="memberBasicInfo.membershipId">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="2.5" name="Name" prop="memberBasicInfo.firstName">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row.memberBasicInfo.firstName }} {{row.memberBasicInfo.lastName}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Email" prop="contactDetail.email"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Member Type" prop="type"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="2" name="Department / Class">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{row.type === 'Employee' ? row.memberBasicInfo.designation :  row.memberBasicInfo.department + ' ' + row.memberBasicInfo.degree + ' ' + row.memberBasicInfo.className + ' ' + row.memberBasicInfo.section }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="2" name="Subscription Info." prop="subscriptionStatus">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        <div class="subscription-info">
+                            <span class="box" [ngClass]="row?.subscriptionStatus">
+                                {{ row?.subscriptionStatus }}</span>
+                            <span class="mx-1"> {{ row?.subscriptionStatus === 'Active'? 'Valid till' : 'Expired on' }}
+                                {{row.expiryDate | displayDate}}</span>
+                        </div>
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+        </div>
+    </div>
+</section>

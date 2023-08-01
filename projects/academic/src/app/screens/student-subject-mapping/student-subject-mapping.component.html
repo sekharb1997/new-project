@@ -1,0 +1,67 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel" [formGroup]="filterForm">
+            <!-- <div class="col-3">
+                <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year"
+                    [multiple]="false" (change)="academicChangeEvent()">
+                </ng-select>
+            </div> -->
+            <div class="col-2">
+                <app-single-classroom [(value)]="filterForm.value.classroomId"
+                    (valueChange)="classroomChangeEvent($event)">
+                </app-single-classroom>
+            </div>
+            <div class="col-2">
+                <ng-select [items]="subjectsList" bindLabel="subjectName" bindValue="subjectId"
+                    formControlName="subjectId" placeholder="Select subject" (change)="subjectChangeEvent()">
+                </ng-select>
+            </div>
+            <div class="col-2">
+                <button class="app-btn outline" (click)="getStudentMappedToSubject()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+            </div>
+            <div class="col-6">
+
+            </div>
+        </div>
+        <div class="app-box mb-5" >
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Student Elective Subject Mapping</span>
+                </div>
+                <div class="col">
+                    <button *ngIf="securityRights('STUDENT_SUBJECT_MAPPING_EDIT')" class=" app-btn float-right"
+                        type="button" (click)="manageStudents()"><i class="fa fa-users" aria-hidden="true"></i>&nbsp; Manage Students</button>
+                </div>
+            </div>
+            <div *ngIf="studentData && studentData.length > 0; else elseNoData">
+                <ngx-datatable class="material no-sort" columnMode="flex" [headerHeight]="50"
+                [footerHeight]="50" rowHeight="auto" [rows]="studentData" [loadingIndicator]="loading">
+                <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="studentProfileId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Roll Number" prop="studentProfile.rollNbr">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Admission Number" prop="studentProfile.admissionNumber">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Student Name" prop="studentProfile.fullName">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row.studentProfile?.firstName }} {{ row.studentProfile?.lastName }}
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+            </div>
+        </div>
+        <ng-template #elseNoData>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">No students are mapped to given optional subject.</p>
+                <div
+                    *ngIf="filterForm.value.academicYear && filterForm.value.classroomId && filterForm.value.subjectId">
+                    <button *ngIf="securityRights('STUDENT_SUBJECT_MAPPING_EDIT')" class=" app-btn" type="button"
+                        (click)="manageStudents()"><i class="fa fa-users" aria-hidden="true"></i>&nbsp; Manage Students</button></div>
+            </div>
+        </ng-template>
+    </div>
+</section>

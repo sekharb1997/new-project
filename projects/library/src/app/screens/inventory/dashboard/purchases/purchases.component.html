@@ -1,0 +1,60 @@
+<div class="app-box">
+    <div class=" title-row">
+        <div>
+            <span class="title">Books Issued</span>
+        </div>
+        <div class="form-body">
+            <button class="btn app-btn" type="button" (click)="download()">
+                <i class="fa fa-download mr-1" aria-hidden="true"></i> Download
+            </button>
+            <button class="btn app-btn" type="button" (click)="addPurchase()">
+                Add Purchase
+            </button>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="force" [headerHeight]="50"
+                [loadingIndicator]="loading" [footerHeight]="50" rowHeight="auto" [rows]="purchaseData">
+                <ngx-datatable-column name="Sr No" prop="index">
+                    <ng-template let-value="value" let-row="row" ngx-datatable-cell-template>
+                        {{value + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+
+                <ngx-datatable-column name="Purchase Date" prop="purchaseDate">
+                    <ng-template let-value="value" ngx-datatable-cell-template>
+                        {{value | serverDisplayDate}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Supplier" prop="supplier">
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Quantity" prop="quantity">
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Price" prop="price">
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Remarks" prop="remarks">
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Actions">
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                        <div class="d-inline-flex">
+                            <button class="btn app-btn small outline" (click)="editPurchase(row)">Edit</button>
+                            <button type="button" class="btn app-btn small outline-danger" [swal]="deleteSwal"
+                                (confirm)="deletePurchase(deleteConfirmSwal,row)">Delete</button>
+                        </div>
+                    </ng-template>
+                </ngx-datatable-column>
+
+            </ngx-datatable>
+        </div>
+    </div>
+</div>
+
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Transaction has been deleted." icon="success">
+</swal>

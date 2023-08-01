@@ -1,0 +1,58 @@
+<section>
+    <div class="container-fluid">
+        <!-- Filter box start -->
+        <div class="app-box filter-panel">
+            <div class="col-2">
+                Choose SMS Package
+            </div>
+            <div class="col-5"></div>
+            <div class="col-3">
+                <span style="color: red">* Prices are inclussive of 18% GST</span>
+            </div>
+            <div class="col-2">
+                <button type="button" class="btn app-btn outline" (click)="makePayment()" [disabled]="!selectedPackage" style="float: right;">
+                    <i class="fa fa-inr" aria-hidden="true"></i>&nbsp;Make Payment</button>
+            </div>
+        </div>
+        <!-- Filter box end -->
+        <div class="">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="panel-group">
+                        <div class="panel" role="button" *ngFor="let package of packages; let i = index" (click)="selectPackage(i)">
+                            <div class="panel card" [ngClass]="{ 'panel-accordion-0': i === 0, 'panel-accordion-1': i === 1, 'panel-accordion-2': i === 2,  'panel-accordion-3': i === 3,  'panel-accordion-4': i === 4,  'panel-accordion-5': i === 5,  'panel-accordion-6': i === 6,  'panel-accordion-7': i === 7,  'panel-accordion-8': i === 8,  'panel-accordion-9': i === 9 }">
+                                <div class="panel-heading card-header panel-enabled" [ngClass]="{ 'selected': selectedPackage && selectedPackage.id === package.id }">
+                                    <div class="panel-title">
+                                        <div class="row">
+                                            <div class="col-sm-1">
+                                                {{ i + 1 }}
+                                            </div>
+                                            <div class="col-sm-2">
+                                                {{ package?.packageName }}&nbsp;<i class="fa fa-info-circle" [tooltip]="package?.description"></i>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                SMS Count: {{ package?.smsCount | number }}
+                                            </div>
+                                            <div class="col-sm-3">
+                                                Price Per SMS: {{ package?.pricePerSms }}
+                                            </div>
+                                            <div class="col-sm-3">
+                                                Package Price: {{ package?.packagePrice | currency:'INR':'symbol-narrow':'.0' }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <ng-template #elseBlock>
+                        <div class="app-box empty-punch">
+                            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                            <p class="empty-message">SMS packaged doesn't exist.</p>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

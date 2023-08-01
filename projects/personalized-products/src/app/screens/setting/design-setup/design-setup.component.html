@@ -1,0 +1,75 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <div class="col-sm-2">
+                    <span class="title">Design Setup</span>
+                </div>
+            </div>
+            <ng-container *ngIf="productDesigns && productDesigns.length > 0; else noData">   
+                <div class="">
+                    <ngx-datatable columnMode="force" #designTable class="material" [virtualization]="false" [scrollbarH]="false" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="productDesigns"
+                            [externalPaging]="false" [externalSorting]="false"
+                            [loadingIndicator]="loading">
+                            <ngx-datatable-column [flexGrow]="0.5" name="S.No" prop="id">
+                                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                    {{ rowIndex + 1 }}
+                                </ng-template>
+                            </ngx-datatable-column>      
+                            <ngx-datatable-column [flexGrow]="1.5" name="Product Type" prop="productType">
+                                
+                            </ngx-datatable-column>                        
+                            <ngx-datatable-column [flexGrow]="1.5" name="Design Code"  prop="designCode">
+                            </ngx-datatable-column>
+                            <ngx-datatable-column [flexGrow]="1.5" name="Display Name" prop="displayName">
+                            </ngx-datatable-column>
+                            <ng-container *ngIf = "securityRights('PERSONALIZED_PRODUCT_DESIGN_SETUP_EDIT')">
+                                <ngx-datatable-column [flexGrow]="1.5" name="Change">
+                                    <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                        <a (click)="changeTemplate(rowIndex, row.productType)"><span class="badge badge-primary" style="font-size: 100%;">Change Design</span></a>
+                                    </ng-template>
+                                </ngx-datatable-column>
+                            </ng-container>
+                            <ng-container>
+                                <ngx-datatable-column [flexGrow]="1.5" name="Signature">
+                                    <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                        <ng-container *ngIf="row.signatureUrl">
+                                            <a href (click)="uploadSignature(rowIndex)">Upload</a>&nbsp;/&nbsp;<a href (click)="viewSignature(rowIndex)">View</a>
+                                        </ng-container>
+                                        <ng-container *ngIf="!row.signatureUrl">
+                                            <a href (click)="uploadSignature(rowIndex)">Upload</a>&nbsp;
+                                        </ng-container>
+                                    </ng-template>
+                                </ngx-datatable-column>
+                            </ng-container>
+                        <ngx-datatable-footer *ngIf="productDesigns?.length">
+                            <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage"
+                                let-offset="offset" let-isVisible="isVisible">
+                                <span class="pl-3">Displaying</span>&nbsp;
+                                <ng-container *ngIf="rowCount && rowCount > 10;else lessRows">
+                                                    </ng-container>
+                                <ng-template #lessRows>
+                                    <span>
+                                        {{ rowCount }}
+                                    </span>&nbsp;
+                                </ng-template>
+                                <span>of {{rowCount?.toLocaleString()}} entries</span>
+                                <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'" [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                                    [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize" [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
+                                </datatable-pager>
+                            </ng-template>
+                        </ngx-datatable-footer>
+                    </ngx-datatable>
+                </div>
+            </ng-container>
+            <ng-template #noData>
+                <div class="app-box mb-5 empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <ng-container *ngIf="productDesigns && productDesigns.length == 0">
+                        <p class="empty-message">No Designs found. <span *ngIf = "securityRights('PERSONALIZED_PRODUCT_DESIGN_SETUP_ADD')">Please <b><a href="" (click)="createPersonalizedProductDesigns()">Add Design Setup</a></b> now.</span></p>
+                      </ng-container>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</section>

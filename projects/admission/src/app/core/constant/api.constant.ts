@@ -1,0 +1,25 @@
+import { environment } from "../../../environments/environment";
+
+const apiPath = environment.apiPath;
+
+export const APIConstant = {
+    basePath: apiPath,
+    admission: `${apiPath}admission`,
+    enquiriesByAssignee: `${apiPath}/admissions/enquiries/byAssignee`,
+    enquiriesAssign: `${apiPath}/admissions/enquiries/assign`,
+    unassigned: `${apiPath}/admissions/enquiries/unassigned`,
+    enquiries: `${apiPath}/admissions/enquiries`,
+    enquiryStatus: `${apiPath}/admissions/enquiries/status`,
+    enquiryDate: `${apiPath}/admissions/enquiries/followup-date`,
+    enquiryNotes: `${apiPath}/admissions/enquiries/notes`,
+    enquiryStats: `${apiPath}/admissions/enquiries/stats`,
+    enquiriesReport: `${apiPath}/admissions/enquiries/report`,
+    enquiryContact: `${apiPath}/admissions/enquiries/contact`,
+    searchEnquiry: `${apiPath}/admissions/enquiries/search`,
+    enquiryStatsByAssignee: `${apiPath}/admissions/enquiries/stats/byassignee`,
+    enquiryReport: `${apiPath}/admissions/enquiries/report`,
+    admissionForm: `${apiPath}/admissions/enquiries/admissionForm`,
+    enquiryForms: `${apiPath}/admissions/enquiries/settings`
+};
+
+export const PublicAPI = [];

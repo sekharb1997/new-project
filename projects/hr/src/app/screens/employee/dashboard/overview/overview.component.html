@@ -1,0 +1,152 @@
+<div class="row" *ngIf="securityRights('EMPLOYEE_OVERVIEW')">
+    <div class="col-md-4 col-12">
+        <div class="mb-3">
+            <div class="app-box">
+                <div class="title-row">
+                    <span class="title">Leave Balance Report</span>
+                </div>
+                <div class="app-list">
+                    <div class="list-item">
+                        <span>Casual Leaves</span>
+                        <span class="value">{{ leaveBalanceData?.Casual ? leaveBalanceData?.Casual : 0 }}</span>
+                    </div>
+                    <div class="list-item">
+                        <span>Earned Leaves</span>
+                        <span class="value">{{ leaveBalanceData?.Earned ? leaveBalanceData?.Earned : 0 }}</span>
+                    </div>
+                    <div class="list-item">
+                        <span>Sick Leaves</span>
+                        <span class="value">{{ leaveBalanceData?.Sick ? leaveBalanceData?.Sick : 0 }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="app-box">
+            <div class="title-row">
+                <span class="title">Assigned Classes and Subjects</span>
+                <div class="d-inline-flex">
+                    <a class="link" href="javascript:void(0)" [routerLink]="['../assigned-classes-subjects']">View
+                        All</a>
+                </div>
+            </div>
+            <div class="app-list" *ngIf="classesAndSubjects && classesAndSubjects.length > 0; else elseBlock">
+                <div class="list-item" *ngFor="let item of classesAndSubjects | slice: 0:5">
+                    <div class="row m-0 w-100">
+                        <div class="col-12 px-0 status-row mt-2">
+                            <span>
+                                {{ item?.classroom?.degreeName }} {{ item?.classroom?.deptName }} {{
+                                item?.classroom?.courseName }}
+                                {{ item?.classroom?.classroomName }}
+                            </span>
+                            <span class="value">
+                                {{ item?.subjectName }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ng-template #elseBlock>
+                <div class="app-list">
+                    <div class="empty-punch">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                        <p class="empty-message">We don’t have any classesAndSubjects for this employee.</p>
+                    </div>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+    <div class="col-md-4 col-12">
+        <div class="app-box">
+            <div class="title-row">
+                <span class="title">Attendance</span>
+                <div class="d-inline-flex">
+                    <a class="link" [ngClass]="{ active: activeFilter === 'DAILY' }" (click)="filterChange('DAILY')"
+                        href="javascript:void(0)">Today</a>
+                    <a class="link" [ngClass]="{ active: activeFilter === 'WEEKLY' }" (click)="filterChange('WEEKLY')"
+                        href="javascript:void(0)">Weekly</a>
+                    <a class="link" [ngClass]="{ active: activeFilter === 'MONTHLY' }" (click)="filterChange('MONTHLY')"
+                        href="javascript:void(0)">Monthly</a>
+                    <a class="link" [ngClass]="{ active: activeFilter === 'YEARLY' }" (click)="filterChange('YEARLY')"
+                        href="javascript:void(0)">Yearly</a>
+                </div>
+            </div>
+            <div class="tiles-body"
+                *ngIf="attendanceData && attendanceData.length > 0; else elseAtteBlock">
+                <!-- <div class="list-item" *ngFor="let item of attendanceData | slice: 0:3">
+                    <div class="row m-0 w-100">
+                        <div class="col-12 px-0 status-row mt-2">
+                            <span> {{ item.classroom.degreeName }} {{ item.classroom.deptName }} {{ item.classroom.classroomName }} </span>
+                            <span class="value">
+                                {{ item.subjectName }}
+                            </span>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="row">
+                    <div class="col-md-12 col-12" style="height: 250px;">
+                        <ngx-charts-pie-chart [results]="attendanceData" [legend]="false" legendPosition="bottom"
+                        [customColors]="customColors" [labels]="false" legendTitle="" [doughnut]="true">
+                        </ngx-charts-pie-chart>
+                    </div>
+                    <div class="col-md-12 col-12 custom-legend-main" style="display: inline-flex; text-align: center;">
+                        <div class="custom-legend" *ngFor="let d of attendanceData; let i = index"><span
+                                class="color-box"
+                                [ngStyle]="{'background-color': d.color}"></span>
+                                {{d?.name}}
+                            <br/><b>{{d?.value}}</b>
+                        </div>
+                    </div>
+                </div>
+                <hr />
+                <div class="fee-footer" style="color: grey">Percentage <b style="float: right">{{
+                        percentage | percent}}</b>
+                        <br/>
+                </div>
+            </div>
+            <ng-template #elseAtteBlock>
+                <div class="empty-punch-max-height tiles-body">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">We don’t have any Attendance for this employee.</p>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+    <div class="col-md-4 col-12">
+        <div class="app-box">
+            <div class="title-row">
+                <span class="title">Today's Timetable</span>
+                <div class="d-inline-flex">
+                    <a class="link" href="javascript:void(0)" (click)="getTimeTable()"><i class="fa fa-eye"
+                            aria-hidden="true"></i>View All</a>
+                </div>
+            </div>
+            <div class="app-list" *ngIf="timetableData && timetableData.length > 0; else elseBlock">
+                <div class="list-item" *ngFor="let item of timetableData">
+                    <div class="row m-0 w-100">
+                        <div class="col-12 px-0 title">
+                            {{ item?.classroom?.degreeName }} {{ item?.classroom?.deptName }} {{
+                            item?.classroom?.courseName }}
+                            {{ item?.classroom?.classroomName }}
+                        </div>
+                        <div class="col-12 px-0 author mt-1">
+                            Subject: <b>{{ item?.subjectName }}</b>
+                        </div>
+                        <div class="col-12 px-0 status-row mt-2">
+                            <span>
+                                {{ item.startTime }} ->
+                                {{ item.endTime }}
+                            </span>
+                            <span class="text-danger"> Session No: {{ item.periodNumber }} </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ng-template #elseBlock>
+                <div class="empty-punch-max-height">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">We don’t have any Timetable for this employee.</p>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</div>

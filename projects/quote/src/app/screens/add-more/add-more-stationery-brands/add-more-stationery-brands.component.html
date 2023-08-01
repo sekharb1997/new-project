@@ -1,0 +1,17 @@
+<div class="app-box mb-5">
+    <br/>
+    <br/>
+<div class="row">
+    <div  *ngFor="let tile of additionalBrands; let i = index">
+        <div class="card card-cash " role="button" style="border: none;margin: 20px; " (click)="addMoreStationeryBrands(tile,i)">
+            <div class="card-body" style="padding:0.5rem 1rem 0.5rem 1rem;" [ngClass]="{selectedCard : tile.isSelected}">
+                <span class="card-title">{{tile.brandName}}</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" (click)="close()" class="app-btn outline pull-right"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+    <button type="submit" class="app-btn pull-right" (click)="submit()"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Update</button>
+</div>
+</div>

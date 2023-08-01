@@ -1,0 +1,36 @@
+
+<section>
+    <div class="container-fluid" *ngIf="securityRights('ASSIGNMENTS_STUDENT_WORK_VIEW')">
+        <!-- Filter area start -->
+        <div class="app-box filter-panel">
+            <div class="col">
+                <app-assignment-filter (filter)="filterData($event)" [queryParamObj]="queryParamObj">
+                </app-assignment-filter>
+            </div>
+        </div>
+        <div class="app-box mb-5">
+            <!-- Title Start -->
+            <div class="title-row">
+                <span class="title">Student Work: {{assignment?.title}}</span>
+            </div>
+            <!-- Title End -->
+            <!-- Assignment body Start -->
+            <div class="assignment-body card-body">
+                <div *ngIf="studentMappings && studentMappings.length > 0; else elseBlock">
+                    <div *ngIf="assignment">
+                        <app-student-work-assignment-details [assignment]="assignment" (feedBack)="updateStudentMappingList($event)"></app-student-work-assignment-details>
+                        <app-student-work-main [studentMappings]="studentMappings"></app-student-work-main>
+                    </div>
+                </div>
+                <ng-template #elseBlock>
+                    <div class="empty-punch">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                        <p class="empty-message">{{emptyAssignmentMsg}}</p>
+                    </div>
+                </ng-template>
+            </div>
+            <!-- Assignment body End -->
+        </div>
+    </div>
+</section>
+

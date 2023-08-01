@@ -1,0 +1,38 @@
+:host ::ng-deep app-accordion {
+    #accordion {
+        margin-bottom: 20px;
+    }
+}
+
+.heading-center {
+    padding-top: 10px;
+}
+
+.header {
+    font-size: small;
+}
+
+.fa.fa-times {
+    padding: 0px !important;
+    margin-left: 0px !important;
+}
+
+.empty-punch {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3em;
+
+    img {
+        width: 120px;
+        height: auto;
+        max-height: 100%;
+    }
+
+    p {
+        text-align: center;
+        margin-top: 2em;
+    }
+}

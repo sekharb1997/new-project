@@ -1,0 +1,22 @@
+.attendance-satus {
+    padding: 0.50em 0.5em;
+    margin: 0px 5px
+}
+.bulk-select {
+    margin-top: -8px;
+    width: 140px;
+    margin-left: 10px;
+}
+.icon {
+    position: absolute;
+    bottom: 7px;
+    right: 30px;
+}
+::ng-deep .today-date {
+    background-color: lightgray;
+}
+
+.disabled-div {
+    pointer-events: none;
+    background: #ccc;
+  }

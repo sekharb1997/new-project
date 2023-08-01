@@ -1,0 +1,17 @@
+<form class="row form-body " novalidate [formGroup]="feeHeadwiseForm" (ngSubmit)="submit()">
+   <!-- <div class="col-12 form-group my-2">
+        <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year" [multiple]="false">
+        </ng-select>
+    </div>  -->
+    <div class="col-12 form-group my-2">
+        <label>Date Range</label>
+        <input type="text" class="form-control" formControlName="dateRange" aria-describedby="Duration" [bsConfig]="bsConfig" placeholder="Duration" placement="left"
+        [maxDate]="maxDate" #dp="bsDaterangepicker" bsDaterangepicker />
+        <div class="icon-box">
+            <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+        </div>
+    </div>
+    <div class="col-12 my-2 ">
+        <button class="app-btn float-right" [disabled]="feeHeadwiseForm?.invalid" type="submit"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>

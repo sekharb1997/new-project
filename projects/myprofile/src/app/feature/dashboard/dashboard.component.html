@@ -1,0 +1,62 @@
+<section>
+    <div class="container-fluid mb-5">
+        <div class="app-box summary-row">
+            <div>
+                <img appImgFallback [src]="image || defaultImage" class="rounded" [alt]="employeeData?.firstName" />
+                <span [title]="employeeData?.firstName + ' ' + employeeData?.lastName" class="bold">
+                    {{ employeeData?.firstName }} {{ employeeData?.lastName }}
+                </span>
+                <span class="ml-5 bold">Employee Id : </span><span>{{ employeeData?.employeeId }}</span>
+                <span class="bold ml-5">Designation : </span><span>{{ employeeData?.designation }}</span>
+                <span class="bold ml-5">Status : </span><span>Active</span>
+                <button class="app-icon-button outline" (click)="redirectProfile()">
+                    <i class="fa fa-pencil"></i> Edit
+                </button>
+            </div>
+            <a class="btn app-btn" (click)="addEditLeaveRequest()">
+                <i class="fa fa-plus" style="color: white;" aria-hidden="true"></i>
+                <div class="text-white">Apply Leave</div>
+            </a>
+        </div>
+        <div class="my-3 app-tab pl-pr-10">
+            <ul class="nav nav-pills">
+                <li class="nav-item">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['overview']">Overview</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['attendance']">
+                        Attendance
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['leaverequest']">
+                        Leave Requests
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['leavetransaction' ]">
+                        Leave Transactions
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['timetable' ]">
+                        Timetable
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['assignedclassessubjects']">
+                        Assigned Classes & Subjects
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="mt-2 pl-pr-10">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</section>
+<swal #deleteSwal title="Are you sure?" [allowOutsideClick]="false" text="You won't be able to revert this!" icon="warning" [showCancelButton]="true" [focusCancel]="true"
+    confirmButtonColor="#3085d6" cancelButtonColor="#d33" confirmButtonText="Yes, delete it!">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Profile has been deleted." icon="success"> </swal>

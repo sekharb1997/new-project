@@ -1,0 +1,33 @@
+<div class="title-row">
+    <div class="title">
+        <i class="fa fa-times mr-3" (click)="close.emit()"></i>
+        Reports
+    </div>
+</div>
+<div class="row m-0">
+    <div class="col-12 px-0">
+        <accordion [isAnimated]="true" [closeOthers]="true">
+            <accordion-group *ngIf="securityRights('STUDENT_ATTENDANCE_REPORT')" [isOpen]="false">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Student Attendance Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <attendance-filter profileType="Student" (reportClick)="reportClick('student', $event)"></attendance-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('EMPLOYEE_ATTENDANCE_REPORT')" [isOpen]="false">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Employee  Attendance Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <attendance-filter profileType="Employee" (reportClick)="reportClick('employee', $event)"></attendance-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('BIOMETRIC_PUNCH_REPORT')" [isOpen]="false">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Biometric Punch Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <app-biometric-punch-filter (reportClick)="reportClick('biometric-punch', $event)"></app-biometric-punch-filter>
+            </accordion-group>
+        </accordion>
+    </div>
+</div>

@@ -1,0 +1,120 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="row w-75">
+                <div class="col-3">
+                    <app-multiple-classroom [(value)]="classroomId" (valueChange)="classroomChanged($event)">
+                    </app-multiple-classroom>
+                </div>
+                <div class="col-3">
+                    <ng-select [items]="typeList" bindLabel="value" bindValue="value" [(ngModel)]="type"
+                        placeholder="Select Type" [multiple]="false">
+                    </ng-select>
+                </div>
+                <div class="col-3" *ngIf="type == 'By Boarding Type'">
+                    <ng-select [items]="boardingTypeList" bindLabel="value" bindValue="value"
+                        [(ngModel)]="search.boardingType" placeholder="Select Boarding Type" [multiple]="true">
+                        <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                            <input id="item-{{index}}" type="checkbox" [ngModel]="item$.selected" /> {{item.value}}
+                        </ng-template>
+                        <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                            <div class="ng-value">
+                                <ng-container *ngIf="items.length === 1; else moreItems">
+                                    <div class="ng-value" *ngFor="let item of items">
+                                        <span class="ng-value-label">{{item.value ? item.value : item}}</span>
+                                    </div>
+                                </ng-container>
+                                <ng-template #moreItems>
+                                    <ng-container *ngIf="items.length === boardingTypeList.length;else all">
+                                        <span class="ng-value-label">All selected</span>
+                                    </ng-container>
+                                    <ng-template #all>
+                                        <span class="ng-value-label">{{items.length}} selected</span>
+                                    </ng-template>
+                                </ng-template>
+                            </div>
+                        </ng-template>
+                    </ng-select>
+                </div>
+                <div class="col-sm-2">
+                    <button class="app-btn outline" (click)="filterStudent()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+                </div>
+            </div>
+        </div>
+        <div class="app-box mb-5" *ngIf="studentData && studentData.length > 0; else elseNoData">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">View All Student Report</span>
+                </div>
+                <div class="col">
+                    <app-column-config [type]="'VIEW_ALL_STUDENT_REPORT'" (setColumnConfig)="setColumnConfig($event)">
+                    </app-column-config>
+                </div>
+                <div class="col-auto">
+                    <button class="app-btn" (click)="export()"> <i class="fa fa-download" aria-hidden="true"></i>&nbsp;<span
+                            class="ml-1">Download</span></button>
+                </div>
+            </div>
+            <ngx-datatable #aksharTable class="material no-sort" [scrollbarH]="true" [headerHeight]="50"
+                [footerHeight]="50" rowHeight="auto" [rows]="studentData" selectionType="single"
+                [externalPaging]="true" [count]="total" [offset]="search.page" [limit]="search.size"
+                [externalSorting]="true" [loadingIndicator]="loading" (sort)="onSort($event)" (page)="setPage($event)">
+
+            <!-- <ngx-datatable #aksharTable class="material no-sort" [scrollbarH]="true" columnMode="flex"
+                [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="studentData" [externalPaging]="true"
+                [count]="total" [limit]="search.size" [externalSorting]="true" [loadingIndicator]="loading"
+                (sort)="onSort($event)" (page)="setPage($event)"> -->
+                <ngx-datatable-column  name="S.No." prop="studentProfileId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ search.page * 10 + rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ng-container *ngFor="let column of columnMetaInfo">
+                    <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+                        <ng-container *ngSwitchDefault>
+                            <ngx-datatable-column  [name]="column.displayName" [prop]="column.columnName">
+                            </ngx-datatable-column>
+                        </ng-container>
+                    </ng-container>
+                </ng-container>
+                <ngx-datatable-footer *ngIf="studentData?.length">
+                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
+                        let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset"
+                        let-isVisible="isVisible">
+                        <span class="pl-3">Displaying</span>&nbsp;
+                        <ng-container *ngIf="rowCount && rowCount > 0;else lessRows">
+                            <ng-select appendTo="ngx-datatable" class="col-1" placeholder="Page Size"
+                                [items]="pageSizes" dropdownPosition="top" [(ngModel)]="selectedPageSize"
+                                (ngModelChange)="selectedPageChange()">
+                            </ng-select>
+                        </ng-container>
+                        <ng-template #lessRows>
+                            <span>
+                                {{ rowCount }}
+                            </span>&nbsp;
+                        </ng-template>
+                        <span>of {{rowCount?.toLocaleString()}} entries</span>
+                        <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'"
+                            [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                            [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize"
+                            [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
+                        </datatable-pager>
+                    </ng-template>
+                </ngx-datatable-footer>
+            </ngx-datatable>
+        </div>
+        <ng-template #elseNoData>
+            <div class="app-box mb-5 ">
+                <div class="row title-row">
+                    <div class="col-sm-3">
+                        <span class="title">View All Student Report</span>
+                    </div>
+                </div>
+                <div class="empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">Student information doesn't exist.</p>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</section>

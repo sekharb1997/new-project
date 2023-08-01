@@ -1,0 +1,90 @@
+<section>
+    <div class="container-fluid">
+        <!-- <app-breadcrumb [breadcrumbs]="breadcrumbs"></app-breadcrumb> -->
+        <form novalidate [formGroup]="smsSetupForm" (submit)="save()">
+            <div class="app-box mb-5">
+                <div class="title-row">
+                    <span class="title">SMS Setup</span>
+                    <div class="d-inline-flex">
+                        <button type="button" *ngIf="!isEditable && smsSetupId && securityRights('SMS_SETUP_EDIT')"
+                            (click)="edit()" class="app-btn"><i class="fa fa-pencil"></i>
+                            &nbsp;Edit</button>
+                        <ng-container *ngIf="isEditable">
+                            <button type="submit" class="app-btn danger" *ngIf="smsSetupId && securityRights('SMS_SETUP_DELETE')" [swal]="deleteSwal"
+                                (confirm)="deleteSmsSetup()"><i class="fa fa-trash"></i>&nbsp;Delete</button>
+                            <button type="submit" class="app-btn"><i class="fa fa-floppy-o"
+                                    aria-hidden="true"></i>&nbsp;Save</button>
+                            <button type="button" (click)="cancel()" class="app-btn outline"><i
+                                    class="fa fa-times"></i>&nbsp;Cancel</button>
+                        </ng-container>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="row">
+                        <div class="col-md-12" *ngIf="smsSetupData; else elseBlock">
+                            <div class="row">
+                                <div class="col-3 form-group">
+                                    <label class="required">Gateway Name</label>
+                                    <input type="text" class="form-control" formControlName="gatewayName"
+                                        aria-describedby="Gateway Name" />
+                                    <validation-message [control]="smsSetupForm.controls.gatewayName"
+                                        message="Gateway Name" [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label class="required">Sender ID</label>
+                                    <input type="text" class="form-control" formControlName="senderId"
+                                        aria-describedby="Sender ID" />
+                                    <validation-message [control]="smsSetupForm.controls.senderId" message="Sender ID"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label class="required">Client ID</label>
+                                    <input type="text" class="form-control" formControlName="clientId"
+                                        aria-describedby="Client ID" />
+                                    <validation-message [control]="smsSetupForm.controls.clientId" message="Client ID"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label class="required">Auth Key</label>
+                                    <input type="text" class="form-control" formControlName="authKey"
+                                        aria-describedby="Auth Key" />
+                                    <validation-message [control]="smsSetupForm.controls.authKey" message="Auth key"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3 form-group">
+                                    <label class="required">User Name</label>
+                                    <input type="text" class="form-control" formControlName="userName"
+                                        aria-describedby="User Name" />
+                                    <validation-message [control]="smsSetupForm.controls.userName" message="User Name"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label class="required">Password</label>
+                                    <input type="text" class="form-control" formControlName="password"
+                                        aria-describedby="Password" />
+                                    <validation-message [control]="smsSetupForm.controls.password" message="Password"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                            </div>
+                        </div>
+                        <ng-template #elseBlock>
+                            <div class="empty-punch col-md-12">
+                                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                <p class="empty-message">SMS setup doesn't exist.<span *ngIf = "securityRights('SMS_SETUP_ADD')"> Please <b><a href=""
+                                            (click)="addSmsSetup()">Add SMS Setup</a></b> now.</span>
+                                </p>
+                            </div>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<swal #deleteSwal title="Are you sure?" [allowOutsideClick]="false" text="Your SMS setup details will be deleted!"
+    icon="warning" [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, Delete SMS Setup" cancelButtonText="No, cancel pls!">
+</swal>

@@ -1,0 +1,53 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="col-sm-7 col-12 d-inline-flex">
+                <book-search-box (onClick)="goToDashboard($event)"></book-search-box>
+                <button class="app-btn outline"><i class="fa fa-search"></i>&nbsp;Search</button>
+            </div>
+            <!-- <div class="col-sm-6 col-12"> -->
+            <a class="btn app-btn" [routerLink]="['..', 'add']">
+                <i class="fa fa-plus" aria-hidden="true"></i>
+                <span>Add New Book</span>
+            </a>
+            <!-- </div> -->
+        </div>
+        <div class="app-box mb-5">
+            <div class="row  title-row">
+                <div class="col-sm-2">
+                    <span class="title">Book List</span>
+                </div>
+                <div class="col">
+                    <app-book-filter-box [group]="frmSearch" (download)="download()" (change)="filterChanged()">
+                    </app-book-filter-box>
+                </div>
+            </div>
+            <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50"
+                [footerHeight]="50" rowHeight="auto" [rows]="bookData" selectionType="single"
+                (select)="onSelect($event)" [externalPaging]="true" [count]="total" [offset]="search.page"
+                [limit]="search.size" [externalSorting]="true" [loadingIndicator]="loading" (sort)="onSort($event)"
+                (page)="setPage($event)">
+                <ngx-datatable-column [flexGrow]="1" name="ISBN" prop="bookBasicInfo.isbn"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="2.5" name="Title" prop="bookBasicInfo.title">
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                        {{value}} {{row.edition ? "(Edition: " + row.edition + ")" : "" }}
+                        {{row.publishedYear ? "(Year: " + row.publishedYear + ")" : "" }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Author" prop="bookBasicInfo.author"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Publisher" prop="publisher">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Subject" prop="subject">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Price" prop="price">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Stock" prop="availableQty">
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                        <span [ngClass]="{ 'app-text-danger' : !value}" title="Available/Actual">
+                            {{ row.availableQty || 0}}/{{row.actualQty || 0}}</span>
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+        </div>
+    </div>
+</section>

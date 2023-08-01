@@ -1,0 +1,990 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap');
+@import "~bootstrap/scss/bootstrap.scss";
+@import "~@swimlane/ngx-datatable/themes/material.scss";
+@import "~@swimlane/ngx-datatable/assets/icons.css";
+@import "~@ng-select/ng-select/themes/default.theme.css";
+@import "~ngx-toastr/toastr-bs4-alert";
+@import "~ngx-bootstrap/datepicker/bs-datepicker.scss";
+@import "~angular-calendar/css/angular-calendar.css";
+
+@import "variables";
+
+html,
+body {
+    height: 100%;
+    overflow-y: auto;
+    display: inline;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    font-weight: normal;
+    font-style: normal;
+    background: $app-background;
+}
+
+*:focus {
+    outline-color: transparent;
+}
+
+button {
+    cursor: pointer;
+
+    &:focus {
+        outline: none;
+    }
+}
+
+ul {
+    margin: 0;
+    list-style: none;
+    padding: 0;
+}
+
+section {
+    height: calc(100vh - 112px);
+    padding: 24px 0px;
+}
+
+a,
+a:hover {
+    text-decoration: none;
+}
+
+ngx-datatable {
+    datatable-header {
+        datatable-header-cell {
+            position: relative;
+            background-color: $app-input-background !important;
+            font-size: 12px !important;
+            line-height: 15px;
+            color: #000000 !important;
+
+            &:after {
+                content: "\f0d8";
+                top: 9px;
+                position: absolute;
+                font-family: FontAwesome;
+                font-style: normal;
+                font-weight: normal;
+                right: 20px;
+                color: $app-color;
+            }
+
+            &:before {
+                content: "\f0d7";
+                bottom: 9px;
+                position: absolute;
+                font-family: FontAwesome;
+                font-style: normal;
+                font-weight: normal;
+                right: 20px;
+                color: $app-color;
+            }
+        }
+    }
+
+    &.no-sort {
+        datatable-header {
+            datatable-header-cell {
+
+                &[title="Index"],
+                &[title="Sr No."],
+                &[title="Edit"],
+                &[title="Edit/Delete"],
+                &[title="Delete"] {
+                    &:after {
+                        content: none;
+                    }
+
+                    &:before {
+                        content: none;
+                    }
+                }
+            }
+        }
+    }
+
+    datatable-row-wrapper {
+        &:nth-child(even) {
+            datatable-body-row {
+                background-color: #f9f9f9;
+            }
+        }
+
+        datatable-body-row {
+            :hover {
+                cursor: pointer;
+            }
+
+            &.active {
+                .datatable-row-group {
+                    background-color: #f2f2f2 !important;
+                }
+            }
+
+            datatable-body-cell {
+                padding: 12px 16px !important;
+                font-size: 12px !important;
+                line-height: 24px !important;
+                color: #000000 !important;
+                align-items: center;
+                display: flex !important;
+            }
+        }
+    }
+
+    .datatable-header-cell-wrapper .datatable-header-cell-label {
+        font-weight: 600;
+    }
+}
+
+/* Button Component*/
+.app-btn {
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 17px;
+    color: #ffffff;
+    background: $app-color;
+    border: 1px solid $app-color;
+    border-radius: 64px;
+    display: flex;
+    align-items: center;
+    padding: 10px 24px;
+
+    &.danger {
+        background: $app-danger;
+        border: 1px solid $app-danger;
+    }
+
+    &.small {
+        padding: 5px 12px;
+        font-size: 12px;
+        line-height: 15px;
+    }
+
+    &:focus {
+        box-shadow: none;
+    }
+
+    &:hover {
+        color: #ffffff;
+    }
+
+    img {
+        margin-right: 8px;
+    }
+
+    &.outline {
+        color: $app-color;
+        background: #ffffff;
+        border: 1px solid $app-color;
+        height: 40px;
+
+        &:hover {
+            background: $app-color;
+            color: white;
+        }
+
+        &[disabled] {
+            opacity: 0.2;
+            cursor: no-drop;
+        }
+    }
+
+    &.outline-danger {
+        color: $app-danger;
+        background: #ffffff;
+        border: 1px solid $app-danger;
+
+        &:hover {
+            background: $app-danger;
+            color: white;
+        }
+
+        &[disabled] {
+            opacity: 0.2;
+            cursor: no-drop;
+        }
+    }
+
+    &[disabled] {
+        opacity: 0.8;
+        cursor: not-allowed;
+    }
+}
+
+.app-icon-button {
+    background: transparent;
+    border: none;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 15px;
+    align-items: center;
+    color: $app-color;
+    display: inline-flex;
+
+    i {
+        width: 24px;
+        height: 24px;
+        background: rgba(91, 80, 255, 0.1);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 7px;
+    }
+
+    &.danger {
+        color: $app-danger;
+
+        i {
+            background: rgba(223, 89, 106, 0.1);
+        }
+    }
+}
+
+.app-box {
+    box-shadow: 0px 0px 16px rgba(91, 80, 255, 0.2);
+    background: white;
+
+    .title-row {
+        padding: 1em;
+        border-bottom: 1px solid $app-input-background;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0;
+
+        .title {
+            color: black;
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 19px;
+        }
+
+        .link {
+            font-weight: 600;
+            font-size: 12px;
+            line-height: 15px;
+            color: $app-color;
+        }
+    }
+
+    .list-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.form-control {
+    background: rgba(242, 242, 242, 0.3);
+    border: 1px solid $app-input-background;
+    box-sizing: border-box;
+    border-radius: 2px;
+    outline: none;
+    font-size: 14px;
+    line-height: 17px;
+    display: flex;
+    align-items: center;
+    color: #363636;
+
+    &:focus {
+        outline: none;
+        border: 1px solid #1073ee;
+        box-shadow: none;
+    }
+
+    &.ng-invalid.ng-touched {
+        border: 1px solid $app-danger;
+
+        &:focus {
+            border: 1px solid $app-danger;
+        }
+    }
+}
+
+.form-body {
+    margin: 0 1em;
+    padding: 1em;
+
+    .form-group {
+        position: relative;
+
+        label {
+            font-size: 14px;
+            line-height: 17px;
+            color: #000000;
+            display: flex;
+            align-items: center;
+        }
+
+        .icon-box {
+            position: absolute;
+            bottom: 7px;
+            right: 30px;
+
+            i {
+                font-size: 14px;
+                line-height: 17px;
+                color: #363636;
+            }
+        }
+
+        .form-text {
+            font-size: 12px;
+            line-height: 15px;
+            color: #4d4d4d;
+        }
+
+        .ng-select {
+            .ng-select-container {
+                background-color: rgba(242, 242, 242, 0.3);
+                border: 1px solid rgba(242, 242, 242, 0.3);
+                font-size: 14px;
+                line-height: 17px;
+
+                &:hover {
+                    box-shadow: none;
+                }
+            }
+
+            &.ng-select-disabled {
+                .ng-select-container {
+                    background-color: #e9ecef;
+                }
+            }
+
+            .ng-arrow-wrapper .ng-arrow {
+                border-top-color: #000;
+            }
+
+            &.ng-select-focused:not(.ng-select-opened)>.ng-select-container {
+                box-shadow: none;
+            }
+
+            .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+                font-size: 14px;
+                line-height: 17px;
+            }
+        }
+    }
+
+    .form-group {
+        margin-bottom: 1.2em;
+    }
+
+    .title {
+        color: black;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 19px;
+    }
+
+    .app-image {
+        height: 120px;
+        width: auto;
+        max-width: 100%;
+    }
+}
+
+.app-text-danger {
+    color: $app-danger;
+    font-size: 80%;
+}
+
+.app-text-success {
+    color: $app-success;
+    font-size: 80%;
+}
+
+.custom-control-input:checked~.custom-control-label::before {
+    border-color: $app-color;
+    background-color: $app-color;
+}
+
+.custom-control-input:focus~.custom-control-label::before {
+    box-shadow: none;
+}
+
+button+button {
+    margin-left: 0.5em;
+}
+
+.summary-row {
+    padding: 0.75em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    div {
+        display: flex;
+        align-items: center;
+    }
+
+    img {
+        height: 48px;
+        width: auto;
+        max-width: 100%;
+    }
+
+    span {
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 17px;
+        color: #000000;
+        max-width: 200px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+
+        &.bold {
+            font-weight: bold;
+        }
+    }
+
+    span,
+    button,
+    a {
+        margin-left: 1em;
+    }
+}
+
+.app-tab {
+    .nav-pills {
+        .nav-item {
+            margin-left: 10px;
+
+            .nav-link {
+                border-radius: 0;
+                background: #fafaff;
+                font-weight: 500;
+                font-size: 12px;
+                line-height: 15px;
+                text-transform: uppercase;
+                color: #1a1a1a;
+                padding: 12px 24px;
+
+                &.active {
+                    background: #ffffff;
+                    box-shadow: 0px 2px 10px rgba(91, 80, 255, 0.2);
+                    border-radius: 2px 0px 0px 2px;
+                    border-top: 3px solid $app-color;
+                }
+            }
+
+            &:first-child {
+                margin-left: 0;
+            }
+        }
+    }
+}
+
+.app-list {
+    max-height: 500px;
+    overflow-y: auto;
+    padding-bottom: 0.5em;
+
+    div.list-item {
+        padding: 1em;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 17px;
+        color: rgba($color: #000000, $alpha: 0.7);
+
+        .value {
+            color: #000000;
+            font-weight: 600;
+        }
+
+        &:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    }
+}
+
+.empty-message {
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 17px;
+    color: #000000;
+    opacity: 0.5;
+}
+
+.box {
+    font-weight: 600;
+    font-size: 10px !important;
+    padding: 4px 8px;
+    line-height: 12px;
+    background: $app-input-background;
+    color: #ce8619;
+
+    .title-sub {
+        color: $app-color;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 19px;
+    }
+
+    &.Active {
+        color: $app-success;
+    }
+
+    &.Expired {
+        color: $app-danger;
+    }
+}
+
+.box-sub {
+    font-weight: 500;
+    font-size: 14px !important;
+    line-height: 35px;
+    padding: 1em;
+    font-style: normal;
+    background: $app-input-background;
+
+    .title-sub {
+        color: $app-color;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 19px;
+    }
+
+    .box-list {
+        max-height: 1000px;
+    }
+
+    .list-row {
+        display: flex;
+        flex-wrap: wrap;
+        margin-right: -15px;
+        margin-left: -15px;
+        place-content: flex-start center;
+    }
+}
+
+.box-form-sub {
+    font-weight: 500;
+    font-size: 14px !important;
+    line-height: 35px;
+    padding: 1em;
+    font-style: normal;
+    background: white;
+
+    .title-form-sub {
+        color: $app-color;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 19px;
+    }
+
+    .box-form-list {
+        max-height: 1000px;
+    }
+
+    .list-row {
+        display: flex;
+        flex-wrap: wrap;
+        margin-right: -15px;
+        margin-left: -15px;
+        place-content: flex-start center;
+    }
+}
+
+.modal-header {
+    align-items: center;
+
+    .title {
+        color: black;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 19px;
+        margin: 0;
+    }
+
+    .close {
+        margin: 0;
+        padding: 0;
+    }
+}
+
+.search-panel {
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+    width: 100%;
+
+    img {
+        position: absolute;
+        top: 10px;
+        left: 13px;
+    }
+
+    .wrapper-input {
+        position: relative;
+        margin-right: 16px;
+        width: 100%;
+
+        a {
+            position: absolute;
+            right: 20px;
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 17px;
+            text-align: right;
+            color: $app-color;
+            top: 11px;
+        }
+
+        .fa.fa-search{
+            position: absolute;
+            top: 11px;
+            left: 20px;
+        }
+
+        input {
+            background: $app-input-background;
+            border-radius: 43px;
+            border: none;
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 17px;
+            padding: 12px 44px;
+            color: #000000;
+            width: 100%;
+        }
+    }
+
+    .serach-items {
+        box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.25);
+        position: absolute;
+        width: 98%;
+        z-index: 1;
+        border-radius: 4px;
+        top: 103%;
+        left: 0;
+        background: white;
+        max-height: 400px;
+        overflow-y: auto;
+
+        a {
+            display: flex;
+            padding: 12px 28px;
+            align-items: center;
+            border-bottom: 1px solid $app-input-background;
+            justify-content: space-between;
+
+            label {
+                font-weight: 500;
+                font-size: 14px;
+                line-height: 24px;
+                color: #333333;
+                cursor: pointer;
+            }
+
+            span {
+                font-weight: 500;
+                font-size: 14px;
+                line-height: 24px;
+                text-align: right;
+                color: rgba(51, 51, 51, 0.7);
+            }
+
+            &:hover {
+                background: $app-color;
+
+                label,
+                span {
+                    color: #ffffff;
+                }
+            }
+        }
+    }
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.chart-legend .legend-labels {
+    display: flex;
+    justify-content: center;
+    background: transparent !important;
+
+    li {
+        display: inline-flex;
+    }
+}
+
+
+.card.panel-accordion-principal,
+.card.panel-accordion-teacher,
+.card.panel-accordion-leave-setup,
+.card.panel-accordion-0,
+.card.panel-accordion-1,
+.card.panel-accordion-2,
+.card.panel-accordion-3,
+.card.panel-accordion-4,
+.card.panel-accordion-5,
+.card.panel-accordion-6,
+.card.panel-accordion-7,
+.card.panel-accordion-8,
+.card.panel-accordion-9 {
+    margin-bottom: 0.75rem;
+    border-radius: 0;
+    border: none;
+
+    .card-header {
+        background-color: #ffffff;
+        padding: 1.25rem;
+        border: 1px solid rgba(0, 0, 0, 0.125);
+        border-radius: 0;
+
+        .text-center,
+        .text-left {
+            font-weight: 500;
+        }
+    }
+}
+
+.card.panel-accordion-principal {
+    .card-header {
+        border-left: 0.75rem solid $app-color;
+    }
+}
+
+.card.panel-accordion-teacher {
+    .card-header {
+        border-left: 0.75rem solid $app-danger;
+    }
+}
+
+.card.panel-accordion-leave-setup {
+    .card-header {
+        border-left: 0.75rem solid $app-success;
+    }
+}
+
+.card.panel-accordion-1,
+.card.panel-accordion-4,
+.card.panel-accordion-7 {
+    .card-header {
+        border-left: 0.75rem solid $app-success;
+    }
+}
+
+.card.panel-accordion-2,
+.card.panel-accordion-5,
+.card.panel-accordion-8 {
+    .card-header {
+        border-left: 0.75rem solid $app-danger;
+    }
+}
+
+.card.panel-accordion-0,
+.card.panel-accordion-3,
+.card.panel-accordion-6,
+.card.panel-accordion-9 {
+    .card-header {
+        border-left: 0.75rem solid $app-color;
+    }
+}
+
+.filter-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: $app-input-background;
+    margin-right: 12px;
+}
+
+ngx-dropdown-treeview {
+    .dropdown-menu.show {
+        width: 100%;
+    }
+
+    .btn-outline-secondary {
+        color: #333 !important;
+        background-color: #fff !important;
+        border-radius: 4px;
+        border: 1px solid #ccc !important;
+
+        &:active,
+        &:focus,
+        &:hover {
+            background-color: #fff !important;
+            color: #333 !important;
+            border-color: #ccc !important;
+
+            box-shadow: none !important;
+        }
+    }
+}
+
+.filter-panel {
+    padding: 16px;
+    margin-bottom: 24px;
+    display: flex;
+    border-radius: 4px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+// Switch
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 35px;
+    height: 15px;
+
+    input {
+        display: none;
+        background-color: #ccc;
+    }
+
+    .round {
+        border-radius: 20px;
+
+        &:before {
+            border-radius: 50%;
+        }
+    }
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 2px;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    background-color: #ccc;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+
+    &:before {
+        position: absolute;
+        content: "";
+        height: 20px;
+        width: 20px;
+        left: 0px;
+        right: 0px;
+        bottom: -3px;
+        background-color: #888;
+        -webkit-transition: 0.4s;
+        transition: 0.4s;
+    }
+
+    &.active {
+        &:before {
+            background-color: $app-color;
+        }
+    }
+}
+
+input:checked+.slider:before {
+    -webkit-transform: translateX(20px);
+    -ms-transform: translateX(20px);
+    transform: translateX(20px);
+}
+
+.cal-month-view .cal-header {
+    background-color: lightgrey;
+}
+
+.required {
+    color: red;
+}
+
+ngx-datatable {
+    datatable-header {
+        datatable-header-cell {
+            &:before {
+                content: none;
+            }
+            &:after {
+                content: none;
+            }
+        }
+    }
+}
+
+ngx-dropdown-treeview {
+    .dropdown {
+        button {
+            color: #999 !important;
+        }
+    }
+}
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+    font-size: 14px;
+    line-height: 17px;
+}
+
+.today-class {
+    background-color: lightgrey;
+}
+.cursor-pointer {
+    cursor: pointer;
+}
+.lock-screen {
+    box-shadow: 0px 0px 16px rgb(91 80 255 / 20%);
+    background: white;
+    margin: 0px 20px;
+}
+.empty-punch {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3em;
+
+    img {
+        width: 120px;
+        height: auto;
+        max-height: 100%;
+    }
+
+    p {
+        text-align: center;
+        margin-top: 2em;
+    }
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked {
+    background-color: lightgray;
+}
+
+.fa {
+    cursor: pointer;
+    &.fa-times,&.fa-search{
+        padding: 0px 7px;
+        font-size: 16px;
+        margin-left: -10px;
+    }
+
+    &.fa-plus{
+        // color: #fff !important;
+        // don't target any class directly, have a main class then apply styles to it
+        margin-right: 5px;
+    }
+}
+
+.btn-add-school{
+    .fa{
+        color: #5B50FF !important;
+    }
+}

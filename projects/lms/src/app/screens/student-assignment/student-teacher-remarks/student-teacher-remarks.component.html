@@ -1,0 +1,32 @@
+ <!-- Accordian start -->
+ <app-accordion>
+    <!-- Header content start -->
+    <div class="header">
+        <div class="col-12">Teacher Remarks</div>
+    </div>
+    <!-- Header content end -->
+    <!-- Body content start -->
+    <div class="body">
+        <form novalidate [formGroup]="teacherRemarkForm" *ngIf="(selectedAssignment.teacherRemarks || selectedAssignment.score); else elseNoTeacherRemarks">
+            <div class="row">
+                <div class="col-12 form-group">
+                    <label>Teacher Remarks</label>
+                    <textarea rows="10" class="form-control" formControlName="teacherRemarks" placeholder="Teacher Remarks"></textarea>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group">
+                    <label>Grade/Marks</label>
+                    <input type="text" class="form-control" formControlName="score" />
+                </div>
+            </div>
+        </form>
+        <ng-template #elseNoTeacherRemarks>
+            <div class="empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Teacher remarks are not available.</p>
+            </div>
+        </ng-template>
+    </div>
+    <!-- Body content end -->
+</app-accordion>

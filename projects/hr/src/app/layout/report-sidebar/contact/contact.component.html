@@ -1,0 +1,17 @@
+<form class="row form-body " novalidate [formGroup]="frmMissingReport" (ngSubmit)="generateReport()">
+    <div class="col-12 form-group my-2">
+        <label>Employee Contact Details Report</label>
+        <ng-select [items]="columnsData" [multiple]="true" [closeOnSelect]="false" [searchable]="false" bindLabel="name"
+            placeholder="Select Columns" formControlName="selectedColumns">
+            <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                <input id="item-{{ index }}" type="checkbox" [ngModel]="item$.selected"
+                    [ngModelOptions]="{standalone: true}" />
+                {{ item.name }}
+            </ng-template>
+        </ng-select>
+    </div>
+    <div class=" col-12 my-2 ">
+        <button class="app-btn outline float-right" [disabled]="frmMissingReport.invalid" type="submit">
+            <i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit </button>
+    </div>
+</form>

@@ -1,0 +1,117 @@
+<form novalidate (submit)="save()">
+    <div class="modal-header">
+        <h4 class="title">{{this.title}}</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body" [formGroup]="profileForm">
+        <div class = "form-row mb-3">
+            <ng-container *ngIf = "this.tripDetails?.student?.firstName">
+                {{this.tripDetails.student.firstName}} 
+            </ng-container>
+            <ng-container *ngIf = "this.tripDetails?.student?.lastName">
+                {{this.tripDetails.student.lastName}}
+            </ng-container> 
+            <ng-container *ngIf="isSchool">
+                <ng-container *ngIf="this.tripDetails?.student?.rollNbr">&nbsp;|&nbsp;{{ this.tripDetails.student.rollNbr }}</ng-container>
+                <ng-container *ngIf="this.tripDetails?.student?.classroom?.courseName">&nbsp;|&nbsp;{{ this.tripDetails.student.classroom?.courseName }}</ng-container>
+                <ng-container *ngIf="this.tripDetails?.student?.classroom?.classroomName">-{{this.tripDetails?.student?.classroom?.classroomName}}</ng-container>
+            </ng-container>
+            <ng-container *ngIf="!isSchool">
+                <ng-container *ngIf="this.tripDetails?.student?.rollNbr">&nbsp;|&nbsp;{{ this.tripDetails.student.rollNbr }}</ng-container>
+                <ng-container *ngIf="this.tripDetails?.student?.classroom?.degreeName">&nbsp;|&nbsp;{{ this.tripDetails?.student?.classroom?.degreeName }}</ng-container>
+                <ng-container *ngIf="this.tripDetails?.student?.classroom?.deptName">-{{ this.tripDetails?.student?.classroom?.deptName}}</ng-container>
+                <ng-container *ngIf="this.tripDetails?.student?.classroom?.courseName">&nbsp;|&nbsp;{{ this.tripDetails.student.classroom?.courseName }}</ng-container>
+                <ng-container *ngIf="this.tripDetails?.student?.classroom?.classroomName">-{{this.tripDetails?.student?.classroom?.classroomName}}</ng-container>
+            </ng-container>       
+        </div>
+        <div class = "form-row mb-3">
+            <span class="col-sm-3 has-float-label" style="width: 86%;">
+                <select class="form-control" id="busStop" formControlName="busType" aria-describedby="Bus Type"
+                    (change)="onBusTypeChange($event);">
+                    <option value="">Select Bus Type</option>ko
+                    <option [value]="item.value" *ngFor="let item of busTypes; let i = index">
+                        {{item.value}}</option>
+                </select>
+                <label class="label" for="busStop">Bus Type&nbsp;<span class="required label">*</span></label>
+            </span>
+        </div>
+        <div class="form-row">
+        <table class="table">
+            <thead>
+              <tr>
+                <th class="col-md table-td" scope="col">Route Type</th>              
+                <th class="col-ss table-td" scope="col">Stop</th>
+                <th class="col-md table-td" scope="col">Time Slot</th>
+                <th class="col-ss table-td" scope="col">Assign To</th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-md table-body-td" style="vertical-align: middle;">
+                        Inward
+                    </td>
+                    <td class="col-md table-body-td">
+                        <select class="form-control mt-2" formControlName="pickUpBusStop"
+                            aria-describedby="Pickup Point" (change)="onPickUpBusStopChange($event); onInwardComboChange()">
+                            <option value="">Select Pickup Point</option>
+                            <option [value]="item.busStopId"
+                                *ngFor="let item of busStopsList; let i = index">
+                                {{item.stopName}}</option>
+                        </select>
+                    </td>
+                    <td class="col-md table-body-td">                        
+                        <select class="form-control mt-2" formControlName="inwardTimeSlot"
+                            (change)="onInwardTimeSlotChange(); onInwardComboChange()">
+                            <option value="">Select Time Slot</option>
+                            <option [value]="item.value" *ngFor="let item of inwardTimeList; let i = index">
+                                {{item.value}}</option>
+                        </select>
+                    </td>
+                    <td class="col-md table-body-td">
+                        <select class="form-control mt-2" aria-describedby="Add To" formControlName="addToInwardTrip" (change)="onInwardTripChange($event)">
+                            <option value="">Select Trip</option>
+                            <option [value]="item.tripId" *ngFor="let item of addToInwardList; let i = index">
+                                {{item.tripName}} ({{item.availableSeats}})</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md table-body-td mb-3" style="vertical-align: middle;">
+                        Outward
+                    </td>
+                    <td class="col-md table-body-td">
+                        <select class="form-control mt-2" formControlName="dropOffBusStop"
+                            aria-describedby="Dropoff Point" (change)="onDropOffBusStopChange($event); onOutwardComboChange()">
+                            <option value="">Select Dropoff Point</option>
+                            <option [value]="item.busStopId"
+                                *ngFor="let item of busStopsList; let i = index">
+                                {{item.stopName}}</option>
+                        </select>
+                    </td>
+                    <td class="col-md table-body-td">
+                        <select class="form-control mt-2" formControlName="outwardTimeSlot"
+                            (change)="onOutwardTimeSlotChange(); onOutwardComboChange()">
+                            <option value="">Select Time Slot</option>
+                            <option [value]="item.value" *ngFor="let item of outwardTimeList; let i = index">
+                                {{item.value}}</option>
+                        </select>
+                    </td>
+                    <td class="col-md table-body-td">
+                        <select class="form-control mt-2" aria-describedby="Add To" formControlName="addToOutwardTrip" (change)="onOutwardTripChange($event)">
+                            <option value="">Select Trip</option>
+                            <option [value]="item.tripId" *ngFor="let item of addToOutwardList; let i = index">
+                                {{item.tripName}} ({{item.availableSeats}})</option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>

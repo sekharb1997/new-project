@@ -1,0 +1,28 @@
+.disabled-div {
+    pointer-events: none;
+    background: #e9ecef;
+}
+
+.date-field .icon-box-dob {
+    position: absolute;
+    right: 28px;
+    bottom: 7px !important;
+}
+
+::ng-deep.mbl-admission {
+    margin-top: -1.6rem;
+}
+
+#resp-row {
+    margin-top: 1rem;
+}
+
+@media only screen and (max-width: 768px) {
+    #resp-col {
+        margin-top: 1rem;
+    }
+
+    #resp-row {
+        margin-top: 0;
+    }
+}

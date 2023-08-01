@@ -1,0 +1,123 @@
+<div class="row" *ngIf="securityRights('STUDENT_OVERVIEW')">
+    <!-- Attendance tile start -->
+    <div class="col-md-4 col-12">
+        <div class="app-box">
+            <div class="title-row">
+                <span class="title">Attendance</span>
+                <div class="d-inline-flex">
+                    <a class="link" [ngClass]="{ active: activeFilter === 'DAILY' }" (click)="filterChange('DAILY')"
+                        href="javascript:void(0)">Today</a>
+                    <a class="link" [ngClass]="{ active: activeFilter === 'WEEKLY' }" (click)="filterChange('WEEKLY')"
+                        href="javascript:void(0)">Weekly</a>
+                    <a class="link" [ngClass]="{ active: activeFilter === 'MONTHLY' }" (click)="filterChange('MONTHLY')"
+                        href="javascript:void(0)">Monthly</a>
+                    <a class="link" [ngClass]="{ active: activeFilter === 'YEARLY' }" (click)="filterChange('YEARLY')"
+                        href="javascript:void(0)">Yearly</a>
+                </div>
+            </div>
+            <div class="tiles-body"
+                *ngIf="attendanceData && attendanceData.length > 0; else elseBlockAttendance">
+                <div class="row">
+                    <div class="col-md-12 col-12" style="height: 250px; display : flex; justify-content: center">
+                        <ngx-charts-pie-chart [results]="attendanceData" [legend]="false" legendPosition="bottom"
+                            [customColors]="customColors" [labels]="false" legendTitle="" [doughnut]="true">
+                        </ngx-charts-pie-chart>
+                    </div>
+                    <div class="col-md-12 col-12 custom-legend-main" style="display: inline-flex; text-align: center;">
+                        <div class="custom-legend" *ngFor="let d of attendanceChartData; let i = index"><span
+                                class="color-box"
+                                [ngStyle]="{'background-color': d.color}"></span>
+                                {{d?.name}}
+                             <br/><b>{{d?.value}}</b>
+                        </div>
+                    </div>
+                </div>
+                <hr />
+                <div class="fee-footer" style="color: grey">Percentage <b style="float: right">{{
+                        percentage | percent }}</b>
+                </div>  
+            </div>
+            <ng-template #elseBlockAttendance>
+                <div class="empty-punch-max-height tiles-body">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">We don’t have any Attendance for this student.</p>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+    <!-- Attendance tile end -->
+    <!-- Fee detail tile start -->
+    <div class="col-md-4 col-12">
+        <div class="app-box">
+            <div class="title-row">
+                <span class="title">Fee Details</span>
+            </div>
+            <div class="tiles-body"
+                *ngIf="feeDetailChartData && feeDetailChartData.length > 0; else elseBlockFeeDetail">
+                <div class="row">
+                    <div class="col-md-12 col-12" style="height: 250px;">
+                        <ngx-charts-pie-chart [results]="feeDetailChartData" [legend]="false" legendPosition="bottom"
+                            [scheme]="attendanceColorScheme" [labels]="false" legendTitle="" [doughnut]="true">
+                        </ngx-charts-pie-chart>
+                    </div>
+                    <div class="col-md-12 col-12 custom-legend-main" style="display: inline-flex;">
+                        <div class="custom-legend" *ngFor="let d of feeDetailChartData; let i = index"><span
+                                class="color-box"
+                                [ngStyle]="{'background-color': attendanceColorScheme?.domain[i]}"></span>{{ d?.legend
+                            }}
+                            <br /><b>{{ d?.value | currency:'INR':'symbol-narrow':'.0' }}</b>
+                        </div>
+                    </div>
+                </div>
+                <hr />
+                <div class="fee-footer" style="color: grey">Final Amount <b style="float: right">{{
+                        feeDetailData.FinalFeeAmount | currency:'INR':'symbol-narrow':'.0' }}</b>
+                </div>
+            </div>
+            <ng-template #elseBlockFeeDetail>
+                <div class="empty-punch-max-height tiles-body">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">No fee details are available.</p>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+    <!-- Fee detail tile end -->
+    <!-- Feedback tile start -->
+    <div class="col-md-4 col-12">
+        <div class="app-box">
+            <div class="title-row">
+                <span class="title">Feedback</span>
+                <div class="d-inline-flex">
+                    <a class="link" href="javascript:void(0)" [routerLink]="['../feedback']"><i class="fa fa-eye" aria-hidden="true"></i>&nbsp; View All</a>
+                </div>
+            </div>
+            <div class="app-list tiles-body"
+                *ngIf="feedbackRequestData && feedbackRequestData.length > 0; else elseBlockFeedback">
+                <div class="list-item" *ngFor="let item of feedbackRequestData | slice: 0:5">
+                    <div class="row m-0 w-100">
+                        <div class="col-12 px-0 title">
+                            {{ item?.category }}
+                        </div>
+                        <div class="col-12 px-0 author mt-1" style="color: grey">
+                            Feedback: <b>{{ item?.message }}</b>
+                        </div>
+                        <div class="col-12 px-0 status-row mt-2" style="color: grey">
+                            <span>
+                                {{ item.feedbackGivenDate | date : 'dd MMM yyyy' }} ->
+                                {{ item.feedBackGivenBy }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ng-template #elseBlockFeedback>
+                <div class="empty-punch-max-height tiles-body">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">No feedback are available.</p>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+    <!-- Feedback tile end -->
+</div>

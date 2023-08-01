@@ -1,0 +1,112 @@
+<section>
+    <div class="container-fluid" *ngIf="isAllowed('EXAM_SETUP_VIEW'); else elseAuth">
+        <!-- Filter area start -->
+        <div class="app-box filter-panel">
+            <div class="col-2">
+                <app-single-classroom [(value)]="search.classroomId">
+                </app-single-classroom>
+            </div>
+            <div class="col-1">
+                <button class="app-btn outline" (click)="getExamination()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+            <div class="col-9"></div>
+        </div>
+        <!-- Filter area end -->
+        <div class="app-box mb-5">
+            <!-- Title Start -->
+            <div class="title-row">
+                <span class="title">Examination Setup</span>
+                <div class="d-inline-flex">
+                    <button type="button" class="app-btn" *ngIf="selectedExam?.scheduleStatus === 'PENDING'"
+                        (click)="publish()">Publish Schedule</button>
+                    <button type="button" class="app-btn" *ngIf="selectedExam?.scheduleStatus === 'PUBLISHED'"
+                        (click)="unpublish()">UnPublish Schedule</button>
+                </div>
+            </div>
+            <!-- Title End -->
+            <!-- Shift body Start -->
+            <div class="exam-body" *ngIf="search?.classroomId && isSubmitted; else elseFilter">
+                <div class="row" *ngIf="examinations && examinations.length > 0; else elseBlock">
+                    <!-- Left panel start -->
+                    <div class="col-3">
+                        <button type="button" class="btn btn-light btn-lg btn-block add-btn"
+                            *ngIf="isAllowed('EXAM_SETUP_ADD')" (click)="addExamination()"><i class="fa fa-plus"></i>
+                            Add Examination</button>
+                        <ul class="list-group app-ul-list exam-list">
+                            <li class="list-group-item" [ngClass]="{'active': exam?.examId === selectedExam?.examId}"
+                                *ngFor="let exam of examinations; index as i;" (click)="selectExam(exam)">
+                                {{ exam?.examName }}
+                                <div style="float: right">
+                                    <span dropdown container="body">
+                                        <a dropdownToggle (click)="actionButton($event)"
+                                            aria-controls="basic-link-dropdown" type="button" class="list-icon"><i
+                                                class="fa fa-ellipsis-v" aria-hidden="true"></i></a>
+                                        <ul *dropdownMenu class="dropdown-menu" role="menu"
+                                            aria-labelledby="basic-link">
+                                            <li *ngIf="isAllowed('EXAM_SETUP_EDIT')">
+                                                <button class="dropdown-item app-icon-button outline"
+                                                    (click)="editExamination(exam)">
+                                                    <i class="fa fa-pencil"></i> Edit
+                                                </button>
+                                            </li>
+                                            <li *ngIf="isAllowed('EXAM_SETUP_DELETE')">
+                                                <button class="dropdown-item app-icon-button danger"
+                                                    [swal]="deleteSwal"
+                                                    (confirm)="deleteExamination(deleteConfirmSwal, exam)">
+                                                    <i class="fa fa-trash"></i> Delete
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Left panel end -->
+                    <!-- Main panel start -->
+                    <div class="col-9">
+                        <div *ngIf="selectedExam; else elseEmptyExam">
+                            <app-examination-schedule *ngIf="selectedExam" [selectedExam]="selectedExam"
+                                (refreshExaminations)="getExamination()"></app-examination-schedule>
+                        </div>
+                        <ng-template #elseEmptyExam>
+                            <div class="empty-punch">
+                                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                <p class="empty-message">Please select a exam to view details.</p>
+                            </div>
+                        </ng-template>
+                    </div>
+                    <!-- Main panel end -->
+                </div>
+                <ng-template #elseBlock>
+                    <div class="empty-punch">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                        <p class="empty-message">Exam are not configured. Please <b><a href=""
+                                    (click)="addExamination()">Add a exam</a></b> now.
+                        </p>
+                    </div>
+                </ng-template>
+            </div>
+            <ng-template #elseFilter>
+                <div class="empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">Please select classroom to see the details.
+                    </p>
+                </div>
+            </ng-template>
+            <!-- Shift body End -->
+        </div>
+    </div>
+    <ng-template #elseAuth>
+        <div class="lock-screen empty-punch">
+            <img src="assets/images/lock.png" alt="Empty Punch" />
+            <p class="empty-message">You are not authorized to view this screen</p>
+        </div>
+    </ng-template>
+</section>
+
+<swal #deleteSwal title="Are you sure?" text="Deleting Exam will delete corresponding Tests, Examination Schedule and Student Marks" icon="warning" [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6"
+    cancelButtonColor="#d33" [allowOutsideClick]="false" confirmButtonText="Yes, delete it!">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Exam has been deleted." icon="success"> </swal>

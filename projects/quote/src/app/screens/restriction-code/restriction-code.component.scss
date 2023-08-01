@@ -1,0 +1,40 @@
+.page{
+    min-height: calc(100vh);
+}
+
+.row
+{
+    padding-left: 20px;
+}
+
+
+input{
+    font-family: 'Poppins';
+      font-weight: 500;
+      font-size: 14px;
+      color:#0E3E69;
+      border:1px solid #ccc;
+      border-radius: 4px; 
+  }
+  
+  span{
+    font-family: 'Poppins';
+      font-weight: 500;
+      font-size: 14px;
+      
+  }
+
+  .copy-btn {
+    background-color: #5B50FF;
+    border: 1px solid #5B50FF;
+    border-radius: 64px;
+    font-size: 14px;
+    padding: 8px 24px;
+}
+.outer-body {
+    background-color: white;
+    padding: 15px;
+}
+.b-m-20 {
+    margin-bottom: 20px;
+}

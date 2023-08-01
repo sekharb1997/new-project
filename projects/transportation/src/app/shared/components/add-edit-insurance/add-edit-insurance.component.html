@@ -1,0 +1,69 @@
+<form novalidate [formGroup]="frmBusStop" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Insurance</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Insurance Company</label>
+                <input type="text" class="form-control" formControlName="insuranceCompany" aria-describedby="Insurance Company" />
+                <validation-message [control]="frmBusStop.controls.insuranceCompany" message="Insurance Company" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+            <div class="col-6 form-group">
+                <label class="required">Insurance Number</label>
+                <input type="text" class="form-control" formControlName="insuranceNumber" aria-describedby="Insurance Number" />
+                <validation-message [control]="frmBusStop.controls.insuranceNumber" message="Insurance Number" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Insurance Effective Date</label>
+                <!-- <input type="date" class="form-control" formControlName="insuranceEffectiveDate" aria-describedby="Insurance Effective Date" /> -->
+                <input type="text" class="form-control" formControlName="insuranceEffectiveDate" [bsConfig]="bsConfig" placeholder="Select Date" [dateCustomClasses]="dateCustomClasses"
+                    #dp="bsDatepicker" bsDatepicker>
+                <validation-message [control]="frmBusStop.controls.insuranceEffectiveDate" message="Insurance Effective Date" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+            <div class="col-6 form-group">
+                <label class="required">Insurance Expiration Date</label>
+                <!-- <input type="date" class="form-control" formControlName="insuranceExpirationDate" aria-describedby="Insurance Expiration Date" /> -->
+                <input type="text" class="form-control" formControlName="insuranceExpirationDate" [bsConfig]="bsConfig" placeholder="Select Date" [dateCustomClasses]="dateCustomClasses"
+                    #dp="bsDatepicker" bsDatepicker>
+                <validation-message [control]="frmBusStop.controls.insuranceExpirationDate" message="Insurance Expiration Date" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Insurance Amount</label>
+                <input type="text" class="form-control" formControlName="insuranceAmount" aria-describedby="Insurance Amount" />
+                <validation-message [control]="frmBusStop.controls.insuranceAmount" message="Insurance Amount" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+            
+        </div>
+
+    
+
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;{{ isEdit ? "Save" : "Save" }}</button>
+    </div>
+</form>
+
+<swal #issueSwal (confirm)="saveClose()" [allowOutsideClick]="false" title="" text="Insurance has been {{ isEdit ? 'edited' : 'added' }} successfully." icon="success">
+</swal>

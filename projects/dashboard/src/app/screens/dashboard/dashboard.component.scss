@@ -1,0 +1,167 @@
+// .apps {
+//     .box {
+//         padding: 2em 0;
+//         background-color: white;
+
+//         img {
+//             height: 100px;
+//             width: auto;
+//             margin: 1em auto;
+//         }
+
+//         a {
+//             color: black;
+//             display: flex;
+//             flex-direction: column;
+//             align-items: center;
+//             justify-content: center;
+//         }
+//     }
+// }
+
+.empty-punch {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3em;
+
+    img {
+        width: 120px;
+        height: auto;
+        max-height: 100%;
+    }
+
+    p {
+        text-align: center;
+        margin-top: 2em;
+    }
+}
+
+.card-student-count {
+    background-color: lightseagreen;
+    min-height: 130px;
+}
+
+.card-employee-count {
+    background-color: darkolivegreen;
+    min-height: 130px;
+}
+
+.card-student-attendance {
+    background-color: darkorange;
+    min-height: 130px;
+}
+
+.card-employee-attendance {
+    background-color: orchid;
+    min-height: 130px;
+}
+
+.tiles-data {
+    display: inline-flex;
+    width: 100%;
+}
+.tiles-data-item {
+    width: 33%;
+}
+.app-list {
+    // max-height: 300px;
+}
+.Academics {
+    background-color: lightgoldenrodyellow;
+}
+.Academics img {
+    background-color: antiquewhite;
+}
+.Admissions {
+    background-color: antiquewhite;
+}
+.Admissions img {
+    background-color: bisque;
+}
+.Attendance {
+    background-color: azure;
+}
+.Attendance img {
+    background-color: lightblue;
+}
+.Finance {
+    background-color: lightblue;
+}
+.Finance img {
+    background-color: cornflowerblue;
+}
+.HR {
+    background-color: lightcoral;
+}
+.HR img {
+    background-color: indianred;
+}
+.Library {
+    background-color: lightsteelblue;
+}
+.Library img {
+    background-color: lightslategrey;
+}
+.Message_Center {
+    background-color: floralwhite;
+}
+.Message_Center img {
+    background-color: blueviolet;
+}
+.School {
+    background-color: lightgoldenrodyellow;
+}
+.School img {
+    background-color: orange;
+}
+.Security {
+    background-color: aliceblue;
+}
+.Security img {
+    background-color: turquoise;
+}
+.Student {
+    background-color: aquamarine;
+}
+.Student img {
+    background-color: burlywood;
+}
+.Document_Center {
+    background-color: beige;
+}
+.Document_Center img {
+    background-color: burlywood;
+}
+.Dashboard {
+    background-color: bisque;
+}
+.Dashboard img {
+    background-color: burlywood;
+}
+.box-icon {
+    padding: 10px;
+    color: black;
+    cursor: pointer;
+}
+.icon-img {
+    margin-top: 1rem;
+    margin-bottom: 10px;
+    width: 60px;
+    height: 60px;
+}
+.icon-text {
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.box {
+    // width: 220px;
+    height: 144px;
+    left: 730px;
+    top: 255px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0 !important;
+}

@@ -1,0 +1,63 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="col-sm-1">
+                <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="promote" [(ngModel)]="type" class="custom-control-input" [value]="0" (change)="onTypeChanged()">
+                    <label class="custom-control-label" for="promote">Promote</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="demote" [(ngModel)]="type" class="custom-control-input" [value]="1" (change)="onTypeChanged()">
+                    <label class="custom-control-label" for="demote">Demote</label>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <app-single-classroom [(value)]="classroomIdList" (valueChange)="classroomChanged($event)">
+                </app-single-classroom>
+            </div>
+            <div class="col-sm-3" *ngIf="classroomIdList">
+                <app-promote-demote-classroom [(value)]="promoteClassroomIdList" [type]="type" [fromClassRoomId]="classroomIdList" (valueChange)="promoteClassroomChanged($event)">
+                </app-promote-demote-classroom>
+            </div>
+            <div class="col-sm-1">
+                <button class="app-btn outline" (click)="get()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+        </div>
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Student Promote/Demote</span>
+                </div>
+                <a href="javascript:void(0);" *ngIf="selected && selected.length > 0" class="btn app-btn" (click)="save()">
+                    <span>{{type == 0 ? 'Promote' : 'Demote'}}</span>
+                </a>
+            </div>
+            <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="resultData"
+                [externalPaging]="false" [externalSorting]="false" [selected]="selected" [selectionType]="SelectionType.checkbox" [selectAllRowsOnPage]="true"
+                (select)="onSelect($event)" *ngIf="resultData?.length; else elseBlock">
+                <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false" [draggable]="false" [resizeable]="false" [headerCheckboxable]="true"
+                    [checkboxable]="true">
+                </ngx-datatable-column>
+                <ngx-datatable-column name="S No." [flexGrow]="1" [sortable]="false">
+                    <ng-template let-rowIndex="rowIndex" let-row="row" ngx-datatable-cell-template>
+                        <strong>{{ rowIndex + 1 }}</strong>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Name" prop="fullName"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Roll Number #" prop="rollNbr"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Academic Year" prop="academicYear">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Class Room" prop="classroomName">
+                </ngx-datatable-column>
+            </ngx-datatable>
+            <ng-template #elseBlock>
+                <div class="empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">Student data doesn't exist or you have not filtered data yet.</p>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</section>

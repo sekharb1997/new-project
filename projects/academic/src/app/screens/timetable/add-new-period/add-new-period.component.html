@@ -1,0 +1,43 @@
+<form novalidate [formGroup]="periodForm" (submit)="addPeriod()">
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">Select Time</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body">
+        <div class="form-row">
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Period No.</label>
+                <input type="text" class="form-control" formControlName="periodNumber" placeholder="Period Number"
+                    required>
+                <validation-message [control]="periodForm.controls.periodNumber" message="Period number"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Start Time</label>
+                <input type="time" value="13:30" class="form-control" formControlName="startTime" placeholder="00:00"
+                    required>
+                <validation-message [control]="periodForm.controls.startTime" message="Start time"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">End Time</label>
+                <input type="time" value="13:30" class="form-control" formControlName="endTime" placeholder="00:00"
+                    required>
+                <validation-message [control]="periodForm.controls.endTime" message="End time"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+    </div>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+    <!-- Modal footer end -->
+</form>

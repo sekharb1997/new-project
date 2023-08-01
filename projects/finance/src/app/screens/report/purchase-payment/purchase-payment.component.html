@@ -1,0 +1,102 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-payment-panel">
+            <form class="row form-body" novalidate [formGroup]="purchasePaymentForm">
+                <div class="col-sm-3 form-group">
+                    <ng-select [items]="supplierlist" placeholder="Select Supplier" formControlName="supplierId" bindLabel="companyName" bindValue="supplierId">
+                    </ng-select>
+                </div>
+                <div class="col-sm-2 date-field">
+                    <input type="text" class="form-control" [maxDate]="maxDate" formControlName="fromDate" [bsConfig]="bsConfig" placeholder="Select From Date" #dp="bsDatepicker" bsDatepicker>
+                    <div class="icon-box icon">
+                        <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                    </div>
+                </div>
+                <div class="col-sm-2 date-field">
+                    <input type="text" class="form-control" [maxDate]="maxDate" formControlName="toDate" [bsConfig]="bsConfig" placeholder="Select To Date" #dp="bsDatepicker" bsDatepicker>
+                    <div class="icon-box icon">
+                        <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                    </div>
+                </div>
+                <div class="col-sm-1 form-group">
+                    <button class="app-btn outline" [disabled]="purchasePaymentForm.invalid" (click)="filterData()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+                </div>
+                <div class="col-sm-4 form-group">
+                </div>
+            </form>
+        </div>
+        <div class="app-box mb-5" *ngIf="financeData && financeData.length > 0; else elseNoData">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Purchases & Payments Report</span>
+                </div>
+                <div class="col-sm-7"></div>
+                <div class="col">
+                    <button class="app-btn" [disabled]="purchasePaymentForm.invalid" (click)="export()"> <i class="fa fa-download mr-1" aria-hidden="true"></i><span
+                            class="ml-1">Download</span></button>
+                </div>
+            </div>
+            <ngx-datatable #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                [rows]="financeData" [externalPaging]="true" [count]="total" [offset]="search.page" [limit]="search.size" [externalSorting]="true" [loadingIndicator]="false"
+                (sort)="onSort($event)" (page)="setPage($event)">
+                <ngx-datatable-column [flexGrow]="0.5" name="S.No." prop="paymentHistoryId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ search.page * 10 + rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Item Name">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row.purchase?.itemType }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Description">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row.purchase?.description }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Amount">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row.purchase?.amount }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Payment Date">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row.paymentDate | date: "dd-MMM-yyyy" }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Payment Method" prop="paymentMethod">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Payment Amount" prop="amount">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Payment Description" prop="paymentDescription">
+                </ngx-datatable-column>
+                <ngx-datatable-footer *ngIf="financeData?.length">
+                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage"
+                        let-offset="offset" let-isVisible="isVisible">
+                        <span class="pl-3">Displaying</span>&nbsp;
+                        <ng-container *ngIf="rowCount && rowCount > 0;else lessRows">
+                            <ng-select appendTo="ngx-datatable" class="col-1" placeholder="Page Size" [items]="pageSizes" dropdownPosition="top" [(ngModel)]="selectedPageSize"
+                                (ngModelChange)="selectedPageChange()">
+                            </ng-select>
+                        </ng-container>
+                        <ng-template #lessRows>
+                            <span>
+                                {{ rowCount }}
+                            </span>&nbsp;
+                        </ng-template>
+                        <span>of {{rowCount?.toLocaleString()}} entries</span>
+                        <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'" [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                            [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize" [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
+                        </datatable-pager>
+                    </ng-template>
+                </ngx-datatable-footer>
+            </ngx-datatable>
+        </div>
+        <ng-template #elseNoData>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">No payments are available for given supplier.</p>
+            </div>
+        </ng-template>
+    </div>
+</section>

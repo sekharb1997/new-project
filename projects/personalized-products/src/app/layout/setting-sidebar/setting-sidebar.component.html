@@ -1,0 +1,40 @@
+<div class="title-row">
+    <div class="title">
+        <i class="fa fa-times mr-3" (click)="close.emit()"></i>
+        Settings
+    </div>
+</div>
+<div class="row m-0">
+    <div class="col-12 px-0">
+        <accordion [isAnimated]="true" [closeOthers]="true">
+            <accordion-group *ngIf="securityRights('PERSONALIZED_PRODUCT_DESIGN_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button"
+                    (click)="reportClick(setting.DesignSetup, $event)">
+                    <div class="pull-left float-left">Design Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>
+            <!--  -->
+            <div *ngIf="securityRights('SA_DEFAULT_PERSONALIZED_PRODUCT_DESIGN_SETUP_VIEW') || securityRights('SA_DEFAULT_PERSONALIZED_PRODUCT_TEMPLATE_SETUP_VIEW')"
+                class="report-title">
+                <span> Default Settings</span>
+            </div>
+            <!--  -->
+            <accordion-group *ngIf="securityRights('SA_DEFAULT_PERSONALIZED_PRODUCT_TEMPLATE_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button"
+                    (click)="reportClick(setting.DefaultTemplateSetup, $event)">
+                    <div class="pull-left float-left">Template Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>
+            <!--  -->
+            <accordion-group *ngIf="securityRights('SA_DEFAULT_PERSONALIZED_PRODUCT_DESIGN_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button"
+                    (click)="reportClick(setting.DefaultDesignSetup, $event)">
+                    <div class="pull-left float-left">Design Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>
+        </accordion>
+    </div>
+</div>

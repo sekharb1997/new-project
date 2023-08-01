@@ -1,0 +1,26 @@
+<section>
+    <div class="container-fluid mb-5">
+        <div class="app-tab pl-pr-4" style="padding-bottom: 10px;">
+            <ul class="nav nav-pills">
+                <li class="nav-item" *ngIf="securityRights('STUDENT_TRIP_BULK_ASSIGN')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['bulk-assign']">                        
+                        <i class="fa fa-list-ol inactive" aria-hidden="true" style="color: #007bff"></i>&nbsp;Bulk Assign
+                    </a>
+                </li>
+                <li class="nav-item" *ngIf="securityRights('STUDENT_TRIP_MANUAL_ASSIGN')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['manual-assign']">
+                        <i class="fa fa-user" aria-hidden="true" style="color: #007bff"></i>&nbsp;Manual Assign
+                    </a>
+                </li>
+                <li class="nav-item" *ngIf="securityRights('STUDENT_TRIP_AUTO_ASSIGN')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['auto-assign']">
+                        <i class="fa fa-magic" aria-hidden="true" style="color: #007bff"></i>&nbsp;Auto Assign
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="mt-2 pl-pr-4">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,103 @@
+<section
+    *ngIf="securityRights('SEND_STUDENT_ABSENT_REPORT') || securityRights('SEND_STUDENT_LATE_ENTRY_REPORT') || securityRights('SEND_STUDENT_FEE_DUE_REMINDER')
+|| securityRights('SEND_EMPLOYEE_ABSENT_REPORT') || securityRights('SEND_EMPLOYEE_LATE_ENTRY_REPORT') || securityRights('SEND_EMPLOYEE_HOLIDAY_NOTIFICATION') || securityRights('SEND_STUDENT_HOLIDAY_NOTIFICATION') ">
+    <div class="container-fluid">
+        <!-- Filter box start -->
+        <div class="top-menu">
+            <div class="bottom-header">
+                <div class="container-fluid wrapper_services">
+                    <div class="tabs">
+                        <ul style="cursor: pointer;" [(ngModel)]="profileType" name="profileType" ngDefaultControl>
+                            <li
+                                *ngIf="securityRights('SEND_STUDENT_ABSENT_REPORT') || securityRights('SEND_STUDENT_LATE_ENTRY_REPORT') || securityRights('SEND_STUDENT_FEE_DUE_REMINDER') || securityRights('SEND_STUDENT_FEE_OVERDUE_REPORT') || securityRights('SEND_STUDENT_GENERAL_NOTIFICATION') || securityRights('SEND_STUDENT_MARKS_REPORT')">
+                                <a (click)="onProfileClick('Student')"
+                                    [ngClass]="{ active: profileType === 'Student' }">
+                                    <i class="fas fa-user-graduate active"></i>
+                                    <i class="fas fa-user-graduate inactive"></i>
+                                    <span>Student</span>
+                                </a>
+                            </li>
+                            <li
+                                *ngIf="securityRights('SEND_EMPLOYEE_ABSENT_REPORT') || securityRights('SEND_EMPLOYEE_LATE_ENTRY_REPORT') || securityRights('SEND_EMPLOYEE_GENERAL_NOTIFICATION')">
+                                <a (click)="onProfileClick('Employee')"
+                                    [ngClass]="{ active: profileType === 'Employee' }">
+                                    <i class="fas fa-user-tie active"></i>
+                                    <i class="fas fa-user-tie inactive"></i>
+                                    <span>Employee</span>
+                                </a>
+                            </li>
+                            <li *ngIf="securityRights('SEND_GENERAL_NOTIFICATION')">
+                                <a (click)="onProfileClick('Other')" [ngClass]="{ active: profileType === 'Other' }">
+                                    <i class="far fa-user active"></i>
+                                    <i class="far fa-user inactive"></i>
+                                    <span>Other</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Filter box end -->
+        <div class="app-box mb-5 mt-3">
+            <div class="title-row">
+                <span class="title">
+                    Notification Category
+                </span>
+            </div>
+            <div class="form-body mx-0">
+                <div class="row">
+                    <div class="col-3">
+                        <ul class="list-group app-ul-list" *ngIf="profileType === 'Student'">
+                            <li class="list-group-item" *ngFor="let item of studentCategory; let i = index"
+                                [ngClass]="{ active: selectedCategory?.id === item.id }"
+                                (click)="selectNotificationCategory(item)">
+                                {{ item.name }}
+                            </li>
+                        </ul>
+                        <ul class="list-group app-ul-list" *ngIf="profileType === 'Employee'">
+                            <li class="list-group-item" *ngFor="let item of employeeCategory; let i = index"
+                                [ngClass]="{ active: selectedCategory?.id === item.id }"
+                                (click)="selectNotificationCategory(item)">
+                                {{ item.name }}
+                            </li>
+                        </ul>
+                        <ul class="list-group app-ul-list" *ngIf="profileType === 'Other'">
+                            <li class="list-group-item" *ngFor="let item of otherCategory; let i = index"
+                                [ngClass]="{ active: selectedCategory?.id === item.id }"
+                                (click)="selectNotificationCategory(item)">
+                                {{ item.name }}
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col pl-0 border mr-3" *ngIf="selectedCategory && (selectedCategory | json) != '{}'">
+                        <absent-notification *ngIf="reportType === 'Absent Notification'"
+                            [selectedCategory]="selectedCategory" [reportType]="reportType" [profileType]="profileType"
+                            [textToDisplay]="textToDisplay"></absent-notification>
+                        <late-entry-notification *ngIf="reportType === 'Late Entry Notification'"
+                            [selectedCategory]="selectedCategory" [reportType]="reportType" [profileType]="profileType"
+                            [textToDisplay]="textToDisplay"></late-entry-notification>
+                        <single-holiday-notification *ngIf="reportType === 'Single Holiday Notification'"
+                            [selectedCategory]="selectedCategory" [reportType]="reportType" [profileType]="profileType"
+                            [textToDisplay]="textToDisplay"></single-holiday-notification>
+                        <multiple-holiday-notification *ngIf="reportType === 'Multiple Holiday Notification'"
+                            [selectedCategory]="selectedCategory" [reportType]="reportType" [profileType]="profileType"
+                            [textToDisplay]="textToDisplay"></multiple-holiday-notification>
+                        <fee-reminder-notification *ngIf="reportType === 'Fee Reminder Notification'"
+                            [selectedCategory]="selectedCategory" [reportType]="reportType" [profileType]="profileType"
+                            [textToDisplay]="textToDisplay"></fee-reminder-notification>
+                        <fee-overdue-notification *ngIf="reportType === 'Fee Over Due Notification'"
+                            [selectedCategory]="selectedCategory" [reportType]="reportType" [profileType]="profileType"
+                            [textToDisplay]="textToDisplay"></fee-overdue-notification>
+                        <marks-report-notification *ngIf="reportType === 'Marks Report'"
+                            [selectedCategory]="selectedCategory" [reportType]="reportType" [profileType]="profileType"
+                            [textToDisplay]="textToDisplay"></marks-report-notification>
+                        <general-notification *ngIf="reportType === 'General Notification'"
+                            [selectedCategory]="selectedCategory" [reportType]="reportType" [profileType]="profileType"
+                            [textToDisplay]="textToDisplay"></general-notification>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

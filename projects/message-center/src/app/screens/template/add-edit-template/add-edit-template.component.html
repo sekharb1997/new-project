@@ -1,0 +1,137 @@
+<form novalidate [formGroup]="templateForm" (submit)="save(issueSwal)">
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">{{ editTemplate.id ? 'Edit' : 'Add' }} Template</h4>
+        <span class="title">{{editTemplate.categoryDisplayName }} ({{ this.type}})</span>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body">
+        <div class="form-row">
+            <div class="row col-12 mb-3" *ngIf="editTemplate?.type === SMS">
+                <label>DLT Template ID</label>
+                <input id="dltTemplateId" type="text" class="form-control" formControlName="dltTempalteId"
+                       placeholder="DLT Template ID" style="width: 100%" >
+            </div>
+            <div class="row col-12 mb-3">
+                <label for="templateName">Template Name</label>
+                <input id="templateName" type="text" class="form-control" formControlName="templateName" placeholder="Template Name">
+                <validation-message [control]="templateForm.controls.templateName" message="Template"
+                                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <ng-container *ngIf="!(editTemplate?.type === SMS)">
+                <div class="row col-12 mb-3">
+                    <label for="subject">Subject</label>
+                    <input id="subject" type="text" class="form-control" formControlName="subject" placeholder="Subject">
+                    <validation-message [control]="templateForm.controls.subject" message="Subject"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                </div>
+            </ng-container>
+            <div class="row col-12 mb-3" *ngIf="editTemplate?.type === SMS || editTemplate?.type === PUSH_MOBILE">
+                <label for="body">Message Content&nbsp;</label>
+                <div class="col-6"></div>
+                <div class="d-inline-flex" *ngIf="isEditable">
+                    <select class="form-control" (change)="variableChanged()" formControlName="selectedVariable">
+                        <option value="">Select field</option>
+                        <option *ngFor="let variable of variables" [value]="variable">{{ variable }}
+                        </option>
+                    </select>
+                </div>
+                <br/><br/>
+                <textarea id="body" style="width: 100%" class="form-control" formControlName="body"
+                          placeholder="Message Content"></textarea>
+                <validation-message [control]="templateForm.controls.desciption" message="Content"
+                                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="row col-12 mb-3" style = "display: inline-flex;justify-content: space-between;" *ngIf="editTemplate?.type === EMAIL">
+                
+                    <label class="col-4">Message Content</label>
+                    <div class="col-3"></div>
+                    <div class="d-inline-flex" *ngIf="isEditable">
+                        <select class="form-control" (change)="variableChanged()" formControlName="selectedVariable">
+                            <option value="">Select field</option>
+                            <option *ngFor="let variable of variables" [value]="variable">{{ variable }}
+                            </option>
+                        </select>
+                    </div>
+                
+                <br/>
+                <br/>
+                
+                    <angular-editor style="width: 100%" id="body" [ngModel]="editTemplate.body" formControlName="body" [config]="config"></angular-editor>
+                
+            </div>
+        </div>
+        <div class="form-row">
+            <input type="checkbox" name="status" (change)="onChange($event.target.checked)"  class="active-cat" />
+                    <span style="padding-left: 5px;">Choose from existing templates</span>
+        </div>
+        <div *ngIf="showExisting">
+        <ngu-carousel #myCarouselLine [inputs]="carouselTile" [dataSource]="messages">
+            <ngu-item *nguCarouselDef="let item;  let i = index">
+                <div class="col-md-12" style="min-height: 50px;display: inline-flex;">
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    <div class="app-box">
+                        <div class="title-row" (click)="itemClicked($event,item)">
+                            {{item.body}}
+                        </div>
+                    </div>
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                </div>
+            </ngu-item>
+            <button type="button" *ngIf="messages && messages.length > 0" NguCarouselPrev style="text-align: center; border: none;  font-size: 38px;
+                position: absolute;left: 0%;top: 40%" class="leftRs"
+                    [style.opacity]="myCarouselLine?.isFirst ? 0.5:1">&lt;
+            </button>
+            <button type="button" *ngIf="messages && messages.length > 0" NguCarouselNext style="text-align: center; float: right; border: none;  font-size: 38px;
+                position: absolute;left: 94%;top: 40%" class="rightRs"
+                    [style.opacity]="myCarouselLine?.isLast ? 0.5:1">&gt;
+            </button>
+
+        </ngu-carousel>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{error}}</div>
+            </div>
+        </div>
+    </div>
+    <div class="alert alert-primary" style="margin: 2px 20px 20px 20px;" *ngIf="showNote && editTemplate?.type === SMS" role="alert">
+        <i class="fa fa-info-circle mr-2"></i> <span
+        [innerHTML]="'Each {#Var#} can have upto 30 characters.'"></span>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close" (click)="showNote = false">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="page-footer">
+        <!--<a href="#" (click)="selectDefaultTemplate()">Choose from existing templates</a>
+        <div class="d-inline-flex" style="float: right; margin-top: -5px;">
+            <button *ngIf="editTemplate?.type === SMS" type="button" class="btn app-icon-button" (click)="copyTemplate()"><i
+                class="fa fa-copy"></i>
+                Copy Message for DLT Registration
+            </button>
+            <button *ngIf="securityRights(editTemplate?.type)" type="button" class="btn app-icon-button" (click)="editClick()"><i
+                class="fa fa-edit"></i>
+                Edit</button>
+            <button type="button" class="btn app-icon-button"
+                    (click)="updateTemplate()"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;
+                Save</button>
+            <button type="button" class="btn app-icon-button danger"
+                    (click)="onCancel()"><i class="fa fa-trash"></i>
+                Cancel</button>
+        </div>-->
+    </div>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+    <!-- Modal footer end -->
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Template has been {{editTemplate.id ? 'updated': 'added' }} successfully." icon="success" (close)="saveClose()">
+</swal>

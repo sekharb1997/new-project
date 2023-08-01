@@ -1,0 +1,76 @@
+<form novalidate [formGroup]="leaveTrasactionForm" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Credits</h4>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Leave Type</label>
+                <ng-select [items]="leaveOptions" bindValue="value" bindLabel="value" formControlName="leaveType"
+                    placeholder="Select Leave Type">
+                </ng-select>
+                <validation-message [control]="leaveTrasactionForm.controls.leaveType" message="Leave Type"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+                <!-- <app-select-box module="HR" customFields="" controlName="leaveType" [group]="leaveTrasactionForm" aria-placeholder="Select Leave Type"
+                    [isFormSubmitted]="isFormSubmitted" displayName="Leave Type" [categoryName]="lookupCategory.LEAVE_TYPE" [allowAdd]="false">
+                </app-select-box> -->
+            </div>
+            <div class="col-6 form-group">
+                <label class="required">Transaction Date</label>
+                <input type="text" class="form-control" formControlName="transactionDate"
+                    aria-describedby="Transaction Date" [bsConfig]="bsConfig" bsDatepicker />
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                </div>
+                <validation-message [control]="leaveTrasactionForm.controls.transactionDate" message="Transaction Date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 form-group">
+                <label>Carry Forward</label>
+                <div>
+                    <div *ngFor="let item of carryFarwardOptions"
+                        class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" [id]="'radio' + item" formControlName="carryFarwardInd"
+                            class="custom-control-input" [value]="item" (change)="onCarryForwardChange(item)" />
+                        <label class="custom-control-label" [for]="'radio' + item">{{ item }}</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 form-group" *ngIf="isExpiryMonth">
+                <label>Expiry Month</label>
+                <ng-select [items]="expiryMonthOptions" bindValue="value" bindLabel="value"
+                    formControlName="expiryMonth" placeholder="Select Expiry Month">
+                </ng-select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Number of Leaves to credit</label>
+                <input type="number" class="form-control" formControlName="credit" aria-describedby="Description"
+                    [readonly]="isDebit" />
+                <validation-message [control]="leaveTrasactionForm.controls.credit" message="Number of Leave"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="col-6 form-group">
+                <label>Remarks</label>
+                <input type="text" class="form-control" formControlName="remarks" />
+            </div>
+        </div>
+        <div class="row mt-3" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger text-center">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been {{ isEdit ? 'edited' : 'added' }} successfully." icon="success"
+    (close)="saveClose()">
+</swal>

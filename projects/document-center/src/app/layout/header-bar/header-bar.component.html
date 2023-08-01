@@ -1,0 +1,28 @@
+<header class="header-menu">
+    <top-header-bar [apps]="apps"></top-header-bar>
+    <div class="bottom-header">
+        <div class="container-fluid wrapper_services">
+            <div class="tabs">
+                <ul>
+                    <li *ngIf="securityRights('DOCUMENT_CENTER_STUDENT_SEARCH')">
+                        <a [routerLink]="['/student-document/list']" routerLinkActive="active">
+                            <i class="fas fa-certificate active"></i>
+                            <i class="fas fa-certificate inactive"></i>
+                           
+                            <span>Student Document</span>
+                        </a>
+                    </li>
+                    <li *ngIf="securityRights('TEMPLATE_SETUP_VIEW')">
+                        <a [routerLink]="['/document-template/list']" routerLinkActive="active">
+                            <i class="fas fa-file-alt active"></i>
+                            <i class="fas fa-file-alt inactive"></i>
+                            
+                            <span>Document Template Setup</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+        </div>
+    </div>
+</header>

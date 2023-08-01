@@ -1,0 +1,22 @@
+import { NgModule } from "@angular/core";
+import { SharedModule } from "@hr-shared";
+import { TabsModule } from "ngx-bootstrap/tabs";
+import { BsDatepickerModule } from "ngx-bootstrap/datepicker";
+import { ModalModule } from "ngx-bootstrap/modal";
+import { SettingRoutingComponents, SettingEntryComponents, SettingRoutingModule } from "./setting-routing.module";
+import { AccordionModule } from "ngx-bootstrap/accordion";
+
+@NgModule({
+    declarations: [...SettingRoutingComponents, ...SettingEntryComponents],
+    imports: [
+        SettingRoutingModule,
+        SharedModule,
+        TabsModule.forRoot(),
+        BsDatepickerModule.forRoot(),
+        ModalModule.forRoot(),
+        AccordionModule.forRoot(),
+    ],
+    providers: [],
+    entryComponents: [...SettingEntryComponents],
+})
+export class SettingModule {}

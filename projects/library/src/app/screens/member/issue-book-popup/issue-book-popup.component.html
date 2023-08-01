@@ -1,0 +1,64 @@
+<form novalidate [formGroup]="frmTransaction" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">Issue a Book</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row" formGroupName="book">
+            <div class="col-12 form-group">
+                <label>Book</label>
+                <ng-select [items]="book$ | async" bindLabel="title" bindValue="bookId" [minTermLength]="2"
+                    [loading]="bookLoading" typeToSearchText="Search book" [typeahead]="bookInput$"
+                    formControlName="bookId" [trackByFn]="trackByFn" aria-placeholder="Book" placeholder="Search book">
+                    <ng-template ng-option-tmp let-item="item">
+                        <label>
+                            <b>{{item.title}}</b>
+                        </label>
+                        <small>{{item.author}}</small>
+                    </ng-template>
+                </ng-select>
+                <validation-message [control]="bookGroup.controls.bookId" message="Book"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Issue Date</label>
+                <input type="text" class="form-control" formControlName="issueDate" aria-describedby="Issue Date"
+                    [bsConfig]="bsConfig" bsDatepicker>
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                </div>
+                <validation-message [control]="frmTransaction.controls.issueDate" message="Issue Date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Expected Return Date</label>
+                <input type="text" class="form-control" formControlName="expectedReturnDate"
+                    [minDate]="frmTransaction.value.issueDate" aria-describedby="Expected Return Date"
+                    [bsConfig]="bsConfig" bsDatepicker>
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                </div>
+                <validation-message [control]="frmTransaction.controls.expectedReturnDate" message="End Date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{error}}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn">Issue Book</button>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Book has been issued successfully." icon="success" (close)="saveClose()">
+</swal>

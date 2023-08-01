@@ -1,0 +1,54 @@
+<form novalidate [formGroup]="deviceForm" (submit)="save(deviceSwal)">
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">{{ device?.deviceId ? 'Edit' : 'Create' }} Device</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body">
+        <div class="form-row">
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Device ID</label>
+                <input type="text" class="form-control" formControlName="deviceId" placeholder="Device ID" required>
+                <validation-message [control]="deviceForm.controls.deviceId" message="Device ID"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Device Model</label>
+                <input type="text" class="form-control" formControlName="deviceModel" placeholder="Device Model" required>
+                <validation-message [control]="deviceForm.controls.deviceModel" message="Device model"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Device Location</label>
+                <input type="text" class="form-control" formControlName="deviceLocation" placeholder="Device Location" required>
+                <validation-message [control]="deviceForm.controls.deviceLocation" message="Device location"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <!-- <div class="form-row">
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Organization Code</label>
+                <input type="text" class="form-control" formControlName="orgCd" placeholder="Organization code">
+            </div>
+        </div> -->
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{error}}</div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;{{ device?.id ? 'Update' : 'Save' }}</button>
+    </div>
+    <!-- Modal footer end -->
+</form>
+
+<swal #deviceSwal title="" [allowOutsideClick]="false" text="Biometric device has been updated successfully." icon="success" (close)="saveClose()">
+</swal>

@@ -1,0 +1,24 @@
+<form class="row form-body " novalidate [formGroup]="productForm" (ngSubmit)="generate()">
+    <div class="col-12 form-group my-2">
+        <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year"
+        >
+        </ng-select>
+    </div>
+    <div class="col-12 form-group my-2">
+        <ng-select [items]="products" formControlName="productType" placeholder="Select Product Type"
+        bindLabel="productName" bindValue="productType">
+        </ng-select>
+    </div>
+    <div class="col-12 form-group my-2">
+        <app-multiple-classroom [(value)]="newClassroomIdList" (valueChange)="newClassroomChanged($event)">
+        </app-multiple-classroom> 
+    </div>
+    <div class="col-12 form-group my-2">
+        <ng-select [items]="orderStatus" formControlName="status" placeholder="Select Order Status"
+        bindLabel="name" bindValue="name">
+        </ng-select>
+    </div>
+    <div class=" col-12 form-group my-2">
+        <button class=" app-btn float-right" [disabled]="productForm.invalid" type="submit"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>

@@ -1,0 +1,77 @@
+<div class="app-box">
+    <div class=" title-row">
+        <div>
+            <span class="title">Books Issued</span>
+        </div>
+        <div class="form-body">
+            <div>
+                <button class="btn app-btn" type="button" (click)="download()">
+                    <i class="fa fa-download mr-1" aria-hidden="true"></i>  Download
+                </button>
+            </div>
+            <div class="form-group">
+                <input type="text" [bsConfig]="bsConfig" placeholder="Select date" class="form-control"
+                    [(ngModel)]="date" bsDaterangepicker (bsValueChange)="dateChanged($event)" placement="left">
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50"
+                [loadingIndicator]="loading" [footerHeight]="50" rowHeight="auto" [rows]="transactionData">
+                <ngx-datatable-column [flexGrow]="1" name="Sr No" prop="index">
+                    <ng-template let-value="value" let-row="row" ngx-datatable-cell-template>
+                        {{value + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.7" name="Title" prop="book.title">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Author" prop="book.author">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.3" name="Issue Date" prop="issueDate">
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                        {{value | serverDisplayDate}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.7" name="Expected Return Date" prop="expectedReturnDate">
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                        {{value | serverDisplayDate}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.7" name="Actual Return Date" prop="actualReturnDate">
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                        {{value | serverDisplayDate}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Status" prop="txnStatus">
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                        <span [ngClass]="getStatusStyle(row)">
+                            {{value}}
+                        </span>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Actions" [flexGrow]="2">
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                        <div class="d-inline-flex">
+                            <button type="button" (click)="returnBook(row)" class="btn app-btn small outline"
+                                *ngIf="status.Issued === row.txnStatus">Return</button>
+                            <button class="btn app-btn small outline" (click)="editTransaction(row)">Edit</button>
+                            <button type="button" class="btn app-btn small outline-danger" [swal]="deleteSwal"
+                                (confirm)="deleteTransaction(deleteConfirmSwal,row)">Delete</button>
+                        </div>
+                    </ng-template>
+                </ngx-datatable-column>
+
+            </ngx-datatable>
+        </div>
+    </div>
+</div>
+
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [allowOutsideClick]="false" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Transaction has been deleted." icon="success">
+</swal>

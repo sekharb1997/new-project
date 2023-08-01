@@ -1,0 +1,43 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box mb-5">
+            <div class="row  title-row">
+                <div class="col-sm-2">
+                    <span class="title">Book List</span>
+                </div>
+                <div class="col">
+                    <app-book-filter-box [showOnly]="filter" [group]="frmSearch" (change)="filterChanged()"
+                        (download)="download()">
+                    </app-book-filter-box>
+                </div>
+            </div>
+            <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="force" [headerHeight]="50"
+                [footerHeight]="50" rowHeight="auto" [rows]="bookData" [externalPaging]="true" [count]="total"
+                [offset]="search.page" [limit]="search.size" [externalSorting]="true" [loadingIndicator]="loading"
+                (sort)="onSort($event)" (page)="setPage($event)">
+                <ngx-datatable-column name="ISBN" prop="bookBasicInfo.isbn"></ngx-datatable-column>
+                <ngx-datatable-column name="Title" prop="bookBasicInfo.title">
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Author" prop="bookBasicInfo.author"></ngx-datatable-column>
+                <ngx-datatable-column name="Edition" prop="edition"></ngx-datatable-column>
+                <ngx-datatable-column name="Subject" prop="subject"></ngx-datatable-column>
+                <ngx-datatable-column name="Language" prop="language"></ngx-datatable-column>
+                <ngx-datatable-column name="Publisher" prop="publisher"></ngx-datatable-column>
+                <ngx-datatable-column name="Published Year" prop="publishedYear"></ngx-datatable-column>
+                <ngx-datatable-column name="Supplier" prop="supplier"></ngx-datatable-column>
+                <ngx-datatable-column name="Description" prop="description"></ngx-datatable-column>
+                <ngx-datatable-column name="Reading Time" prop="readingTimeInMin"></ngx-datatable-column>
+                <ngx-datatable-column name="Price" prop="price"></ngx-datatable-column>
+                <ngx-datatable-column name="Page Count" prop="pageCount"></ngx-datatable-column>
+                <ngx-datatable-column name="Actual Qty" prop="actualQty"></ngx-datatable-column>
+                <ngx-datatable-column name="Available Qty" prop="availableQty"></ngx-datatable-column>
+                <ngx-datatable-column name="Is Finable" prop="isFinable">
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                        {{value ? 'Yes' : 'No'}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Remarks" prop="remarks"></ngx-datatable-column>
+            </ngx-datatable>
+        </div>
+    </div>
+</section>

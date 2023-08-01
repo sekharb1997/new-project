@@ -1,0 +1,214 @@
+
+<form novalidate [formGroup]="addItemForm" (submit)="submit()">
+
+    <div class="modal-header">
+        <h4 class="title">{{isEditMode ? "Edit" : "Add" }} Item</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <br/>
+    <div class="modal-body">
+        <ng-container *ngIf="noProductMsg">
+            <div class="app-text-danger">No Product is available</div>
+            <br/>
+        </ng-container>
+        <ng-container *ngIf="productType == 'Textbooks'">
+            <div class="form-group" style="position: relative;">
+                <span class="has-float-label">
+                    <ng-select [items]="subjectsList" formControlName="subjectId" placeholder="Select Subject"
+                            bindLabel="preferenceName" bindValue="preferenceId" (change)="getTextBooksDetails()">
+                        </ng-select>
+                    <label for="subject">Subject</label>
+                </span>
+                <validation-message [control]="addItemForm.controls.subjectId"
+                                        message="Subject" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+            </div><br/>
+            <div class="form-group" style="position: relative;">
+                <span class="has-float-label">
+                    <ng-select [items]="publisherPreferenesList" formControlName="publisherName" placeholder="Select Publisher"
+                            bindLabel="name" bindValue="name" groupBy="isPrefered" (change)="getTextBooksDetails()">
+                            <ng-template ng-optgroup-tmp let-item="item">
+                                {{item.isPrefered ? 'PREFERENCE':'OTHER'}}
+                            </ng-template>
+                        </ng-select>
+                    <label for="publisher">Publisher</label>
+                </span>
+                <validation-message [control]="addItemForm.controls.publisherName"
+                                        message="Publisher" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+            </div><br/>
+            <div class="form-group" style="position: relative;">
+                <span class="has-float-label">
+                    <ng-select [items]="textbookDetails" formControlName="textbookName" placeholder="Select Title"
+                            bindLabel="textbookName" bindValue="textbookName" (change)="selectedTextBooks($event)">
+                        </ng-select>
+                    <label for="date">Title</label>
+                </span>
+                <validation-message [control]="addItemForm.controls.textbookName"
+                                        message="Textbook" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+            </div><br/>        
+        </ng-container>
+        <ng-container *ngIf="productType == 'Notebooks'">
+            <div class="form-group" style="position: relative;">
+                <span class="has-float-label">
+                    <ng-select [items]="notebooks" formControlName="notebookType" placeholder="Select Ruling Type"
+                            bindLabel="name" bindValue="name" groupBy="isPrefered" (change)="getNotebookDetails()">
+                            <ng-template ng-optgroup-tmp let-item="item">
+                                {{item.isPrefered ? 'PREFERENCE':'OTHER'}}
+                            </ng-template>
+                        </ng-select>
+                    <label for="subject">Ruling</label>
+                </span>
+                <validation-message [control]="addItemForm.controls.notebookType"
+                                        message="Ruling" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+            </div><br/>
+            <div class="form-group" style="position: relative;">
+                <span class="has-float-label">
+                    <ng-select [items]="noteBookBrands" formControlName="brand" placeholder="Select Brand"
+                            bindLabel="name" bindValue="name" groupBy="isPrefered" (change)="getNotebookDetails()">
+                            <ng-template ng-optgroup-tmp let-item="item">
+                                {{item.isPrefered ? 'PREFERENCE':'OTHER'}}
+                            </ng-template>
+                        </ng-select>
+                    <label for="subject">Brand</label>
+                </span>
+                <validation-message [control]="addItemForm.controls.brand"
+                                        message="Brand" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+            </div><br/>
+            <div class="form-group" style="position: relative;">
+                <span class="has-float-label">
+                    <ng-select [items]="noteBookPageSize" formControlName="size" placeholder="Select Size"
+                            bindLabel="name" bindValue="name" (change)="getNotebookDetails()">
+                        </ng-select>
+                    <label for="subject">Size</label>
+                </span>
+                <validation-message [control]="addItemForm.controls.size"
+                                        message="Size" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+            </div><br/>
+            <div class="form-group" style="position: relative;">
+                <span class="has-float-label">
+                    <ng-select [items]="noteBookPagesCount" formControlName="pages" placeholder="Select Page Count"
+                            bindLabel="pagesCount" bindValue="pagesCount" (change) ="getNotebookDetails()">
+                        </ng-select>
+                    <label for="subject">Pages</label>
+                </span>
+                <validation-message [control]="addItemForm.controls.pages"
+                                        message="Pages" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+            </div><br/>
+            <div class="form-group" style="position: relative;">
+                <span class="has-float-label">
+                    <ng-select [items]="notebookProductDetails" formControlName="notebookName" placeholder="Select Notebook"
+                            bindLabel="sku" bindValue="sku" (change) = "selectedNotebook($event)">
+                        </ng-select>
+                    <label for="subject">Notebook</label>
+                </span>
+                <validation-message [control]="addItemForm.controls.notebookName"
+                                        message="Notebook " [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+            </div><br/>
+            
+            <div class="form-group" style="position: relative;">
+                <span class="has-float-label">
+                    <input type="text" class="form-control" formControlName="quantity">
+                    <label for="subject">Quantity</label>
+                </span>
+                <validation-message [control]="addItemForm.controls.quantity"
+                                        message="Quantity" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+            </div><br/>
+        </ng-container>
+        <ng-container *ngIf="productType == 'Stationery'">
+            <div class="form-group" style="position: relative;">
+                <span class="has-float-label">
+                    <ng-select [items]="stationeryItems" formControlName="itemType" placeholder="Select Item"
+                            bindLabel="name" bindValue="name" groupBy="isPrefered" (change)="getAllStationeryDetails()">
+                            <ng-template ng-optgroup-tmp let-item="item">
+                                {{item.isPrefered ? 'PREFERENCE':'OTHER'}}
+                            </ng-template>
+                        </ng-select>
+                    <label for="subject">Stationery Item</label>
+                </span>
+                <validation-message [control]="addItemForm.controls.itemType"
+                                        message="Stationery Item" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+            </div><br/>
+            <div class="form-group" style="position: relative;">
+                <span class="has-float-label">
+                    <ng-select [items]="stationeryBrands" formControlName="brand" placeholder="Select Brand"
+                            bindLabel="name" bindValue="name" groupBy="isPrefered" (change) = "getAllStationeryDetails()">
+                            <ng-template ng-optgroup-tmp let-item="item">
+                                {{item.isPrefered ? 'PREFERENCE':'OTHER'}}
+                            </ng-template>
+                        </ng-select>
+                    <label for="subject">Brand</label>
+                </span>
+                <validation-message [control]="addItemForm.controls.brand"
+                                        message="Brand" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+            </div><br/>
+            <div class="form-group" style="position: relative;">
+                <span class="has-float-label">
+                    <ng-select [items]="stationeryProductDetails" formControlName="productName" placeholder="Select Product"
+                            bindLabel="productName" bindValue="productName" (change) = "selectedStationery($event)">
+                        </ng-select>
+                    <label for="subject">Product Name</label>
+                </span>
+                <validation-message [control]="addItemForm.controls.productName"
+                                        message="Product Name" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+            </div><br/>
+            <div class="form-group" style="position: relative;">
+                <span class="has-float-label">
+                    <input type="text" class="form-control" formControlName="quantity">
+                    <label for="subject">Quantity</label>                    
+                </span>                
+                <validation-message [control]="addItemForm.controls.quantity"
+                                        message="Quantity" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+            </div><br/>
+        </ng-container>
+        <div class="form-group" style="position: relative;">
+            <span class="has-float-label">
+                <input type="text" class="form-control" formControlName="mrp" disabled style="background: #fafaff;">
+                <label for="date">MRP</label>
+            </span>
+            <validation-message [control]="addItemForm.controls.mrp"
+                                        message="MRP" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+        </div><br/>
+        <div class="form-group" style="position: relative;">
+            <span class="has-float-label">
+                <input type="text" class="form-control" formControlName="sellingPrice" (input) = "validateDiscount()">
+                <label for="date">Selling Price</label>
+                <div class="app-text-danger" *ngIf="showSpError">Selling Price cannot be greater than MRP.</div>
+            </span>
+            <validation-message [control]="addItemForm.controls.sellingPrice"
+                                        message="Selling Price" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+        </div><br/>
+        <div class="form-group" style="position: relative;">
+            <span class="has-float-label">
+                <input type="text" class="form-control" formControlName="aksharProposedDiscount" (input) = "validateDiscount()" />
+                <label for="date">Discount</label>
+                <div class="app-text-danger" *ngIf="showExceedError">Enter lesser Discount Value</div>
+                <div class="app-text-danger" *ngIf="showDiscountError">Discount is required.</div>
+                <div class="app-text-danger" *ngIf="showDiscountValueError">Minimum Value is 0.</div>
+            </span>
+            <validation-message [control]="addItemForm.controls.aksharProposedDiscount"
+                                        message="Discount" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+        </div><br/>
+        <div class="modal-footer">
+            <button type="button" class="app-btn  outline" (click)="close()"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+            <button type="submit" class="app-btn" [disabled]="noProductMsg || isSubmitted"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+        </div>
+    </div>
+    
+</form>

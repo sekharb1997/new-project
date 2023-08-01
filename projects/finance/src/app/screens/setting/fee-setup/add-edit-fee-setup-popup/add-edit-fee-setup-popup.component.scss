@@ -1,0 +1,23 @@
+.readonly {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    pointer-events:none;
+    background-color: #f9f9f9;    
+  }
+
+  .readonly .dropdown button {
+    border: none;    
+  }
+
+  .caledar-icon {
+    position: absolute;
+    bottom: 7px;
+    right: 7px;
+}
+
+.app-text-danger{
+  width: 100%;
+  margin-top: 0.25rem;
+}

@@ -1,0 +1,61 @@
+<div class="title-row">
+    <div class="title">
+        <i class="fa fa-times mr-3" (click)="close.emit()"></i>
+        Reports
+    </div>
+</div>
+<div class="row m-0">
+    <div class="col-12 px-0">
+        <accordion [isAnimated]="true" [closeOthers]="true">
+            <accordion-group *ngIf="securityRights('GRADEWISE_STRENGTH_REPORT_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button" (click)="reportClick(reports.gradewise_report, $event)">
+                    <div class="pull-left float-left">Gradewise Academic Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <!-- <view-all-report-filter (reportClick)="reportClick(reports.ViewAll, $event)"></view-all-report-filter> -->
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('SA_ORDER_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button" (click)="reportClick(reports.sa_gradewise_report, $event)">
+                    <div class="pull-left float-left">Gradewise Academic Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <!-- <view-all-report-filter (reportClick)="reportClick(reports.ViewAll, $event)"></view-all-report-filter> -->
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('ORDER_SUMMARY_REPORT_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button" (click)="reportClick(reports.order_report, $event)">
+                    <div class="pull-left float-left">Order Summary Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <!-- <view-all-report-filter (reportClick)="reportClick(reports.ViewAll, $event)"></view-all-report-filter> -->
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('SA_ORDER_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button" (click)="reportClick(reports.sa_order_report, $event)">
+                    <div class="pull-left float-left">Order Summary Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <!-- <view-all-report-filter (reportClick)="reportClick(reports.ViewAll, $event)"></view-all-report-filter> -->
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('SA_ORDER_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button" (click)="reportClick(reports.sa_customerwise_summary_report, $event)">
+                    <div class="pull-left float-left">CustomerWise Summary Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <!-- <view-all-report-filter (reportClick)="reportClick(reports.ViewAll, $event)"></view-all-report-filter> -->
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('SA_ORDER_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button" (click)="reportClick(reports.sa_customerwise_detailed_report, $event)">
+                    <div class="pull-left float-left">CustomerWise Detailed Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <!-- <view-all-report-filter (reportClick)="reportClick(reports.ViewAll, $event)"></view-all-report-filter> -->
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('DETAILED_ORDER_REPORT_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button" (click)="reportClick(reports.detailed_report, $event)">
+                    <div class="pull-left float-left">Detailed Order Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <!-- <view-all-report-filter (reportClick)="reportClick(reports.ViewAll, $event)"></view-all-report-filter> -->
+            </accordion-group>
+        </accordion>
+    </div>
+</div>

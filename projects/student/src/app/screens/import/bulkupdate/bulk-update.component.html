@@ -1,0 +1,128 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="row form-body w-100">
+                <div class="col-2 form-group">
+                    <app-single-classroom [(value)]="searchParams.classroomId" (valueChange)="classroomChanged($event)">
+                    </app-single-classroom>
+                </div>
+                <div class="col-3 form-group">
+                    <ng-select [items]="filterlist" bindLabel="displayValue" bindValue="fieldName"
+                        placeholder="Select Missing Fields" [multiple]="false" [(ngModel)]="searchParams.fieldName">
+                    </ng-select>
+                </div>
+                <div class="col-auto form-group">
+                    <button class="app-btn outline" (click)="getStudentMissingData()"><i class="fa fa-search"></i>&nbsp;Search</button>
+                </div>
+            </div>
+        </div>
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Bulk Update Student Information</span>
+                </div>
+                <div class="d-inline-flex" style="margin-right: 3vh;" *ngIf="studentData && studentData.length > 0">
+                    <button type="button" class="app-btn"
+                        *ngIf="selectedFilter?.fieldType !== 'Dropdown' && selectedFilter?.fieldType !== 'Lookup' && isEdit"
+                        (click)="openInput()"><i class="fa fa-pencil mr-1"></i>Edit</button>
+                    <button type="button" class="app-btn" *ngIf="selectedFilter?.fieldType === 'Dropdown' && isEdit"
+                        (click)="openDropDown('value', selectedFilter?.lookupFieldName)"><i class="fa fa-pencil mr-1"></i>Edit</button>
+                    <button type="button" class="app-btn" *ngIf="selectedFilter?.fieldType === 'Lookup' && isEdit"
+                        (click)="openLookUp('value', selectedFilter?.lookupFieldName)"><i class="fa fa-pencil mr-1"></i>Edit</button>
+                    <button type="button" class="app-btn outline" *ngIf="!isEdit" (click)="cancel()"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+                    <button type="button" class="app-btn" *ngIf="!isEdit"
+                        (click)="updateStudentMissingReport()"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+                </div>
+            </div>
+            <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex" [headerHeight]="50"
+                [footerHeight]="50" rowHeight="auto" [rows]="studentData" [externalPaging]="true" [count]="total"
+                [externalSorting]="true" [loadingIndicator]="loading" (sort)="onSort($event)">
+                <ngx-datatable-column [flexGrow]="0.5" name="S.No." prop="studentProfileId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Roll Number">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row.rollNbr }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Admission Number">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row.admissionNumber }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="2.5" name="Student Name">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row.firstName }}
+                        {{ row.firstName ? ' ' : ''}}
+                        {{ row.lastName }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" [name]="selectedFilter?.displayValue"
+                    *ngIf="selectedFilter?.fieldType === 'String' || selectedFilter?.fieldType === 'BigInteger'">
+                    <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-value="value" let-row="row">
+                        <span *ngIf="!editing['-value']">
+                            {{ row.value ? row.value : '-NA-' }}
+                        </span>
+                        <input autofocus class="form-control" (blur)="updateValue($event, 'value', rowIndex)"
+                            *ngIf="editing['-value'] && selectedFilter?.fieldName !== 'MOBILE_SECONDARY' && selectedFilter?.fieldName !== 'MOBILE_PRIMARY'"
+                            type="text" [value]="row.value" />
+                        <input autofocus class="form-control" (blur)="updateValue($event, 'value', rowIndex);"
+                            *ngIf="editing['-value'] && (selectedFilter?.fieldName === 'MOBILE_PRIMARY' || selectedFilter?.fieldName === 'MOBILE_SECONDARY')"
+                            type="text" [value]="row.value" minlength="10" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'');" />
+                            <div class="app-text-danger" *ngIf="row.isError">Enter 10 digit number</div>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" [name]="selectedFilter?.displayValue"
+                    *ngIf="selectedFilter?.fieldType === 'Date'">
+                    <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-value="value" let-row="row">
+                        <span *ngIf="!editing['-value']">
+                            {{ row.value ? row.value : '-NA-' }}
+                        </span>
+                        <input type="text" #datePicker [(ngModel)]="row.date"
+                            (bsValueChange)="updateDateValue($event, 'value', rowIndex)" *ngIf="editing['-value']"
+                            [bsConfig]="bsConfig" bsDatepicker />
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" [name]="selectedFilter?.displayValue"
+                    *ngIf="selectedFilter?.fieldType === 'Lookup'">
+                    <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row" let-value="value">
+                        <span *ngIf="!editing['-value']">
+                            {{ row.value ? row.value : 'select value' }}
+                        </span>
+                        <ng-select [items]="lookuplist" bindLabel="value" bindValue="value" placeholder="Select Value"
+                            [multiple]="false" *ngIf="editing['-value']"
+                            (change)="updateSelectValue($event.value, 'value', rowIndex)">
+                        </ng-select>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="{{selectedFilter?.displayValue}}"
+                    *ngIf="selectedFilter?.fieldType === 'Dropdown'">
+                    <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row" let-value="value">
+                        <span *ngIf="!editing['-value']">
+                            {{ row.value ? row.value : 'select value' }}
+                        </span>
+                        <ng-select [items]="dropdownlist" bindLabel="value" bindValue="value" placeholder="Select Value"
+                            [multiple]="false" *ngIf="editing['-value']"
+                            (change)="updateSelectValue($event.value, 'value', rowIndex)">
+                        </ng-select>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="{{selectedFilter?.displayValue}}"
+                    *ngIf="selectedFilter?.fieldType === 'Combo'">
+                    <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-row="row" let-value="value">
+                        <span *ngIf="!editing['-value']">
+                            {{ row.value }}
+                        </span>
+                        <select *ngIf="editing['-value']" (change)="updateValue($event, 'value', rowIndex)"
+                            [value]="value">
+                            <option value="Y">Yes</option>
+                            <option value="N">No</option>
+                        </select>
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+        </div>
+    </div>
+</section>

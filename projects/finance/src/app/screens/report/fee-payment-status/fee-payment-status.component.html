@@ -1,0 +1,243 @@
+<section>
+    <div class="container-fluid">
+
+        <form class="app-box form-body filter-panel" novalidate [formGroup]="unclearedForm">
+            <div class="col-sm-2 form-group">
+                <ng-select [items]="clearanceStatus" formControlName="clearanceStatus"
+                    placeholder="Select Clearance Status" (change)="onStatusChange()">
+                </ng-select>
+            </div>
+            <div class="col-sm-2 form-group">
+                <ng-select [items]="paymentMethods" formControlName="paymentMethod" bindLabel="value" bindValue="value"
+                    placeholder="Payment Method" [multiple]="true" [closeOnSelect]="false" groupBy="selectedAllGroup"
+                    [selectableGroup]="true" [selectableGroupAsModel]="false">
+                    <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index">
+                        <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> Select All
+                    </ng-template>
+                    <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                        <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" />
+                        {{item.value}}
+                    </ng-template>
+                    <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                        <div class="ng-value">
+                            <ng-container *ngIf="items.length === 1; else moreItems">
+                                <div class="ng-value" *ngFor="let item of items">
+                                    <span class="ng-value-label">{{item.value ? item.value : item}}</span>
+                                </div>
+                            </ng-container>
+                            <ng-template #moreItems>
+                                <ng-container *ngIf="items.length === paymentMethods.length;else all">
+                                    <span class="ng-value-label">All selected</span>
+                                </ng-container>
+                                <ng-template #all>
+                                    <span class="ng-value-label">{{items.length}} selected</span>
+                                </ng-template>
+                            </ng-template>
+                        </div>
+                    </ng-template>
+                </ng-select>
+            </div>
+            <div class="col-sm-3 form-group">
+                <input type="text" class="form-control" formControlName="dateRange" aria-describedby="Duration"
+                    [bsConfig]="bsConfig" placeholder="Duration" placement="left" #dp="bsDaterangepicker"
+                    bsDaterangepicker />
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                </div>
+                <!-- <input type="text" class="form-control" placeholder="Enter From Date" formControlName="fromDate"
+                    aria-describedby="Enter From Date" [bsConfig]="bsConfig" #dp="bsDatepicker" bsDatepicker />
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                </div> -->
+            </div>
+            <!-- <div class="col-sm-2 form-group">
+                <input type="text" class="form-control" placeholder="Enter To Date" formControlName="toDate"
+                    aria-describedby="Enter To Date" [bsConfig]="bsConfig" bsDatepicker #dp1="bsDatepicker" />
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp1.toggle()"></i>
+                </div>
+            </div> -->
+            <div class="col-sm-1 form-group">
+                <button class="app-btn outline" [disabled]="unclearedForm.invalid"
+                    (click)="getUnclearedFeePayments()"><i class="fa fa-arrow-right mr-1"
+                        aria-hidden="true"></i>Submit</button>
+            </div>
+            <div class="col-sm-4"></div>
+        </form>
+
+        <div class="app-box mb-5" style="padding: 0px 10px;" *ngIf="financeData?.length; else elseBlock">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Fee Payments By Status</span>
+                </div>
+                <div class="col">
+                    <div class="row filter-inputs justify-content-end">
+                        <div class="mr-3">
+                            <app-column-config class="col" [type]="'FEE_PAYMENTS_BY_STATUS'"
+                                (setColumnConfig)="setColumnConfig($event)">
+                            </app-column-config>
+                        </div>
+                        <div class="mr-3">
+                            <button class="app-btn float-right" (click)="export()"> <i class="fa fa-download mr-1"
+                                    aria-hidden="true"></i><span class="ml-1">Download</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <accordion [closeOthers]="oneAtATime">
+                        <accordion-group [panelClass]="customClass" class="mb-3"
+                            *ngFor="let fee of financeData;let i = index" (click)="onAccordianClick(fee)">
+                            <button class="btn btn-block justify-content-between d-flex w-100  shadow-none"
+                                accordion-heading type="button">
+                                <div class="header">
+                                    <div class="row">
+                                        <div class="col-12 heading-center"><b>PAYMENT DATE :
+                                                {{fee.paymentDate | date:'dd-MMM-yyyy' | uppercase}}</b> (TOTAL AMOUNT :
+                                            {{
+                                            fee?.totalAmount |
+                                            currency:'INR':'symbol-narrow':'.0' }})</div>
+                                    </div>
+                                </div>
+                                <div style="float: right"><i class="fa"
+                                        [ngClass]="!fee.isOpen ? 'fa-chevron-right' : 'fa-chevron-down'"></i></div>
+                            </button>
+                            <accordion [closeOthers]="oneAtATime">
+                                <accordion-group [isOpen]="pay.isOpen" class="mb-3"
+                                    *ngFor="let pay of fee.paymentMethodList" (click)="getFeeReportSummary(fee, pay)"
+                                    (isOpenChange)="onInnerAccordian($event, pay, fee)">
+                                    <button class="btn btn-block justify-content-between d-flex w-100  shadow-none"
+                                        accordion-heading type="button">
+                                        <div class="header">
+                                            <div class="row">
+                                                <div class="col-12 heading-center"><b>PAYMENT METHOD :
+                                                        {{pay.paymentMethod |
+                                                        uppercase}}</b> (TOTAL
+                                                    AMOUNT : {{ pay?.totalAmount |
+                                                    currency:'INR':'symbol-narrow':'.0' }})</div>
+                                            </div>
+                                        </div>
+                                        <div style="float: right"><i class="fa"
+                                                [ngClass]="!pay.isOpen ? 'fa-chevron-right' : 'fa-chevron-down'"></i>
+                                        </div>
+                                    </button>
+                                    <ngx-datatable id="fee_payment_status" class="material" [virtualization]="false"
+                                        [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50"
+                                        rowHeight="auto" [rows]="paymentlist" [footerHeight]="0">
+                                        <ngx-datatable-column [flexGrow]="0.5" name="S.No"
+                                            prop="student.studentProfileId">
+                                            <ng-template let-row="row" ngx-datatable-cell-template
+                                                let-rowIndex="rowIndex">
+                                                {{ rowIndex + 1 }}
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                        <ng-container *ngFor="let column of columnMetaInfo">
+                                            <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+                                                <ng-container *ngSwitchDefault>
+                                                    <ngx-datatable-column [flexGrow]="1" [name]="column.displayName"
+                                                        [prop]="column.columnName">
+                                                    </ngx-datatable-column>
+                                                </ng-container>
+                                            </ng-container>
+                                        </ng-container>
+                                        <!-- <ngx-datatable-column [flexGrow]="1" name="Student Name">
+                                            <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                                {{ row?.student?.firstName }} {{ row?.student?.lastName }}
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                        <ngx-datatable-column [flexGrow]="1" name="Class">
+                                            <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                                <span>{{row?.student?.classroom?.courseName}}</span>
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                        <ngx-datatable-column [flexGrow]="1" name="Section">
+                                            <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                                <span>{{ row?.student?.classroom?.classroomName }}</span>
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                        <ngx-datatable-column [flexGrow]="0.5" name="Roll Number">
+                                            <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                                <span>{{ row?.student?.rollNbr }}</span>
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                        <ngx-datatable-column [flexGrow]="0.5" name="Admission Number">
+                                            <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                                <span>{{ row?.student?.admissionNumber }}</span>
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                        <ngx-datatable-column [flexGrow]="1" name="Fee Head - Term">
+                                            <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                                <span>{{ row.headName }} - {{ row.termName }}</span>
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                        <ngx-datatable-column [flexGrow]="1" name="Invoice Number">
+                                            <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                                <span>{{ row.invoiceNumber }}</span>
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                        <ngx-datatable-column [flexGrow]="1" name="Amount Paid" prop="paymentAmount">
+                                        </ngx-datatable-column>
+                                        <ngx-datatable-column [flexGrow]="1" name="Cheque / Reference Number">
+                                            <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                                <span>{{ row.checkNbr ? row.checkNbr :
+                                                    row.paymentReferenceNbr
+                                                    }}</span>
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                        <ngx-datatable-column [flexGrow]="1" name="Received By">
+                                            <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                                <span>{{ row.receivedBy }}</span>
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                        <ngx-datatable-column [flexGrow]="1" name="Payment Method">
+                                            <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                                <span>{{ row.paymentMethod }}</span>
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                        <ngx-datatable-column [flexGrow]="1" name="Payment Source">
+                                            <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                                <span>{{ row.paymentSource }}</span>
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                        <ngx-datatable-column [flexGrow]="1" name="Transaction Status">
+                                            <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                                <span>{{ row.transactionStatus }}</span>
+                                            </ng-template>
+                                        </ngx-datatable-column>
+                                        <ngx-datatable-column [flexGrow]="2.5" name="Clearance Status">
+                                            <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                                <span>{{ row.clearanceStatus }}</span>
+                                                <span class="ml-2" *ngIf="row.clearanceStatus == 'CLEARED'">{{
+                                                    row.paymentClearedDate | date: 'dd-MMM-yyyy'
+                                                    }} | {{
+                                                    row.clearedBy
+                                                    }}</span>
+                                            </ng-template>
+                                        </ngx-datatable-column> -->
+                                    </ngx-datatable>
+                                </accordion-group>
+                            </accordion>
+                        </accordion-group>
+                    </accordion>
+                </div>
+            </div>
+        </div>
+        <ng-template #elseBlock>
+            <div class="app-box card">
+                <div class="row title-row">
+                    <div class="col-sm-3">
+                        <span class="title">Fee Payments By Status</span>
+                    </div>
+                    <div class="col">
+
+                    </div>
+                </div>
+                <div class="empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">Uncleared fee payments doesn't exist</p>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</section>

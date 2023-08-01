@@ -1,0 +1,66 @@
+<section *ngIf="securityRights('DATA_TABLE_SETUP_VIEW')">
+    <div class="container-fluid">
+        <div class="app-box filter-panel" [formGroup]="group">
+            <div class="col-sm-3">
+                <ng-select [items]="modulesOptions" formControlName="moduleType" placeholder="Select Module" (change)="moduleChanged()" [multiple]="false">
+                </ng-select>
+            </div>
+            <div class="col-sm-3">
+                <ng-select [items]="tableOptions" formControlName="tableType" placeholder="Select Table" [multiple]="false">
+                </ng-select>
+            </div>
+            <div class="col-sm-1">
+                <button class="app-btn outline" (click)="filter()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+            </div>
+            <div class="col-sm-5"></div>
+        </div>
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">DataTable Setup</span>
+                </div>
+                <div class="col-auto ml-auto" *ngIf="securityRights('DATA_TABLE_SETUP_ADD')">
+                    <button type="button" class="btn app-btn" (click)="addEditDataTableSetup()"><i class="fa fa-plus mr-1"></i>Add</button>
+                </div>
+            </div>
+            <ngx-datatable *ngIf="list?.length; else elseBlock" class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                [rows]="list" [loadingIndicator]="loading">
+                <ngx-datatable-column [flexGrow]="1" [sortable]="false" name="S.No" prop="attendaceId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Column Name" prop="columnName">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Display Name" prop="displayName">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Is Default" prop="isDefault">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Display Order" prop="displayOrder">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Actions">
+                    <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                        <button *ngIf="securityRights('DATA_TABLE_SETUP_EDIT')" class="app-icon-button outline" (click)="addEditDataTableSetup(rowIndex)">
+                            <i class="fa fa-pencil"></i>
+                        </button>
+                        <button *ngIf="securityRights('DATA_TABLE_SETUP_DELETE')" type="button" [swal]="deleteSwal" (confirm)="deleteDataTableSetup(deleteConfirmSwal, rowIndex, row.id)" class="app-icon-button danger">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+            <ng-template #elseBlock>
+                <div class="empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">DataTable setup doesn't exist or you have not filtered data yet.</p>
+                </div>
+            </ng-template>
+            <!-- Data table end -->
+        </div>
+    </div>
+</section>
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning" [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6"
+    cancelButtonColor="#d33" [allowOutsideClick]="false" confirmButtonText="Yes, delete it!">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Data Table Setup has been deleted." icon="success"> </swal>

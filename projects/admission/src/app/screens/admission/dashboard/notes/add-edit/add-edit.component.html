@@ -1,0 +1,51 @@
+<form novalidate [formGroup]="noteForm" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Note</h4>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <ng-container *ngIf="!isEdit">
+                <div class="col-6 form-group">
+                    <label class="required">Enquiry Status</label>
+                    <app-select-box customFields="" controlName="enquiryStatus" [group]="noteForm" displayName="Enquiry Status" [categoryName]="lookupCategory.ENQUIRY_STATUS"
+                        [allowAdd]="true" (change)="enquiryStatusChange()" validationMessage="Enquiry Status">
+                    </app-select-box>
+                    <!-- <validation-message [control]="noteForm.controls.enquiryStatus" message="Enquiry Status" [isFormSubmitted]="isFormSubmitted"></validation-message> -->
+                </div>
+                <div class="col-6 form-group" *ngIf="showAdmittedSection">
+                    <label class="required">Admitted Section</label>
+                    <app-single-classroom [(value)]="classroomId" (valueChange)="classroomChangeEvent($event)"></app-single-classroom>
+                    <div class="app-text-danger" *ngIf="isAdmittedSection">*Admitted Section is required</div>
+                </div>
+            </ng-container>
+            <div class="col-6 form-group">
+                <label class="required">Next Follow Up Date</label>
+                <input type="text" class="form-control" placeholder="Enter Next Follow Up Date" formControlName="nextFollowUpDate" aria-describedby="Enter Follow Up Date"
+                    #dp="bsDatepicker" [bsConfig]="bsConfig" bsDatepicker />
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                </div>
+                <validation-message [control]="noteForm.controls.nextFollowUpDate" message="Next Follow Up Date" [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Description</label>
+                <textarea rows="10" class="form-control" formControlName="description" placeholder="Description"></textarea>
+                <validation-message [control]="noteForm.controls.description" message="Description" [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row mt-3" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger text-center">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn pull-right"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been {{ isEdit ? 'edited' : 'added' }} successfully." icon="success" (close)="saveClose()">
+</swal>

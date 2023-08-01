@@ -1,0 +1,74 @@
+<section>
+    <div class="container-fluid">
+        <div class="alert alert-primary" style="font-size: 15px;" *ngIf="showNote" role="alert">
+            <i class="fa fa-info-circle"></i>&nbsp;Payment gateway setup should be done for every fee head. This will help you to maintain different bank accounts for every fee head. Please contact us for more details.
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close" (click)="showNote = false">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="app-box filter-panel">
+            <div class="col-sm-7 col-12 d-inline-flex">
+            </div>
+            <a *ngIf="securityRights('PAYMENT_GATEWAY_SETUP_ADD')" class="btn app-btn" href="javascript:void(0);" (click)="addEditRequest()">
+                <i class="fa fa-plus" aria-hidden="true"></i>
+                <span>Add Payment Gateway Setup</span>
+            </a>
+        </div>
+        <div class="app-box mb-5" *ngIf="paymentGatewayData && paymentGatewayData.length > 0; else elseBlock">
+            <div class="row m-0 title-row">
+                <div class="col-3">
+                    <span class="title">Payment Gateway Setup</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50"
+                        [footerHeight]="50" rowHeight="auto" [rows]="paymentGatewayData" [count]="total"
+                        [loadingIndicator]="loading" (sort)="onSort($event)" (page)="setPage($event)">
+                        <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="id">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ search.page * 10 + rowIndex + 1 }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1" name="Fee Head" prop="headName">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1" name="MerchantId" prop="merchantId">
+                        </ngx-datatable-column>
+                        <!-- <ngx-datatable-column [flexGrow]="1" name="Merchant Key" prop="merchantKey">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1" name="Salt" prop="salt">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1" name="Authorization Header" prop="authHeader">
+                        </ngx-datatable-column> -->
+                        <ngx-datatable-column [flexGrow]="1.2" name="Actions" prop="id" [sortable]="false">
+                            <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                <button *ngIf="securityRights('PAYMENT_GATEWAY_SETUP_EDIT')" class="app-icon-button outline" (click)="addEditRequest(rowIndex)">
+                                    <i class="fa fa-pencil"></i>
+                                </button>
+                                <button *ngIf="securityRights('PAYMENT_GATEWAY_SETUP_DELETE')" type="button" [swal]="deleteSwal"
+                                    (confirm)="deleteRequest(deleteConfirmSwal, rowIndex, row.id)"
+                                    class="app-icon-button danger">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </ng-template>
+                        </ngx-datatable-column>
+                    </ngx-datatable>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal [allowOutsideClick]="false" title="Deleted!" text="Feedback has been deleted." icon="success"> </swal>
+
+<ng-template #elseBlock>
+    <div class="card empty-punch">
+        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+        <p class="empty-message">Payment Gateway is not configured for any of the fee heads.</p>
+    </div>
+</ng-template>

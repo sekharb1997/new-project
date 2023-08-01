@@ -1,0 +1,49 @@
+.key {
+    padding-left: 5px;
+}
+
+.error {
+    text-align: center;
+}
+
+table,
+th,
+td {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0px;
+  border-width: 1px 0 0 1px;
+  margin-top: 0px;
+  margin-bottom: 0px;
+  width: 100%;
+}
+
+caption,
+th,
+td {
+  font-weight: normal;
+  text-align: left;
+}
+
+th {
+  border-width: 0 1px 1px 0;
+  font-weight: bold;
+  line-height: 24px;
+  display: table-cell;
+  vertical-align: middle;
+  text-align: left;
+  padding: 10px
+}
+
+td {
+  border-width: 0 1px 1px 0;
+  padding: 10px;
+}
+
+.tb_col_checkbox {
+    margin-left: 8px;
+}
+

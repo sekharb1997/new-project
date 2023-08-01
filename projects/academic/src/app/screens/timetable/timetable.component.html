@@ -1,0 +1,179 @@
+<section>
+    <div class="container-fluid">
+        <!-- Filter area start -->
+        <div class="app-box filter-panel">
+            <div class="col-2">
+                <app-single-classroom [(value)]="classroomId">
+                </app-single-classroom>
+            </div>
+            <div class="col-10 row">
+                <button class="app-btn outline" (click)="filter()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+            </div>
+        </div>
+        <!-- Filter area end -->
+        <div class="app-box mb-5">
+            <!-- Title Start -->
+            <div class="title-row">
+                <span class="title">Timetable</span>
+                <div class="d-inline-flex" *ngIf="cacheTimetable && periodNumbers && periodNumbers.length > 0">
+                    <button type="button" class="app-btn" *ngIf="!editable && securityRights('ACADEMICS_TIME_TABLE_EDIT')" (click)="makeEditable()">
+                        <i class="fa fa-pencil"></i>&nbsp;Edit</button>
+                    <button type="button" class="btn app-btn" *ngIf="editable" (click)="cancel()"><i class="fa fa-check" aria-hidden="true"></i>
+                        Done</button>
+                </div>
+            </div>
+            <!-- Title End -->
+            <!-- Shift body Start -->
+            <div>
+                <div *ngIf="cacheTimetable; else elseBlock">
+                    <div *ngIf="periodNumbers && periodNumbers.length > 0; else elseAddBlock">
+                        <table class="fixed">
+                            <tr class="header">
+                                <th class='period-header'>PERIOD</th>
+                                <th>MON</th>
+                                <th>TUE</th>
+                                <th>WED</th>
+                                <th>THU</th>
+                                <th>FRI</th>
+                                <th>SAT</th>
+                                <th>SUN</th>
+                            </tr>
+                            <tr *ngFor="let period of periodNumbers; index as i;">
+                                <td>{{ period }}<br />{{ timing[period].startTime }} - {{ timing[period].endTime }}</td>
+                                <td>
+                                    <div *ngIf="timetable[weekday.MONDAY] && timetable[weekday.MONDAY][period] && timetable[weekday.MONDAY][period].length > 0">
+                                        <div *ngFor="let tt of timetable[weekday.MONDAY][period]; index as j;" class="tt-cell" [ngClass]="subjectWiseColor[tt.subjectId]"
+                                            (dblclick)="updatePeriod(weekday.MONDAY, tt, period)" role="button">
+                                            <div>
+                                                {{ tt.subjectName }}
+                                                <div style="float: right" *ngIf="editable && securityRights('ACADEMICS_TIME_TABLE_DELETE')" (click)="deleteTimetable(tt)">X</div>
+                                            </div>
+                                            <div>{{ tt.teacher.fullName }}</div>
+                                        </div>
+                                    </div>
+                                    <div style="text-align: -webkit-center;" *ngIf="editable && securityRights('ACADEMICS_TIME_TABLE_ADD')">
+                                        <button class="app-btn outline add-button" (click)="addPeriod(weekday.MONDAY, period)">+</button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div *ngIf="timetable[weekday.TUESDAY] && timetable[weekday.TUESDAY][period] && timetable[weekday.TUESDAY][period].length > 0">
+                                        <div *ngFor="let tt of timetable[weekday.TUESDAY][period]; index as j;" class="tt-cell" [ngClass]="subjectWiseColor[tt.subjectId]"
+                                            (dblclick)="updatePeriod(weekday.TUESDAY, tt, period)" role="button">
+                                            <div>
+                                                {{ tt.subjectName }}
+                                                <div style="float: right" *ngIf="editable && securityRights('ACADEMICS_TIME_TABLE_DELETE')" (click)="deleteTimetable(tt)">X</div>
+                                            </div>
+                                            {{ tt.teacher.fullName }}
+                                        </div>
+                                    </div>
+                                    <div style="text-align: -webkit-center;" *ngIf="editable && securityRights('ACADEMICS_TIME_TABLE_ADD')">
+                                        <button class="app-btn outline add-button" (click)="addPeriod(weekday.TUESDAY, period)">+</button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div *ngIf="timetable[weekday.WEDNESDAY] && timetable[weekday.WEDNESDAY][period] && timetable[weekday.WEDNESDAY][period].length > 0">
+                                        <div *ngFor="let tt of timetable[weekday.WEDNESDAY][period]; index as j;" class="tt-cell" [ngClass]="subjectWiseColor[tt.subjectId]"
+                                            (dblclick)="updatePeriod(weekday.WEDNESDAY, tt, period)" role="button">
+                                            <div>
+                                                {{ tt.subjectName }}
+                                                <div style="float: right" *ngIf="editable && securityRights('ACADEMICS_TIME_TABLE_DELETE')" (click)="deleteTimetable(tt)">X</div>
+                                            </div>
+                                            {{ tt.teacher.fullName }}
+                                        </div>
+                                    </div>
+                                    <div style="text-align: -webkit-center;" *ngIf="editable && securityRights('ACADEMICS_TIME_TABLE_ADD')">
+                                        <button class="app-btn outline add-button" (click)="addPeriod(weekday.WEDNESDAY, period)">+</button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div *ngIf="timetable[weekday.THURSDAY] && timetable[weekday.THURSDAY][period] && timetable[weekday.THURSDAY][period].length > 0">
+                                        <div *ngFor="let tt of timetable[weekday.THURSDAY][period]; index as j;" class="tt-cell" [ngClass]="subjectWiseColor[tt.subjectId]"
+                                            (dblclick)="updatePeriod(weekday.THURSDAY, tt, period)" role="button">
+                                            <div>
+                                                {{ tt.subjectName }}
+                                                <div style="float: right" *ngIf="editable && securityRights('ACADEMICS_TIME_TABLE_DELETE')" (click)="deleteTimetable(tt)">X</div>
+                                            </div>
+                                            {{ tt.teacher.fullName }}
+                                        </div>
+                                    </div>
+                                    <div style="text-align: -webkit-center;" *ngIf="editable && securityRights('ACADEMICS_TIME_TABLE_ADD')">
+                                        <button class="app-btn outline add-button" (click)="addPeriod(weekday.THURSDAY, period)">+</button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div *ngIf="timetable[weekday.FRIDAY] && timetable[weekday.FRIDAY][period] && timetable[weekday.FRIDAY][period].length > 0">
+                                        <div *ngFor="let tt of timetable[weekday.FRIDAY][period]; index as j;" class="tt-cell" [ngClass]="subjectWiseColor[tt.subjectId]"
+                                            (dblclick)="updatePeriod(weekday.FRIDAY, tt, period)" role="button">
+                                            <div>
+                                                {{ tt.subjectName }}
+                                                <div style="float: right" *ngIf="editable && securityRights('ACADEMICS_TIME_TABLE_DELETE')" (click)="deleteTimetable(tt)">X</div>
+                                            </div>
+                                            {{ tt.teacher.fullName }}
+                                        </div>
+                                    </div>
+                                    <div style="text-align: -webkit-center;" *ngIf="editable && securityRights('ACADEMICS_TIME_TABLE_ADD')">
+                                        <button class="app-btn outline add-button" (click)="addPeriod(weekday.FRIDAY, period)">+</button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div *ngIf="timetable[weekday.SATURDAY] && timetable[weekday.SATURDAY][period] && timetable[weekday.SATURDAY][period].length > 0">
+                                        <div *ngFor="let tt of timetable[weekday.SATURDAY][period]; index as j;" class="tt-cell" [ngClass]="subjectWiseColor[tt.subjectId]"
+                                            (dblclick)="updatePeriod(weekday.SATURDAY, tt, period)" role="button">
+                                            <div>
+                                                {{ tt.subjectName }}
+                                                <div style="float: right" *ngIf="editable && securityRights('ACADEMICS_TIME_TABLE_DELETE')" (click)="deleteTimetable(tt)">X</div>
+                                            </div>
+                                            {{ tt.teacher.fullName }}
+                                        </div>
+                                    </div>
+                                    <div style="text-align: -webkit-center;" *ngIf="editable && securityRights('ACADEMICS_TIME_TABLE_ADD')">
+                                        <button class="app-btn outline add-button" (click)="addPeriod(weekday.SATURDAY, period)">+</button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div *ngIf="timetable[weekday.SUNDAY] && timetable[weekday.SUNDAY][period] && timetable[weekday.SUNDAY][period].length > 0">
+                                        <div *ngFor="let tt of timetable[weekday.SUNDAY][period]; index as j;" class="tt-cell" [ngClass]="subjectWiseColor[tt.subjectId]"
+                                            (dblclick)="updatePeriod(weekday.SUNDAY, tt, period)" role="button">
+                                            <div>
+                                                {{ tt.subjectName }}
+                                                <div style="float: right" *ngIf="editable && securityRights('ACADEMICS_TIME_TABLE_DELETE')" (click)="deleteTimetable(tt)">X</div>
+                                            </div>
+                                            {{ tt.teacher.fullName }}
+                                        </div>
+                                    </div>
+                                    <div style="text-align: -webkit-center;" *ngIf="editable && securityRights('ACADEMICS_TIME_TABLE_ADD')">
+                                        <button class="app-btn outline add-button" (click)="addPeriod(weekday.SUNDAY, period)">+</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="row" *ngIf="editable && securityRights('ACADEMICS_TIME_TABLE_ADD')">
+                            <div class="col-12">
+                                <button class="btn app-btn" style="margin: 10px;" (click)="addNewPeriodRow()">
+                                    <i class="fa fa-plus" aria-hidden="true"></i>
+                                    <span>Add New Period</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <ng-template #elseAddBlock>
+                        <div class="empty-punch">
+                            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                            <p class="empty-message">Time table is not created for Class & Section. Please click on 
+                             <a *ngIf="securityRights('ACADEMICS_TIME_TABLE_ADD')" style="color: #007bff; cursor: pointer;" (click)="addNewPeriodRowFromBottom()"><b>Add-Timetable </b></a> link.
+                            </p>
+                        </div>
+                    </ng-template>
+                </div>
+                <ng-template #elseBlock>
+                    <div class="empty-punch">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                        <p class="empty-message">Please select classroom to get the timetable.
+                        </p>
+                    </div>
+                </ng-template>
+            </div>
+            <!-- Shift body End -->
+        </div>
+    </div>
+</section>

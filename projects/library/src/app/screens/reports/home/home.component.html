@@ -1,0 +1,20 @@
+<section>
+    <div class="container-fluid mb-5">
+        <div class="row">
+            <div class="col-md-4 mt-3" *ngFor="let key of reportList | objToArray">
+                <div class="app-box ">
+                    <div class=" title-row">
+                        <span class="title">{{key}}</span>
+                    </div>
+                    <div class="app-list" *ngFor="let item of reportList[key]">
+                        <div class="list-item">
+                            <a href="javascript:void(0);" (click)="reportClicked(item)">
+                                <span>{{ item.text }}</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

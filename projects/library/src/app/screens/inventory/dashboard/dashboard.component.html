@@ -1,0 +1,64 @@
+<section>
+    <div class="container-fluid mb-5">
+        <div class="app-box summary-row">
+            <div>
+                <!-- <img [src]="bookData?.imageUrl" class="rounded" [alt]="bookData?.firstName"> -->
+                <span [title]="bookData?.title" class="bold">{{bookData?.title}}</span>
+                <span>ISBN: {{bookData?.isbn}}</span>
+                <span>Author: {{bookData?.author}}</span>
+                <a [routerLink]="[ '../..','edit',bookId]" class="app-icon-button"><i class="fa fa-pencil"></i>Edit</a>
+                <button type="button" [swal]="deleteSwal" (confirm)="deleteBook(deleteConfirmSwal)"
+                    class="app-icon-button danger"><i class="fa fa-trash"></i>Delete</button>
+            </div>
+            <div>
+                <ng-container *ngIf="bookData?.availableQty && bookData?.availableQty > 0;else elseBlock">
+                    <button class="btn app-btn" type="button" (click)="issueBookClick()">
+                        Issue Book
+                    </button>
+                </ng-container>
+                <ng-template #elseBlock>
+                    <button class="btn app-btn" type="button" (click)="waitingListClick()">
+                        Add to Waiting List
+                    </button>
+                </ng-template>
+            </div>
+        </div>
+        <div class="my-3">
+            <tabset type="pills" class="app-tab" #tabs>
+                <tab heading="Dashboard">
+                    <div class="my-3">
+                        <book-dashboard-overview #overview (setTab)="setTab($event)" [bookId]="bookId">
+                        </book-dashboard-overview>
+                    </div>
+                </tab>
+                <tab heading="Book Issued">
+                    <div class="my-3">
+                        <book-dashboard-transactions #transaction (updateTransactions)="updateTransactions()"
+                            [bookId]="bookId"></book-dashboard-transactions>
+                    </div>
+                </tab>
+                <tab heading="Waiting List">
+                    <div class="my-3">
+                        <book-dashboard-waiting-list #waitinglist (updateWaitingList)="updateWaitingList()"
+                            [bookId]="bookId"></book-dashboard-waiting-list>
+                    </div>
+                </tab>
+                <tab heading="Purchase History">
+                    <div class="my-3">
+                        <book-dashboard-purchases #purchaseHistory (updatePurchases)="updatePurchases()"
+                            [bookId]="bookId"></book-dashboard-purchases>
+                    </div>
+                </tab>
+            </tabset>
+        </div>
+    </div>
+</section>
+
+
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Book has been deleted." icon="success">
+</swal>

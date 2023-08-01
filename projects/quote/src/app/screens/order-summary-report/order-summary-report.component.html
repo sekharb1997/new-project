@@ -1,0 +1,53 @@
+<div class="body">
+  <div class="app-box mb-5 page">
+
+    <div class="title-row" style="border:none;">
+      <span class="title">Order Summary Report</span>
+      
+      <div class="actions" *ngIf="orderData && orderData.length>0">
+        <button class="btn app-btn" type="button" (click)="download()">
+          <i class="fa fa-download mr-1" aria-hidden="true"></i> Download
+        </button>
+      </div>
+    </div>
+    <br/>
+
+    <!-- start-->
+    <div class="table-kit">
+      <br />
+      <br />
+      <ng-container *ngIf="orderData && orderData.length>0; else noData">
+        <table id="academic-kit-table" style="width: 90%">
+        
+            <tr>
+              <th colspan="1">S.No</th>
+              
+              <th colspan="1">SKU's</th>
+              <th colspan="1">Total Ordered</th>              
+              <th colspan="1">Total Completed</th>
+              <th colspan="1">Total Processing</th>
+              <th colspan="1">Total Partially Shipped</th>
+              <th colspan="1">Referral Amount</th>
+            </tr>
+            <ng-container *ngFor="let item of orderData;let index=index">
+              <tr style="text-align:center;">
+                <td>{{index+1}}</td>
+                
+                <td>{{item.sku}}</td>
+                <td>{{item.totalOrdered? item.totalOrdered : 0}}</td>
+                <td>{{item.totalCompleted? item.totalCompleted : 0}}</td>
+                <td>{{item.totalProcessing? item.totalProcessing : 0}}</td>
+                <td>{{item.totalPartiallyShipped? item.totalPartiallyShipped :0}}</td>
+                <td>{{item.totalDiscount? item.totalDiscount:0}}</td>
+              </tr>
+            </ng-container>
+        </table>
+      </ng-container>
+      <ng-template #noData>
+        <div class="empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">No Order Details Found.</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>

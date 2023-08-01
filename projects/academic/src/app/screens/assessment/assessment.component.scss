@@ -1,0 +1,60 @@
+@import "styles/variables";
+
+.justify_content-left {
+    justify-content: left;
+}
+
+.right_sec_title--border {
+    border: 1px solid rgba(0, 0, 0, 0.125);
+    border-radius: 5px 5px 0 0;
+}
+
+.right_sec_body--border {
+    border: 1px solid rgba(0, 0, 0, 0.125);
+    border-top: none;
+}
+
+.filter-panel {
+    justify-content: left;
+}
+
+.app-btn {
+    span {
+        color: white;
+    }
+}
+
+.btn-add-school {
+    box-shadow: 0 0 5px #888;
+    background-color: #fff;
+    color: $app-color;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.dropdown {
+    cursor: pointer;
+}
+.empty-punch {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3em;
+  
+    img {
+        width: 120px;
+        height: auto;
+        max-height: 100%;
+    }
+  
+    p {
+        text-align: center;
+        margin-top: 2em;
+    }
+  }
+
+  .sub-title {
+      padding-bottom: 8px;
+  }

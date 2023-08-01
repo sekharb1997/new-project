@@ -1,0 +1,9 @@
+<form class="row form-body " novalidate [formGroup]="frmPayrollReport" (ngSubmit)="viewGeneratePayroll()">
+    <div class="col-12 form-group my-2">
+        <input type="text" class="form-control" placeholder="Enter Month" formControlName="month"
+            aria-describedby="Enter Month" [bsConfig]="bsConfig" bsDatepicker />
+    </div>
+    <div class="col-12 my-2 ">
+        <button class="app-btn float-right" [disabled]="frmPayrollReport.invalid" type="submit"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>

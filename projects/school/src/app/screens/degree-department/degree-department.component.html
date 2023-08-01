@@ -1,0 +1,197 @@
+<section *ngIf="securityRights('CLASSROOM_SETUP_VIEW')">
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="col-sm-6 d-inline-flex">
+                <div class="search-panel">
+                    <div class="wrapper-input">
+                        <i class="fa fa-search" aria-hidden="true"></i>
+                        <input type="text" placeholder="Search here.." [(ngModel)]="searchDegree" />
+                    </div>
+                </div>
+                <button class="app-btn outline" (click)="searchSelectionEvent()"><i class="fa fa-search"></i>&nbsp;Search</button>
+            </div>
+            <a *ngIf="securityRights('CLASSROOM_SETUP_ADD')" class="btn app-btn" (click)="addEditDegree(true)">
+                <i class="fa fa-plus" aria-hidden="true"></i>
+                <span>Add New Degree</span>
+            </a>
+        </div>
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="title">
+                    Degree & Department
+                </span>
+                <div class="col">
+                    <input type="checkbox" name="status" (change)="getDegrees()" [(ngModel)]="showInactive" />
+                    <span style="padding-left: 5px;">Show Inactive Degrees</span>
+                </div>
+            </div>
+            <div class="form-body mx-0">
+                <div class="row">
+                    <div class="col-3">
+                        <ul class="list-group" cdkDropList (cdkDropListDropped)="degreeDrop($event)">
+                            <li cdkDrag class="list-group-item" *ngFor="let item of degreeList; let i = index"
+                                (click)="getDepartments(item)"
+                                [ngClass]="{ active: selectedDegree?.degreeId === item.degreeId }">
+                                {{ item.degreeName }}
+                                <div class="dropdown" style="float: right;" dropdown container="body"
+                                    (click)="$event.stopPropagation()">
+                                    <i id="basic-link" class="fa fa-ellipsis-v dropdown-toggle-split" aria-hidden="true"
+                                        dropdownToggle placement="bottom right"></i>
+                                    <ul id="basic-link-dropdown" *dropdownMenu class="dropdown-menu dropdown-menu-right"
+                                        role="menu" aria-labelledby="basic-link">
+                                        <li *ngIf="securityRights('CLASSROOM_SETUP_EDIT')">
+                                            <button class="dropdown-item app-icon-button outline"
+                                                (click)="addEditDegree(false, item)">
+                                                <i class="fa fa-pencil"></i> Edit
+                                            </button>
+                                        </li>
+                                        <li *ngIf="securityRights('CLASSROOM_SETUP_DELETE')">
+                                            <button type="button" [swal]="deleteSwal"
+                                                (confirm)="delete(deleteConfirmSwal, 'degree', item)"
+                                                class="dropdown-item app-icon-button danger">
+                                                <i class="fa fa-trash"></i> Delete
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col pl-0" *ngIf="selectedDegree">
+                        <div class="title-row right_sec_title--border justify_content-left">
+                            <div class="col">
+                                <input type="checkbox" name="status" (change)="getDepartments(selectedDegree)" [(ngModel)]="showInactiveDepartment" />
+                                <span style="padding-left: 5px;">Show Inactive Departments</span>
+                            </div>
+                            <div class="col" *ngIf="selectedDepartment">
+                                <input type="checkbox" name="status" (change)="getClassrooms(selectedDepartment)" [(ngModel)]="showInactiveYear" />
+                                <span style="padding-left: 5px;">Show Inactive Year</span>
+                            </div>
+                            <div class="col" >
+                                <input *ngIf="selectedCourse" type="checkbox" name="status" (change)="getSections(selectedCourse)" [(ngModel)]="showInactiveSection" />
+                                <span *ngIf="selectedCourse" style="padding-left: 5px;">Show Inactive Section</span>
+                            </div>
+                        </div>
+                        <div class="form-body right_sec_body--border mx-0 my-0">
+                            <div class="row">
+                                <div class="col-4">
+                                    <a *ngIf="securityRights('CLASSROOM_SETUP_ADD')" [ngClass]="{'disabled-div' : showInactive == true}" class="btn btn-block btn-add-school mb-3" (click)="addEditDepartment()">
+                                        <i class="fa fa-plus"></i> Add Department
+                                    </a>
+                                    <ul class="list-group" cdkDropList (cdkDropListDropped)="departmentDrop($event)">
+                                        <li cdkDrag class="list-group-item"
+                                            *ngFor="let item of selectedDegree.deptList; let i = index"
+                                            (click)="getClassrooms(item)"
+                                            [ngClass]="{ active: selectedDepartment?.deptId === item.deptId }">
+                                            {{ item.departmentName || item.deptId }}
+
+                                            <span class="dropdown" style="float: right;" dropdown container="body">
+                                                <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true"
+                                                    dropdownToggle placement="bottom right"></i>
+                                                <ul id="basic-link-dropdown" *dropdownMenu
+                                                    class="dropdown-menu dropdown-menu-right" role="menu"
+                                                    aria-labelledby="basic-link">
+                                                    <li>
+                                                        <button class="dropdown-item app-icon-button outline"
+                                                            (click)="addEditDepartment(false, item)">
+                                                            <i class="fa fa-pencil"></i> Edit
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button type="button" [swal]="deleteSwal"
+                                                            (confirm)="delete(deleteConfirmSwal, 'department', item)"
+                                                            class="dropdown-item app-icon-button danger">
+                                                            <i class="fa fa-trash"></i> Delete
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-4">
+                                    <a [ngClass]="{'disabled-div' : showInactive == true || showInactiveDepartment == true}" class="btn btn-block btn-add-school mb-3" *ngIf="selectedDepartment"
+                                        (click)="addEditYear(true)">
+                                        <i class="fa fa-plus"></i> Add Year
+                                    </a>
+                                    <ul class="list-group" *ngIf="selectedDepartment" cdkDropList
+                                        (cdkDropListDropped)="classDrop($event)">
+                                        <li cdkDrag class="list-group-item"
+                                            *ngFor="let item of selectedDepartment.coursesList; let i = index"
+                                            (click)="getSections(item)"
+                                            [ngClass]="{ active: selectedCourse?.courseId === item.courseId }">
+                                            {{ item.courseName || item.courseId }}
+
+                                            <span class="dropdown" style="float: right;" dropdown container="body">
+                                                <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true"
+                                                    dropdownToggle placement="bottom right"></i>
+                                                <ul id="basic-link-dropdown" *dropdownMenu
+                                                    class="dropdown-menu dropdown-menu-right" role="menu"
+                                                    aria-labelledby="basic-link">
+                                                    <li>
+                                                        <button class="dropdown-item app-icon-button outline"
+                                                            (click)="addEditYear(false, item)">
+                                                            <i class="fa fa-pencil"></i> Edit
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button type="button" [swal]="deleteSwal"
+                                                            (confirm)="delete(deleteConfirmSwal, 'year', item)"
+                                                            class="dropdown-item app-icon-button danger">
+                                                            <i class="fa fa-trash"></i> Delete
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-4">
+                                    <a [ngClass]="{'disabled-div' : showInactive == true || showInactiveDepartment == true}" class="btn btn-block btn-add-school mb-3" *ngIf="selectedCourse"
+                                        (click)="addEditSection()">
+                                        <i class="fa fa-plus"></i> Add Section
+                                    </a>
+                                    <ul class="list-group" *ngIf="selectedCourse" cdkDropList
+                                        (cdkDropListDropped)="sectionDrop($event)">
+                                        <li cdkDrag class="list-group-item"
+                                            *ngFor="let item of selectedCourse.classroomsList; let i = index">
+                                            {{ item.classroomName }}
+
+                                            <span class="dropdown" style="float: right;" dropdown container="body">
+                                                <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true"
+                                                    dropdownToggle placement="bottom right"></i>
+                                                <ul id="basic-link-dropdown" *dropdownMenu
+                                                    class="dropdown-menu dropdown-menu-right" role="menu"
+                                                    aria-labelledby="basic-link">
+                                                    <li>
+                                                        <button class="dropdown-item app-icon-button outline"
+                                                            (click)="addEditSection(selectedCourse.classroomsList[i])">
+                                                            <i class="fa fa-pencil"></i> Edit
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button type="button" [swal]="deleteSwal" (confirm)="
+                                                                delete(deleteConfirmSwal, 'section', selectedCourse.classroomsList[i])
+                                                            " class="dropdown-item app-icon-button danger">
+                                                            <i class="fa fa-trash"></i> Delete
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [allowOutsideClick]="false" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Data has been deleted." icon="success"> </swal>

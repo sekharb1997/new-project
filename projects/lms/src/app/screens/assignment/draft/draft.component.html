@@ -1,0 +1,92 @@
+
+<section>
+    <div class="container-fluid" *ngIf="securityRights('ASSIGNMENTS_DRAFT_VIEW')">
+        <!-- Filter area start -->
+        <div class="app-box filter-panel">
+            <div class="col">
+                <app-assignment-filter (filter)="filterData($event)" [queryParamObj]="queryParamObj">
+                </app-assignment-filter>
+            </div>
+        </div>
+        <div class="app-box mb-5">
+            <!-- Title Start -->
+            <div class="title-row">
+                <span class="title">Draft Assignment</span>
+                <button *ngIf="securityRights('PUBLISH_ASSIGNMENTS')  && selectedAssignment?.assignmentId" type="button" class="btn app-btn float-right"  (click)="pushAssignment(selectedAssignment)">
+                    <span><i class="fas fa-arrow-up mr-2"></i>Publish</span>
+                </button>
+            </div>
+
+            <!-- Title End -->
+            <!-- Assignment body Start -->
+            <div class="assignment-body">
+                <div class="row" *ngIf="assignments && assignments.length > 0; else elseBlock">
+                    <!-- Left panel start -->
+                    <div class="col-3">
+                        <ul class="list-group app-ul-list assignment-list">
+                            <li class="list-group-item"
+                                [ngClass]="{'active': assignment?.assignmentId === selectedAssignment?.assignmentId}"
+                                *ngFor="let assignment of assignments; index as i;" (click)="selectAssignment(assignment)">{{ assignment?.title }}
+                                <div style="float: right">
+                                    <span dropdown container="body">
+                                        <a dropdownToggle (click)="actionButton($event)"
+                                            aria-controls="basic-link-dropdown" type="button" class="list-icon"><i
+                                                class="fa fa-ellipsis-v" aria-hidden="true"></i></a>
+                                        <ul *dropdownMenu class="dropdown-menu" role="menu"
+                                            aria-labelledby="basic-link">
+                                            <li>
+                                                <button type="button" (click)="editAssignment(assignment)"
+                                                         class="dropdown-item app-icon-button outline">
+                                                    <i class="fa fa-pencil"></i> Edit
+                                                </button>
+                                            </li>
+                                            <li>
+                                                <button style="color: #ee5a5a;" type="button" [swal]="deleteSwal" (confirm)="deleteAssignment(deleteConfirmSwal,  assignment)"
+                                                *ngIf="securityRights('ASSIGNMENTS_DRAFT_DELETE')"  class="dropdown-item app-icon-button danger">
+                                                    <i style="color: #ee5a5a;" class="fa fa-trash"></i> Delete
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Left panel end -->
+                    <!-- Main panel start -->
+                    <div class="col-9">
+                        <div class="app-box" *ngIf="selectedAssignment; else elseEmptyAssignment">
+                            <!-- <div class="title-row">
+                                <span class="title">Assignment Mapping</span>
+                            </div> -->
+                            <div class="card-body">
+                                <app-draft-assignment-detail [selectedAssignment]="selectedAssignment"></app-draft-assignment-detail>
+                            </div>
+                        </div>
+                        <ng-template #elseEmptyAssignment>
+                            <div class="empty-punch">
+                                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                <p class="empty-message">Please select a assignment to view details.</p>
+                            </div>
+                        </ng-template>
+                    </div>
+                    <!-- Main panel end -->
+                </div>
+                <ng-template #elseBlock>
+                    <div class="empty-punch">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                        <p class="empty-message">{{emptyAssignmentMsg}}</p>
+                    </div>
+                </ng-template>
+            </div>
+            <!-- Assignment body End -->
+        </div>
+    </div>
+</section>
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+[showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Data has been deleted." icon="success"> </swal>
+

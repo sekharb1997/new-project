@@ -1,0 +1,75 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel justify-content-start">
+            <div class="col-4">
+                <ng-select [items]="busTrips" bindLabel="tripName" bindValue="tripId" [(ngModel)]="tripId" placeholder="Select Trip">
+                    <ng-template ng-label-tmp let-item="item">
+                        <span>{{ item.tripName }}</span>
+                    </ng-template>
+                    <ng-template ng-option-tmp let-item="item" >
+                        <label style="display:inline-grid">
+                            <span>{{ item.tripName }}</span>
+                            <span style="font-size:11px;">
+                                <ng-container *ngIf="item?.route?.routeName">{{ item?.route?.routeName }} | </ng-container>
+                                <ng-container *ngIf="item?.route?.routeType">{{ item?.route?.routeType }} | </ng-container>
+                                <ng-container *ngIf="item?.busProfile?.busNumber">{{ item?.busProfile?.busNumber }}</ng-container>
+                            </span>
+                        </label>
+                    </ng-template>
+                </ng-select>
+            </div>
+            <div class="col-1">
+                <button class="app-btn outline" (click)="getTripwiseStudentData()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+            </div>
+        </div>
+        <div class="app-box mb-5" *ngIf="studentData && studentData.length > 0; else elseNoData">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Tripwise Student Report</span>
+                </div>
+                <div class="col">
+                    <div class="row filter-inputs justify-content-end">
+                        <div class="mr-3">
+                            <app-column-config [type]="'TRIP_WISE_STUDENT_REPORT'" (setColumnConfig)="setColumnConfig($event)">
+                            </app-column-config>
+                        </div>
+                        <div class="mr-3">
+                            <button class="app-btn" (click)="export()"> <i class="fa fa-download mr-1" aria-hidden="true"></i><span
+                                    class="ml-1">Download</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ngx-datatable #aksharTable class="material no-sort" [virtualization]="false" [scrollbarH]="true"
+                columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="studentData"
+                [count]="total">
+                <ngx-datatable-column [flexGrow]="0.5" name="S.No.">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ng-container *ngFor="let column of columnMetaInfo">
+                    <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+                        <!-- <ng-container *ngSwitchCase="'birthday'">
+                            <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    {{ row['birthday'] | date : 'dd-MMM-yyyy' }}
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ng-container> -->
+                        <ng-container *ngSwitchDefault>
+                            <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                            </ngx-datatable-column>
+                        </ng-container>
+                    </ng-container>
+                </ng-container>
+            </ngx-datatable>
+        </div>
+        <ng-template #elseNoData>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Tripwise student report doesn't exist.</p>
+            </div>
+        </ng-template>
+    </div>
+</section>

@@ -1,0 +1,150 @@
+<section>
+    <div class="container-fluid">
+        <form class="app-box filter-panel" [formGroup]="filterForm">
+            <div class="col-md-2">
+                <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year" [multiple]="false">
+                </ng-select>
+            </div>
+            <div class="col-md-1">
+                <button class="app-btn outline" [disabled]="filterForm?.invalid" (click)="getSummary()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+            <div class="col-md-9"></div>
+        </form>
+        <ng-container *ngIf="summary; else elseSummary">
+            <div class="row">
+                <div class="col-sm-2" *ngFor="let item of summary">
+                    <div class="card text-white mb-3" [ngStyle]="{'background-color' : item.color}" role="button" (click)="summaryClicked(item.type)">
+                        <div class="card-body">
+                            <h6 class="card-title">{{item.type}}</h6>
+                            <p class="card-text">{{item.value | currency:'INR':'symbol-narrow':'.0' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="col-sm-2">
+                    <div class="card card-cheque text-white mb-3" role="button" (click)="summaryClicked('PRESS')">
+                        <div class="card-body">
+                            <h6 class="card-title">PRESS</h6>
+                            <p class="card-text">{{summary.PRESS | currency:'INR':'symbol-narrow':'.0' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="card card-debit text-white mb-3" role="button" (click)="summaryClicked('SPECIALS')">
+                        <div class="card-body">
+                            <h6 class="card-title">SPECIALS</h6>
+                            <p class="card-text">{{summary.SPECIALS | currency:'INR':'symbol-narrow':'.0' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="card card-online text-white mb-3" role="button" (click)="summaryClicked('EXTRA')">
+                        <div class="card-body">
+                            <h6 class="card-title">EXTRA</h6>
+                            <p class="card-text">{{summary.EXTRA | currency:'INR':'symbol-narrow':'.0' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="card card-paytm text-white mb-3" role="button" (click)="summaryClicked('MERIT')">
+                        <div class="card-body">
+                            <h6 class="card-title">MERIT</h6>
+                            <p class="card-text">{{summary.MERIT | currency:'INR':'symbol-narrow':'.0' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="card card-payu text-white mb-3" role="button" (click)="summaryClicked('tution')">
+                        <div class="card-body">
+                            <h6 class="card-title">TUTION</h6>
+                            <p class="card-text">{{summary.tution | currency:'INR':'symbol-narrow':'.0' }}</p>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+            <div class="app-box mb-5">
+                <div class="row title-row">
+                    <div class="col-sm-3">
+                        <span class="title">Concession Report</span>
+                    </div>
+                    <div class="col">
+                        <div class="row filter-inputs justify-content-end">
+                            <div class="col-sm-1" *ngIf="list && list.length > 0">
+                                <button class=" app-btn float-right" type="button" (click)="download()">
+                                    <i class="fa fa-download mr-1" aria-hidden="true"></i>Download</button>
+                            </div>
+                            <!-- <div class="col-sm-2">
+                                <app-column-config [tableName]="'STUDENT_FEE_PAYMENTS'"
+                                    (setColumnConfig)="setColumnConfig($event)">
+                                </app-column-config>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+                <ngx-datatable #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                    [rows]="list" [externalPaging]="true" [count]="total" [offset]="search.page" [limit]="search.size" [externalSorting]="true" [loadingIndicator]="loading"
+                    (sort)="onSort($event)" (page)="setPage($event)">
+                    <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="studentProfileId">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ search.page * 10 + rowIndex + 1 }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1.5" name="Student Name">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row.student?.firstName }} {{ row.student?.lastName }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Roll Number">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row.student?.rollNbr }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Admission Number">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row.student?.admissionNumber }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Class">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row.student?.classroom?.courseName }} {{ row.student?.classroom?.classroomName }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Concession Code" prop="concessionCode" *ngIf="!selectedCode">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Concession Amount">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{row.concessionAmount | currency:'INR':'symbol-narrow':'.0'}}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-footer *ngIf="list?.length">
+                        <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage"
+                            let-offset="offset" let-isVisible="isVisible">
+                            <span class="pl-3">Displaying</span>&nbsp;
+                            <ng-container *ngIf="rowCount && rowCount > 10;else lessRows">
+                                <ng-select appendTo="ngx-datatable" class="col-1" placeholder="Page Size" [items]="pageSizes" dropdownPosition="top" [(ngModel)]="selectedPageSize"
+                                    (ngModelChange)="selectedPageChange()">
+                                </ng-select>
+                            </ng-container>
+                            <ng-template #lessRows>
+                                <span>
+                                    {{ rowCount }}
+                                </span>&nbsp;
+                            </ng-template>
+                            <span>of {{rowCount?.toLocaleString()}} entries</span>
+                            <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'" [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                                [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize" [count]="rowCount" [hidden]="false"
+                                (change)="table.onFooterPage($event)">
+                            </datatable-pager>
+                        </ng-template>
+                    </ngx-datatable-footer>
+                </ngx-datatable>
+            </div>
+        </ng-container>
+        <ng-template #elseSummary>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Concession details doesn't exist or you have not selected academic year
+                    yet.</p>
+            </div>
+        </ng-template>
+    </div>
+</section>

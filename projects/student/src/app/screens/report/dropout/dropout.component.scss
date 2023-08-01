@@ -1,0 +1,36 @@
+@import "styles/variables";
+
+// .app-box {
+//     margin-right: 4rem;
+//     margin-left: 4rem;
+// }
+
+
+.form-group {
+    margin-bottom: 0;
+}
+
+.form-body {
+    margin: 0;
+    padding: 0;
+}
+
+.empty-punch {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3em;
+  
+    img {
+        width: 120px;
+        height: auto;
+        max-height: 100%;
+    }
+  
+    p {
+        text-align: center;
+        margin-top: 2em;
+    }
+}

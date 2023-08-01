@@ -1,0 +1,264 @@
+<section>
+    <div class="container-fluid">
+        <div class="alert alert-primary" *ngIf="showNote" role="alert">
+            <i class="fa fa-info-circle"></i>&nbsp; You are editing a dropped student.
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close" (click)="showNote = false">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <form novalidate [formGroup]="profileForm" (submit)="save(issueSwal)">
+            <div class="app-box mb-5">
+                <div class="title-row">
+                    <span class="title">{{ isEditMode ? "Edit" : "Add" }} Student Profile</span>
+                    <div class="d-inline-flex">
+                        <button *ngIf="securityRights('STUDENT_PROFILE_DROP') && isEditMode && !isDropped" type="submit" class="app-btn danger" [swal]="deleteSwal" (confirm)="dropStudent()"><i class="fa fa-user-times" aria-hidden="true"></i>&nbsp;Drop</button>
+                        <button *ngIf="securityRights('STUDENT_PROFILE_DROP') && isDropped" type="button" class="app-btn " (click)="activateStudent()"><i class="fa fa-user-plus" aria-hidden="true"></i>&nbsp;Activate</button>
+                        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+                        <button type="button" (click)="cancel()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="row mt-2 mb-4">
+                        <div class="col-12">
+                            <p class="title">Personal Information</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-9">
+                            <div class="row">
+                                <div class="col-4 form-group">
+                                    <label class="required">First Name</label>
+                                    <input type="text" class="form-control" formControlName="firstName" aria-describedby="First Name" />
+                                    <validation-message [control]="profileForm.controls.firstName" message="First Name" [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                                <div class="col-4 form-group">
+                                    <label class="required">Last Name</label>
+                                    <input type="email" class="form-control" formControlName="lastName" aria-describedby="Last Name" />
+                                    <validation-message [control]="profileForm.controls.lastName" message="Last Name" [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                                <div class="col-4 form-group">
+                                    <label class="required">Gender</label>
+                                    <div>
+                                        <div *ngFor="let item of genderData" class="custom-control custom-radio custom-control-inline">
+                                            <input type="radio" [id]="'radio' + item" formControlName="gender" class="custom-control-input" [value]="item" />
+                                            <label class="custom-control-label" [for]="'radio' + item">{{ item
+                                                }}</label>
+                                        </div>
+                                        <validation-message [control]="profileForm.controls.gender" message="Gender" [isFormSubmitted]="isFormSubmitted">
+                                        </validation-message>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-4 form-group">
+                                    <label>Aadhar Number</label>
+                                    <input type="text" class="form-control" formControlName="aadharNbr" aria-describedby="Aadhar Number" />
+                                    <validation-message [control]="profileForm.controls.aadharNbr" message="Aadhar Number" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                </div>
+                                <div class="col-4 form-group">
+                                    <label class="required">Date Of Birth</label>
+                                    <input type="text" class="form-control" formControlName="dateOfBirth" aria-describedby="Date Of Birth" [bsConfig]="bsConfig" bsDatepicker />
+                                    <div class="icon-box">
+                                        <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                                    </div>
+                                    <validation-message [control]="profileForm.controls.dateOfBirth" message="Date Of Birth" [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                </div>
+                                <div class="col-4 form-group">
+                                    <!-- <label>Blood Group</label>
+                                    <ng-select [items]="bloodGroupData" formControlName="bloodGroup"
+                                        placeholder="Select Blood Group" aria-describedby="Blood Group">
+                                    </ng-select> -->
+
+                                    <app-select-box module="STUDENT" label="Blood Group" controlName="bloodGroup" [group]="profileForm" [categoryName]="lookupCategory.BLOOD_GROUP"
+                                        [displayName]="'Blood Group'" [allowAdd]="true">
+                                    </app-select-box>
+
+                                </div>
+                            </div>
+                            <div class="row"></div>
+                        </div>
+                        <div class="col-3 py-2 text-center">
+                            <app-image-upload [imageUrl]="image" (uploadedFile)="uploadedFile($event)">
+                            </app-image-upload>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-2 mb-4">
+                        <div class="col-12">
+                            <p class="title">Academic Details</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-3 form-group">
+                                    <label class="required">Class</label>
+                                    <app-single-classroom [(value)]="classroomId" (valueChange)="classroomChangeEvent($event)">
+                                    </app-single-classroom>
+                                    <div class="app-text-danger" *ngIf="isClassSection">* Class is required</div>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Roll Number</label>
+                                    <input type="text" class="form-control" formControlName="rollNbr" aria-describedby="Roll Number" />
+                                    <validation-message [control]="profileForm.controls.rollNbr" message="Roll Number" [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Admission Number</label>
+                                    <input type="text" class="form-control" formControlName="admissionNumber" aria-describedby="Admission Number" />
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Date Of Joining</label>
+                                    <input type="text" class="form-control" formControlName="dateOfJoining" aria-describedby="Date Of Joining" [bsConfig]="bsConfig" bsDatepicker />
+                                    <div class="icon-box">
+                                        <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3 form-group">
+                                    <app-select-box label="Admitted Academic Year" controlName="admittedAcademicYear" [group]="profileForm"
+                                        [categoryName]="lookupCategory.ADMITTED_ACADEMIC_YEAR" module="ADMISSIONS" [displayName]="'Year'" [allowAdd]="true">
+                                    </app-select-box>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Class Of Admission</label>
+                                    <app-select-box module="STUDENT" customFields="" controlName="classOfAdmission" [group]="profileForm"
+                                        displayName="Class of Admission" [isFormSubmitted]="isFormSubmitted" [categoryName]="lookupCategory.CLASS_OF_ADMISSION" [allowAdd]="true">
+                                    </app-select-box>
+                                    <!-- <app-select-course [(value)]="classOfAdmission" controlName="classOfAdmission" (valueChange)="courseChangeEvent($event)">
+                                    </app-select-course> -->
+                                    <!-- <input type="text" class="form-control" formControlName="classOfAdmission" aria-describedby="Class Of Admission" /> -->
+                                </div>
+                                <div class="col-3 form-group">
+                                    <app-select-box label="Admission Category" controlName="admissionCategory" [group]="profileForm"
+                                        [categoryName]="lookupCategory.ADMISSION_CATEGORY" module="ADMISSIONS" [displayName]="'Category'" [allowAdd]="true">
+                                    </app-select-box>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Enrollment Number</label>
+                                    <input type="text" class="form-control" formControlName="enrollmentId" aria-describedby="Enrollment Number" />
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Boarding Type</label>
+                                    <app-select-box module="STUDENT" controlName="boardingType" [group]="profileForm" [isFormSubmitted]="isFormSubmitted"
+                                        [categoryName]="lookupCategory.BoardingType" [displayName]="'BoardingType'" [allowAdd]="true">
+                                    </app-select-box>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-2 mb-4">
+                        <div class="col-12">
+                            <p class="title">Other Information</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="row">
+                                <!-- <div class="col-3 form-group">
+                                    <label>Nationality</label>
+                                    <input type="text" class="form-control" formControlName="nationality" aria-describedby="Nationality" />
+                                </div> -->
+                                <div class="col-3 form-group">
+                                    <app-select-box label="Nationality" controlName="nationality" [group]="profileForm" [categoryName]="lookupCategory.NATIONALITY" module="STUDENT"
+                                        [displayName]="'Nationality'" [allowAdd]="true">
+                                    </app-select-box>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Place Of Birth</label>
+                                    <input type="text" class="form-control" formControlName="placeOfBirth" aria-describedby="Place Of Birth" />
+                                </div>
+                                <div class="col-3 form-group">
+                                    <app-select-box label="Religion" controlName="religion" [group]="profileForm" [categoryName]="lookupCategory.RELIGION" module="STUDENT"
+                                        [displayName]="'Religion'" [allowAdd]="true">
+                                    </app-select-box>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Identification Marks</label>
+                                    <input type="text" class="form-control" formControlName="identificationMarks" aria-describedby="Identification Marks" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3 form-group">
+                                    <app-select-box label="Caste" controlName="caste" [group]="profileForm" [categoryName]="lookupCategory.CASTE" module="STUDENT"
+                                        [displayName]="'Caste'" [allowAdd]="true">
+                                    </app-select-box>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Sub Caste</label>
+                                    <input type="text" class="form-control" formControlName="subCaste" aria-describedby="Sub Caste" />
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Is Lateral</label>
+                                    <select class="form-control" formControlName="lateralInd" placeholder="Select" aria-describedby="Is Lateral">
+                                        <option value="Y">Yes</option>
+                                        <option value="N">No</option>
+                                    </select>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Is Physically Challenged</label>
+                                    <select class="form-control" formControlName="physicallyChallengedInd" placeholder="Select" aria-describedby="Is Physically Challenged">
+                                        <option value="Y">Yes</option>
+                                        <option value="N">No</option>
+                                    </select>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Reserved Category</label>
+                                    <select class="form-control" formControlName="reserveCategoryInd" placeholder="Select" aria-describedby="Reserved Category">
+                                        <option value="Y">Yes</option>
+                                        <option value="N">No</option>
+                                    </select>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Parent Annual Income</label>
+                                    <input type="text" class="form-control" formControlName="parentAnnualIncome" aria-describedby="Parent Annual Income" />
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Economic Backward</label>
+                                    <select class="form-control" formControlName="econBackwardInd" placeholder="Select" aria-describedby="Economic Backward">
+                                        <option value="Y">Yes</option>
+                                        <option value="N">No</option>
+                                    </select>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Mother Tongue</label>
+                                    <input type="text" class="form-control" formControlName="motherTongue" aria-describedby="Mother Tongue" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3 form-group">
+                                    <label>First Language</label>
+                                    <app-select-box module="STUDENT" controlName="speakingLanguageI" [isFormSubmitted]="isFormSubmitted" [categoryName]="lookupCategory.Languages"
+                                        [displayName]="'Languages'" [group]="profileForm" [allowAdd]="true">
+                                    </app-select-box>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Second Language</label>
+                                    <app-select-box module="STUDENT" controlName="speakingLanguageII" [group]="profileForm" [isFormSubmitted]="isFormSubmitted"
+                                        [categoryName]="lookupCategory.Languages" [displayName]="'Languages'" [allowAdd]="true">
+                                    </app-select-box>
+                                </div>
+                                <div class="col-3 form-group">
+                                    <label>Third Language</label>
+                                    <app-select-box module="STUDENT" controlName="speakingLanguageIII" [group]="profileForm" [isFormSubmitted]="isFormSubmitted"
+                                        [categoryName]="lookupCategory.Languages" [displayName]="'Languages'" [allowAdd]="true">
+                                    </app-select-box>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<swal #deleteSwal title="Are you sure?" text="Please make sure to adjust all the fees before dropping the student!" icon="warning" [showCancelButton]="true" [focusCancel]="true"
+    confirmButtonColor="#3085d6" cancelButtonColor="#d33" confirmButtonText="Yes, Drop Student" [allowOutsideClick]="false" cancelButtonText="No, cancel pls!">
+</swal>
+
+<swal #issueSwal (confirm)="cancel()" title="" [allowOutsideClick]="false" text="Profile has been {{ isEditMode ? 'edited' : 'added' }} successfully." icon="success">
+</swal>

@@ -1,0 +1,120 @@
+<section>
+    <div class="container-fluid">
+        <!-- Header Start -->
+        <div class="app-box filter-panel" [formGroup]="group">
+            <!-- Filter Start -->
+            <!-- <div class="col-2">
+                <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year"
+                    [multiple]="false">
+                </ng-select>
+            </div> -->
+            <div class="col-sm-3">
+                <app-single-classroom [(value)]="group.value.classroomId" (valueChange)="classroomChanged($event)">
+                </app-single-classroom>
+            </div>
+            <div class="col-2">
+                <ng-select [items]="categories" formControlName="feeCategory" placeholder="Select Category"
+                    [multiple]="false" bindValue="value" bindLabel="value">
+                </ng-select>
+            </div>
+           
+            <div class="col-1">
+                <button type="button" class="btn app-btn" (click)="filter()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+            </div>
+            <!-- Filter End -->
+            <!-- Action button Start -->
+            <div class="col-2">
+                <div class="btn-group" dropdown>
+                    <button id="button-basic" dropdownToggle type="button"
+                        class="btn btn-primary dropdown-toggle copy-btn" aria-controls="dropdown-basic">
+                        <i class="fa fa-files-o" aria-hidden="true"></i>&nbsp;
+                        Copy Fee Setup <span class="caret"></span>
+                    </button>
+                    <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu" role="menu"
+                        aria-labelledby="button-basic">
+                        <li role="menuitem"><a class="dropdown-item" href="#" (click)="copyFromYear()">Copy From
+                                Previous Academic Year</a></li>
+                        <li *ngIf="feeSetup && feeSetup?.length > 0" class="divider dropdown-divider"></li>
+                        <li *ngIf="feeSetup && feeSetup?.length > 0" role="menuitem"><a class="dropdown-item" href="#"
+                                (click)="copyFeeSetup()">Copy This Fee Setup</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-2" *ngIf="securityRights('CLASSWISE_FEE_SETUP_ADD')">
+                <button type="button" class="btn app-btn" (click)="add()"><i class="fa fa-plus"></i>&nbsp;&nbsp;Add Fee
+                    Setup</button>
+            </div>
+            <!-- Action button End -->
+        </div>
+        <!-- Header End -->
+        <!-- Fee Setup Start -->
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Classwise Fee Setup</span>
+                </div>
+                <div class="col">
+                </div>
+            </div>
+            <div class="outer-body" *ngIf="feeSetup && feeSetup?.length > 0; else elseBlock">
+                <div class="card" *ngFor="let fee of feeSetup; let i = index let isLast = last"
+                    [ngClass]="!isLast ? 'b-m-20' : ''">
+                    <div class="card-header">{{ fee?.feeHead?.headName }}</div>
+                    <div class="card-body">
+                        <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex"
+                            [headerHeight]="50" [footerHeight]="0" rowHeight="auto" [rows]="fee?.termList"
+                            [externalPaging]="false" [externalSorting]="false">
+                            <ngx-datatable-column name="S.No" [flexGrow]="1" [sortable]="false">
+                                <ng-template let-rowIndex="rowIndex" let-row="row" ngx-datatable-cell-template>
+                                    <strong>{{ rowIndex + 1 }}</strong>
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column [flexGrow]="1" name="Term" prop="teacherRemarks" [sortable]="false">
+                                <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                    {{ row?.feeTerm?.termName }}
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column [flexGrow]="1" name="Amount" prop="feeAmount">
+                                <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                    {{ row?.feeAmount | currency:'INR':'symbol-narrow':'.0' }}
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column [flexGrow]="1" name="Due Date" prop="dueDate">
+                                <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                    {{ row?.dueDate | date : 'dd-MMM-yyyy' }}
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column [flexGrow]="1" name="Actions" prop="employeeRequestId"
+                                [sortable]="false">
+                                <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                    <button *ngIf="securityRights('CLASSWISE_FEE_SETUP_EDIT')"
+                                        class="app-icon-button outline" (click)="edit(row)">
+                                        <i class="fa fa-pencil"></i>
+                                    </button>
+                                    <button *ngIf="securityRights('CLASSWISE_FEE_SETUP_DELETE')" type="button"
+                                        (click)="delete(row)" class="app-icon-button danger">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ngx-datatable>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <ng-template #elseBlock>
+            <div class="app-box mb-5">
+                <div class="empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p *ngIf="feeSetup?.length === 0" class="empty-message">Fee setup detail is not exist for
+                        selected
+                        filter criteria.</p>
+                    <p *ngIf="feeSetup?.length !== 0" class="empty-message">Please do selection in filter to view
+                        fee
+                        setup details.</p>
+                </div>
+            </div>
+        </ng-template>
+        <!-- Fee Setup End -->
+    </div>
+</section>

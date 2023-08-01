@@ -1,0 +1,80 @@
+<!-- Modal header start -->
+<div class="modal-header">
+    <h4 class="title" style="display: flex;">Select Employee
+        <ng-select [items]="empdepartments" [(ngModel)]="empdepartment" placeholder="Select Department"
+            style="margin-left: 10px; margin-top: -5px;" [multiple]="true" (change)="onEmpDepartmentChanged($event)"
+            [closeOnSelect]="false">
+            <!-- <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index">
+                <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> Select All
+            </ng-template> -->
+            <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                <input id="item-{{index}}" type="checkbox" [ngModel]="item$.selected" /> {{item}}
+            </ng-template>
+            <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                <div class="ng-value">
+                    <ng-container *ngIf="items.length === 1; else moreItems">
+                        <div class="ng-value" *ngFor="let item of items">
+                            <span class="ng-value-label">{{item ? item : item}}</span>
+                        </div>
+                    </ng-container>
+                    <ng-template #moreItems>
+                        <ng-container *ngIf="items.length === empdepartments.length;else all">
+                            <span class="ng-value-label">All selected</span>
+                        </ng-container>
+                        <ng-template #all>
+                            <span class="ng-value-label">{{items.length}} selected</span>
+                        </ng-template>
+                    </ng-template>
+                </div>
+            </ng-template>
+        </ng-select>
+    </h4>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<!-- Modal header end -->
+<!-- Modal body start -->
+<div class="modal-body form-body" *ngIf="editableTeachers?.length > 0; else elseBlock">
+    <div class="row">
+        <div class="col-12">
+            <label>
+                <input type="checkbox" name="allselected" [(ngModel)]="isAllSelected"
+                    (change)="isAllSelectedChanged()" />
+                <span class="key">Select Employee</span>
+            </label>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12" *ngFor="let teacher of editableTeachers; index as i;">
+            <label><input type="checkbox" name="employee" [(ngModel)]="teacher.selected"
+                    (change)="selectionChanged()" />
+                <span class="key">{{ teacher?.employeeId }}</span>
+            </label>
+            <label class="key">{{ teacher?.firstName }} {{ teacher?.lastName }}</label>
+        </div>
+    </div>
+</div>
+<ng-template #elseBlock>
+    <div class="empty-punch">
+        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+        <p class="empty-message">Employees are not available.</p>
+    </div>
+</ng-template>
+<div class="row" *ngIf="error">
+    <div class="col-12 form-group">
+        <div class="app-text-danger">{{error}}</div>
+    </div>
+</div>
+<!-- Modal body end -->
+<!-- Modal footer start -->
+<div class="modal-footer">
+    <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+    <button type="submit" *ngIf="editableTeachers?.length > 0" class="app-btn" (click)="save(teacherSwal)"><i
+            class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+</div>
+<!-- Modal footer end -->
+
+<swal #teacherSwal title="" [allowOutsideClick]="false" text="Mapping to the shift has been done." icon="success"
+    (close)="saveClose()">
+</swal>

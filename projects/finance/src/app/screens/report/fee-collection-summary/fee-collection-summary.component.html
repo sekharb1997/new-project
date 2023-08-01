@@ -1,0 +1,83 @@
+<section>
+  <div class="container-fluid">
+    <form class="app-box filter-panel" [formGroup]="feeCollectionSummaryForm">
+      <div class="col-sm-2 date-field">
+        <input type="text" class="form-control" formControlName="fromDate" [bsConfig]="bsConfig"
+          placeholder="Select Start Date" #dp="bsDatepicker" bsDatepicker>
+        <div class="icon-box icon">
+          <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+        </div>
+      </div>
+      <div class="col-sm-2 date-field">
+        <input type="text" class="form-control" formControlName="toDate" [bsConfig]="bsConfig"
+          placeholder="Select End Date" #dp="bsDatepicker" bsDatepicker>
+        <div class="icon-box icon">
+          <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+        </div>
+      </div>
+      <div class="col-md-1">
+        <button class="app-btn outline" [disabled]="feeCollectionSummaryForm?.invalid" (click)="submit()"><i
+            class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+      </div>
+    </form>
+    <div class="app-box mb-5" *ngIf="feeSummary && feeSummary.length > 0; else elseSummary">
+      <div class="row title-row">
+        <div class="col-sm-3">
+          <span class="title">Fee Collection Summary</span>
+        </div>
+        <div class="col-sm-7"></div>
+        <div class="col">
+          <button class="app-btn" [disabled]="feeCollectionSummaryForm.invalid" (click)="export()"> <i class="fa fa-download mr-1" aria-hidden="true"></i><span class="ml-1">Download</span></button>
+      </div>
+      </div>
+      <table id="fee_collection_summary" class="table table-bordered table-responsive-sm table-scroll">
+        <thead>
+          <tr>
+            <th rowspan="2">S.No</th>
+            <th rowspan="2">Fee Head</th>
+            <ng-container class="col-xs" *ngFor="let feeTerm of feeTerms">
+              <ng-container class="col-xs">
+                <th [attr.colspan]="paymentMethods[feeTerm]?.length + 1">{{ feeTerm }}</th>
+              </ng-container>
+            </ng-container>
+          </tr>
+          <tr>
+            <ng-container class="col-xs" *ngFor="let term of feeTerms">
+              <ng-container class="col-xs" *ngFor="let fee of paymentMethods[term]; let k = index">
+                <th class="col-xs" scope="col">{{fee.paymentMethod}}</th>
+              </ng-container>
+              <th>Total Amount</th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let fee of feeSummary; let i = index" [ngClass]="{ 'even-row': (i + 1) % 2 === 0 }">
+            <td class="col-xs">{{ i + 1 }}</td>
+            <td class="col-xs">{{ fee.feeHead }}</td>
+            <ng-container class="col-xs" *ngFor="let feeTerm of fee.yearwisePaymentList; let k = index">
+              <ng-container class="col-xs" *ngFor="let fee of feeTerm.paymentList; let k = index">
+                <td class="col-xs">{{ fee.paymentAmount || 0 }}</td>
+              </ng-container>
+              <td>{{feeTerm.total}}</td>
+            </ng-container>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ng-template #elseSummary>
+      <div class="app-box card">
+        <div class="row title-row">
+          <div class="col-sm-3">
+            <span class="title">Fee Collection Summary</span>
+          </div>
+          <div class="col">
+          </div>
+        </div>
+        <div class="empty-punch">
+          <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+          <p class="empty-message">Fee Collection Summary report doesn't exist.</p>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</section>

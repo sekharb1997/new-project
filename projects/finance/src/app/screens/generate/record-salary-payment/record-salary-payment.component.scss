@@ -1,0 +1,30 @@
+table, th , td {
+  border: 1px solid grey;
+  border-collapse: collapse;
+  padding: 5px;
+}
+
+table tr:nth-child(odd) {
+  background-color: #f1f1f1;
+}
+
+table tr:nth-child(even) {
+  background-color: #ffffff;
+}
+
+.app-btn {
+    padding: 9px 10px;
+    img {
+        height: 18px;
+    }
+    span {
+        color: #ffffff;
+    }
+}
+
+.record-table {
+  height: 300px;
+  max-height: calc(100vh - 230px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}

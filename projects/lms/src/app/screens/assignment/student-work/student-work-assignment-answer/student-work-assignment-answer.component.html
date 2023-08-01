@@ -1,0 +1,52 @@
+ <!-- Accordian start -->
+ <app-accordion>
+    <!-- Header content start -->
+    <div class="header">
+        <div class="col-12">Student Answer</div>
+    </div>
+    <!-- Header content end -->
+    <!-- Body content start -->
+    <div class="body">
+        <form novalidate [formGroup]="studentAnswerForm">
+            <div class="row">
+                <div class="col-12 form-group">
+                    <label>Student Answer</label>
+                    <textarea rows="10" class="form-control" formControlName="studentAnswer" placeholder="Student Answer"></textarea>
+                </div>
+            </div>
+            <div >
+                <div class="uploaded_files_list">
+                    <span>Uploaded Files</span>
+                </div>
+                <ngx-datatable #aksharTable class="material no-sort" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+                    [headerHeight]="50" [footerHeight]="50" rowHeight="auto"  [rows]="uploadedFiles"
+                        [count]="total" [loadingIndicator]="loading" >
+                    <ngx-datatable-column [flexGrow]="0.4" name="S.No">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ rowIndex + 1 }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="File Name">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row['name']}}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="File Type">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row['type']}}
+                        </ng-template>
+                    </ngx-datatable-column>
+        
+                    <ngx-datatable-column [flexGrow]="1" name="Action">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            <button  class="app-icon-button outline" (click)="viewFile(row)">
+                                <i class="fa fa-eye"></i>View
+                            </button>
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+            </div>
+        </form>
+    </div>
+    <!-- Body content end -->
+</app-accordion>

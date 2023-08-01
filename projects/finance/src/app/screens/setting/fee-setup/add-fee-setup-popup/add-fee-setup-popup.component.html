@@ -1,0 +1,146 @@
+<form novalidate [formGroup]="feeSetupForm" (submit)="save(feeSetupSwal)">
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">{{feeSetup?.feeSetupId ? 'Edit' : 'Add'}} Fee Setup</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body">
+        <div class="form-row">
+            <div class="col-md-4">
+                <label for="validationServer01"><span class="required"></span>Select Class/Section</label>
+                <app-single-classroom [(value)]="classroomId"
+                    [ngClass]="feeSetupForm?.value?.feeSetupId ? 'readonly' : ''"
+                    (valueChange)="classroomChangeEvent($event)">
+                </app-single-classroom>
+                <div class="app-text-danger" *ngIf="isClassSection">* Class/Section is required</div>
+            </div>
+            <div class="col-md-4">
+                <label for="validationServer01"><span class="required"></span>Fee Category</label>
+                <ng-select *ngIf="!feeSetupForm?.value?.feeSetupId" [items]="categories" bindLabel="value"
+                    bindValue="value" formControlName="feeCategory" placeholder="Select Category" [multiple]="false">
+                </ng-select>
+                <validation-message [control]="feeSetupForm.controls.feeCategory" message="Fee category"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+                <br />
+                <span *ngIf="feeSetupForm?.value?.feeSetupId"><b>{{ feeSetupForm?.value?.feeCategory }}</b></span>
+            </div>
+        </div>
+        <hr>
+        <div class="form-row">
+            <div class="col-12">
+                <!-- Payment list start -->
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col"><span class="required"></span>Fee Head - Term</th>
+                            <th scope="col"><span class="required"></span>Fee Amount</th>
+                            <th scope="col"><span class="required"></span>Due Date</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container formArrayName="feeSetupList">
+                            <tr *ngFor="let payment of feeSetupList.controls; let i = index;">
+                                <ng-container [formGroupName]="i">
+                                    <td>
+                                        <app-single-head (valueChange)="headChangeEvent($event, i)"> </app-single-head>
+                                        <div class="error" *ngIf="feeSetupList.controls[i]?.errors?.isDuplicate">
+                                            Selected term is
+                                            already present</div>
+                                        <div class="app-text-danger" *ngIf="feeSetupList.value[i].isHeadName">*
+                                            Fee Head - Term is required</div>
+                                    </td>
+                                    <td>
+                                        <input type="number" class="form-control" formControlName="feeAmount"
+                                            oninput="this.value=this.value.replace(/[^0-9]/g,'');"
+                                            [ngClass]="feeSetupList.controls[i]?.touched && feeSetupList.controls[i]?.invalid ? 'invalid-border' : ''"
+                                            placeholder="Fee Amount" required (blur)="calculateTotal()">
+                                        <div class="app-text-danger" *ngIf="feeSetupList.value[i].isFeeAmount">*
+                                            Fee Amount is
+                                            required</div>
+                                    </td>
+                                    <td>
+                                        <div style="position: relative;">
+                                            <input type="text" class="form-control" formControlName="dueDate"
+                                                placeholder="Due Date" [bsConfig]="bsConfig" bsDatepicker required
+                                                role="button">
+                                            <div class="icon-box caledar-icon">
+                                                <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                                            </div>
+                                        </div>
+                                        <div class="app-text-danger" *ngIf="feeSetupList.value[i].isDueDate">*
+                                            Due Date is
+                                            required</div>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn app-icon-button danger"
+                                            (click)="removePayment(i)"><i class="fa fa-trash"></i>
+                                            Delete
+                                        </button>
+                                    </td>
+                                </ng-container>
+                            </tr>
+                        </ng-container>
+                        <tr>
+                            <td colspan="4">
+                                <a href="#" (click)="addNewRow()"><i class="fa fa-plus"></i>&nbsp;Add Fee</a>
+                            </td>
+                            <!-- <td colspan="2"><b>Total Amount: {{ totalAmount | currency:'INR':'symbol-narrow':'.0' }}</b>
+                            </td> -->
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- Payment list end -->
+            </div>
+        </div>
+        <!-- <div class="form-row">
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Fee Head - Term</label>
+                <app-single-head *ngIf="!feeSetupForm?.value?.feeSetupId" (valueChange)="headChangeEvent($event)">
+                </app-single-head>
+                <div class="app-text-danger" *ngIf="isFeeHead">* Fee Head-Term is required <a
+                        href="/setting/fee-heads?isTrusted=true" style="color: blue !important; cursor: pointer;"> Click
+                        here </a> to create</div>
+                <div *ngIf="feeSetup?.feeSetupId"><b>{{ feeSetup?.feeHead?.headName }}{{
+                        feeSetup?.feeTerm?.termName ? '-' + feeSetup?.feeTerm?.termName : '' }}</b></div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Fee Amount</label>
+                <input type="number" class="form-control" formControlName="feeAmount" placeholder="Fee Amount" required>
+                <validation-message [control]="feeSetupForm.controls.feeAmount" message="Fee amount"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Due Date</label>
+                <div style="position: relative;">
+                    <input type="text" class="form-control" formControlName="dueDate" placeholder="Due Date"
+                        [bsConfig]="bsConfig" bsDatepicker required role="button">
+                    <div class="icon-box caledar-icon">
+                        <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <validation-message [control]="feeSetupForm.controls.dueDate" message="Due date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div> -->
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{error}}</div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i
+                class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+    <!-- Modal footer end -->
+</form>
+<swal #feeSetupSwal title="Saved!" [allowOutsideClick]="false" text="Fee setup has been saved" icon="success"
+    (close)="saveClose()"> </swal>

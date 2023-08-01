@@ -1,0 +1,60 @@
+<div class="body">
+  <div class="app-box mb-5 page">
+
+    <div class="title-row" style="border:none;">
+      <span class="title">Detailed Order Report</span>
+      <div class="actions">
+        <button class="btn app-btn" type="button" (click)="download()">
+          <i class="fa fa-download mr-1" aria-hidden="true"></i> Download
+        </button>
+      </div>
+    </div>
+    <br/>
+
+    <!-- start-->
+    <div class="table-kit">
+      <br />
+      <br />
+      <ng-container *ngIf="orderData && orderData.length>0; else noData">
+        <table id="academic-kit-table" style="width: 90%">
+        
+            <tr>
+              <th colspan="1">S.No</th>
+              <th colspan="1">Student Name</th>
+              <th colspan="1">SKU</th>
+              <th colspan="1">Order Id</th>              
+              <th colspan="1">Ordered Date</th>
+              <th colspan="1">Status</th>
+              <th colspan="1">Sub Total</th>
+              <th colspan="1">Shipping Amount</th>
+              <th colspan="1">Discount Amount</th>              
+              <th colspan="1">Total</th>
+              <th colspan="1">Referral Amount</th>
+            </tr>
+            <ng-container *ngFor="let item of orderData;let index=index">
+              <tr style="text-align:center;">
+                <td>{{index+1}}</td>
+                <td>{{item.studentName}}</td>                
+                <td>{{item.sku}}</td>
+                <td>{{item.orderId}}</td>
+                <td>{{item.orderDate}}</td>
+                <td>{{item.status}}</td>                
+                <td>{{item.subTotal}}</td>
+                <td>{{item.shippingAmount}}</td>
+                <td>{{item.discountAmount}}</td>
+                <td>{{item.total}}</td>
+                <td>{{item.discountAmount}}</td>
+              </tr>
+            </ng-container>
+            <br/><br/>
+        </table>
+        
+      </ng-container>
+      <ng-template #noData>
+        <div class="empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">No Order Details Found.</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>

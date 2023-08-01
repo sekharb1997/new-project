@@ -1,0 +1,50 @@
+<div class="title-row">
+    <div class="title">
+        <i class="fa fa-times mr-3" (click)="close.emit()"></i>
+        Reports
+    </div>
+</div>
+<div class="row m-0">
+    <div class="col-12 px-0">
+        <accordion [isAnimated]="true" [closeOthers]="true">
+            <accordion-group *ngIf="securityRights('TRIP_WISE_STUDENT_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Tripwise Student Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <tripwise-student-filter (reportClick)="reportClick(reports.Tripwise, $event)">
+                </tripwise-student-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('STOP_WISE_STUDENT_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Stopwise Student Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <stopwise-student-filter (reportClick)="reportClick(reports.Stopwise, $event)">
+                </stopwise-student-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('STOP_WISE_STUDENT_COUNT_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button" (click)="reportClick(reports.StudentCount, $event)">
+                    <div class="pull-left float-left">Stopwise Student Count Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>         
+            <accordion-group *ngIf="securityRights('TRANSPORT_FEE_DUE_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Transport Fee Due Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <student-fee-due (reportClick)="reportClick(reports.FeeDue, $event)">
+                </student-fee-due>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('TRIP_SCHEDULE_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Bus Trip Schedule Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <tripwise-schedule-filter (reportClick)="reportClick(reports.TripSchedule, $event)">
+                </tripwise-schedule-filter>
+            </accordion-group>
+        </accordion>
+    </div>
+</div>

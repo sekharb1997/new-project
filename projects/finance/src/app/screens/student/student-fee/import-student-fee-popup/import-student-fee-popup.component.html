@@ -1,0 +1,25 @@
+<!-- Modal header start -->
+<div class="modal-header">
+    <h4 class="title">Fee Category</h4>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<!-- Modal header end -->
+<!-- Modal body start -->
+<div class="modal-body form-body">
+    <div class="form-row">
+        <div class="col-12">
+            <ng-select [items]="feeCategories" bindLabel="value" [(ngModel)]="feeCategory" placeholder="Select Fee Category"
+                 [disabled]="student.feeCategory">
+            </ng-select>
+        </div>
+    </div>
+</div>
+<!-- Modal body end -->
+<!-- Modal footer start -->
+<div class="modal-footer">
+    <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+    <button type="submit" (click)="viewFees()" class="app-btn"><i class="fa fa-eye" aria-hidden="true"></i>&nbsp;View Fees</button>
+</div>
+<!-- Modal footer end -->

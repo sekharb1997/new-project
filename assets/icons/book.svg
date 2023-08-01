@@ -1,0 +1,29 @@
+<svg width="37" height="37" viewBox="0 0 37 37" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M27.7072 7.58789H25.1497L22.5922 11.4758L20.0346 7.58789H12.4899L11.2112 26.48L18.5001 24.9503V24.5872L27.7072 23.0183V7.58789Z" fill="url(#paint0_linear)"/>
+<path d="M9.29285 10.7848V26.2152H12.4898V7.58789C10.7269 7.58789 9.29285 9.02191 9.29285 10.7848Z" fill="url(#paint1_linear)"/>
+<path d="M12.4899 23.6577C11.0773 23.6577 9.93237 24.8027 9.93237 26.2152C9.93237 27.6278 11.0773 28.7728 12.4899 28.7728H26.4284V23.6577H12.4899Z" fill="url(#paint2_linear)"/>
+<path d="M20.0345 7.58789V18.7222L22.5921 16.1646L25.1496 18.7222V7.58789H20.0345Z" fill="url(#paint3_linear)"/>
+<path d="M12.4898 24.2971H27.707V23.0183H12.4898C10.7269 23.0183 9.29285 24.4523 9.29285 26.2152C9.29285 27.9781 10.7269 29.4121 12.4898 29.4121H27.707V28.1334H12.4898C11.432 28.1334 10.5716 27.2729 10.5716 26.2152C10.5716 25.1575 11.432 24.2971 12.4898 24.2971Z" fill="url(#paint4_linear)"/>
+<defs>
+<linearGradient id="paint0_linear" x1="11.2112" y1="17.0339" x2="27.7072" y2="17.0339" gradientUnits="userSpaceOnUse">
+<stop stop-color="#085AAE"/>
+<stop offset="1" stop-color="#242424"/>
+</linearGradient>
+<linearGradient id="paint1_linear" x1="9.06927" y1="16.9015" x2="21.174" y2="16.9015" gradientUnits="userSpaceOnUse">
+<stop offset="0.0054" stop-color="#0A77E8"/>
+<stop offset="1" stop-color="#085AAE"/>
+</linearGradient>
+<linearGradient id="paint2_linear" x1="9.93237" y1="26.2152" x2="26.4284" y2="26.2152" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#C0C0C0"/>
+</linearGradient>
+<linearGradient id="paint3_linear" x1="20.0345" y1="13.155" x2="25.1496" y2="13.155" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FBF24A"/>
+<stop offset="1" stop-color="#FBD141"/>
+</linearGradient>
+<linearGradient id="paint4_linear" x1="9.29285" y1="26.2152" x2="27.707" y2="26.2152" gradientUnits="userSpaceOnUse">
+<stop offset="0.0054" stop-color="#434343"/>
+<stop offset="1" stop-color="#242424"/>
+</linearGradient>
+</defs>
+</svg>

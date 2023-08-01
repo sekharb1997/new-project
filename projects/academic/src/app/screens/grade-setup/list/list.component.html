@@ -1,0 +1,66 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="col-2">
+                <app-single-classroom [value]="classroomIdList" (valueChange)="classroomChanged($event)">
+                </app-single-classroom>
+            </div>
+            <div class="col-2">
+                <ng-select [items]="subjectsList" bindLabel="subjectName" bindValue="subjectId" [(ngModel)]="subjectId"
+                    placeholder="Select subject">
+                </ng-select>
+            </div>
+            <div class="col-1">
+                <button class="app-btn outline" (click)="get()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+            <div class="col-5"></div>
+            
+            <div class="col-2 d-inline-flex" style="justify-content: end;">
+                <a *ngIf="securityRights('GRADE_SETUP_ADD') && classroomIdList" href="javascript:void(0);" class="btn app-btn"
+                    (click)="addEditGradeSetup(null)">
+                    <i class="fa fa-plus" aria-hidden="true"></i>
+                    <span>Add Grade</span>
+                </a>
+            </div>
+        </div>
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Grade Setup</span>
+                </div>
+            </div>
+            <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex" [headerHeight]="50"
+                [footerHeight]="50" rowHeight="auto" [rows]="resultData" [externalPaging]="false"
+                [externalSorting]="false">
+                <ngx-datatable-column name="S.No" [flexGrow]="1" [sortable]="false">
+                    <ng-template let-rowIndex="rowIndex" let-row="row" ngx-datatable-cell-template>
+                        <strong>{{ rowIndex + 1 }}</strong>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Min Range" prop="minRange"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Max Range" prop="maxRange"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Grade" prop="grade"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Grade Point" prop="gradePoint"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Pass/Fail Status" prop="passFailStatus">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.2" name="Actions" prop="gradeSetupId" [sortable]="false">
+                    <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                        <button *ngIf="securityRights('GRADE_SETUP_EDIT')" class="app-icon-button outline" (click)="addEditGradeSetup(rowIndex)">
+                            <i class="fa fa-pencil"></i>
+                        </button>
+                        <button *ngIf="securityRights('GRADE_SETUP_DELETE')" type="button" [swal]="deleteSwal"
+                            (confirm)="deleteGrade(deleteConfirmSwal, row?.gradeSetupId)"
+                            class="app-icon-button danger">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+        </div>
+    </div>
+</section>
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Grade has been deleted." icon="success"> </swal>

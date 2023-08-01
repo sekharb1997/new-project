@@ -1,0 +1,93 @@
+<form novalidate [formGroup]="frmRequest" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEditMode ? "Edit" : "Add" }} Concession Code</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Concession Code</label>
+                <input type="text" class="form-control" formControlName="concessionCode" aria-describedby="concessionCode" />
+                <validation-message [control]="frmRequest.controls.concessionCode" message="Concession Code" [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Is this concession a fixed amount or percentage?</label>
+                <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" [id]="'radio-percentage'" formControlName="concession" class="custom-control-input" value="Percentage"
+                        (click)="onConcessionChange($event.target.value)" />
+                    <label class="custom-control-label" [for]="'radio-percentage'">A Percentage in fee amount</label>
+                </div>
+                <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" [id]="'radio-amount'" formControlName="concession" class="custom-control-input" value="Amount"
+                        (click)="onConcessionChange($event.target.value)" />
+                    <label class="custom-control-label" [for]="'radio-amount'">Fixed Amount</label>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="isConcession">
+            <div class="col-12 form-group">
+                <label class="required">Concession Percentage</label>
+                <input type="number" class="form-control" formControlName="concessionPercentage" aria-describedby="concessionPercentage" max="100" />
+                <div class="help" *ngIf="isPercentage">* Concession percentage should not be more than 100</div>
+                <validation-message [control]="frmRequest.controls.concessionPercentage" message="Concession Percentage" [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row" *ngIf="!isConcession">
+            <div class="col-12 form-group">
+                <label class="required">Concession Amount</label>
+                <input type="number" class="form-control" formControlName="concessionAmount" aria-describedby="concessionAmount" />
+                <validation-message [control]="frmRequest.controls.concessionAmount" message="Concession Amount" [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Applicable Fee Heads</label>
+                <ng-select [items]="feeHeadsList" bindLabel="headName" formControlName="feeHeadList" placeholder="Select Fee Head" [multiple]="true" [closeOnSelect]="false"
+                    groupBy="selectedAllGroup" [selectableGroup]="true" [selectableGroupAsModel]="false">
+                    <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index">
+                        <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> Select All
+                    </ng-template>
+                    <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                        <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" />
+                        {{item.headName}}
+                    </ng-template>
+                    <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                        <div class="ng-value">
+                            <ng-container *ngIf="items.length === 1; else moreItems">
+                                <div class="ng-value" *ngFor="let item of items">
+                                    <span class="ng-value-label">{{item.headName ? item.headName : item}}</span>
+                                </div>
+                            </ng-container>
+                            <ng-template #moreItems>
+                                <ng-container *ngIf="items.length === feeHeadsList.length;else all">
+                                    <span class="ng-value-label">All selected</span>
+                                </ng-container>
+                                <ng-template #all>
+                                    <span class="ng-value-label">{{items.length}} selected</span>
+                                </ng-template>
+                            </ng-template>
+                        </div>
+                    </ng-template>
+                </ng-select>
+                <validation-message [control]="frmRequest.controls.feeHeadList" message="Fee Head" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been {{ isEditMode ? 'edited' : 'added' }} successfully." icon="success" (close)="saveClose()">
+</swal>

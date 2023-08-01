@@ -1,0 +1,19 @@
+// .student-work-accordion{
+//     margin-top:2px;
+//     margin-bottom:2px;
+// }
+
+.assignment-body {
+    margin-left: 5px;
+}
+
+:host ::ng-deep app-accordion {
+    #accordion {
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+}
+
+section {
+    padding: 0px;
+}

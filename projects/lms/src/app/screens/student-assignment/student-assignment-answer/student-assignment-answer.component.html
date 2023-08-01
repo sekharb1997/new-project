@@ -1,0 +1,95 @@
+ <!-- Accordian start -->
+ <app-accordion>
+    <!-- Header content start -->
+    <div class="header">
+        <div class="col-12">Student Work</div>
+    </div>
+    <!-- Header content end -->
+    <!-- Body content start -->
+    <div class="body">
+        <form novalidate [formGroup]="studentAnswerForm">
+            <div class="row">
+                <div class="col-12 form-group">
+                    <label>Student Answer</label>
+                    <textarea rows="10" class="form-control" formControlName="studentAnswer" placeholder="Student Answer"></textarea>
+                </div>
+            </div>
+            <div >
+                <div class="row">
+                    <div class="col-8 form-group">
+                        <span>Uploaded Files</span>
+                        <div *ngIf="error" class="app-text-danger my-2">{{error}}</div>
+                    </div>
+                    <div class="col-4" *ngIf="isEdit">
+                        <input type="file" #file (change)="handleFileInput($event.target.files)">
+                        <button type="button" (click)="file.click()"
+                        class="app-btn outline medium my-2 mx-auto"><i class="fa fa-upload" aria-hidden="true">
+                        </i>&nbsp;Upload</button>
+                    </div>
+                </div>
+                <ngx-datatable #aksharTable class="material no-sort" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+                    [headerHeight]="50" [footerHeight]="50" rowHeight="auto"  [rows]="uploadedFiles"
+                        [count]="total" [loadingIndicator]="loading" >
+                    <ngx-datatable-column [flexGrow]="0.4" name="S.No">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ rowIndex + 1 }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="File Name">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row['name']}}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="File Type">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row['type']}}
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column [flexGrow]="1" name="Action">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            <button  class="app-icon-button outline" (click)="viewFile(row)">
+                                <i class="fa fa-eye"></i>View
+                            </button>
+                            <button type="button" [swal]="deleteSwal"
+                                    (confirm)="deleteFile(deleteConfirmSwal,row)"
+                                    class="app-icon-button danger"  *ngIf="this.selectedAssignment?.status === 'DUE'">
+                                <i class="fa fa-trash"></i> Delete
+                            </button>
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+            </div>
+            <div class="row add-row-top-padding">
+                <div class="col-12 form-group">
+                    <button  type="button" class="btn app-btn float-right left-mergin-button" *ngIf="selectedAssignment?.status != 'REVIEWED' && selectedAssignment?.status != 'SUBMITTED'" (click)="updateStudentAssignment(issueSwal)">
+                        <!-- <button *ngIf="securityRights('PUBLISH_ASSIGNMENTS') && selectedAssignment?.assignmentId" type="button" class="btn app-btn float-right"  (click)="pushAssignment(selectedAssignment)"> -->
+                            <span>Save my work</span>
+                    </button>
+
+                    <button [swal]="submitAssignmentSwal" type="button" class="btn app-btn float-right"  *ngIf="selectedAssignment?.status != 'REVIEWED' && selectedAssignment?.status != 'SUBMITTED'" (confirm)="submitStudentAssignment(submittedConfirmSwal, selectedAssignment)">
+                        <!-- <button *ngIf="securityRights('PUBLISH_ASSIGNMENTS') && selectedAssignment?.assignmentId" type="button" class="btn app-btn float-right"  (click)="pushAssignment(selectedAssignment)"> -->
+                            <span>Save & Submit</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <!-- Body content end -->
+</app-accordion>
+<swal #submitAssignmentSwal title="Are you sure?" text="you want to submit assignment?" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, submit it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #submittedConfirmSwal title="Submitted!" [allowOutsideClick]="false" text="Assignment has been submitted." icon="success"> </swal>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Assignment has been updated successfully." icon="success" (close)="saveClose()">
+</swal>
+
+ <swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+       [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+       confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+ </swal>
+
+ <swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Assignment has been deleted." icon="success"> </swal>

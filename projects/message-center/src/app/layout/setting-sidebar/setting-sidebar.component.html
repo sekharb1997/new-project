@@ -1,0 +1,44 @@
+<div class="title-row">
+    <div class="title">
+        <i class="fa fa-times mr-3" (click)="close.emit()"></i>
+        Settings
+    </div>
+</div>
+<div class="row m-0">
+    <div class="col-12 px-0">
+        <accordion [isAnimated]="true" [closeOthers]="true">
+            <div class="report-title">
+                <span>Message Center Settings</span>
+            </div>
+            <accordion-group *ngIf="securityRights('SMS_TEMPLATES_VIEW') || securityRights('EMAIL_TEMPLATES_VIEW') || securityRights('PUSH_NOTIFICATION_TEMPLATES_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Templates Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <notification-type-wise-setup-filter (reportClick)="reportClick('templates', $event)">
+                </notification-type-wise-setup-filter>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('SMS_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header clearfix" accordion-heading type="button"
+                       (click)="reportClick('sms-setup', $event)">
+                    <div class="pull-left float-left">SMS Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>
+            <accordion-group *ngIf="securityRights('EMAIL_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button"
+                        (click)="reportClick('email-setup', $event)">
+                    <div class="pull-left float-left">Email Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>
+            <accordion-group>
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button"
+                        (click)="reportClick('communication-setup', $event)">
+                    <div class="pull-left float-left">Communication Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>
+        </accordion>
+    </div>
+</div>

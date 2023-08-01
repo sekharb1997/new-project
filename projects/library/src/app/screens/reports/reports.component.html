@@ -1,0 +1,31 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box form-body">
+            <div class="col-sm-7 col-12 d-inline-flex">
+                <div class="search-panel">
+                    <div class="wrapper-input">
+                        <i class="fa fa-search" aria-hidden="true"></i>
+                        <input type="text" placeholder="Search here.." (focus)="isToggleItems = true" outSideClick
+                            (outsideClicked)="isToggleItems = false;" (keyup)="searchReport($event.target.value)" />
+                    </div>
+                    <div class="serach-items " [ngClass]="{'d-none' : !isToggleItems}">
+                        <ul>
+                            <li *ngFor="let key of displayReportList | objToArray">
+                                <ul>
+                                    <li class="list-title">{{key}}</li>
+                                    <li *ngFor="let item of displayReportList[key]">
+                                        <a href="javascript:void(0);" (click)="reportClicked(item)">
+                                            <label>{{ item.text }}</label>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <router-outlet></router-outlet>
+    </div>
+</section>

@@ -1,0 +1,14 @@
+.app-box {
+    margin-left: 3rem;
+    margin-right: 3rem;
+    margin-top: 2rem;
+}
+
+.title {
+    font-weight: 600;
+}
+
+.required:before {
+    content:" *";
+    color: red;
+  }

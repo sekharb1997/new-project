@@ -1,0 +1,94 @@
+<div *ngIf="securityRights('STUDENT_FEE_PAYMENTS_VIEW')">
+  <div class="app-box filter-panel">
+    <div class="col-sm-3">
+      <ng-select [items]="classrooms" bindLabel="classroomName" bindValue="classroomId" [multiple]="false"
+        [(ngModel)]="classroomId" placeholder="Select Class" (change)="classroomChanged($event)">
+      </ng-select>
+    </div>
+    <div class="col-sm-1">
+      <button class="app-btn outline" (click)="getStudentFeePaymentHistory()"><i class="fa fa-arrow-right"
+          aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+    <div class="col-sm-8"></div>
+  </div>
+  <div *ngIf="!onFilterChange && feePayments?.length > 0; else elseBlock">
+    <app-accordion *ngFor="let feePayment of feePayments; let isAccordianLast = last">
+      <!-- Accordian header start -->
+      <div class="header">
+        <div class="row">
+          <div class="col-3 heading-center">
+            <b>Paid Amount : {{ feePayment?.paidAmount | currency:'INR':'symbol-narrow':'.0' }}</b><br />
+            <b>Clearance Status: {{feePayment?.clearanceStatus}}</b>
+          </div>
+          <div class="col-2">
+            <span>Date: <b>{{ feePayment?.paymentDate | date:'dd-MMM-yyyy' || 'N/A' }}</b></span><br />
+            <span>Invoice Number: <b>{{ feePayment?.invoiceNumber || 'N/A' }}</b></span>
+          </div>
+          <div class="col-2">
+            <span>Reference Number: <b>{{ feePayment?.paymentReferenceNbr || 'N/A' }}</b></span><br />
+            <span>Cheque Number: <b>{{ feePayment?.checkNbr || 'N/A' }}</b></span>
+          </div>
+          <div class="col-3">
+            <span>Payment Method: <b>{{ feePayment?.paymentMethod || 'N/A' }}</b></span><br />
+            <span>Received By: <b>{{ feePayment?.receivedBy || 'N/A' }}</b></span>
+          </div>
+          <div class="col-2" style="display: flex">
+            <button class="app-btn outline" (click)="getFeeReceipt($event, feePayment?.invoiceNumber)"
+              *ngIf="securityRights('STUDENT_FEE_PAYMENTS_VIEW')"><i class="fa fa-print"></i></button>
+
+            <button *ngIf="academicYear == currAcademicYear && securityRights('STUDENT_FEE_PAYMENTS_EDIT')"
+              [disabled]="feePayment?.clearanceStatus == 'CLEARED'" class="app-btn outline"
+              (click)="editPaymentDetails($event, feePayment)"><i class="fa fa-pencil"></i></button>
+            <button *ngIf="academicYear == currAcademicYear && securityRights('STUDENT_FEE_PAYMENTS_CANCEL')"
+              style="height: 40px;" class="app-btn outline-danger" [disabled]="feePayment?.clearanceStatus == 'CLEARED'"
+              (click)="cancelStudentFeePayment($event, feePayment?.invoiceNumber)"><i class="fa fa-times"></i></button>
+
+            <button *ngIf="academicYear != currAcademicYear && securityRights('STUDENT_FEE_PREV_YEAR_PAYMENTS_EDIT')"
+              [disabled]="feePayment?.clearanceStatus == 'CLEARED'" class="app-btn outline"
+              (click)="editPaymentDetails($event, feePayment)"><i class="fa fa-pencil"></i></button>
+            <button *ngIf="academicYear != currAcademicYear && securityRights('STUDENT_FEE_PREV_YEAR_PAYMENTS_CANCEL')"
+              style="height: 40px;" class="app-btn outline-danger" [disabled]="feePayment?.clearanceStatus == 'CLEARED'"
+              (click)="cancelStudentFeePayment($event, feePayment?.invoiceNumber)"><i class="fa fa-times"></i></button>
+          </div>
+        </div>
+      </div>
+      <!-- Accordian header end -->
+      <!-- Accordian body start -->
+      <div class="body">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Fee Head</th>
+              <th scope="col">Term</th>
+              <th scope="col">Paid Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let payment of feePayment?.paymentsList">
+              <td>{{ payment?.feeHead }}</td>
+              <td>{{ payment?.feeTerm }}</td>
+              <td>{{ payment?.paymentAmount | currency:'INR':'symbol-narrow':'.0' }}</td>
+            </tr>
+            <tr>
+              <td colspan="2"></td>
+              <td><b>Total Amount: {{ feePayment?.paidAmount | currency:'INR':'symbol-narrow':'.0' }}</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Accordian body end -->
+    </app-accordion>
+  </div>
+  <ng-template #elseBlock>
+    <div *ngIf="!onFilterChange" class="card empty-punch">
+      <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+      <p class="empty-message">Payment history is not available for selected student.</p>
+    </div>
+  </ng-template>
+  <div *ngIf="onFilterChange">
+    <div class="card empty-punch">
+      <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+      <p class="empty-message">Click Submit to View data</p>
+    </div>
+  </div>
+</div>

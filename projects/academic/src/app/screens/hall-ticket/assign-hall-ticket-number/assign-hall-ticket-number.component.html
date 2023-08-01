@@ -1,0 +1,72 @@
+<div>
+    <div class="">
+        <div class="app-box filter-panel">
+            <div class="col-sm-2">
+                <app-single-classroom [(value)]="classroomId" (valueChange)="classroomChangeEvent($event)">
+                </app-single-classroom>
+            </div>
+            <div class="col-sm-1">
+                <button class="app-btn outline" (click)="getAllStudentData()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+        </div>
+        <ng-container *ngIf="studentData.length;else noData">
+            <div class="app-box mb-5">
+                <div class="row title-row">
+                    <div class="col-sm-3">
+                        <span class="title">Assign Hall Ticket Numbers</span>
+                    </div>
+                    <div class="col">
+                        <div class="row filter-inputs justify-content-end">
+                            <div class="col-sm-2">
+                                <app-column-config [tableName]="'STUDENT_HALL_TICKET_MAPPING'" (setColumnConfig)="setColumnConfig($event)">
+                                </app-column-config>
+                            </div>
+                            <button type="button" *ngIf="!isEditable && securityRights('HALL_TICKET_NUMBERS_EDIT')" (click)="edit()" class="app-btn"><i class="fa fa-pencil" aria-hidden="true"></i>&nbsp;Edit</button>
+                            <ng-container *ngIf="isEditable">
+                                <button type="submit" class="app-btn" (click)="save()"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+                                <button type="button" (click)="cancel()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+                            </ng-container>
+                        </div>
+                    </div>
+                </div>
+                <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                    [rows]="studentData">
+                    <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="id">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ rowIndex + 1 }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ng-container *ngFor="let column of columnMetaInfo">
+                        <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+                            <ng-container *ngSwitchCase="'hallTicketNumber'">
+                                <ngx-datatable-column [flexGrow]="1" [name]="column.displayName">
+                                    <ng-template let-row="row" ngx-datatable-cell-template>
+                                        <span *ngIf="!isEditable">{{ row[column.columnName] }}</span>
+                                        <input type="text" *ngIf="isEditable" [(ngModel)]="row[column.columnName]" />
+                                    </ng-template>
+                                </ngx-datatable-column>
+                            </ng-container>
+                            <ng-container *ngSwitchDefault>
+                                <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                                </ngx-datatable-column>
+                            </ng-container>
+                        </ng-container>
+                    </ng-container>
+                </ngx-datatable>
+            </div>
+        </ng-container>
+        <ng-template #noData>
+            <div class="app-box mb-5 content-row">
+                <div class="empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <ng-container *ngIf="!classroomId;else proceedSubmitting">
+                        <p class="empty-message">Please select classroom.</p>
+                    </ng-container>
+                    <ng-template #proceedSubmitting>
+                        <p class="empty-message">Please click on submit button to get student data.</p>
+                    </ng-template>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</div>

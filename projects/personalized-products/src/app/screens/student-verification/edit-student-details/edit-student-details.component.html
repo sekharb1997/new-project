@@ -1,0 +1,132 @@
+<form novalidate [formGroup]="editDetailsForm" (submit)="save()">
+    <div class="modal-header">
+        <h5 class="modal-title">Edit Student Details</h5>
+            <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+                <span aria-hidden="true">&times;</span>
+            </button>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-sm-6">               
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" formControlName="firstName"/>
+                        <label class="label">First Name</label>
+                    </span>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">                    
+                        <input type="text" class="form-control" formControlName="lastName">
+                        <label class="label">Last Name</label>
+                    </span>
+                </div>
+            </div>
+        </div><br/>
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">                    
+                        <input type="text" class="form-control" formControlName="rollNbr">
+                        <label class="label">Roll Number</label>
+                    </span>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" formControlName="admissionNumber">
+                        <label class="label">Admission Number</label>
+                    </span>
+                </div>
+            </div>
+        </div><br/>
+        <div class="row">
+            <div class="col-sm-6">               
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" formControlName="primaryParentName"/>
+                        <label class="label">Parent Name</label>
+                    </span>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">                    
+                        <input type="text" class="form-control" formControlName="primaryParentMobile">
+                        <label class="label">Mobile Number</label>
+                    </span>
+                </div>
+            </div>
+        </div><br/>        
+        <div class="row">
+            <div class="col-sm-6">               
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" formControlName="addressLine1"/>
+                        <label class="label">Address Line 1</label>
+                    </span>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">                    
+                        <input type="text" class="form-control" formControlName="addressLine2">
+                        <label class="label">Address Line 2</label>
+                    </span>
+                </div>
+            </div>
+        </div><br/>
+        <div class="row">
+            <div class="col-sm-6">               
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" formControlName="city"/>
+                        <label class="label">City</label>
+                    </span>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">                    
+                        <input type="text" class="form-control" formControlName="district">
+                        <label class="label">District</label>
+                    </span>
+                </div>
+            </div>
+        </div><br/>
+        <div class="row">
+            <div class="col-sm-6">               
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" formControlName="state"/>
+                        <label class="label">State</label>
+                    </span>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">                    
+                        <input type="text" class="form-control" formControlName="postalcode">
+                        <label class="label">Postal Code</label>
+                    </span>
+                </div>
+            </div>
+        </div><br/>
+        <div class="row">
+            <div class="col-sm-6">               
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" formControlName="country"/>
+                        <label class="label">Country</label>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>

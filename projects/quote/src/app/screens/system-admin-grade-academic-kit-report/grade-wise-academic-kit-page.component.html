@@ -1,0 +1,77 @@
+<div class="body">
+  <br />
+  <div class="app-box filter-panel">
+    <ng-select [items]="schools" [(ngModel)]="schoolName" 
+          bindLabel="name" bindValue="id" placeholder="Select School" (change)="schoolChanged()">
+    </ng-select>
+  </div>
+  <div class="app-box mb-5 page">
+    <div class="title-row" style="border:none;">
+      <span class="title">Gradewise Academic Kit Report</span>
+
+      <div class="actions">
+        <button class="btn app-btn" type="button" (click)="download()">
+          <i class="fa fa-download mr-1" aria-hidden="true"></i> Download
+        </button>
+      </div>
+    </div>
+    <br />
+
+    <!-- start-->
+    <div class="table-kit">
+      <br />
+      <br />
+      <ng-container *ngIf="academicData && academicData.length>0; else noData">
+        <table id="academic-kit-table" style="width: 90%">
+          <ng-container *ngFor="let item of academicData;let i=index">
+            <tr>
+              <th colspan="10">Academic Kit for {{item.gradeName}}</th>
+            </tr>
+            <tr>
+              <th colspan="1">S.No</th>
+              <th colspan="1">Particulars</th>
+              <th colspan="1">SKU</th>
+              <th colspan="1">Qty</th>
+              <th colspan="1">MRP(&#8377;)</th>
+              <th colspan="1">Selling Price(&#8377;)</th>
+              <th colspan="1">Akshar Discount(%)</th>
+              <th colspan="1">School Discount(%)</th>
+              <th colspan="1">Amount(&#8377;)</th>
+              <th colspan="1">School Discount Amount(&#8377;)</th>
+            </tr>
+            <ng-container *ngFor="let particularItem of item.particularsList;let index=index">
+              <tr style="text-align:center;">
+                <td>{{index+1}}</td>
+                <td>{{particularItem.particularName}}</td>
+                <td>{{particularItem.sku}}</td>
+                <td>{{particularItem.quantity}}</td>
+                <td>{{particularItem.mrp || 0}}</td>
+                <td>{{particularItem.sellingPrice || 0}}</td>
+                <td>{{particularItem.aksharDiscount}}</td>
+                <td>{{particularItem.proposedDiscount}}</td>
+                <td>{{particularItem.amount || 0}}</td>
+                <td>{{particularItem.proposedDiscountAmount || 0}}</td>
+              </tr>
+            </ng-container>
+            <tr>
+              <th colspan="8">Total</th>
+              <th>{{item.totalAmount | currency:'INR':'symbol-narrow':'.0'}}</th>
+              <th>{{item.totalDiscount | currency:'INR':'symbol-narrow':'.0'}}</th>
+            </tr>
+            <tr style="border:0px;border-collapse:none;">
+              <td colspan="6" style="border:0px;border-collapse:none;">
+            </tr>
+
+          </ng-container>
+        </table>
+      </ng-container>
+      <ng-template #noData>
+        <div class="empty-punch">
+          <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+          <p class="empty-message">No Quotations added yet. Click here to <a [routerLink]="['/quotation']"><b>Add Quotation</b></a></p>
+        </div>
+      </ng-template>
+
+    </div>
+  </div>
+</div>

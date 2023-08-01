@@ -1,0 +1,519 @@
+<div class="title-row right_sec_title--border">
+    <span class="title">
+        <span>{{selectedCategory?.name}}</span>
+    </span>
+</div>
+<div class="form-body right_sec_body--border mx-0 my-0">
+    <div class="row">
+        <div class="col-4">
+            <ng-container
+                *ngIf="(profileType=='Student' || profileType=='Employee') && reportType=='Absent Notification'">
+                <div class="form-group" *ngIf="profileType=='Student'  && reportType=='Absent Notification'">
+                    <ng-template [ngTemplateOutlet]="classroomIdListRTempl"></ng-template>
+                </div>
+                <div class="form-group" *ngIf="shifts?.length > 0">
+                    <span class="has-float-label">
+                        <ng-select [items]="shifts" [(ngModel)]="shift" placeholder="Select Shift" [multiple]="true"
+                            [closeOnSelect]="false" bindLabel="name" bindValue="shiftId" (change)="onShiftChanged()">
+                            <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                                <input id="item-{{ index }}" type="checkbox" [ngModel]="item$.selected"
+                                    [ngModelOptions]="{standalone: true}" />
+                                {{ item.name }}
+                            </ng-template>
+                            <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                                <div class="ng-value">
+                                    <ng-container *ngIf="items.length === 1; else moreItems">
+                                        <div class="ng-value" *ngFor="let item of items">
+                                            <span class="ng-value-label">{{item.name ? item.name
+                                                :
+                                                item}}</span>
+                                        </div>
+                                    </ng-container>
+                                    <ng-template #moreItems>
+                                        <ng-container *ngIf="items.length === shifts.length;else all">
+                                            <span class="ng-value-label">All selected</span>
+                                        </ng-container>
+                                        <ng-template #all>
+                                            <span class="ng-value-label">{{items.length}}
+                                                selected</span>
+                                        </ng-template>
+                                    </ng-template>
+                                </div>
+                            </ng-template>
+                        </ng-select>
+                        <label for="shift">Shift</label>
+                    </span>
+                </div>
+                <div class="form-group" style="position: relative;">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" [(ngModel)]="date" [bsConfig]="bsConfig"
+                            placeholder="Select Date" bsDatepicker [dateCustomClasses]="dateCustomClasses"
+                            [maxDate]="maxDate">
+                        <div class="icon-box caledar-icon">
+                            <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                        </div>
+                        <label for="date">Date</label>
+                    </span>
+                </div>
+                <div class="row pull-right mr-0">
+                    <button class="app-btn outline" (click)="filter()" *ngIf="reportType=='Absent Notification'"> <i
+                            class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+                </div>
+            </ng-container>
+            <!-- <ng-container
+                *ngIf="(reportType === 'Single Holiday Notification' || reportType === 'Multiple Holiday Notification')">
+                <div class="form-group"
+                    *ngIf="profileType=='Student' && reportType === 'Single Holiday Notification'">
+                    <ng-template [ngTemplateOutlet]="classroomIdListRTempl"></ng-template>
+                </div>
+                <div class="form-group"
+                    *ngIf="profileType=='Student' && reportType === 'Multiple Holiday Notification'">
+                    <ng-template [ngTemplateOutlet]="classroomIdListRTempl"></ng-template>
+                </div>
+                <div class="form-group" *ngIf="profileType=='Employee'">
+                    <span class="has-float-label">
+                        <ng-select [items]="empdepartments" [(ngModel)]="empdepartment"
+                            placeholder="Select Department" [multiple]="true"
+                            (change)="onEmpDepartmentChanged()">
+                        </ng-select>
+                        <label for="department">Department</label>
+                    </span>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="reportType === 'Employee Notification'">
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <ng-select [items]="departments" [(ngModel)]="department"
+                            placeholder="Select Department" (blur)="departmentChanged()"
+                            [multiple]="true" [closeOnSelect]="false">
+                            <ng-template ng-option-tmp let-item="item" let-item$="item$"
+                                let-index="index">
+                                <input id="item-{{ index }}" type="checkbox"
+                                    [ngModel]="item$.selected"
+                                    [ngModelOptions]="{standalone: true}" />
+                                {{ item }}
+                            </ng-template>
+                            <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                                <div class="ng-value">
+                                    <ng-container *ngIf="items.length === 1; else moreItems">
+                                        <div class="ng-value" *ngFor="let item of items">
+                                            <span class="ng-value-label">{{item.value ?
+                                                item.value :
+                                                item}}</span>
+                                        </div>
+                                    </ng-container>
+                                    <ng-template #moreItems>
+                                        <ng-container
+                                            *ngIf="items.length === departments.length;else all">
+                                            <span class="ng-value-label">All selected</span>
+                                        </ng-container>
+                                        <ng-template #all>
+                                            <span class="ng-value-label">{{items.length}}
+                                                selected</span>
+                                        </ng-template>
+                                    </ng-template>
+                                </div>
+                            </ng-template>
+                        </ng-select>
+                        <label for="department">Department</label>
+                    </span>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="reportType === 'Student Notification'">
+                <div class="form-group">
+                    <ng-template [ngTemplateOutlet]="classroomIdListRTempl"></ng-template>
+                </div>
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <ng-select [items]="boardingTypeList" bindLabel="value"
+                            bindValue="value" [(ngModel)]="boardingType" [closeOnSelect]="false"
+                            placeholder="Select Boarding Type" [multiple]="true">
+                            <ng-template ng-option-tmp let-item="item" let-item$="item$"
+                                let-index="index">
+                                <input id="item-{{ index }}" type="checkbox"
+                                    [ngModel]="item$.selected"
+                                    [ngModelOptions]="{standalone: true}" />
+                                {{ item.value }}
+                            </ng-template>
+                            <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                                <div class="ng-value">
+                                    <ng-container *ngIf="items.length === 1; else moreItems">
+                                        <div class="ng-value" *ngFor="let item of items">
+                                            <span class="ng-value-label">{{item.value ?
+                                                item.value :
+                                                item}}</span>
+                                        </div>
+                                    </ng-container>
+                                    <ng-template #moreItems>
+                                        <ng-container
+                                            *ngIf="items.length === boardingTypeList.length;else all">
+                                            <span class="ng-value-label">All selected</span>
+                                        </ng-container>
+                                        <ng-template #all>
+                                            <span class="ng-value-label">{{items.length}}
+                                                selected</span>
+                                        </ng-template>
+                                    </ng-template>
+                                </div>
+                            </ng-template>
+                        </ng-select>
+                        <label for="boardingType">Boarding Type</label>
+                    </span>
+                </div>
+                <div class="row pull-right mr-0">
+                    <button class="app-btn outline" (click)="filter()"><i
+                            class="fa fa-arrow-right mr-1"
+                            aria-hidden="true"></i>Submit</button>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="reportType === 'Fee Over Due Notification'">
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <ng-select [items]="academicYears" [(ngModel)]="academicYear"
+                            placeholder="Select Academic Year" [multiple]="false"
+                            (change)="onAcademicYearChange()">
+                        </ng-select>
+                        <label for="academicYear">Academic Year</label>
+                    </span>
+                </div>
+                <div class="form-group">
+                    <ng-template [ngTemplateOutlet]="classroomIdListRTempl"></ng-template>
+                </div>
+                <div class="form-group" *ngIf="academicYears && classroomIdList.length > 0">
+                    <app-multiple-fee-head [(value)]="headIdList"
+                        [(academicYear)]="academicYear" [(classRoomIds)]="classroomIdList"
+                        (valueChange)="headChangedMultiple($event)">
+                    </app-multiple-fee-head>
+                </div>
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <div style="position: relative;">
+                            <input type="text" class="form-control" [(ngModel)]="dueDate"
+                                aria-describedby="Due date" [bsConfig]="bsConfig"
+                                placeholder="Select Date" bsDatepicker
+                                [dateCustomClasses]="dateCustomClasses" required />
+                            <div class="icon-box caledar-icon">
+                                <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <label for="dueDate">Due Date</label>
+                    </span>
+                </div>
+                <div class="row pull-right mr-0">
+                    <button class="app-btn outline" (click)="filter()"><i
+                            class="fa fa-arrow-right mr-1"
+                            aria-hidden="true"></i>Submit</button>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="reportType === 'Fee Reminder Notification'">
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <ng-select [items]="academicYears" [(ngModel)]="academicYear"
+                            placeholder="Select Academic Year" [multiple]="false"
+                            (change)="onAcademicYearChange()">
+                        </ng-select>
+                        <label for="academicYear">Academic Year</label>
+                    </span>
+                </div>
+                <div class="form-group">
+                    <ng-template [ngTemplateOutlet]="classroomIdListRTempl"></ng-template>
+                </div>
+                <div class="form-group" *ngIf="academicYears && classroomIdList.length > 0">
+                    <app-multiple-fee-head [(value)]="headIdList"
+                        [(academicYear)]="academicYear" [(classRoomIds)]="classroomIdList"
+                        (valueChange)="headChangedMultiple($event)">
+                    </app-multiple-fee-head>
+                </div>
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <div style="position: relative;">
+                            <input type="text" class="form-control" [(ngModel)]="reminderDate"
+                                aria-describedby="Remider date" [bsConfig]="bsConfig"
+                                placeholder="Select Date" bsDatepicker
+                                [dateCustomClasses]="dateCustomClasses" required />
+                            <div class="icon-box caledar-icon">
+                                <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <label for="remiderDate">Remider Date</label>
+                    </span>
+                </div>
+                <div class="row pull-right mr-0">
+                    <button class="app-btn outline" (click)="filter()"><i
+                            class="fa fa-arrow-right mr-1"
+                            aria-hidden="true"></i>Submit</button>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="reportType === 'Overdue Report'">
+                <div class="form-group">
+                    <app-multiple-head [(value)]="headIdList"
+                        (valueChange)="headChangedMultiple($event)">
+                    </app-multiple-head>
+                </div>
+                <div class="form-group">
+                    <ng-template [ngTemplateOutlet]="classroomIdListRTempl"></ng-template>
+                </div>
+                <div class="row pull-right mr-0">
+                    <button class="app-btn outline" (click)="filter()"><i
+                            class="fa fa-arrow-right mr-1"
+                            aria-hidden="true"></i>Submit</button>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="reportType === 'Marks Report'">
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <ng-select [items]="academicYears" [(ngModel)]="academicYear"
+                            placeholder="Select Academic Year" [multiple]="false"
+                            (change)="onAcademicYearChange()">
+                        </ng-select>
+                        <label for="academicYear">Academic Year</label>
+                    </span>
+                </div>
+                <div class="form-group">
+                    <app-single-classroom [(value)]="classroomId"
+                        (valueChange)="classroomChangeEvent($event)">
+                    </app-single-classroom>
+                </div>
+                <div class="form-group" *ngIf="classroomId">
+                    <span class="has-float-label">
+                        <ng-select [items]="exams" [(ngModel)]="examId" bindLabel="examName"
+                            bindValue="examId" placeholder="Select exam"
+                            (change)="examChange($event)">
+                        </ng-select>
+                        <label for="exam">Exam</label>
+                    </span>
+                </div>
+            </ng-container> -->
+        </div>
+        <div class="vertical col-8">
+            <div *ngIf="this.isFiltered">
+                <div class="row mb-3" *ngIf="list?.length > 0;">
+                    <div class="col-md-9">
+                        <div class="btn-group btn-group-toggle" data-toggle="buttons" *ngIf="list?.length > 0 ||
+                                                    classroomIdList.length > 0">
+                            <label class="btn btn-first btn-spec" [ngClass]="notificationType == 'SMS' ? 'active' : ''">
+                                <input type="radio" [(ngModel)]="notificationType" (change)="notificationTypeChanged()"
+                                    name="options" id="sms" autocomplete="off" checked
+                                    *ngIf="securityRights('SEND_SMS_NOTIFICATION')" value="SMS">
+                                SMS
+                            </label>
+                            <label class="btn btn-spec" [ngClass]="notificationType == 'EMAIL' ? 'active' : ''">
+                                <input type="radio" [(ngModel)]="notificationType" (change)="notificationTypeChanged()"
+                                    name="options" id="email" *ngIf="securityRights('SEND_EMAIL_NOTIFICATION')"
+                                    value="EMAIL" autocomplete="off"> Email
+                            </label>
+                            <label class="btn btn-last btn-spec"
+                                [ngClass]="notificationType == 'PUSH_MOBILE' ? 'active' : ''">
+                                <input type="radio" [(ngModel)]="notificationType" (change)="notificationTypeChanged()"
+                                    name="options" id="app" autocomplete="off"
+                                    *ngIf="securityRights('SEND_PUSH_MOBILE_NOTIFICATION')" value="PUSH_MOBILE">
+                                App Notification
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mt-1">
+                        <ng-container style="justify-content: right;" class="d-inline-flex col-sm-1.1">
+                            <div *ngIf="list?.length > 0 || classroomIdList.length > 0">
+                                <a *ngIf="textToDisplay" href="javascript:void(0);" (click)="showDetails()"
+                                    style="font-size: 13px;">
+                                    {{textToDisplay}}({{list?.length}})
+                                </a>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+                <div *ngIf="reportType !== ''; else elseBlock">
+                    <ng-container *ngIf="reportType === 'Absent Notification'">
+                        <div *ngIf="list?.length > 0; else elseAbsentBlock">
+                        </div>
+                        <ng-template #elseAbsentBlock>
+                            <div class="empty-punch" *ngIf="reportType === 'Absent Notification' && isFiltered">
+                                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                <p class="empty-message">No absentees found for the given date.
+                                </p>
+                            </div>
+                        </ng-template>
+                    </ng-container>
+                    <ng-container>
+                        <div *ngIf="isFiltered && (list?.length > 0)">
+                            <div
+                                *ngIf="!(notificationType === '' || (templates?.length == 0 && !isNoTemplate)); else showTemplateFilterMsg">
+                            </div>
+                            <ng-container *ngIf="!isNoTemplate; else noData">
+                                <ng-template [ngTemplateOutlet]="showMessageBody"></ng-template>
+                            </ng-container>
+                            <ng-template #noData>
+                                <div class="app-box mb-5 content-row" *ngIf="notificationType !== ''">
+                                    <div class="empty-punch">
+                                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                        <p class="empty-message">No Template is found for the
+                                            given type and/or category
+                                            and/or template name</p>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </div>
+                    </ng-container>
+                    <!-- <ng-container
+                        *ngIf="reportType === 'Fee Over Due Notification' || reportType === 'Fee Reminder Notification' || reportType === 'Overdue Report'">
+                        <div class="row"
+                            *ngIf="feeSummary && feeSummary.length > 0; else elseDueBlock">
+                            <div class="col-sm-12">
+                            </div>
+                        </div>
+                        <ng-template #elseDueBlock>
+                            <div class="empty-punch" *ngIf="isFiltered">
+                                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                <p class="empty-message">No {{reportType === 'Fee Over Due Notification' ? 'fee due ' :
+                                    reportType === 'Fee Reminder Notification' ? 'fee reminder '
+                                    : 'fee due ' }}
+                                    found for the given date.</p>
+                            </div>
+                        </ng-template>
+                    </ng-container>
+                    <ng-container
+                        *ngIf="(reportType === 'Single Holiday Notification' || reportType === 'Multiple Holiday Notification') && (empdepartment.length > 0 || classroomIdList.length > 0)">
+                        <div
+                            *ngIf="!(notificationType === '' || (templates?.length == 0 && !isNoTemplate));else showTemplateFilterMsg">
+                            <ng-container *ngIf="!isNoTemplate; else noData">
+                                <ng-template [ngTemplateOutlet]="showMessageBody"></ng-template>
+                            </ng-container>
+                        </div>
+                    </ng-container>
+                    <ng-container
+                        *ngIf="reportType === 'General Notification' && (classroomIdList.length > 0 || empdepartments.length >0)">
+                        <div
+                            *ngIf=" !(notificationType === '' || (templates?.length == 0 && !isNoTemplate));else showTemplateFilterMsg">
+                            <ng-container *ngIf="!isNoTemplate; else noData">
+                                <ng-template [ngTemplateOutlet]="showMessageBody"></ng-template>
+                            </ng-container>
+                        </div>
+                    </ng-container>
+                    <ng-container *ngIf="reportType === 'Marks Report'">
+                        <div *ngIf="this.classroomId  && this.academicYear && this.examId ">
+                            <div
+                                *ngIf="!(notificationType === '' || (templates?.length == 0 && !isNoTemplate));else showTemplateFilterMsg">
+                                <ng-container *ngIf="!isNoTemplate; else noData">
+                                    <ng-template [ngTemplateOutlet]="showMessageBody">
+                                    </ng-template>
+                                </ng-container>
+                            </div>
+                        </div>
+                    </ng-container> -->
+                </div>
+                <ng-template #showMessageBody>
+                    <div class="row mt-4" *ngIf="(list?.length > 0 || classroomIdList.length > 0) && !isNoTemplate">
+                        <div class="col-sm-12">
+                            <span class="has-float-label">
+                                <ng-select [items]="templates" bindLabel="templateName" bindValue="templateName"
+                                    placeholder="Select Template Name" [(ngModel)]="templateId"
+                                    (change)="templateNameChange($event)">
+                                </ng-select>
+                                <label>Message Template</label>
+                            </span>
+                            <div class="app-text-danger"
+                                *ngIf="submitted && (templateId === null || templateId === '')">Message Template is
+                                required
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4" *ngIf="notificationType === 'SMS'">
+                        <div class="col-sm-12">
+                            <span class="has-float-label">
+                                <input [(ngModel)]="dltTemplateId" class="form-control disabled-div"
+                                    placeholder="Enter DLT Template Id" />
+                                <label>DLT Template Id</label>
+                            </span>
+                            <div class="app-text-danger" *ngIf="submitted && dltTemplateId === ''">DLT
+                                Template
+                                is required</div>
+                        </div>
+                    </div>
+                    <div class="row mt-4" *ngIf="!(notificationType === 'SMS')">
+                        <div class="col-sm-12">
+                            <span class="has-float-label">
+                                <input [(ngModel)]="subject" class="form-control" placeholder="Enter Subject" />
+                                <label>Subject</label>
+                            </span>
+                            <div class="app-text-danger" *ngIf="submitted && isSubject">Subject is required
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4" *ngIf="notificationType === 'SMS' || notificationType === 'PUSH_MOBILE'">
+                        <div class="col-sm-12">
+                            <span class="has-float-label">
+                                <div *ngIf="!hasVariables">
+                                    <textarea rows="4" [(ngModel)]="messageBody" placeholder="Enter Message Content"
+                                        style="border: 1px solid #ccc; border-radius: 4px;width: 100%;" readonly></textarea>
+                                    <div class="app-text-danger" *ngIf="submitted && messageBody === ''">
+                                        Message
+                                        Content is required</div>
+                                </div>
+                                <div *ngIf="hasVariables">
+                                    <div style="border: 1px solid #ccc; border-radius: 4px; width: 100%;">
+                                        <br />
+                                        &nbsp;<fill-in-blank [textline]="messageBody" [fields]="this.variables"
+                                            (valueChanged)="printValue($event)"></fill-in-blank>
+                                        <br />
+                                        <br />
+                                    </div>
+                                    <br />
+                                </div>
+                                <label>Message Content </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row mt-4" *ngIf="notificationType === 'EMAIL'">
+                        <div class="col-sm-12">
+                            <span class="has-float-label">
+                                <angular-editor [(ngModel)]="messageBody" [config]="config">
+                                </angular-editor>
+                            </span>
+                            <div class="app-text-danger" *ngIf="submitted && isMessageBody">Message Content
+                                is
+                                required</div>
+                        </div>
+                    </div>
+                    <div class="row mt-4"
+                        *ngIf="(list?.length > 0 && reportType === 'Absent Notification') || (classroomIdList.length > 0)">
+                        <div class="col-sm-8"></div>
+                        <div class="col-sm-4">
+                            <button type="button" class="btn app-btn outline" [disabled]="isNoTemplate"
+                                (click)="sendMessage()"><i class="fa fa-mail"></i>
+                                {{ scheduleMessage ? 'Schedule Message' : 'Send Message'}}</button>
+                        </div>
+                    </div>
+                </ng-template>
+            </div>
+            <ng-template #elseBlock>
+                <div class="empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">Please select report type.</p>
+                </div>
+            </ng-template>
+            <div *ngIf="profileType=='Student' && reportType=='Absent Notification'">
+                <div
+                    *ngIf="classroomIdList.length == 0 || (shifts.length > 0 && shift.length == 0) || date === null || !isFiltered">
+                    <ng-template [ngTemplateOutlet]="showTemplateFilterMsg"></ng-template>
+                </div>
+            </div>
+            <div *ngIf="profileType=='Employee' && reportType=='Absent Notification'">
+                <div *ngIf="((shifts?.length > 0 && shift?.length == 0) || date === null) || !isFiltered">
+                    <ng-template [ngTemplateOutlet]="showTemplateFilterMsg"></ng-template>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template #classroomIdListRTempl>
+    <app-multiple-classroom [(value)]="classroomIdList" (valueChange)="classroomChangedMultiple($event)">
+    </app-multiple-classroom>
+</ng-template>
+<ng-template #showTemplateFilterMsg>
+    <div class="app-box mb-5 content-row">
+        <div class="empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+            <p class="empty-message">Please select input filters to view the records.</p>
+        </div>
+    </div>
+</ng-template>

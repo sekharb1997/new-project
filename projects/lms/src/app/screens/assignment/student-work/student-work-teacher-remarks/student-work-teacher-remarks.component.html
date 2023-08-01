@@ -1,0 +1,65 @@
+ <!-- Accordian start -->
+ <app-accordion>
+    <!-- Header content start -->
+    <div class="header">
+        <div class="col-12">Teacher Remarks</div>
+    </div>
+    <!-- Header content end -->
+    <!-- Body content start -->
+    <div class="body">
+        <form novalidate [formGroup]="teacherRemarkForm">
+            <div class="row">
+                <div class="col-12 form-group">
+                    <label> <span [ngClass]="{'required': isEdit}" class="required"></span>Teacher Remarks</label>
+                    <textarea rows="10" class="form-control" formControlName="teacherRemarks" placeholder="Teacher Remarks"></textarea>
+                    <validation-message [control]="teacherRemarkForm.controls.teacherRemarks" message="Teacher Remarks" [isFormSubmitted]="isFormSubmitted"></validation-message>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group">
+                    <label>Grade/Marks</label>
+                    <input [ngClass]="{'disabled-div' : selectedStudent?.status == 'REVIEWED'}" type="text" class="form-control" formControlName="score" (keyup)="onMarksChange($event)" />
+                    <div class="app-text-danger" *ngIf="isMarkError">This is marks based Assignment. Remove max-marks for the assignment to make it grade based Assignment</div>
+                </div>
+            </div>
+            <div class="row" *ngIf="selectedStudent?.status == 'SUBMITTED'">
+                <div class="col-md-4 mb-3">
+                    <label for="teacherStatus">Status</label>
+                    <div id="teacherStatus">
+                        <div class="custom-control custom-radio custom-control-inline" *ngIf="securityRights('ASSIGNMENTS_STUDENT_WORK_APPROVE')">
+                            <input type="radio" id="teacherStatusApprove" formControlName="teacherStatus" class="custom-control-input" value="REVIEWED" />
+                            <label class="custom-control-label" for="teacherStatusApprove">Approve</label>
+                        </div>
+                        <div class="custom-control custom-radio custom-control-inline"  *ngIf="securityRights('ASSIGNMENTS_STUDENT_WORK_REJECT')">
+                            <input type="radio" id="teacherStatusReject" formControlName="teacherStatus" class="custom-control-input" value="INPROGRESS" />
+                            <label class="custom-control-label" for="teacherStatusReject">Reject</label>
+                        </div>
+                    </div>
+                </div> 
+            </div>
+            <div class="row">
+                <div class="col-12 form-group">
+                    <button  type="button" class="btn app-btn float-right"  *ngIf="securityRights('ASSIGNMENTS_STUDENT_WORK_EDIT') &&selectedStudent?.status == 'SUBMITTED'" (click)="updateStudentAssignment(issueSwal)">
+                            <span><i class="fa fa-floppy-o mr-2" aria-hidden="true"></i>Save</span>
+                    </button>
+                    <button [swal]="unApproveSwal" type="button" class="btn app-btn float-right"  *ngIf="securityRights('ASSIGNMENTS_STUDENT_WORK_UN_ASSIGN') && selectedStudent?.status == 'REVIEWED'" (confirm)="unApproveStudentAssignment(unApproveConfirmSwal)">
+                            <span><i class="far fa-thumbs-down mr-2"></i>Un Approve</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <!-- Body content end -->
+</app-accordion>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Assignment has been updated successfully." icon="success" (close)="saveClose()">
+</swal>
+
+<swal #unApproveSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+[showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+confirmButtonText="Yes, Un-Approve it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #unApproveConfirmSwal title="Un-Approved!" [allowOutsideClick]="false" text="Assignment has been Un-Approved." icon="success"> </swal>
+
+

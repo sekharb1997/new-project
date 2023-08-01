@@ -1,0 +1,118 @@
+<section *ngIf="securityRights('STUDENT_SEARCH')">
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="col-auto col-sm-6 col-12 d-inline-flex" *ngIf="securityRights('STUDENT_SEARCH')">
+                <student-search-box (search)="searchData($event, 'html')" (searchString)="getSearchString($event)"
+                    (onClick)="goToDashboard($event)" (keyup)="onEnterSearch($event)">
+                </student-search-box>
+                <button class="app-btn outline" *ngIf="searchString" (click)="searchStudent()"><i
+                        class="fa fa-search"></i>&nbsp;Search</button>
+            </div>
+            <!-- <div class="col-sm-2">
+                <app-multiple-classroom [(value)]="classroomIdList" (valueChange)="classroomChanged($event)">
+                </app-multiple-classroom>
+            </div>
+            <div class="col-sm-1">
+                <button class="app-btn outline" (click)="filterStudent()">View</button>
+            </div>
+            <div class="col-sm-3">
+                <label>
+                    <input type="checkbox" name="status" [(ngModel)]="isDropped" (change)="dropped()" />
+                    <span style="margin-left: 5px; font-size: 13px; font-family: 'Poppins', sans-serif;">Include Dropped Students</span>
+                </label>
+            </div> -->
+            <div>
+                <a class="btn app-btn" *ngIf="securityRights('STUDENT_PROFILE_ADD')" [routerLink]="['..', 'add']">
+                    <i class="fa fa-plus" aria-hidden="true"></i>
+                    <span>Add New Student</span>
+                </a>
+            </div>
+        </div>
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-sm-4">
+                    <span class="title" *ngIf="!isSearch">Recently Viewed Students</span>
+                    <span class="title" *ngIf="isSearch">Students matching your search criteria</span>
+                </div>
+                <div class="col">
+                    <div class="row filter-inputs justify-content-end" *ngIf="securityRights('STUDENT_SEARCH')">
+                        <div class="col-sm-2">
+                            <app-column-config [type]="'STUDENT_SEARCH'" (setColumnConfig)="setColumnConfig($event)">
+                            </app-column-config>
+                        </div>
+                        <div class="col-sm-2">
+                            <button class="btn app-btn" type="button" (click)="download()">
+                                <i class="fa fa-download mr-1" aria-hidden="true"></i> Download
+                            </button>
+                        </div>
+                        <!-- <div class="col-sm-4 form-group">
+                            <app-multiple-classroom [(value)]="classroomIdList"
+                                (valueChange)="classroomChanged($event)">
+                            </app-multiple-classroom>
+                        </div>
+                        <div class="col-sm-1">
+                            <button class="app-btn outline" (click)="filterStudent()">View</button>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+            <ngx-datatable #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+                [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rowClass]="getRowClass" [rows]="studentData"
+                selectionType="single" (select)="onSelect($event)" [externalPaging]="true" [count]="total"
+                [offset]="search.page" [limit]="search.size" [externalSorting]="true" [loadingIndicator]="loading"
+                (sort)="onSort($event)" (page)="setPage($event)">
+                <ngx-datatable-column [flexGrow]="0.4" name="S.No" prop="studentProfileId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ isSearch ? advanceSearch.page * (originalPageSize ? originalPageSize : 10) + rowIndex + 1 :
+                        search.page * (originalPageSize ? originalPageSize : 10) + rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ng-container *ngFor="let column of columnMetaInfo">
+                    <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+                        <ng-container *ngSwitchCase="'dateOfBirth'">
+                            <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    {{ row['dateOfBirth'] | date : 'dd-MMM-yyyy' }}
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ng-container>
+                        <ng-container *ngSwitchDefault>
+                            <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                            </ngx-datatable-column>
+                        </ng-container>
+                    </ng-container>
+                </ng-container>
+                <ngx-datatable-column [flexGrow]="1" name="">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        <a *ngIf="row.recordStatus == 'DROPPED'"><span class="badge badge-primary"
+                                style="font-size: 100%;">Dropped</span></a>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-footer *ngIf="studentData?.length">
+                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
+                        let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset"
+                        let-isVisible="isVisible">
+                        <span class="pl-3">Displaying</span>&nbsp;
+                        <ng-container *ngIf="rowCount && rowCount > 0;else lessRows">
+                            <ng-select appendTo="ngx-datatable" class="col-1" placeholder="Page Size"
+                                [items]="pageSizes" dropdownPosition="top" [(ngModel)]="selectedPageSize"
+                                (ngModelChange)="selectedPageChange($event)">
+                            </ng-select>
+                        </ng-container>
+                        <ng-template #lessRows>
+                            <span>
+                                {{ rowCount }}
+                            </span>&nbsp;
+                        </ng-template>
+                        <span>of {{rowCount?.toLocaleString()}} entries</span>
+                        <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'"
+                            [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                            [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize"
+                            [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
+                        </datatable-pager>
+                    </ng-template>
+                </ngx-datatable-footer>
+            </ngx-datatable>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,187 @@
+<section>
+    <div class="container-fluid">
+        <!-- <app-breadcrumb [breadcrumbs]="breadcrumbs"></app-breadcrumb> -->
+        <form novalidate [formGroup]="frmMember" (submit)="save()">
+            <div class="app-box  mb-5">
+                <div class=" title-row">
+                    <span class="title">{{isEditMode ? 'Edit' : 'Add'}} Member Detail</span>
+                    <div class="d-inline-flex">
+                        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+                        <button type="button" (click)="cancel()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="row ">
+                        <div class="col-9">
+                            <div class="row" formGroupName="memberBasicInfo">
+                                <div class="col-6 form-group">
+                                    <label>First Name</label>
+                                    <input type="text" class="form-control" formControlName="firstName"
+                                        aria-describedby="First Name">
+                                    <validation-message [control]="memberBasicInfoGroup.controls.firstName"
+                                        message="First Name" [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                                <div class="col-6 form-group">
+                                    <label>Last Name</label>
+                                    <input type="email" class="form-control" formControlName="lastName"
+                                        aria-describedby="Last Name">
+                                    <validation-message [control]="memberBasicInfoGroup.controls.lastName"
+                                        message="Last Name" [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                            </div>
+                            <div class="row" formGroupName="contactDetail">
+                                <div class="col-6 form-group">
+                                    <label>Email</label>
+                                    <input type="text" class="form-control" formControlName="email"
+                                        aria-describedby="First Name">
+                                    <validation-message [control]="contactDetailGroup.controls.email" message="Email"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+
+                                </div>
+                                <div class="col-6 form-group">
+                                    <label>Mobile No.</label>
+                                    <input type="text" class="form-control" formControlName="mobile"
+                                        aria-describedby="Mobile No.">
+                                    <validation-message [control]="contactDetailGroup.controls.mobile"
+                                        message="Mobile No." [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-4 form-group">
+                                    <label>Gender</label>
+                                    <div>
+                                        <div *ngFor="let item of genderData;"
+                                            class="custom-control custom-radio custom-control-inline">
+                                            <input type="radio" [id]="'radio' + item" formControlName="gender"
+                                                class="custom-control-input" [value]="item">
+                                            <label class="custom-control-label" [for]="'radio' + item">{{item}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <label>Member Type</label>
+                                    <div>
+                                        <div *ngFor="let item of typeData"
+                                            class="custom-control custom-radio custom-control-inline">
+                                            <input type="radio" [id]="'membership' + item" formControlName="type"
+                                                class="custom-control-input" [value]="item">
+                                            <label class="custom-control-label"
+                                                [for]="'membership' + item">{{item}}</label>
+                                        </div>
+                                    </div>
+                                    <validation-message [control]="frmMember.controls.type" message="Member Type"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                                <div class="col-sm-4 form-group" formGroupName="memberBasicInfo">
+                                    <label>Membership No.</label>
+                                    <input type="text" class="form-control" formControlName="membershipId"
+                                        aria-describedby="Membership No.">
+                                    <validation-message [control]="memberBasicInfoGroup.controls.membershipId"
+                                        message="Membership No." [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-3 py-2 text-center">
+                            <app-image-upload [imageUrl]="image" (uploadedFile)="uploadedFile($event)">
+                            </app-image-upload>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <ng-container formGroupName="memberBasicInfo" *ngIf="frmMember.value.type === 'Student'">
+                            <div class="col-sm-3">
+                                <app-select-box customFields='' label="Degree" controlName="degree" [group]="memberBasicInfoGroup"
+                                    [isFormSubmitted]="isFormSubmitted" [categoryName]="lookupCategory.Degree"
+                                    [displayName]="'Degree'"
+                                    [allowAdd]="true">
+                                </app-select-box>
+                            </div>
+                            <div class="col-sm-3">
+                                <app-select-box customFields='' label="Department" controlName="department"
+                                    [group]="memberBasicInfoGroup" [isFormSubmitted]="isFormSubmitted"
+                                    [displayName]="'Department'"
+                                    [categoryName]="lookupCategory.Department" [allowAdd]="true">
+                                </app-select-box>
+                            </div>
+                            <div class="col-sm-3">
+                                <app-select-box customFields='' label="Class" controlName="className" [group]="memberBasicInfoGroup"
+                                    [isFormSubmitted]="isFormSubmitted" [categoryName]="lookupCategory.Class"
+                                    [displayName]="'Class'"
+                                    [allowAdd]="true">
+                                </app-select-box>
+                            </div>
+                            <div class="col-sm-3">
+                                <app-select-box customFields='' label="Section" controlName="section" [group]="memberBasicInfoGroup"
+                                    [isFormSubmitted]="isFormSubmitted" [categoryName]="lookupCategory.Section"
+                                    [displayName]="'Section'"
+                                    [allowAdd]="true">
+                                </app-select-box>
+                            </div>
+
+                        </ng-container>
+                        <ng-container formGroupName="memberBasicInfo" *ngIf="frmMember.value.type === 'Employee'">
+                            <div class="col-sm-3">
+                                <app-select-box customFields='' label="Designation" controlName="designation"
+                                    [group]="memberBasicInfoGroup" [isFormSubmitted]="isFormSubmitted"
+                                    [categoryName]="lookupCategory.Designation"  [displayName]="'Designation'" [allowAdd]="true">
+                                </app-select-box>
+                            </div>
+                            <div class="col-sm-3">
+                                <app-select-box customFields='' label="Department" controlName="department"
+                                    [group]="memberBasicInfoGroup" [isFormSubmitted]="isFormSubmitted"
+                                    [categoryName]="lookupCategory.Department"  [displayName]="'Department'" [allowAdd]="true">
+                                </app-select-box>
+                            </div>
+                        </ng-container>
+
+                    </div>
+
+                    <div class="row mt-2 mb-4">
+                        <div class="col-12">
+                            <p class="title">Address</p>
+                        </div>
+                    </div>
+                    <ng-container formGroupName="contactDetail">
+                        <div class="row ">
+                            <div class="col-6 form-group">
+                                <label>Address Line 1</label>
+                                <input type="text" class="form-control" formControlName="addrLine1"
+                                    aria-describedby="Address Line 1">
+                            </div>
+                            <div class="col-6 form-group">
+                                <label>Address Line 2</label>
+                                <input type="text" class="form-control" formControlName="addrLine2"
+                                    aria-describedby="Address Line 2">
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-6 form-group">
+                                <label>City</label>
+                                <input type="text" class="form-control" formControlName="city" aria-describedby="City">
+                            </div>
+                            <div class="col-6 form-group">
+                                <label>District</label>
+                                <input type="text" class="form-control" formControlName="district"
+                                    aria-describedby="District">
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-6 form-group">
+                                <label>State</label>
+                                <input type="text" class="form-control" formControlName="state"
+                                    aria-describedby="State">
+                            </div>
+                            <div class="col-6 form-group">
+                                <label>Pincode</label>
+                                <input type="text" class="form-control" formControlName="pinCode"
+                                    aria-describedby="Pincode">
+                                <validation-message [control]="contactDetailGroup.controls.pinCode" message="Mobile No."
+                                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>

@@ -1,0 +1,43 @@
+<div class="row">
+    <div class="col-12">
+        <label for="validationServer01">Would you like to assign all the employees to this shift</label>
+        <div *ngIf="securityRights('EMPLOYEE_SHIFT_SETUP_EMPLOYEE_MAPPING_ADD')">
+            <!-- Left section of mapping start -->
+            <div class="custom-control custom-radio custom-control-inline">
+                <input type="radio" id="allemployeeSelected" [(ngModel)]="isAllSelectedTeacher"
+                    class="custom-control-input" [value]="true" />
+                <label class="custom-control-label" for="allemployeeSelected">Partial</label>
+            </div>
+            <div class="custom-control custom-radio custom-control-inline">
+                <input type="radio" id="allemployeeNotSelected" [(ngModel)]="isAllSelectedTeacher"
+                    class="custom-control-input" [value]="false" (change)="updateEmployeeMappingToShift()" />
+                <label class="custom-control-label" for="allemployeeNotSelected">Full</label>
+            </div>
+            <div class="form-check form-check-inline" *ngIf="isAllSelectedTeacher">
+                <button type="button" class="btn btn-link" (click)="selectTeacher()">
+                    {{ totalEmployees }} employees selected</button>
+            </div>
+        </div>
+            <!-- Left section of mapping end -->
+            <!-- Roght section of mapping start -->
+            <div class="form-check form-check-inline" style="float: right">
+                <div class="d-inline-flex">
+                    <!-- <button type="button" class="btn app-icon-button"
+                        *ngIf="!teacherMappingEditable && securityRights('EMPLOYEE_SHIFT_SETUP_EMPLOYEE_MAPPING_ADD')"
+                        (click)="makeEditable()"><i class="fa fa-edit"></i>
+                        Edit</button>
+                    <button type="button" class="btn app-icon-button" *ngIf="teacherMappingEditable"
+                        (click)="saveAllEmployeeMapping(saveAllTeacherSwal)" [disabled]="!isAllSelectedTeacher"><i
+                            class="fa fa-edit"></i>
+                        Save</button> -->
+                    <!-- <button type="button" class="btn app-icon-button danger"
+                        (click)="deleteAllEmployeeMapping()"><i class="fa fa-trash"></i>
+                        Delete</button> -->
+                </div>
+            </div>
+            <!-- Right section of mapping end -->
+    </div>
+</div>
+<!-- 
+<swal #saveAllTeacherSwal title="" text="Mapping to the shift has been done." icon="success">
+</swal> -->

@@ -1,0 +1,305 @@
+@import "styles/variables";
+
+section {
+    padding: 0 !important;
+}
+
+.container-fluid {
+    width: 100%;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+    margin-right: none;
+    margin-left: none;
+}
+
+.input-group-append:hover {
+    cursor: pointer;
+}
+
+.school-title {
+    width: 273px;
+    height: 52px;
+    text-align: center;
+    right: 38px;
+    background: #e4e4e4;
+    border-radius: 0px 29.5px 29.5px 0px;
+}
+
+.form-body {
+    .form-group {
+        label {
+            &.label-box {
+                position: absolute;
+                top: 5px;
+                left: 38px;
+                font-size: 12px;
+                font-weight: 500;
+                color: #000000;
+                opacity: 0.5;
+            }
+        }
+    }
+}
+
+.form-control {
+    background: #ffffff;
+    border: 1px solid #dbdbdb;
+    box-sizing: border-box;
+    border-radius: 4px;
+    height: 42px;
+
+    &.ng-touched.ng-invalid {
+        border: none;
+        border-bottom: 1px solid #ee5a5a;
+    }
+
+    &:focus {
+        color: $app-color;
+        border-color: $app-color;
+    }
+}
+
+.left-icon-box {
+    position: absolute;
+    top: 2px;
+    left: 1px;
+
+    i {
+        font-size: 20px;
+        line-height: 18px;
+        color: #000000;
+        opacity: 0.5;
+    }
+}
+
+.right-icon-box,
+.right-icon-box-username {
+    position: absolute;
+    top: 13px;
+    right: 20px;
+
+    i {
+        font-size: 14px;
+        line-height: 17px;
+        color: #363636;
+    }
+}
+
+.right-icon-box-username {
+    top: 18px;
+
+    i {
+        color: #49af53;
+    }
+}
+
+.img-login-wrap {
+    background-image: url("assets/images/login/login2.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    display: flex !important;
+    align-items: flex-start;
+    height: 100%;
+}
+
+.img-content {
+    position: absolute;
+    top: 6rem;
+    right: 12rem;
+    color: white;
+}
+
+.text-dark {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.app-btn {
+    display: inline;
+    // padding: 17px 55px;
+    // font-size: 17px;
+    font-weight: normal;
+
+    .fa {
+        margin-left: 10px;
+    }
+}
+
+.login-form {
+    background: white;
+}
+
+.instruction {
+    font-size: 13px;
+    font-weight: 600;
+    color: green;
+}
+.required {
+    font-size: 13px;
+    color: #d00;
+}
+.error {
+    font-size: 11px;
+    font-weight: 600;
+    color: #d00;
+    letter-spacing: 1px;
+    background-color: transparent;
+}
+.has-float-label {
+    display: block;
+    position: relative;
+}
+.has-float-label label,
+.has-float-label > span {
+    position: absolute;
+    cursor: text;
+    font-size: 75%;
+    opacity: 1;
+    -webkit-transition: all 0.2s;
+    transition: all 0.2s;
+    top: -0.5em;
+    left: 0.75rem;
+    z-index: 3;
+    line-height: 1;
+    padding: 0 2px;
+    background: #fff;
+}
+.has-float-label label::after,
+.has-float-label > span::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    background: #fff;
+    height: 2px;
+    top: 50%;
+    left: -0.2em;
+    right: -0.2em;
+    z-index: -1;
+}
+.has-float-label .form-control::-webkit-input-placeholder {
+    opacity: 1;
+    -webkit-transition: all 0.2s;
+    transition: all 0.2s;
+}
+.has-float-label .form-control::-moz-placeholder {
+    opacity: 1;
+    transition: all 0.2s;
+}
+.has-float-label .form-control:-ms-input-placeholder {
+    opacity: 1;
+    transition: all 0.2s;
+}
+.has-float-label .form-control::placeholder {
+    opacity: 1;
+    -webkit-transition: all 0.2s;
+    transition: all 0.2s;
+}
+.has-float-label .form-control:placeholder-shown:not(:focus)::-webkit-input-placeholder {
+    opacity: 0;
+}
+.has-float-label .form-control:placeholder-shown:not(:focus)::-moz-placeholder {
+    opacity: 0;
+}
+.has-float-label .form-control:placeholder-shown:not(:focus):-ms-input-placeholder {
+    opacity: 0;
+}
+.has-float-label .form-control:placeholder-shown:not(:focus)::placeholder {
+    opacity: 0;
+}
+.has-float-label .form-control:placeholder-shown:not(:focus) + * {
+    font-size: 100%;
+    color: #6c757d;
+    opacity: 1;
+    top: 0.3em;
+}
+.input-group .has-float-label {
+    -webkit-box-flex: 1;
+    -webkit-flex-grow: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1;
+    margin-bottom: 0;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+}
+.has-float-label .form-control:placeholder-shown:not(:focus) + * {
+    margin-top: 6px;
+}
+
+.app-text-danger {
+    width: 100%;
+    margin-top: 0.25rem;
+}
+
+.h-100 {
+    height: 100vh !important;
+}
+
+ul.stepbystep {
+    list-style: none;
+    margin: 0;
+    position: absolute;
+    z-index: 99;
+    top: 12rem;
+    padding: 0px 20px;
+}
+ul.stepbystep li {
+    color: #fff;
+    padding-bottom: 50px;
+    padding-left: 60px;
+    position: relative;
+    font-size: 16px;
+}
+ul.stepbystep li span {
+    font-size: 14px;
+}
+ul.stepbystep li:before {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background-color: #fff;
+    left: 0;
+    border-radius: 100%;
+    border: 2px solid #fff;
+    top: -2px;
+    color: #000;
+    text-align: center;
+}
+ul.stepbystep li.complete:before {
+    content: "\f00c";
+    font: normal normal normal 16px/27px FontAwesome;
+}
+ul.stepbystep li.next-process:before {
+    content: "\f111";
+    font: normal normal normal 14px/27px FontAwesome;
+}
+ul.stepbystep li.remaining:before {
+    content: "\f111";
+    font: normal normal normal 14px/25px FontAwesome;
+    color: #fff;
+    background-color: transparent;
+}
+ul.stepbystep li:after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    background-color: #fff;
+    height: 40px;
+    top: 25px;
+    left: 14px;
+}
+ul.stepbystep li:last-child:after {
+    content: none;
+}

@@ -1,0 +1,191 @@
+<!-- Filter area start -->
+<div class="app-box filter-panel">
+    <div class="col">
+        <app-filter-box (filter)="filterData($event)" (notifySkillConfig)="notifySkillConfig($event)"
+            [queryParamObj]="queryParamObj">
+        </app-filter-box>
+    </div>
+</div>
+<!-- Filter area end -->
+<div class="app-box mb-5">
+    <div class="title-row">
+        <span class="title">Marks Entry</span>
+        <div class="d-inline-flex">
+            <!-- skillStatus !== 'SKILL' &&  -->
+            <button type="button" *ngIf="editable && students && students.length > 0" (click)="clearMarks()"
+                class="app-btn outline"><i class="fa-solid fa-window-restore"></i>&nbsp;Clear Marks</button>
+            <button *ngIf="!editable && isFiler &&  securityRights('MARKS_ENTRY_EDIT')" type="button"
+                class="btn app-btn" (click)="makeEditable()"><i class="fa fa-pencil mr-1"></i>
+                Edit</button>
+            <button type="button" class="btn app-btn" *ngIf="editable" (click)="save()"><i class="fa fa-floppy-o"
+                    aria-hidden="true"></i>&nbsp;
+                Save</button>
+            <button type="button" class="btn app-btn outline" *ngIf="editable" (click)="cancel()"><i
+                    class="fa fa-times mr-1"></i>
+                Cancel</button>
+        </div>
+    </div>
+    <div class="form-body mx-0" *ngIf="!notifySkillConfigMsg; else elseNotifySkillMsg">
+        <div *ngIf="!notifyExamConfigMsg; else elseNotifyExamMsg">
+            <div class="row" *ngIf="filterCalled; else elseBlock">
+                <div class="col-12" *ngIf="students && students.length > 0; else elseIssue">
+                    <!-- Data table start -->
+                    <table class="table table-bordered table-responsive-sm table-scroll">
+                        <thead>
+                            <tr>
+                                <td scope="col" rowspan="2" class="sticky-cell table-td">Roll Number</td>
+                                <td scope="col" rowspan="2" class="sticky-cell table-td">Student Name</td>
+                                <ng-container *ngFor="let mark of students[0]?.marksList; index as i;">
+                                    <td scope="col" class="dark-border table-td" [attr.colspan]="columnList.length">
+                                        {{ mark[groupByProp[groupBy].displayKey] || groupByProp[groupBy].displayLabel }}
+
+                                        <!-- <div *ngIf="skillStatus === 'SKILL'"> -->
+                                        <div *ngIf="!editable && skillStatus !== 'SKILL'" style="padding-top: 10px;">
+                                            <label style="padding-right: 5px">Max Marks</label>
+                                            <label>{{maxMarksBulkEdit[i]}}</label>
+                                        </div>
+
+                                        <div *ngIf="skillStatus !== 'SKILL' && editable" style="padding-top: 10px;">
+                                            <label style="padding-right: 5px">Max Marks</label>
+                                            <input
+                                                [ngClass]="isMaxMark && isMaxMark.length > 0 && isMaxMark[i] ? 'input-error' : ''"
+                                                type="number" [(ngModel)]="maxMarksBulkEdit[i]"
+                                                (change)="maxMarksBulkChanged(i)" style="width: 100px" />
+                                            <div class="app-text-danger"
+                                                *ngIf="isMaxMark && isMaxMark.length > 0 && isMaxMark[i]">Max Marks is
+                                                required.
+                                            </div>
+                                        </div>
+                                        <!-- </div> -->
+                                    </td>
+                                </ng-container>
+                                <!-- <ng-container *ngIf="isHeader && uniqueSubject?.length > 0">
+                                    <ng-container *ngFor="let mark of uniqueSubject; index as i;">
+                                        <td scope="col" class="dark-border table-td" [attr.colspan]="columnList.length">
+                                            {{ mark.subjectName }}
+    
+                                            <div *ngIf="!editable && skillStatus !== 'SKILL'" style="padding-top: 10px;">
+                                                <label style="padding-right: 5px">Max Marks</label>
+                                                <label>{{maxMarksBulkEdit[i]}}</label>
+                                            </div>
+    
+                                            <div *ngIf="skillStatus !== 'SKILL' && editable" style="padding-top: 10px;">
+                                                <label style="padding-right: 5px">Max Marks</label>
+                                                <input [ngClass]="isMaxMark && isMaxMark.length > 0 && isMaxMark[i] ? 'input-error' : ''" type="number"
+                                                    [(ngModel)]="maxMarksBulkEdit[i]" (change)="maxMarksBulkChanged(i)"
+                                                    style="width: 100px" />
+                                                <div class="app-text-danger" *ngIf="isMaxMark && isMaxMark.length > 0 && isMaxMark[i]">Max Marks is required.
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </ng-container>
+                                </ng-container> -->
+                            </tr>
+                            <tr>
+                                <ng-container *ngFor="let mark of students[0]?.marksList; index as i;">
+                                    <td scope="col" class="table-td" *ngFor="let prop of columnList; last as isLast;"
+                                        [ngClass]="isLast ? 'dark-border' : ''">{{ columnProp[prop] }}
+                                    </td>
+                                </ng-container>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let student of students">
+                                <td class="sticky-cell table-body-td">{{ student?.rollNbr }}</td>
+                                <td class="sticky-cell table-body-td">{{ student?.studentName }}</td>
+                                <ng-container *ngFor="let mark of student?.marksList">
+                                    <td scope="col" class="table-body-td"
+                                        *ngFor="let prop of columnList; last as isLast;"
+                                        [ngClass]="isLast ? 'dark-border' : ''">
+
+                                        <ng-container [ngSwitch]="prop">
+                                            <div *ngSwitchCase="'grade'">
+                                                <input type="text" *ngIf="editable && mark?.isMapped != false"
+                                                    [(ngModel)]="mark[prop]" style="width: 100px" />
+                                                <span *ngIf="!editable">{{ mark[prop] }}</span>
+                                            </div>
+                                            <div *ngSwitchCase="'marksScored'">
+                                                <input type="number" *ngIf="editable && mark?.isMapped != false"
+                                                    [(ngModel)]="mark[prop]" style="width: 100px"
+                                                    [max]="mark['maxMarks']" min="0"
+                                                    [ngClass]="mark[prop] > mark['maxMarks'] ? 'input-error' : ''" />
+                                                <span *ngIf="!editable">{{ mark[prop] }}</span>
+                                                <span class="text-danger ml-3" *ngIf="!editable">{{ mark.isAbsent == true
+                                                    ? 'Absent' : '' }}</span>
+                                                <input *ngIf="mark.marksScored == 0 && editable" type="checkbox"
+                                                    [(ngModel)]="mark.isAbsent" [ngModelOptions]="{standalone: true}"
+                                                    [checked]="mark.isAbsent == 'N' ? false : true"
+                                                    class="active-cat ml-3" />
+                                                <span *ngIf="mark.marksScored == 0 && editable"
+                                                    style="padding-left: 5px;">Is
+                                                    Absent</span>
+                                            </div>
+                                            <div *ngSwitchCase="'maxMarks'">
+                                                <input type="number" *ngIf="editable && mark?.isMapped != false"
+                                                    [(ngModel)]="mark[prop]" style="width: 100px" min="0" />
+                                                <span *ngIf="!editable">{{ mark[prop] }}</span>
+                                                <span class="text-danger ml-3" *ngIf="!editable">{{ mark.isAbsent == true
+                                                    ? 'Absent' : '' }}</span>
+                                                <input *ngIf="mark.marksScored == 0 && editable" type="checkbox"
+                                                    [(ngModel)]="mark.isAbsent"
+                                                    [checked]="mark.isAbsent=='Y' ? true : false"
+                                                    class="active-cat ml-3" />
+                                                <span *ngIf="mark.marksScored == 0 && editable"
+                                                    style="padding-left: 5px;">Is
+                                                    Absent</span>
+                                            </div>
+                                            <div *ngSwitchDefault>
+                                                <input type="text"
+                                                    *ngIf="editable && !mark?.skillId && mark?.isMapped != false"
+                                                    [(ngModel)]="mark[prop]" style="width: 100px"
+                                                    [ngClass]="editable && saveClicked && requiredColumn[prop] && (!mark?.marksScored || mark?.marksScored === '') ? 'input-error' : ''" />
+                                                <span *ngIf="!editable || mark.skillId">{{ mark[prop] }}</span>
+                                                <span class="text-danger ml-3" *ngIf="!editable">{{ mark.isAbsent == true
+                                                    ? 'Absent' : '' }}</span>
+                                                <input *ngIf="mark.marksScored == 0 && editable"
+                                                    [checked]="mark.isAbsent=='Y' ? true : false" type="checkbox"
+                                                    [(ngModel)]="mark.isAbsent" class="active-cat ml-3" />
+                                                <span *ngIf="mark.marksScored == 0 && editable"
+                                                    style="padding-left: 5px;">Is
+                                                    Absent</span>
+                                            </div>
+                                        </ng-container>
+                                    </td>
+                                </ng-container>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <!-- Data table end -->
+                </div>
+                <ng-template #elseIssue>
+                    <div class=" col-12 empty-punch">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                        <p class="empty-message">No record exist for selected filter.</p>
+                    </div>
+                </ng-template>
+            </div>
+        </div>
+        <ng-template #elseBlock>
+            <div class="empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Please do selection in filter to view marks details.</p>
+            </div>
+        </ng-template>
+    </div>
+    <ng-template #elseNotifySkillMsg>
+        <div class="empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+            <p class="empty-message">Skills were not Setup for 'Class-Section' please Setup the Skills in
+                <a [routerLink]="'/assessment'"> Academics->Settings->Marks Settings->Assessment Skill Setup </a> .
+            </p>
+        </div>
+    </ng-template>
+    <ng-template #elseNotifyExamMsg>
+        <div class="empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+            <p class="empty-message">Examinations were not Created for 'Class-Section' please Create Examinations in
+                <a [routerLink]="'/examination-setup'"> Academics->Examination->Add Exam </a> .
+            </p>
+        </div>
+    </ng-template>
+</div>

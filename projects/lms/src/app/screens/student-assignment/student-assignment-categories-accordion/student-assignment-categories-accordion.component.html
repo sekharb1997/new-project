@@ -1,0 +1,27 @@
+ <!-- Accordian start -->
+ <app-accordion [idBodyVisible]="idBodyVisible" (otherAccordionVisible)="otherAccordionVisibleResp()">
+    <!-- Header content start -->
+    <div class="header">
+        <div class="col-12">{{ studentsStatus}} ({{studentsList?.length}})</div>
+    </div>
+    <!-- Header content end -->
+    <!-- Body content start -->
+    <div class="body">
+        <div *ngIf="studentsList && studentsList.length > 0; else elseBlock">
+            <ul class="list-group app-ul-list assignment-list">
+                 <li class="list-group-item"
+                    [ngClass]="(student?.studentAssignmentId == selectedAssignment?.studentAssignmentId) ? 'active': '' "
+                    *ngFor="let student of studentsList; index as i;" (click)="selectStudent(student)">{{ student?.assignment?.title }}
+                </li> 
+            </ul>
+        </div>
+        <ng-template #elseBlock>
+            <div class="empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Students are not configured.</p>
+            </div>
+        </ng-template>
+    </div>
+    <!-- Body content end -->
+</app-accordion>
+<!-- Accordian end -->

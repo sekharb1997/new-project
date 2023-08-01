@@ -1,0 +1,59 @@
+<form novalidate [formGroup]="frmPurchase" (submit)="save()">
+    <div class="modal-header">
+        <h4 class="title">{{isEditMode ? 'Edit' : 'Add'}} Subscription</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Purchase Date</label>
+                <input type="text" class="form-control " formControlName="purchaseDate" aria-describedby="Purchase Date"
+                    [bsConfig]="bsConfig" bsDatepicker>
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                </div>
+                <validation-message [control]="frmPurchase.controls.purchaseDate" message="Purchase Date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <app-select-box customFields='' label="Supplier" controlName="supplier" [group]="frmPurchase"
+                    [isFormSubmitted]="isFormSubmitted" [categoryName]="lookupCategory.Supplier"  [displayName]="'Supplier'" [allowAdd]="true">
+                </app-select-box>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Quantity</label>
+                <input type="number" formControlName="quantity" class="form-control" />
+                <validation-message [control]="frmPurchase.controls.quantity" message="Quantity"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Price</label>
+                <input type="number" formControlName="price" class="form-control" />
+                <validation-message [control]="frmPurchase.controls.price" message="Price"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Remarks</label>
+                <textarea class="form-control" rows="3" formControlName="remarks"
+                    placeholder="Enter remarks"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>

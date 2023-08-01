@@ -1,0 +1,34 @@
+@import "styles/variables";
+
+.switch {
+    top: 7px;
+    left: 10px;
+}
+
+.title {
+    font-weight: 500;
+    color: #5B50FF;
+}
+
+.disabled-div {
+    pointer-events: none;
+    background: #e9ecef;
+}
+
+.disabled-button {
+    pointer-events: none;
+}
+
+.app-box {
+    width: 100% !important;
+    border: 1px solid #FFFFFF;
+}
+
+.app-box .title-row {
+    border-bottom: 1px solid #FFFFFF !important;
+}
+
+.logo {
+    border: 1px solid #000000;
+    border-radius: 50%;
+}

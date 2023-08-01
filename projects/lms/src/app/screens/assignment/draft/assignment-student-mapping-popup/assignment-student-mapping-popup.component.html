@@ -1,0 +1,66 @@
+<!-- Modal header start -->
+<div class="modal-header">
+    <h4 class="title">Select Student</h4>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<!-- Modal header end -->
+<!-- Modal body start -->
+<div class="modal-body form-body" *ngIf="editableStudents?.length > 0; else elseBlock">
+    <div class="row">
+        <div class="col-12">
+            <label>
+                <input type="checkbox" name="allselected" [(ngModel)]="isAllSelected"
+                    (change)="isAllSelectedChanged()" />
+                <span class="key">Select All Students</span>
+            </label>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12" *ngFor="let student of editableStudents; index as i;">
+             <table>
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <input type="checkbox" name="student" [(ngModel)]="student.selected"
+                            (change)="selectionChanged()" />
+                             <span class="tb_col_checkbox">{{ student?.rollNbr ? student?.rollNbr : '' }}</span>
+                        </td>
+                        
+                        <td class="col-md-8">{{ student?.firstName }} {{ student?.lastName }}</td>
+                    </tr>
+                </tbody>
+            </table> 
+            <!-- <div class="">
+                <label><input type="checkbox" name="student" [(ngModel)]="student.selected"
+                    (change)="selectionChanged()" />
+                <span class="key">{{ student?.rollNbr ? student?.rollNbr : '' }}</span>
+            </label>
+            <label class="key">{{ student?.firstName }} {{ student?.lastName }}</label>
+            </div> -->
+            
+        </div>
+    </div>
+</div>
+<ng-template #elseBlock>
+    <div class="modal-body form-body empty-punch">
+        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+        <p class="empty-message">Students are not available.</p>
+    </div>
+</ng-template>
+<div class="row" *ngIf="error">
+    <div class="col-12 form-group">
+        <div class="app-text-danger error">{{error}}</div>
+    </div>
+</div>
+<!-- Modal body end -->
+<!-- Modal footer start -->
+<div class="modal-footer">
+    <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+    <button type="submit" *ngIf="editableStudents?.length > 0" class="app-btn" (click)="save(studentSwal)"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+</div>
+<!-- Modal footer end -->
+
+<swal #studentSwal title="" [allowOutsideClick]="false" text="Assignment has been published to selected students." icon="success" (close)="saveClose()">
+</swal>

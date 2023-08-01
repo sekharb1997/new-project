@@ -1,0 +1,105 @@
+<div>
+    <div class="">
+        <div class="app-box filter-panel">
+            <div class="col-sm-2">
+                <ng-select [items]="products" [(ngModel)]="productType" placeholder="Select Product Type">
+                </ng-select>
+            </div>
+            <div class="col-1">
+                <button class="app-btn outline" (click)="submit()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+        </div>
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-sm-2">
+                    <span class="title">Processed Orders</span>
+                </div>
+                <div class="col-3 mr-3">
+                    <ng-select [items]="schoolColumns" bindLabel="name" bindValue="name" [(ngModel)]="school"
+                        placeholder="Select School" [multiple]="true" [closeOnSelect]="false" (change)="filterChange()"
+                        groupBy="selectedAllGroup" [selectableGroup]="true" [selectableGroupAsModel]="false">
+                        <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index">
+                            <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> Select All
+                        </ng-template>
+                        <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                            <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> {{item.name ?
+                            item.name :
+                            item}}
+                        </ng-template>
+                        <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                            <div class="ng-value">
+                                <ng-container *ngIf="items.length === 0; else moreItems">
+                                    <div class="ng-value" *ngFor="let item of items">
+                                        <span class="ng-value-label">{{item.name ? item.name : item}}</span>
+                                    </div>
+                                </ng-container>
+                                <ng-template #moreItems>
+                                    <ng-container *ngIf="items.length === schoolColumns.length;else all">
+                                        <span class="ng-value-label">All selected</span>
+                                    </ng-container>
+                                    <ng-template #all>
+                                        <span class="ng-value-label">{{items.length}} selected</span>
+                                    </ng-template>
+                                </ng-template>
+                            </div>
+                        </ng-template>
+                    </ng-select>
+                </div>                
+            </div>
+
+            <div class="col-sm-12">
+                <accordion style="margin: 10px;" *ngIf="orders.length > 0;" [closeOthers]="true">
+                    <accordion-group *ngFor="let supplier of orders; let i = index"
+                    panelClass="panel-accordion-{{ (i + 1) % 9 }}" (click)="onAccordianClick(supplier)">
+                        <div accordion-heading>
+                            <div class="row" style="justify-content: space-between;">
+                                <div class="col-sm-1">
+                                    <p class="text-left text-uppercase mb-0">
+                                        {{ supplier.orderId }}</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p class="text-left text-uppercase mb-0">
+                                        {{ supplier.supplierName }}</p>
+                                </div>  
+                                <div class="col-sm-2">
+                                    <p class="text-left text-uppercase mb-0">
+                                        {{ supplier.status }}</p>
+                                </div>
+                                <div class="col-sm-1">
+                                    <div style="float: right;">
+                                            <i class="fa" [ngClass]="!supplier.isOpen ? 'fa-chevron-right' : 'fa-chevron-down'"></i>
+                                    </div>
+                                </div>   
+                            </div>
+                            
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex"
+                                    [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                                    [rows]="supplierDetails">
+                                    <ngx-datatable-column [flexGrow]="0.4" name="S.No" prop="id">
+                                        <ng-template let-row="row" ngx-datatable-cell-template
+                                            let-rowIndex="rowIndex">
+                                            {{ rowIndex + 1 }}
+                                        </ng-template>
+                                    </ngx-datatable-column>
+                                    <ngx-datatable-column [flexGrow]="1.5" name="SKU"
+                                        prop="sku">
+                                    </ngx-datatable-column>   
+                                    <ngx-datatable-column [flexGrow]="1" name="MRP"
+                                        prop="mrp">
+                                    </ngx-datatable-column>                                      
+                                    <ngx-datatable-column [flexGrow]="1" name="QUANTITY"
+                                        prop="quantity">
+                                    </ngx-datatable-column>                                                      
+                                </ngx-datatable>
+                            </div>                    
+                        </div>                
+                    </accordion-group>                     
+                </accordion>
+                <br/><br/>
+            </div>
+        </div>
+    </div>
+</div>

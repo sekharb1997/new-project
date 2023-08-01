@@ -1,0 +1,65 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="row w-50">
+                <div class="col-4">
+                    <app-single-classroom [(value)]="classroomId">
+                    </app-single-classroom>
+                </div>
+                <div class="col-4">
+                    <ng-select [items]="filterlist" [(ngModel)]="fieldName" bindLabel="displayValue" bindValue="fieldName" placeholder="Select Missing Field" [multiple]="false">
+                    </ng-select>
+                </div>
+                <div class="col-2">
+                    <button class="app-btn outline" (click)="onView()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+                </div>
+            </div>
+        </div>
+        <div class="app-box mb-5" *ngIf="studentData && studentData.length > 0; else elseNoData">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Student Missing Information Report</span>
+                </div>
+                <div class="col-auto">
+                    <button class="app-btn" (click)="export()"> <i class="fa fa-download mr-1" aria-hidden="true"></i><span class="ml-1">Download</span></button>
+                </div>
+            </div>
+            <ngx-datatable #aksharTable class="material no-sort" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="studentData"
+                [externalPaging]="true" [count]="total" [externalSorting]="true" [loadingIndicator]="loading" (sort)="onSort($event)">
+                <ngx-datatable-column [flexGrow]="0.5" name="S.No." prop="studentProfileId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Roll Number">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row.rollNbr }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Admission Number">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row.admissionNumber }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="2.5" name="Student Name">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row.firstName }}
+                        {{ row.firstName ? ' ' : ''}}
+                        {{ row.lastName }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="{{displayValue}}">
+                    <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-value="value" let-row="row">
+                        {{ row.value }}
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+        </div>
+        <ng-template #elseNoData>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Missing information report doesn't exist.</p>
+            </div>
+        </ng-template>
+    </div>
+</section>

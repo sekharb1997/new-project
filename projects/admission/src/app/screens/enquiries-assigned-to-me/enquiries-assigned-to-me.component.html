@@ -1,0 +1,85 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel" [formGroup]="filterForm">
+            <div class="col-sm-2">
+                <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year" [multiple]="false">
+                </ng-select>
+            </div>
+            <div class="col-sm-2">
+                <ng-select [items]="enquiryStatus" formControlName="status" placeholder="Select Enquiry status" bindLabel="value" bindValue="value" required>
+                </ng-select>
+            </div>
+            <div class="col-auto">
+                <button class="app-btn outline" (click)="filterChanged()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+        </div>
+        <div class="app-box mb-5" *ngIf="enquiries && enquiries.length > 0; else elseNoData">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">My Enquiries</span>
+                </div>
+                <div class="col">
+                </div>
+            </div>
+
+            <ngx-datatable #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="enquiries"
+                (select)="onSelect($event)" [externalPaging]="true" [count]="total" [offset]="search.page" [limit]="search.size" [externalSorting]="true"
+                [loadingIndicator]="loading" (sort)="onSort($event)" (page)="setPage($event)">
+                <ngx-datatable-column [flexGrow]="0.3" name="S.No" prop="studentProfileId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ search.page * 10 + rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="2" name="Student Name" prop="studentFirstName">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ row?.studentFirstName }} {{ row?.studentLastName }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Class of Admission" prop="admittedClass">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ row?.admittedClass }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Status" prop="enquiryStatus">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Next Followup Date" prop="nextFollowUpDate">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ row?.nextFollowUpDate | date:'dd-MMM-yyyy' }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="2" name="Action" prop="action">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        <button *ngIf="securityRights('MY_ENQUIRIES_EDIT')" type="button" class="app-btn outline" (click)="viewDetails(row)"><i class="fa fa-eye mr-1" aria-hidden="true"></i>View Details</button>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-footer *ngIf="enquiries?.length">
+                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage"
+                        let-offset="offset" let-isVisible="isVisible">
+                        <span class="pl-3">Displaying</span>&nbsp;
+                        <ng-container *ngIf="rowCount && rowCount > 10;else lessRows">
+                            <ng-select appendTo="ngx-datatable" class="col-1" placeholder="Page Size" [items]="pageSizes" dropdownPosition="top" [(ngModel)]="selectedPageSize"
+                                (ngModelChange)="selectedPageChange()">
+                            </ng-select>
+                        </ng-container>
+                        <ng-template #lessRows>
+                            <span>
+                                {{ rowCount }}
+                            </span>&nbsp;
+                        </ng-template>
+                        <span>of {{rowCount?.toLocaleString()}} entries</span>
+                        <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'" [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                            [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize" [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
+                        </datatable-pager>
+                    </ng-template>
+                </ngx-datatable-footer>
+            </ngx-datatable>
+        </div>
+    </div>
+</section>
+
+<ng-template #elseNoData>
+    <div class="app-box mb-5 empty-punch">
+        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+        <p class="empty-message">Please select inputs above.</p>
+    </div>
+</ng-template>

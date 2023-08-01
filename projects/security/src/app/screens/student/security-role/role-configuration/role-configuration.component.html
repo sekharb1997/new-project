@@ -1,0 +1,69 @@
+<div class="row">
+    <div class="col-sm-12">
+        <accordion>
+            <ng-container *ngFor="let module of role?.modulesList; let i = index">
+            <!-- Module start -->
+            <accordion-group
+                *ngIf="editable || isModuleVisible(module)"
+                panelClass="panel-accordion-{{ (i + 1) % 9 }}">
+                <!-- Module Header Start -->
+                <div accordion-heading>
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <p class="text-left text-truncate mb-0">{{ module.moduleName }}</p>
+                        </div>
+                        <div class="col-sm-2">
+                            <p class="text-center mb-0">View</p>
+                        </div>
+                        <div class="col-sm-2">
+                            <p class="text-center mb-0">Edit</p>
+                        </div>
+                        <div class="col-sm-2">
+                            <p class="text-center mb-0">Create</p>
+                        </div>
+                        <div class="col-sm-2">
+                            <p class="text-center mb-0">Delete</p>
+                        </div>
+                        <div class="col-sm-1">
+                            <p class="text-right mb-0"><img src="assets/icons/arrow_bottom.svg" /></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Module Header End -->
+                <!-- Module Body Start -->
+                <div class="row screen-row" *ngFor="let screen of module?.screensList; let si = index">
+                    <div class="col-sm-3">
+                        <p class="text-left text-truncate mb-0">{{ screen.screenName }}</p>
+                    </div>
+                    <div class="col-sm-2">
+                        <p class="text-center mb-0" *ngIf="screen?.view?.isVisible">
+                            <input type="checkbox" [name]="screen.screenName" [disabled]="!editable"
+                                [(ngModel)]="screen.view.value" class="selection" />
+                        </p>
+                    </div>
+                    <div class="col-sm-2">
+                        <p class="text-center mb-0" *ngIf="screen?.edit?.isVisible">
+                            <input type="checkbox" [name]="screen.screenName" [disabled]="!editable"
+                                [(ngModel)]="screen.edit.value" class="selection" />
+                        </p>
+                    </div>
+                    <div class="col-sm-2">
+                        <p class="text-center mb-0" *ngIf="screen?.add?.isVisible">
+                            <input type="checkbox" [name]="screen.screenName" [disabled]="!editable"
+                                [(ngModel)]="screen.add.value" class="selection" />
+                        </p>
+                    </div>
+                    <div class="col-sm-2">
+                        <p class="text-center mb-0" *ngIf="screen?.delete?.isVisible">
+                            <input type="checkbox" [name]="screen.screenName" [disabled]="!editable"
+                                [(ngModel)]="screen.delete.value" class="selection" />
+                        </p>
+                    </div>
+                </div>
+                <!-- Module Body End -->
+            </accordion-group>
+            <!-- Module end -->
+        </ng-container>
+        </accordion>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+<!-- Modal header start -->
+<div class="modal-header">
+    <h4 class="title">Select Default Template</h4>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<!-- Modal header end -->
+<!-- Modal body start -->
+<div class="modal-body form-body">
+    <div class="row" *ngFor="let t of defaultTemplates">
+        <div class="col-12 content-body" [ngClass]="{ 'selected-body': selected?.id === t.id }" (click)="selectDefaultTemplate(t)">
+            {{ t?.body }}
+        </div>
+    </div>
+</div>
+<!-- Modal body end -->
+<!-- Modal footer start -->
+<div class="modal-footer">
+    <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+    <button type="submit" class="app-btn" (click)="saveClose()"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+</div>
+<!-- Modal footer end -->

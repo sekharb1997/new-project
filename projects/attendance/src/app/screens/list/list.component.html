@@ -1,0 +1,113 @@
+<section *ngIf="securityRights('EMPLOYEE_ATTENDANCE_ENTRY_VIEW') || securityRights('STUDENT_ATTENDANCE_ENTRY_VIEW')">
+    <div class="container-fluid">
+        <!-- Filter box start -->
+        <div class="app-box filter-panel" [formGroup]="group">
+            <div class="col">
+                <select class="form-control" formControlName="profileType" (change)="profileTypeChanged()">
+                    <option value="">Select Profile Type</option>
+                    <option *ngIf="securityRights('STUDENT_ATTENDANCE_ENTRY_VIEW')" value="Student">Student</option>
+                    <option *ngIf="securityRights('EMPLOYEE_ATTENDANCE_ENTRY_VIEW')" value="Employee">Employee</option>
+                </select>
+                <!-- <ng-select [items]="profileTypeOptions" formControlName="profileType" placeholder="Select Profile Type" (change)="profileTypeChanged()" [multiple]="false">
+                </ng-select> -->
+            </div>
+            <div class="col" *ngIf="group?.value?.profileType === 'Student'">
+                <app-single-classroom [(value)]="group.value.classroomId" (valueChange)="classroomChanged($event)">
+                </app-single-classroom>
+            </div>
+            <div class="col">
+                <ng-select [items]="shifts" formControlName="shift" placeholder="Select Shift" [multiple]="false" bindLabel="name" bindValue="shiftId" (change)="shiftChange()">
+                </ng-select>
+            </div>
+            <div class="col" style="position: relative;">
+                <input type="text" class="form-control" formControlName="date" [bsConfig]="bsConfig" placeholder="Select Date" [dateCustomClasses]="dateCustomClasses"
+                    #dp="bsDatepicker" bsDatepicker>
+                <div class="icon-box icon">
+                    <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                </div>
+            </div>
+            <div class="col" [ngClass]="{ 'col': group?.value?.profileType !== 'Student'}">
+                <button class="app-btn outline" (click)="filter()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+        </div>
+        <!-- Filter box end -->
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-sm-1">
+                    <span class="title">Attendance</span>
+                </div>
+                <div *ngIf="list?.length" class="d-inline-flex">
+                    <button type="button" class="btn app-btn"
+                        *ngIf="!attendanceEditable && (securityRights('EMPLOYEE_ATTENDANCE_ENTRY_EDIT') || securityRights('STUDENT_ATTENDANCE_ENTRY_EDIT'))"
+                        (click)="makeEditable()"><i class="fa fa-pencil mr-1"></i>
+                        Edit</button>
+                    <button type="button" class="btn app-btn" *ngIf="attendanceEditable" (click)="saveAllAttendance(saveAllAttendanceSwal)"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;
+                        Save</button>
+                    <button type="button" class="btn app-btn outline" *ngIf="attendanceEditable" (click)="makeDisabled()"><i class="fa fa-times mr-1"></i>
+                        Cancel</button>
+                </div>
+            </div>
+            <!-- Data table start -->
+            <ngx-datatable *ngIf="list?.length; else elseBlock" class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                [rows]="list" [loadingIndicator]="loading">
+                <ngx-datatable-column [flexGrow]="1" [sortable]="false" name="S No." prop="attendaceId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column *ngIf="selectedProfileType === 'record-student-attendance'" [flexGrow]="1" name="Roll No" prop="rollNbr">
+                </ngx-datatable-column>
+                <ngx-datatable-column *ngIf="selectedProfileType === 'record-employee-attendance'" [flexGrow]="1" name="Employee Id" prop="employeeId">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Name">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ row.firstName }} {{ row.lastName }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="3" name="Attendance" prop="attendanceInd">
+                    <ng-template ngx-datatable-header-template>
+                        <div style="display: flex">
+                            <b>Attendance</b>
+                            <select *ngIf="attendanceEditable" class="form-control bulk-select" [(ngModel)]="statusBulk" (change)="updateStatusBulk()">
+                                <option value="">Select Status</option>
+                                <option value="W">Week-Off</option>
+                                <option value="P">Present</option>
+                                <option value="A">Absent</option>
+                                <option value="L">Leave</option>
+                                <option value="H">Holiday</option>
+                            </select>
+                        </div>
+                    </ng-template>
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        <div style="display: flex">
+                            <h6><span class="badge attendance-satus" [ngClass]="row.attendanceInd === 'W' ? 'badge-primary' : 'badge-light'"
+                                    (click)="updateStatus(row, 'W')">Week-Off</span></h6>
+                            <h6><span class="badge attendance-satus" [ngClass]="row.attendanceInd === 'P' ? 'badge-success' : 'badge-light'"
+                                    (click)="updateStatus(row, 'P')">Present</span></h6>
+                            <h6><span class="badge attendance-satus" [ngClass]="row.attendanceInd === 'A' ? 'badge-danger' : 'badge-light'"
+                                    (click)="updateStatus(row, 'A')">Absent</span></h6>
+                            <h6><span class="badge attendance-satus" [ngClass]="row.attendanceInd === 'L' ? 'badge-warning' : 'badge-light'"
+                                    (click)="updateStatus(row, 'L')">Leave</span></h6>
+                            <h6><span class="badge attendance-satus" [ngClass]="row.attendanceInd === 'H' ? 'badge-info' : 'badge-light'"
+                                    (click)="updateStatus(row, 'H')">Holiday</span></h6>
+                        </div>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Late Entry" prop="isLateEntry">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        <input type="checkbox" [ngClass]="{'disabled-div' : row.attendanceInd !== 'P'}" class="form-check-input" [(ngModel)]="row.isLateEntry" [disabled]="!attendanceEditable" />
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+            <ng-template #elseBlock>
+                <div class="empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">Attendance doesn't exist or you have not filtered data yet.</p>
+                </div>
+            </ng-template>
+            <!-- Data table end -->
+        </div>
+    </div>
+</section>
+<swal #saveAllAttendanceSwal title="" [allowOutsideClick]="false" text="{{attendanceSaveTxt}}" icon="success">
+</swal>

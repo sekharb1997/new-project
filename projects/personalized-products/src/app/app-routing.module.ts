@@ -1,0 +1,23 @@
+import { NgModule } from "@angular/core";
+import { Routes, RouterModule } from "@angular/router";
+import { ModuleLoadGuard } from "projects/common/src/lib";
+import { StudentVerificationComponent } from "./screens/student-verification/student-verification.component";
+import { ValidateComponent } from "./validate/validate.component";
+
+const routes: Routes = [
+    {
+        path: "validate",
+        component: ValidateComponent,
+    },
+    {
+        path: "",
+        canLoad: [ModuleLoadGuard],
+        loadChildren: () => import("./screens/screens.module").then((m) => m.ScreensModule),
+    },
+];
+
+@NgModule({
+    imports: [RouterModule.forRoot(routes)],
+    exports: [RouterModule],
+})
+export class AppRoutingModule { }

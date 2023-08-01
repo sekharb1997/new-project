@@ -1,0 +1,99 @@
+import { Component, OnInit, ViewChild } from "@angular/core";
+import { LeaveService } from "@hr-core";
+import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
+import { RoleService, UploadService } from "projects/common/src/lib";
+import { PersonalizedProductsService } from "../../../core";
+import { ChangeTemplateComponent } from "../change-template/change-template.component";
+import { APIConstant } from "projects/personalized-products/src/app/core";
+import { AddEditDefaultTemplateSetupComponent } from "./add-edit/add-edit.component";
+import { UploadTemplateComponent } from "./upload-template/upload-template.component";
+
+@Component({
+    selector: 'default-template-setup',
+    templateUrl: "./default-template-setup.component.html",
+    styleUrls: ["default-template-setup.component.scss"],
+})
+export class DefaultTemplateSetupComponent implements OnInit {
+    productDesigns: any = [];
+    productType: any = "";
+    @ViewChild('designTable') table: any;
+
+    loading: boolean = false;
+    uploadModalRef: BsModalRef;
+    modalRef: BsModalRef;
+
+    uploadedImage: File;
+    image: string;
+
+    constructor(private productService: PersonalizedProductsService,
+        private modalService: BsModalService, private roleService: RoleService,
+        private uploadService: UploadService,) { }
+
+    ngOnInit() {
+    }
+
+    securityRights(group: string) {
+        return this.roleService.securityRights(group);
+    }
+
+    getPersonalizedProductTemplatesBySchool() {
+        if (this.productType != "") {
+            this.loading = true;
+            this.productService.getDefaultPersonalizedProductTemplatesByProductType(this.productType).subscribe((response) => {
+                this.loading = false;
+                this.productDesigns = response;
+            }, err=> {
+                this.productDesigns = [];
+            });
+        } else {
+            this.productDesigns = [];
+        }
+    }
+
+    addEditTemplateSetup(rowIndex?: number) {
+        let initialState;
+        if (rowIndex !== undefined && rowIndex !== null) {
+            const data = this.productDesigns[rowIndex];
+            initialState = {
+                templateData: { ...data },
+            };
+        } else {
+            initialState = {
+                templateData: null,
+            };
+        }
+
+        this.modalRef = this.modalService.show(AddEditDefaultTemplateSetupComponent, { initialState, class: "modal-lg" });
+        this.modalRef.content.onClose.subscribe((result) => {
+            if (result) {
+                this.getPersonalizedProductTemplatesBySchool();
+            }
+        });
+    }
+
+    deleteTemplateSetup(modal: any, rowIndex: any, id: number) {
+        this.loading = true;
+        this.productService.deleteDefaultPersonalizeProductTemplate(id).subscribe(
+            (deleteRes) => {
+                this.loading = false;
+                modal.fire();
+                this.getPersonalizedProductTemplatesBySchool();
+            },
+            () => (this.loading = false)
+        );
+    }
+
+    upload(row, type, title) {
+        let initialState = {
+            title: title,
+            type: type,
+            row: row
+        };
+        this.uploadModalRef = this.modalService.show(UploadTemplateComponent, { initialState, class: "modal-md" });
+        this.uploadModalRef.content.onClose.subscribe((result) => {
+            if (result) {
+                this.getPersonalizedProductTemplatesBySchool();
+            }
+        });
+    }
+}

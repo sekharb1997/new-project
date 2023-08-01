@@ -1,0 +1,21 @@
+<section>
+    <div class="container-fluid mb-5">
+        <div class="app-tab pl-pr-4" style="padding-bottom: 10px;">
+            <ul class="nav nav-pills">
+                <li class="nav-item">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['pending-orders']">
+                        Pending Orders
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['completed-orders']">
+                        Processing/Completed Orders
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="mt-2 pl-pr-4">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</section>

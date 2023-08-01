@@ -1,0 +1,63 @@
+<form novalidate [formGroup]="frmBusStop" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Bus Stop</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Stop Name</label>
+                <input type="text" class="form-control" formControlName="stopName" aria-describedby="Stop Name" />
+                <validation-message [control]="frmBusStop.controls.stopName" message="Stop Name" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-6 form-group">
+                <label>Pickup Point Latitude</label>
+                <input type="text" class="form-control" formControlName="pickupLatitude" aria-describedby="User Name" />
+                <!-- <validation-message [control]="frmBusStop.controls.pickupLatitude" message="User Name" [isFormSubmitted]="isFormSubmitted">
+                </validation-message> -->
+            </div>
+            <div class="col-6 form-group">
+                <label>Pickup Point Longitude</label>
+                <input type="text" class="form-control" formControlName="pickupLongitude" aria-describedby="Pickup Point Longitude" />
+                <!-- <validation-message [control]="frmBusStop.controls.pickupLongitude" message="Pickup Point Longitude" [isFormSubmitted]="isFormSubmitted">
+                </validation-message> -->
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-6 form-group">
+                <label >Dropoff Latitude</label>
+                <input type="text" class="form-control" formControlName="dropLatitude" aria-describedby="Dropoff Latitude" />
+                <!-- <validation-message [control]="frmBusStop.controls.dropLatitude" message="Dropoff Latitude" [isFormSubmitted]="isFormSubmitted">
+                </validation-message> -->
+            </div>
+            <div class="col-6 form-group">
+                <label >Dropoff Longitude</label>
+                <input type="text" class="form-control" formControlName="dropLongitude" aria-describedby="Dropoff Longitude" />
+                <!-- <validation-message [control]="frmBusStop.controls.dropLongitude" message="Dropoff Longitude" [isFormSubmitted]="isFormSubmitted">
+                </validation-message> -->
+            </div>
+        </div>
+
+
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;{{ isEdit ? "Save" : "Save" }}</button>
+    </div>
+</form>
+
+<swal #issueSwal (confirm)="saveClose()" [allowOutsideClick]="false" title="" text="Bus Stop has been {{ isEdit ? 'edited' : 'added' }} successfully." icon="success">
+</swal>

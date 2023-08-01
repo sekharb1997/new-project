@@ -1,0 +1,206 @@
+<section>
+    <div class="container-fluid">
+        <form novalidate [formGroup]="employeeForm" (submit)="save(issueSwal)">
+            <div class="app-box mb-5">
+                <div class="title-row">
+                    <span class="title">{{ isEditMode ? "Edit" : "Add" }} Employee Detail</span>
+                    <div class="d-inline-flex">
+                        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+                        <button type="button" (click)="cancel()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="row mt-3 mb-2">
+                        <div class="col-12">
+                            <p class="title">Personal Information</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-8">
+                            <div class="row">
+                                <div class="col-4 form-group">
+                                    <label class="required">First Name</label>
+                                    <input type="text" class="form-control" formControlName="firstName" aria-describedby="First Name" />
+                                    <validation-message [control]="employeeForm.controls.firstName" message="First Name"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                                <div class="col-4 form-group">
+                                    <label class="required">Last Name</label>
+                                    <input type="text" class="form-control" formControlName="lastName" aria-describedby="Last Name" />
+                                    <validation-message [control]="employeeForm.controls.lastName" message="Last Name"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                                <div class="col-4 form-group">
+                                    <label class="required">Gender</label>
+                                    <div>
+                                        <div *ngFor="let item of genderData" class="custom-control custom-radio custom-control-inline">
+                                            <input type="radio" [id]="'radio' + item" formControlName="gender" class="custom-control-input"
+                                                [value]="item" />
+                                            <label class="custom-control-label" [for]="'radio' + item">{{ item
+                                                }}</label>
+                                        </div>
+                                        <validation-message [control]="employeeForm.controls.gender" message="Gender"
+                                            [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-4 form-group">
+                                    <label class="required">Employee Id</label>
+                                    <input type="text" class="form-control" formControlName="employeeId" aria-describedby="Employee Id" />
+                                    <validation-message [control]="employeeForm.controls.employeeId" message="Employee Id"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div>
+                                <div class="col-4 form-group">
+                                    <label class="required">Date Of Birth</label>
+                                    <input type="text" class="form-control" formControlName="dateOfBirth" aria-describedby="Date Of Birth"
+                                        [bsConfig]="bsConfig" bsDatepicker />
+                                    <div class="icon-box">
+                                        <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                                    </div>
+                                    <validation-message [control]="employeeForm.controls.dateOfBirth" message="Date Of Birth"
+                                        [isFormSubmitted]="isFormSubmitted">
+                                    </validation-message>
+                                </div>
+                                <div class="col-4 form-group">
+                                    <label>Date Of Joining</label>
+                                    <input type="text" class="form-control" formControlName="dateOfJoining"
+                                        aria-describedby="Date Of Joining" [bsConfig]="bsConfig" bsDatepicker />
+                                    <div class="icon-box">
+                                        <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4 py-2 text-center">
+                            <app-image-upload [imageUrl]="image" (uploadedFile)="uploadedFile($event)">
+                            </app-image-upload>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-4 form-group">
+                            <label>Caste</label>
+                            <input type="text" class="form-control" formControlName="caste" aria-describedby="Cast" />
+                        </div>
+                        <div class="col-4 form-group">
+                            <label>Blood Group</label>
+                            <ng-select [items]="bloodGroupData" formControlName="bloodGroup" placeholder="Select Blood Group"
+                                aria-describedby="Blood Group">
+                            </ng-select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4 form-group">
+                            <label>Aadhar Number</label>
+                            <input type="text" class="form-control" formControlName="aadharNbr" aria-describedby="Aadhar Number" />
+                            <validation-message [control]="employeeForm.controls.aadharNbr" message="Aadhar Number"
+                                [isFormSubmitted]="isFormSubmitted"></validation-message>
+                        </div>
+                        <div class="col-4 form-group">
+                            <label>Active</label>
+                            <div>
+                                <div class="custom-control custom-radio custom-control-inline">
+                                    <input type="radio" [id]="'isActiveY'" formControlName="isActive" class="custom-control-input"
+                                        [value]="'Y'" />
+                                    <label class="custom-control-label" [for]="'isActiveY'">Active</label>
+                                </div>
+                                <div class="custom-control custom-radio custom-control-inline">
+                                    <input type="radio" [id]="'isActiveN'" formControlName="isActive" class="custom-control-input"
+                                        [value]="'N'" />
+                                    <label class="custom-control-label" [for]="'isActiveN'">Inactive</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-3 mb-2">
+                        <div class="col-12">
+                            <p class="title">Professional Information</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4 form-group">
+                            <label>Qualification</label>
+                            <input type="text" class="form-control" formControlName="qualification" aria-describedby="Qualification" />
+                        </div>
+                        <div class="col-4 form-group">
+                            <app-select-box label="Designation" module="HR" controlName="designation" [group]="employeeForm"
+                                [isFormSubmitted]="isFormSubmitted" [categoryName]="lookupCategory.Designation"
+                                [displayName]="'Designation'" [allowAdd]="true" [addAsterisk]="true">
+                            </app-select-box>
+                        </div>
+                        <div class="col-4 form-group">
+                            <app-select-box label="Department" module="HR" controlName="department" [group]="employeeForm"
+                                [isFormSubmitted]="isFormSubmitted" [categoryName]="lookupCategory.Department" [displayName]="'Department'"
+                                [allowAdd]="true" [addAsterisk]="true">
+                            </app-select-box>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4 form-group">
+                            <label>Experience Summary</label>
+                            <input type="text" class="form-control" formControlName="experienceSummary"
+                                aria-describedby="Experience Summary" />
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-3 mb-2">
+                        <div class="col-12">
+                            <p class="title">Contact Information</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4 form-group">
+                            <label class="required">Mobile No.</label>
+                            <input type="tel" class="form-control" formControlName="phonePrimary" aria-describedby="Phone Number 1" />
+                            <validation-message [control]="employeeForm.controls.phonePrimary" message="Phone Number"
+                                [isFormSubmitted]="isFormSubmitted"></validation-message>
+                        </div>
+                        <div class="col-4 form-group">
+                            <label>Email</label>
+                            <input type="email" class="form-control" formControlName="email" aria-describedby="Email" />
+                            <validation-message [control]="employeeForm.controls.email" message="Email" [isFormSubmitted]="isFormSubmitted">
+                            </validation-message>
+                        </div>
+                    </div>
+                    <div class="row" formGroupName="address">
+                        <div class="col-4 form-group">
+                            <label>Address Line 1</label>
+                            <input type="text" class="form-control" formControlName="addressLine1" aria-describedby="Address Line 1" />
+                        </div>
+                        <div class="col-4 form-group">
+                            <label>Address Line 2</label>
+                            <input type="text" class="form-control" formControlName="addressLine2" aria-describedby="Address Line 2" />
+                        </div>
+                        <div class="col-4 form-group">
+                            <label>City</label>
+                            <input type="text" class="form-control" formControlName="city" aria-describedby="City" />
+                        </div>
+                        <div class="col-4 form-group">
+                            <label>District</label>
+                            <input type="text" class="form-control" formControlName="district" aria-describedby="District" />
+                        </div>
+                        <div class="col-4 form-group">
+                            <label>State</label>
+                            <input type="text" class="form-control" formControlName="state" aria-describedby="State" />
+                        </div>
+                        <div class="col-4 form-group">
+                            <label>Country</label>
+                            <input type="text" class="form-control" formControlName="country" aria-describedby="Country" />
+                        </div>
+                        <div class="col-4 form-group">
+                            <label>Postal code</label>
+                            <input type="text" class="form-control" formControlName="postalcode" aria-describedby="Postal code" />
+                            <validation-message [control]="address.controls.postalcode" message="Postal code"
+                                [isFormSubmitted]="isFormSubmitted"></validation-message>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<swal #issueSwal (confirm)="cancel()" [allowOutsideClick]="false" title="" text="Profile has been {{ isEditMode ? 'edited' : 'added' }} successfully." icon="success">
+</swal>

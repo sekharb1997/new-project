@@ -1,0 +1,34 @@
+import { Injectable } from "@angular/core";
+import { BaseService } from './base.service';
+import { AppConfigService } from './config.service';
+import { CommonAPIConstant } from '../constants';
+import { CommonUtility } from "../utilities";
+
+@Injectable({
+    providedIn: "root",
+})
+export class RoleService {
+
+    private securityGroups: string[] = [];
+
+    constructor(protected baseService: BaseService, private configService: AppConfigService) {
+    }
+
+    getSecurityGroups(module: string) {
+        const reqParams = CommonUtility.convertObjectToParams({ module });
+        this.baseService.get(`${this.configService._config.apiPath}${CommonAPIConstant.securityGroups}?${reqParams}`).subscribe((response: string[]) => {
+            this.securityGroups = response;
+            sessionStorage.setItem('security', JSON.stringify(this.securityGroups));
+        }, error => {
+            this.securityGroups = [];
+        });
+    }
+
+    securityRights(securityGroup: string): boolean {
+        if (Array.isArray(JSON.parse(sessionStorage.getItem('security')))) {
+            return this.securityGroups.includes(securityGroup);
+        }
+        return false;
+    }
+
+}

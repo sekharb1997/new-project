@@ -1,0 +1,235 @@
+<section>
+  <div class="container-fluid">
+    <form class="app-box filter-panel" [formGroup]="filterForm">
+      <div class="col-md-2">
+        <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year"
+          [multiple]="false">
+        </ng-select>
+      </div>
+      <div class="col-md-2">
+        <ng-select [items]="groupByList" bindLabel="label" bindValue="value" formControlName="requestType"
+          placeholder="Select group by" (change)="onRequestTypeChange($event)"></ng-select>
+      </div>
+      <div class="col-md-3" *ngIf="filterForm?.value.requestType === 'CLASSROOM_WISE_DUE_REPORT'">
+        <app-multiple-classroom [(value)]="classroomIdList" (valueChange)="classroomChangedMultiple($event)">
+        </app-multiple-classroom>
+      </div>
+      <div class="col-md-1">
+        <button class="app-btn outline" (click)="viewDueReport()"><i class="fa fa-arrow-right mr-1"
+            aria-hidden="true"></i>Submit</button>
+      </div>
+      <div
+        [ngClass]="{ 'col-md-6': filterForm?.value.requestType !== 'CLASSROOM_WISE_DUE_REPORT', 'col-md-4': filterForm?.value.requestType === 'CLASSROOM_WISE_DUE_REPORT' }">
+      </div>
+    </form>
+    <div class="app-box mb-5" *ngIf="feeSummary && feeSummary.length > 0; else elseDue">
+      <div class="row title-row">
+        <div class="col-sm-2.5">
+          <span class="title">Student Fee Due Report</span>          
+        </div>
+        <div class="col-sm-3" *ngIf="filterForm?.value.requestType === 'CLASSROOM_WISE_DUE_REPORT'">
+          <input type="checkbox" name="status" (change)="filterDroppedStudents($event)" [(ngModel)]="showDropped" />
+          <span style="padding-left: 5px;">Include Dropped Students</span>
+        </div>
+        <div class="col">
+          <div class="row filter-inputs justify-content-end">
+            <label class="mt-1">Fee Head Filter:</label>
+            <div class="col-3 mr-3">
+              <ng-select [items]="feeTermColumns" bindLabel="name" bindValue="feeTerm" [(ngModel)]="feeHead"
+                placeholder="Filter" [multiple]="true" [closeOnSelect]="false" (change)="filterChange()"
+                groupBy="selectedAllGroup" [selectableGroup]="true" [selectableGroupAsModel]="false">
+                <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index">
+                  <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> Select All
+                </ng-template>
+                <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                  <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> {{item.name ? item.name :
+                  item}}
+                </ng-template>
+                <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                  <div class="ng-value">
+                    <ng-container *ngIf="items.length === 0; else moreItems">
+                      <div class="ng-value" *ngFor="let item of items">
+                        <span class="ng-value-label">{{item.name ? item.name : item}}</span>
+                      </div>
+                    </ng-container>
+                    <ng-template #moreItems>
+                      <ng-container *ngIf="items.length === feeTermColumns.length;else all">
+                        <span class="ng-value-label">All selected</span>
+                      </ng-container>
+                      <ng-template #all>
+                        <span class="ng-value-label">{{items.length}} selected</span>
+                      </ng-template>
+                    </ng-template>
+                  </div>
+                </ng-template>
+              </ng-select>
+            </div>
+            <div class="mr-3">
+              <app-column-config *ngIf="filterForm?.value.requestType === 'CLASSROOM_WISE_DUE_REPORT'"
+                [tableName]="'STUDENT_FEE_DUE_CLASSROOM_WISE'" (setColumnConfig)="setColumnConfig($event)">
+              </app-column-config>
+              <app-column-config *ngIf="filterForm?.value.requestType === 'SCHOOL_WISE_DUE_REPORT'"
+                [tableName]="'STUDENT_FEE_DUE_SCHOOL_WISE'" (setColumnConfig)="setColumnConfig($event)">
+              </app-column-config>
+            </div>
+            <div class="mr-3">
+              <button class=" app-btn" [disabled]="filterForm.invalid" type="button" (click)="download()">
+                <i class="fa fa-download mr-1" aria-hidden="true"></i>Download</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <table id="classroom_wise_due" class="table table-bordered table-responsive-sm table-scroll"
+        *ngIf="filterForm?.value.requestType === 'CLASSROOM_WISE_DUE_REPORT'">
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <ng-container *ngFor="let col of columnMetaInfo; let i = index">
+              <th *ngIf="col?.isVisible">{{ col?.displayName }}</th>
+            </ng-container>
+            <ng-container class="col-xs" *ngFor="let feeYear of feeYears">
+              <ng-container class="col-xs">
+                <th [attr.colspan]="feeYearTerms[feeYear]?.length + 1">{{ feeYear }}</th>
+              </ng-container>
+            </ng-container>
+          </tr>
+          <tr>
+            <th [attr.colspan]="columnMetaInfo?.length + 1"></th>
+            <ng-container class="col-xs" *ngFor="let feeYear of feeYears">
+              <ng-container class="col-xs" *ngFor="let f of feeYearTerms[feeYear]; let k = index">
+                <th colspan="1">{{ f?.name }}</th>
+              </ng-container>
+              <th colspan="1">Total</th>
+            </ng-container>
+          </tr>
+          <tr>
+            <th [attr.colspan]="columnMetaInfo?.length + 1"></th>
+            <ng-container class="col-xs" *ngFor="let feeYear of feeYears">
+              <ng-container class="col-xs" *ngFor="let f of feeYearTerms[feeYear]">
+                <th class="col-xs" scope="col">Due</th>
+              </ng-container>
+              <th class="col-xs" scope="col">Due</th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let fee of feeSummary; let i = index" [ngClass]="{ 'even-row': (i + 1) % 2 === 0 }">
+            <td class="col-xs">{{ i + 1 }}</td>
+            <ng-container *ngFor="let col of columnMetaInfo; let i = index">
+              <ng-container *ngIf="col?.isVisible">
+                <ng-container [ngSwitch]="col?.columnName">
+                  <td *ngSwitchCase="'student.classroom.degreeName'">{{ fee?.student?.classroom?.degreeName }}
+                  </td>
+                  <td *ngSwitchCase="'student.classroom.deptName'">{{ fee?.student?.classroom?.deptName }}
+                  </td>
+                  <td *ngSwitchCase="'student.classroom.courseName'">{{ fee?.student?.classroom?.courseName }}
+                  </td>
+                  <td *ngSwitchCase="'student.studentContact.primaryParentMobile'">
+                    {{fee?.student?.studentContact?.primaryParentMobile}}</td>
+                  <td *ngSwitchCase="'student.studentContact.primaryParentName'">
+                    {{fee?.student?.studentContact?.primaryParentName}}</td>
+                  <td *ngSwitchCase="'student.classroom.classroomName'">{{
+                    fee?.student?.classroom?.classroomName }}</td>
+                  <td *ngSwitchCase="'student.fullName'">{{ fee?.student?.firstName }} {{ fee?.student?.lastName }}</td>
+                  <td *ngSwitchCase="'stduent.rollnbr'">{{ fee?.student?.rollNbr }}</td>
+                  <td *ngSwitchCase="'student.admissionNumber'">{{ fee?.student?.admissionNumber }}</td>
+                  <td *ngSwitchDefault>{{ fee?.student?.admissionNumber }}</td>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+            <ng-container class="col-xs"
+              *ngFor="let fd of fee?.combinationArr[fee.student?.studentProfileId];let i=index">
+              <ng-container class="col-xs" *ngFor="let l of fd?.list">
+                <td class="col-xs">{{ l?.dueAmount || 0 }}</td>
+              </ng-container>
+              <td class="col-xs">{{ fd?.totalDueAmount || 0 }}</td>
+            </ng-container>
+          </tr>
+          <!-- <tr>
+            <td [attr.colspan]="visibleColumnCount" align="right"><b>Total</b></td>
+            <ng-container class="col-xs" *ngFor="let feeTerm of feeTerms; let k = index">
+              <th>{{ feeTermDetails[feeTerm]?.dueAmount || 0 }}</th>
+            </ng-container>
+            <th>{{ totalAmounts?.dueAmount || 0 }}</th>
+          </tr> -->
+        </tbody>
+      </table>
+      <table id="school_wise_due" class="table table-bordered table-responsive-sm table-scroll"
+        *ngIf="filterForm?.value.requestType === 'SCHOOL_WISE_DUE_REPORT'">
+        <thead>
+          <tr>
+            <th rowspan="3">S.No</th>
+            <ng-container *ngFor="let col of columnMetaInfo; let i = index">
+              <th rowspan="3" *ngIf="col?.isVisible">{{ col?.displayName }}</th>
+            </ng-container>
+            <ng-container class="col-xs" *ngFor="let feeYear of feeYears">
+              <ng-container class="col-xs">
+                <th [attr.colspan]="feeYearTerms[feeYear]?.length + 1">{{ feeYear }}</th>
+              </ng-container>
+            </ng-container>
+          </tr>
+          <tr>
+            <ng-container class="col-xs" *ngFor="let feeYear of feeYears">
+              <ng-container class="col-xs" *ngFor="let f of feeYearTerms[feeYear]; let k = index">
+                <th colspan="1">{{ f?.name }}</th>
+              </ng-container>
+              <th colspan="1">Total</th>
+            </ng-container>
+          </tr>
+          <tr>
+            <ng-container class="col-xs" *ngFor="let feeYear of feeYears">
+              <ng-container class="col-xs" *ngFor="let f of feeYearTerms[feeYear]">
+                <th class="col-xs" scope="col">Due</th>
+              </ng-container>
+              <th class="col-xs" scope="col">Due</th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let fee of feeSummary; let i = index" [ngClass]="{ 'even-row': (i + 1) % 2 === 0 }">
+            <td class="col-xs">{{ i + 1 }}</td>
+            <ng-container *ngFor="let col of columnMetaInfo; let i = index">
+              <ng-container *ngIf="col?.isVisible">
+                <ng-container [ngSwitch]="col?.columnName">
+                  <td *ngSwitchCase="'student.studentContact.primaryParentMobile'"></td>
+                  <td *ngSwitchDefault>{{ fee[col?.columnName] }}
+                  </td>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+            <!-- <ng-container class="col-xs" *ngFor="let feeTerm of feeTerms; let k = index">
+              <td class="col-xs">{{ fee?.feeTermDetails[feeTerm]?.dueAmount || 0 }}</td>
+            </ng-container>
+            <td class="col-xs">{{ fee?.totalDueAmount || 0 }}</td>-->
+            <ng-container class="col-xs" *ngFor="let fd of fee?.combinationArr[fee?.classroomId];let i=index">
+              <ng-container class="col-xs" *ngFor="let l of fd?.list">
+                <td class="col-xs">{{ l?.dueAmount || 0 }}</td>
+              </ng-container>
+              <td class="col-xs">{{ fd?.totalDueAmount || 0 }}</td>
+            </ng-container>
+          </tr>
+          <!-- <tr>
+            <td [attr.colspan]="visibleColumnCount" align="right"><b>Total</b></td>
+            <ng-container class="col-xs" *ngFor="let feeTerm of feeTerms; let k = index">
+              <th>{{ feeTermDetails[feeTerm]?.dueAmount || 0 }}</th>
+            </ng-container>
+            <th>{{ totalAmounts?.dueAmount || 0 }}</th>
+          </tr> -->
+        </tbody>
+      </table>
+    </div>
+    <ng-template #elseDue>
+      <div class="app-box card">
+        <div class="row title-row">
+          <div class="col-sm-3">
+            <span class="title">Student Fee Due Report</span>
+          </div>
+        </div>
+        <div class="empty-punch">
+          <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+          <p class="empty-message">Fee due report doesn't exist.</p>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</section>

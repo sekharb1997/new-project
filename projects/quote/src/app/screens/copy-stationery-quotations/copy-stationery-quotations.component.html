@@ -1,0 +1,43 @@
+<div class="modal-header">
+    <h5 class="modal-title">Stationery & Other Products</h5>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<br/>
+<div class="modal-body">
+    <div class="row info-text">        
+        <span class="col-2">Item: <b>{{item.itemType}}</b></span>
+        <span class="col-2">Brand: <b>{{item.brand}}</b></span>
+        <span class="col-2">Selling Price: <b>{{item.sellingPrice}}</b></span>
+        <span class="col-3">School Discount: <b>{{item.aksharProposedDiscount}}</b></span>
+    </div>
+    <div class="wrapper_form">
+        <div class="wrapper_add">
+            <div class="responsive_table">
+           
+        <table class="data">
+            <thead>
+                <tr>
+                    <th colspan="1">S.No.</th>
+                    <th colspan="2">Grade</th>
+                    <th colspan="4">Quantity</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let quotation of stationeryQuotations; let i = index;">
+                    <td colspan="1"  [title]="'S.No '+(i+1)">{{i+1}}</td>
+                    <td colspan="2" >{{quotation.courseName}}</td>
+                    <td colspan="4" ><input type="number" (change) = "addQuantity($event,i)"/></td>
+                </tr>
+            </tbody>
+        </table>
+     </div>
+    </div>
+    </div>
+    </div>
+     <div class="modal-footer">
+        <button type="button" class="app-btn  outline"><i class="fa fa-times" aria-hidden="true" title="Cancel"></i>Cancel</button>
+        <button type="submit" class="app-btn" (click)="submit()"><i class="fa fa-plus"></i>Add</button>
+    </div>
+

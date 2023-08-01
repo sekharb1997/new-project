@@ -1,0 +1,246 @@
+<section>
+    <div class="container-fluid">
+        <!-- Filter box start -->
+        <div class="app-box filter-panel">
+            <div class="col-2">
+                <select class="form-control" [(ngModel)]="notificationType">
+                    <option *ngIf ="securityRights('SMS_DELIVERY_REPORT')" [value]="NotificationTypeEnum.SMS">SMS</option>
+                    <option *ngIf ="securityRights('EMAIL_DELIVERY_REPORT')" [value]="NotificationTypeEnum.EMAIL">EMAIL</option>
+                    <option *ngIf ="securityRights('PUSH_NOTIFICATION_DELIVERY_REPORT')" [value]="NotificationTypeEnum.PUSH_MOBILE">Mobile App Notification</option>
+                </select>
+            </div>
+            <div class="col-3 form-group my-2">
+                <div style="position: relative;">
+
+                    <input type="text" class="form-control" [(ngModel)]="duration" aria-describedby="Duration"
+                        [bsConfig]="bsConfig" placeholder="Duration" [dateCustomClasses]="dateCustomClasses"
+                        bsDaterangepicker />
+                    <div class="icon-box caledar-icon">
+                        <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <button class="app-btn outline" (click)="search()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+            </div>
+            <div class="col-6">
+                <button class="app-btn" *ngIf="notificationReports?.length > 0" style="float: right;"
+                    (click)="download()"><i class="fa fa-download mr-1" aria-hidden="true"></i>Download</button>
+            </div>
+        </div>
+        <!-- Filter box end -->
+        <div class="app-box mb-5">
+            <!-- Title Start -->
+            <div class="title-row">
+                <span class="title">Delivery Report</span>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <accordion [closeOthers]="true" *ngIf="notificationReports?.length > 0; else elseBlock">
+                        <ng-container *ngFor="let notification of notificationReports; let i = index">
+                            <!-- Module start -->
+                            <accordion-group panelClass="panel-accordion-{{ (i + 1) % 9 }}"
+                                (isOpenChange)="accordianOpened($event, notification, i)">
+                                <!-- Module Header Start -->
+                                <div accordion-heading>
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <p class="text-left text-truncate mb-0">{{ notification.category }}</p>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <p class="text-center mb-0">{{ notification.date | date: "dd-MMM-yyyy" }}
+                                            </p>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <div class="custom-control custom-radio custom-control-inline"
+                                                (click)="radioClicked($event, i, 'SENT')">
+                                                <input type="radio" id="sent" class="custom-control-input" value="SENT"
+                                                    [(ngModel)]="notification.status"
+                                                    [disabled]="!(notification.sent > 0)" />
+                                                <label class="custom-control-label" for="sent">Sent ({{
+                                                    notification.sent || 0 }})</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-2" >
+                                            <div *ngIf="showNotificationStatus" class="custom-control custom-radio custom-control-inline"
+                                                (click)="radioClicked($event, i, 'DELIVERED')">
+                                                <input type="radio" id="delivered" class="custom-control-input"
+                                                    value="DELIVERED" [(ngModel)]="notification.status"
+                                                    [disabled]="!(notification.delivered > 0)" />
+                                                <label class="custom-control-label" for="delivered">Delivered ({{
+                                                    notification.delivered || 0 }})</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <div  *ngIf="showNotificationStatus" class="custom-control custom-radio custom-control-inline"
+                                                (click)="radioClicked($event, i, 'FAILED')">
+                                                <input type="radio" id="failed" class="custom-control-input"
+                                                    value="FAILED" [(ngModel)]="notification.status"
+                                                    [disabled]="!(notification.failed > 0)" />
+                                                <label class="custom-control-label" for="failed">Failed ({{
+                                                    notification.failed || 0 }})</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-1">
+                                            <p class="text-right mb-0"><img src="assets/icons/arrow_bottom.svg" /></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Module Header End -->
+                                <!-- Module Body Start -->
+                                <div class="row" style="padding: 20px 0px">
+                                    <div class="col-12">
+                                        <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex"
+                                            [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                                            [rows]="notification.content" [externalPaging]="false"
+                                            [externalSorting]="false">
+                                            <ngx-datatable-column name="S.No" [flexGrow]="1" [sortable]="false">
+                                                <ng-template let-rowIndex="rowIndex" let-row="row"
+                                                    ngx-datatable-cell-template>
+                                                    <strong>{{ rowIndex + 1 }}</strong>
+                                                </ng-template>
+                                            </ngx-datatable-column>
+                                            <ngx-datatable-column
+                                                *ngIf="notification.recipientType === 'EMPLOYEE'"
+                                                [flexGrow]="1.5" name="Employee ID" prop="employeeProfile.employeeId">
+                                            </ngx-datatable-column>
+                                            <ngx-datatable-column
+                                                *ngIf="notification.recipientType === 'EMPLOYEE'"
+                                                [flexGrow]="1.5" name="Employee Name">
+                                                <ng-template let-rowIndex="rowIndex" let-row="row"
+                                                    ngx-datatable-cell-template>
+                                                    {{ row?.employeeProfile?.firstName }} {{
+                                                    row?.employeeProfile?.lastName }}
+                                                </ng-template>
+                                            </ngx-datatable-column>
+                                            <ngx-datatable-column
+                                                *ngIf="notification.recipientType === 'EMPLOYEE'"
+                                                [flexGrow]="1.5" name="Department - Designation">
+                                                <ng-template let-rowIndex="rowIndex" let-row="row"
+                                                    ngx-datatable-cell-template>
+                                                    {{ row?.employeeProfile?.department }} - {{
+                                                    row?.employeeProfile?.designation }}
+                                                </ng-template>
+                                            </ngx-datatable-column>
+
+                                            <ngx-datatable-column
+                                                *ngIf="notification.recipientType === 'PARENT'"
+                                                [flexGrow]="1.5" name="Roll Number" prop="studentProfile.rollNbr">
+                                            </ngx-datatable-column>
+                                            <ngx-datatable-column
+                                                *ngIf="notification.recipientType === 'PARENT'"
+                                                [flexGrow]="1.5" name="Student Name">
+                                                <ng-template let-rowIndex="rowIndex" let-row="row"
+                                                    ngx-datatable-cell-template>
+                                                    {{ row?.studentProfile?.firstName }} {{
+                                                    row?.studentProfile?.lastName }}
+                                                </ng-template>
+                                            </ngx-datatable-column>
+                                            <ngx-datatable-column
+                                                *ngIf="notification.recipientType === 'PARENT'"
+                                                [flexGrow]="1.5" name="Class - Section">
+                                                <ng-template let-rowIndex="rowIndex" let-row="row"
+                                                    ngx-datatable-cell-template>
+                                                    {{ row?.studentProfile?.classroom?.courseName }} - {{
+                                                        row?.studentProfile?.classroom?.classroomName }}
+                                                </ng-template>
+                                            </ngx-datatable-column>
+                                            <!-- <ngx-datatable-column
+                                                *ngIf="notification.category === 'EMPLOYEE_NOTIFICATION'"
+                                                [flexGrow]="1.5" name="Employee ID" prop="studentProfile.rollNbr">
+                                            </ngx-datatable-column>
+                                            <ngx-datatable-column
+                                                *ngIf="notification.category !== 'EMPLOYEE_NOTIFICATION' && notification.category !== 'GENERAL_NOTIFICATION'"
+                                                [flexGrow]="1.5" name="Roll Number" prop="studentProfile.rollNbr">
+                                            </ngx-datatable-column>
+                                            <ngx-datatable-column
+                                                *ngIf="notification.category === 'EMPLOYEE_NOTIFICATION'"
+                                                [flexGrow]="1.5" name="Employee Name" prop="studentProfile.fullName">
+                                            </ngx-datatable-column>
+                                            <ngx-datatable-column
+                                                *ngIf="notification.category !== 'EMPLOYEE_NOTIFICATION' && notification.category !== 'GENERAL_NOTIFICATION'"
+                                                [flexGrow]="1.5" name="Student Name">
+                                                <ng-template let-rowIndex="rowIndex" let-row="row"
+                                                    ngx-datatable-cell-template>
+                                                    {{ row?.studentProfile?.firstName }} {{
+                                                    row?.studentProfile?.lastName }}
+                                                </ng-template>
+                                            </ngx-datatable-column>
+                                            <ngx-datatable-column
+                                                *ngIf="notification.category === 'EMPLOYEE_NOTIFICATION' && notification.category !== 'GENERAL_NOTIFICATION'"
+                                                [flexGrow]="1.5" name="Department" prop="classroom">
+                                                <ng-template let-rowIndex="rowIndex" let-row="row"
+                                                    ngx-datatable-cell-template>
+                                                    {{ row?.studentProfile?.classroom?.courseName }} - {{
+                                                    row?.studentProfile?.classroom?.classroomName }}
+                                                </ng-template>
+                                            </ngx-datatable-column>
+                                            <ngx-datatable-column
+                                                *ngIf="notification.category !== 'EMPLOYEE_NOTIFICATION' && notification.category !== 'GENERAL_NOTIFICATION'"
+                                                [flexGrow]="1.5" name="Class/section" prop="classroom">
+                                                <ng-template let-rowIndex="rowIndex" let-row="row"
+                                                    ngx-datatable-cell-template>
+                                                    {{ row?.studentProfile?.classroom?.courseName }} - {{
+                                                    row?.studentProfile?.classroom?.classroomName }}
+                                                </ng-template>
+                                            </ngx-datatable-column> -->
+                                            <ngx-datatable-column [flexGrow]="1.5" name="Recipient"
+                                                prop="recipientAddress"></ngx-datatable-column>
+                                            <ngx-datatable-column [flexGrow]="3" name="Message Content"
+                                                prop="messageContent">
+                                            </ngx-datatable-column>
+                                            <!-- <ngx-datatable-column [flexGrow]="1.5" name="Status" prop="deliveryStatus">
+                                                <ng-template let-rowIndex="rowIndex" let-row="row"
+                                                    ngx-datatable-cell-template>
+                                                    <h6><span *ngIf="row?.deliveryStatus === 'Failed'"
+                                                            class="badge badge-danger">{{ row?.deliveryStatus }}</span>
+                                                    </h6>
+                                                    <h6><span *ngIf="row?.deliveryStatus === 'Sent'"
+                                                            class="badge badge-primary">{{ row?.deliveryStatus }}</span>
+                                                    </h6>
+                                                    <h6><span *ngIf="row?.deliveryStatus === 'Delivered'"
+                                                            class="badge badge-success">{{ row?.deliveryStatus }}</span>
+                                                    </h6>
+                                                </ng-template>
+                                            </ngx-datatable-column> -->
+                                            <ngx-datatable-column *ngIf="notification.status === 'FAILED'"
+                                                [flexGrow]="1.5" name="Error Code" prop="errorCode">
+                                            </ngx-datatable-column>
+                                            <ngx-datatable-column *ngIf="notification.status === 'FAILED'"
+                                                [flexGrow]="1.5" name="Error" prop="errorMessage">
+                                            </ngx-datatable-column>
+                                            <ngx-datatable-column *ngIf="notification.status === 'SENT'"
+                                                [flexGrow]="1.5" name="Sent On" prop="sentTs">
+                                                <ng-template let-rowIndex="rowIndex" let-row="row"
+                                                    ngx-datatable-cell-template>
+                                                    {{ row?.sentTs | date: "dd-MMM-yyyy" }}
+                                                </ng-template>
+                                            </ngx-datatable-column>
+                                            <ngx-datatable-column *ngIf="notification.status === 'DELIVERED'"
+                                                [flexGrow]="1.5" name="Delivered At" prop="deliveredTs">
+                                                <ng-template let-rowIndex="rowIndex" let-row="row"
+                                                    ngx-datatable-cell-template>
+                                                    {{ row?.deliveredTs | date: "dd-MMM-yyyy" }}
+                                                </ng-template>
+                                            </ngx-datatable-column>
+                                        </ngx-datatable>
+                                    </div>
+                                </div>
+                                <!-- Module Body End -->
+                            </accordion-group>
+                            <!-- Module end -->
+                        </ng-container>
+                    </accordion>
+                    <ng-template #elseBlock>
+                        <div class="app-box empty-punch">
+                            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                            <p class="empty-message">Notification Report doesn't exist for search criteria or you have
+                                not searched yet.</p>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,197 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="title"> Student Trip Assignment</span>
+                <!-- <div class="d-inline-flex">
+                        <button type="submit" [disabled]="mappingType == 'Auto'" class="app-btn"><i
+                                class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+                        <button type="button" (click)="cancel()" class="app-btn outline"><i
+                                class="fa fa-times"></i>&nbsp;Cancel</button>
+                    </div> -->
+            </div>
+            <form novalidate [formGroup]="profileForm">
+                <div class="form-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="row">
+                                <!-- <div class="col-4 form-group">
+                                    <label class="required">Route Name</label>
+                                    <select class="form-control" formControlName="routeId"
+                                        aria-describedby="Route Name">
+                                        <option value="">Select</option>
+                                        <option [value]="item.routeId" *ngFor="let item of busRouteList; let i = index">
+                                            {{item.routeName}}</option>
+                                    </select>
+                                    <validation-message [control]="profileForm.controls.firstName" message="First Name"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                </div> -->
+                                <div class="col-2 form-group">
+                                    <label>Bus Type</label>
+                                    <select class="form-control" formControlName="busType" aria-describedby="Bus Type"
+                                        (change)="onComboChange(); onBusTypeChange($event)">
+                                        <option value="">Select Bus Type</option>
+                                        <option [value]="item.value" *ngFor="let item of busTypes; let i = index">
+                                            {{item.value}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-2 form-group" *ngIf="isBusTypeSelected">
+                                    <label>Route Type</label>
+                                    <select class="form-control" formControlName="routeType"
+                                        aria-describedby="Route Type"
+                                        (change)="onRouteChange($event); onComboChange();">
+                                        <option value="">Select Route Type</option>
+                                        <option value="Inward">Inward</option>
+                                        <option value="Outward">Outward</option>
+                                    </select>
+                                </div>
+                                <div class="col-3 form-group" *ngIf="routeType == 'Inward' && isBusTypeSelected">
+                                    <label>Pickup Point</label>
+                                    <select class="form-control" formControlName="pickUpBusStop"
+                                        aria-describedby="Pickup Point" (change)="onComboChange()">
+                                        <option value="">Select Pickup Point</option>
+                                        <option [value]="item.busStopId"
+                                            *ngFor="let item of busStopsList; let i = index">
+                                            {{item.stopName}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-3 form-group" *ngIf="routeType == 'Outward' && isBusTypeSelected">
+                                    <label>Dropoff Point</label>
+                                    <select class="form-control" formControlName="dropOffBusStop"
+                                        aria-describedby="Pickup Point" (change)="onComboChange()">
+                                        <option value="">Select Dropoff Point</option>
+                                        <option [value]="item.busStopId"
+                                            *ngFor="let item of busStopsList; let i = index">
+                                            {{item.stopName}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-3 form-group" *ngIf="routeType == 'Inward' && isBusTypeSelected">
+                                    <label>Time Slot</label>
+                                    <select class="form-control" formControlName="inwardTimeSlot"
+                                        aria-describedby="Time Slot" (change)="onComboChange()">
+                                        <option value="">Select Time Slot</option>
+                                        <option [value]="item.timeSlot"
+                                            *ngFor="let item of inwardTimeList; let i = index">
+                                            {{item.timeSlot}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-3 form-group" *ngIf="routeType == 'Outward' && isBusTypeSelected">
+                                    <label>Time Slot</label>
+                                    <select class="form-control" formControlName="outwardTimeSlot"
+                                        aria-describedby="Time Slot" (change)="onComboChange()">
+                                        <option value="">Select Time Slot</option>
+                                        <option [value]="item.timeSlot"
+                                            *ngFor="let item of outwardTimeList; let i = index">
+                                            {{item.timeSlot}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-2 form-group">
+                                    <button class="app-btn outline mt-4" [disabled]="isBusType"
+                                        (click)="onManualMapping()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <!-- <div class="col-4 form-group">
+                                    <label class="required">Student Mapping Type</label>
+                                    <div id="routeType">
+                                        <div class="custom-control custom-radio custom-control-inline">
+                                            <input type="radio" id="routeTypeAuto" (click)="onMappingType($event)"
+                                                formControlName="mappingType" class="custom-control-input"
+                                                value="Auto" />
+                                            <label class="custom-control-label" for="routeTypeAuto">Auto Assign</label>
+                                        </div>
+                                        <div class="custom-control custom-radio custom-control-inline"
+                                            [ngClass]="{'disabled-div' : isBusType}">
+                                            <input type="radio" id="routeTypeManual" (click)="onMappingType($event)"
+                                                formControlName="mappingType" class="custom-control-input"
+                                                value="Manual" />
+                                            <label class="custom-control-label" for="routeTypeManual">Manual
+                                                Assign</label>
+                                        </div>
+                                    </div>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <hr />
+            <div *ngIf="isShow">
+                <div *ngIf="unMappedStudents && unMappedStudents.length > 0; else noStudentData">
+                    <div class="row mt-2 mb-4 ml-3">
+                        <div class="col-9">
+                            <span class="title">Student List</span>
+                            <div class="d-inline-flex ml-5">
+                                <span class="ml-2 mt-1">Assign To:</span>
+                                <div class="col-auto"
+                                    style="padding-left: 10px !important; padding-right: 0px !important;">
+                                    <select class="form-control" aria-describedby="Add To" [(ngModel)]="addToTrip">
+                                        <option value="">Select Trip</option>
+                                        <option [value]="item.tripId" *ngFor="let item of addToList; let i = index">
+                                            {{item.tripName}} ({{item.availableSeats}})</option>
+                                    </select>
+                                </div>
+                                <div class="col-auto">
+                                    <button type="button" class="app-btn" (click)="add()"><i class="fa fa-pencil-square"
+                                            aria-hidden="true"></i>&nbsp;Assign</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-2">
+                            <app-column-config tableName="STUDENT_LIST" (setColumnConfig)="setColumnConfig($event)">
+                            </app-column-config>
+                        </div>
+                        <div class="col-sm-1"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <ngx-datatable #bulkAssignmentTable class="material" [virtualization]="false"
+                                [scrollbarH]="true" columnMode="force" [headerHeight]="50" [footerHeight]="50"
+                                rowHeight="auto" [rows]="unMappedStudents" (select)="onSelect($event)" [count]="total"
+                                [selectionType]="SelectionType.checkbox" [selected]="selected">
+                                <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false"
+                                    [draggable]="false" [resizeable]="false">
+                                    <ng-template ngx-datatable-header-template let-value="value"
+                                        let-allRowsSelected="allRowsSelected" let-selectFn="selectFn">
+                                        <input type="checkbox" [checked]="allRowsSelected"
+                                            (change)="selectFn(!allRowsSelected)" />
+                                    </ng-template>
+                                    <ng-template ngx-datatable-cell-template let-value="value"
+                                        let-isSelected="isSelected" let-onCheckboxChangeFn="onCheckboxChangeFn">
+                                        <input type="checkbox" [checked]="isSelected"
+                                            (change)="onCheckboxChangeFn($event)" />
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [width]="30" name="S.No" prop="studentProfileId">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ rowIndex + 1 }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ng-container *ngFor="let column of columnMetaInfo">
+                                    <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+                                        <ng-container *ngSwitchDefault>
+                                            <ngx-datatable-column [width]="100" [name]="column.displayName"
+                                                [prop]="column.columnName">
+                                            </ngx-datatable-column>
+                                        </ng-container>
+                                    </ng-container>
+                                </ng-container>
+                            </ngx-datatable>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ng-template #noStudentData>
+                <div class="row mt-2 mb-4 ml-3">
+                    <div class="col-md-12">
+                        <span class="title">Student List</span>
+                        <div class="empty-punch">
+                            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                            <p class="empty-message">No student has been configured</p>
+                        </div>
+                    </div>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</section>

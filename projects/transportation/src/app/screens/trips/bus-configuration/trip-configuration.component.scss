@@ -1,0 +1,25 @@
+@import "styles/variables";
+
+.app-box {
+    margin-right: 4rem;
+    margin-left: 4rem;
+}
+
+// .app-btn {
+//     color: #ffffff;
+// }
+
+:host ::ng-deep .card-body {
+    padding: 0rem 1.25rem !important;
+    border: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+.screen-row {
+    padding: 10px 0px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+    padding-left: 10px;
+}
+.selection {
+    width: 17px;
+    height: 17px;
+}

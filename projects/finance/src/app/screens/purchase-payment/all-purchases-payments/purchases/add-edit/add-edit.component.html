@@ -1,0 +1,62 @@
+<form novalidate [formGroup]="purchasesForm" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Purchase</h4>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-12 form-group">
+                <!-- <label>Item Type</label> -->
+                <app-select-box module="FINANCE" customFields="" controlName="itemType"
+                    [group]="purchasesForm" displayName="Item Type" [label]="'Item Type'" [isFormSubmitted]="isFormSubmitted"
+                    [categoryName]="lookupCategory.PURCHASE_ITEM" [allowAdd]="true" [addAsterisk]="true">
+                </app-select-box>
+                <!-- <validation-message [control]="purchasesForm.controls.itemType" message="Item Type" [isFormSubmitted]="isFormSubmitted">
+                </validation-message> -->
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Amount</label>
+                <input type="number" min="1" class="form-control" formControlName="amount" />
+                <validation-message [control]="purchasesForm.controls.amount" message="Amount" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Due Amount</label>
+                <input type="text" class="form-control" formControlName="dueAmount" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Purchase Date</label>
+                <input type="text" class="form-control" placeholder="Enter Purchase Date" formControlName="purchaseDate"
+                    aria-describedby="Enter Purchase Date" #dp="bsDatepicker" [bsConfig]="bsConfig" bsDatepicker />
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                </div>
+                <validation-message [control]="purchasesForm.controls.purchaseDate" message="Purchase Date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Description</label>
+                <textarea rows="10" class="form-control" formControlName="description" placeholder="Description"></textarea>
+            </div>
+        </div>
+        <div class="row mt-3" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger text-center">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn pull-right"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been {{ isEdit ? 'edited' : 'added' }} successfully." icon="success" (close)="saveClose()">
+</swal>

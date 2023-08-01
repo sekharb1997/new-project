@@ -1,0 +1,34 @@
+<form novalidate [formGroup]="frmacademicYearSetup" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">Change Current Year</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+        
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>New Current Academic Year</label>
+                <select class="form-control" formControlName="academicYearId" aria-describedby="academicYearId">
+                    <option *ngFor="let item of futureAcademicYears; let i = index" [value]="item.academicYearId">{{item.academicYear}}</option>
+                </select>
+                <validation-message [control]="frmacademicYearSetup.controls.academicYearId" message="Academic Year"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>
+
+<swal #issueSwal title="" text="Request has been added successfully." icon="success"
+    (close)="saveClose()">
+</swal>

@@ -1,0 +1,11 @@
+<form class="row form-body " novalidate [formGroup]="frmMissingReport" (ngSubmit)="generateReport()">
+    <div class="col-12 form-group my-2">
+        <label>Missing Fields</label>
+        <ng-select [items]="missingFieldData" bindLabel="displayValue" bindValue="fieldName" formControlName="fieldName" placeholder="Select Missing Field">
+        </ng-select>
+    </div>
+    <div class=" col-12 my-2 ">
+        <button class="app-btn outline float-right" [disabled]="frmMissingReport.invalid" type="submit">
+            <i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+    </div>
+</form>

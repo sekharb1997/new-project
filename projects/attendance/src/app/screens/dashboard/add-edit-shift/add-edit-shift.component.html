@@ -1,0 +1,88 @@
+<form novalidate [formGroup]="shiftForm" (submit)="save(issueSwal)">
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">{{ shift?.shiftId ? 'Edit' : 'Create' }} Shift</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body">
+        <div class="form-row">
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Shift Name</label>
+                <input type="text" class="form-control" formControlName="name" placeholder="Shift name" required>
+                <validation-message [control]="shiftForm.controls.name" message="Name"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Start Time</label>
+                <input type="text" #customInput class="form-control" formControlName="startTime" mask="Hh:m0"
+                [leadZeroDateTime]="true" required placeholder="--:--">
+                <validation-message [control]="shiftForm.controls.startTime" message="Start time"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">End Time</label>
+                <input type="text" #customInput1 class="form-control" formControlName="endTime" mask="Hh:m0"
+                [leadZeroDateTime]="true" placeholder="--:--">
+                <validation-message [control]="shiftForm.controls.endTime" message="End time"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Grace Time</label>
+                <input type="number" class="form-control" formControlName="graceTime" placeholder="Grace time">
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01" tooltip="Used for Biometric Device" placement="bottom" animation="background-color: #555;">Punch Start Time</label>
+                <input type="text" #customInput2 class="form-control" formControlName="punchStartTime" mask="Hh:m0"
+                [leadZeroDateTime]="true" placeholder="--:--">
+                <validation-message [control]="shiftForm.controls.punchStartTime" message="Punch Start Time"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="isActive">Is Active</label>
+                <div id="isActive">
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input
+                            type="radio"
+                            id="isActiveRadioY"
+                            formControlName="isActive"
+                            class="custom-control-input"
+                            value="Y"
+                        />
+                        <label class="custom-control-label" for="isActiveRadioY">Active</label>
+                    </div>
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input
+                            type="radio"
+                            id="isActiveRadioN"
+                            formControlName="isActive"
+                            class="custom-control-input"
+                            value="N"
+                        />
+                        <label class="custom-control-label" for="isActiveRadioN">Inactive</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{error}}</div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;{{ shift?.shiftId ? 'Update' : 'Save' }}</button>
+    </div>
+    <!-- Modal footer end -->
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Shift has been updated successfully." icon="success" (close)="saveClose()">
+</swal>

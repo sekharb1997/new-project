@@ -1,0 +1,51 @@
+ng-sidebar-container {
+    height: 100vh;
+
+    .sidebarClass {
+        background-color: white;
+        z-index: 100 !important;
+        width: 25%;
+        min-width: 300px;
+
+        i {
+            cursor: pointer;
+        }
+
+        .card {
+            .card-header {
+                padding: 0;
+
+                button {
+                    font-weight: 600;
+                    font-size: 14px;
+                    line-height: 24px;
+                    color: #000000;
+                    padding: 0.7em 1em;
+
+                    &:focus {
+                        box-shadow: none;
+                    }
+                }
+            }
+
+            .card-body {
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+    }
+
+    .accordion-toggle[aria-expanded="true"] .report-header {
+        i:before {
+            content: "\f107";
+            font: normal normal normal 20px/1 FontAwesome;
+        }
+    }
+
+    .accordion-toggle[aria-expanded="false"] .report-header {
+        i:before {
+            content: '\f106';
+            font: normal normal normal 20px/1 FontAwesome;
+        }
+    }
+}

@@ -1,0 +1,58 @@
+<div class="app-box">
+    <div class=" title-row">
+        <div>
+            <span class="title">Subscriptions</span>
+        </div>
+        <div class="form-body">
+            <div>
+                <button class="btn app-btn" type="button" (click)="download()">
+                    <i class="fa fa-download mr-1" aria-hidden="true"></i> Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="force" [headerHeight]="50"
+                [loadingIndicator]="loading" [footerHeight]="50" rowHeight="auto" [rows]="subscriptionData">
+                <ngx-datatable-column name="Sr No" prop="index">
+                    <ng-template let-value="value" let-row="row" ngx-datatable-cell-template>
+                        {{value + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Plan Name" prop="planName">
+                    <ng-template let-value="value" ngx-datatable-cell-template>
+                        {{value || 'N/A'}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Feature" prop="features">
+                    <ng-template let-value="value" ngx-datatable-cell-template>
+                        {{value || 'N/A'}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Subscription Date" prop="subscriptionDate">
+                    <ng-template let-value="value" ngx-datatable-cell-template>
+                        {{value | serverDisplayDate}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Plan Start Date" prop="startDate">
+                    <ng-template let-value="value" ngx-datatable-cell-template>
+                        {{value | serverDisplayDate}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Expiration Date" prop="expiryDate">
+                    <ng-template let-value="value" ngx-datatable-cell-template>
+                        {{value | serverDisplayDate}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Status" prop="subscriptionStatus">
+                    <ng-template let-value="value" ngx-datatable-cell-template>
+
+                        <span class="box" [ngClass]="value">{{value}}</span>
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,127 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="col-sm-6 d-inline-flex">
+                <!-- <div class="search-panel">
+                    <div class="wrapper-input">
+                        <i class="fa fa-search" aria-hidden="true"></i>
+                        <input type="text" placeholder="Search here.." [(ngModel)]="search" />
+                    </div>
+                </div>
+                <button class="app-btn outline" (click)="searchSelectionEvent()"><i class="fa fa-search"></i>&nbsp;Search</button> -->
+            </div>
+            <a *ngIf="securityRights('BUS_ROUTE_ADD')" class="btn app-btn" (click)="addEditBusRoute(false,-1)">
+                <i class="fa fa-plus" style="color: white;" aria-hidden="true"></i>
+                <span>Add Bus Route</span>
+            </a>
+        </div>
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="title">
+                    Route Configuration
+                </span>
+                <!-- <div class="col">
+                    <input type="checkbox" name="status" (change)="getDegrees()" [(ngModel)]="showInactive" />
+                    <span style="padding-left: 5px;">Show Inactive records</span>
+                </div> -->
+            </div>
+            <div class="form-body mx-0" *ngIf="busRouteList.length >0; else noData">
+                <div class="row">
+                    <div class="col-3">
+                        <ul class="list-group" cdkDropList>
+                            <li cdkDrag class="list-group-item" *ngFor="let item of busRouteList; let i = index"
+                                (click)="getBusRouteDetails(item)"
+                                [ngClass]="{ active: selectedBusRoute?.routeId === item.routeId }">
+                                {{ item.routeName }} ({{item.routeType}})
+                                <div class="dropdown" style="float: right;" dropdown container="body"
+                                    (click)="$event.stopPropagation()">
+                                    <i id="basic-link" class="fa fa-ellipsis-v dropdown-toggle-split" aria-hidden="true"
+                                        dropdownToggle placement="bottom right"></i>
+                                    <ul id="basic-link-dropdown" *dropdownMenu class="dropdown-menu dropdown-menu-right"
+                                        role="menu" aria-labelledby="basic-link">
+                                        <li *ngIf="securityRights('BUS_ROUTE_EDIT')">
+                                            <button class="dropdown-item app-icon-button outline"
+                                                (click)="addEditBusRoute(false, i)">
+                                                <i class="fa fa-pencil"></i> Edit
+                                            </button>
+                                        </li>
+                                        <li *ngIf="securityRights('BUS_ROUTE_DELETE')">
+                                            <button type="button" [swal]="deleteSwal"
+                                                (confirm)="delete(deleteRouteConfirmSwal, 'degree', item)"
+                                                class="dropdown-item app-icon-button danger">
+                                                <i class="fa fa-trash"></i> Delete
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Main panel start -->
+                   
+                    <div class="col pl-0" *ngIf="selectedBusRoute">
+                        <div class="title-row right_sec_title--border justify_content-left">
+
+                        </div>
+                        <div class="form-body right_sec_body--border mx-0 my-0">
+                            <div class="row">
+                                <div class="col-4">
+                                    <a class="btn btn-block btn-add-school mb-3" (click)="addEditBusConfigRoute(false,-1)">
+                                        <i class="fa fa-plus"></i> Add Bus Stop
+                                    </a>
+                                    <ul class="list-group" cdkDropList>
+                                        <li cdkDrag class="list-group-item"
+                                            *ngFor="let item of selectedBusConfigDetails; let i = index"
+                                            (click)="getBusRouteConfigDetails(item)"
+                                            [ngClass]="{ active: selectedBusRouteConfig?.busRouteConfigId === item.busRouteConfigId }">
+                                            {{ item.busStop.stopName}}
+
+                                            <span class="dropdown" style="float: right;" dropdown container="body">
+                                                <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true"
+                                                    dropdownToggle placement="bottom right"></i>
+                                                <ul id="basic-link-dropdown" *dropdownMenu
+                                                    class="dropdown-menu dropdown-menu-right" role="menu"
+                                                    aria-labelledby="basic-link">
+                                                    <li>
+                                                        <button class="dropdown-item app-icon-button outline"
+                                                            (click)="addEditBusConfigRoute(true, i)">
+                                                            <i class="fa fa-pencil"></i> Edit
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button type="button" [swal]="deleteSwal"
+                                                            (confirm)="deleteRouteConfig(deleteRouteConfigConfirmSwal, 'department', item)"
+                                                            class="dropdown-item app-icon-button danger">
+                                                            <i class="fa fa-trash"></i>Delete
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Main panel end -->
+                    
+                </div>
+            </div>
+            <ng-template #noData>
+                <div class="empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">Bus routes are not available</p>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</section>
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [allowOutsideClick]="false" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!">
+</swal>
+
+<swal #deleteRouteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Route has been deleted" icon="success"> </swal>
+<swal #deleteRouteConfigConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Data has been deleted." icon="success"> </swal>

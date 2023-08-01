@@ -1,0 +1,74 @@
+<div class="row filter" [formGroup]="group">
+    <div class="col-sm-2">
+        <app-single-classroom [(value)]="group.value.classroomId" (valueChange)="classroomChanged($event)">
+        </app-single-classroom>
+    </div>
+    <div class="col-sm-2" *ngIf="group.value.classroomId">
+        <ng-select [items]="areaList" formControlName="area" placeholder="Select Area" bindLabel="id" bindValue="value"
+            (change)="areaChangeEvent()"></ng-select>
+    </div>
+    <div class="col-sm-2" *ngIf="group.value.area">
+        <ng-container *ngIf="group.value.area === 'Scholastic';else singleTests">
+            <app-multiple-test [classroomId]="group.value.classroomId" [(value)]="group.value.examination"
+                (valueChange)="examinationChanged($event)">
+            </app-multiple-test>
+        </ng-container>
+        <ng-template #singleTests>
+            <ng-select [items]="exams" placeholder="Select Exam" formControlName="singleExam" bindLabel="examName"
+                bindValue="examId" (change)="examChange($event)"></ng-select>
+        </ng-template>
+    </div>
+    <ng-container *ngIf="group.value.area === 'Scholastic'">
+        <div class="col-sm-2">
+            <ng-select [items]="subjectsList" formControlName="subject" placeholder="Select Subject"
+                bindLabel="subjectName" bindValue="subjectId" (change)="subjectChangeEvent()"
+                [multiple]="((skillsAtClassLevel.length > 0 || noOfExams > 1) ? false : true)"
+                [closeOnSelect]="((skillsAtClassLevel.length > 0 || noOfExams > 1) ? true : false)">
+                <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                    <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> {{item.subjectName}}
+                </ng-template>
+                <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                    <div class="ng-value">
+                        <ng-container *ngIf="items.length === 1; else moreItems">
+                            <div class="ng-value" *ngFor="let item of items">
+                                <span class="ng-value-label">{{item.subjectName ? item.subjectName : item}}</span>
+                            </div>
+                        </ng-container>
+                        <ng-template #moreItems>
+                            <ng-container *ngIf="items.length === subjectsList.length;else all">
+                                <span class="ng-value-label">All selected</span>
+                            </ng-container>
+                            <ng-template #all>
+                                <span class="ng-value-label">{{items.length}} selected</span>
+                            </ng-template>
+                        </ng-template>
+                    </div>
+                </ng-template>
+            </ng-select>
+
+            <!-- <ng-select [items]="subjectsList" formControlName="subject" placeholder="Select Subject"
+                bindLabel="subjectName" bindValue="subjectId" (change)="subjectChangeEvent()"
+                [multiple]="((skillsAtClassLevel.length > 0 || noOfExams > 1) ? false : true)">
+            </ng-select> -->
+        </div>
+    </ng-container>
+    <ng-container
+        *ngIf="(group.value.area === 'CoScholastic' || group.value.area === 'Discipline' || (group.value.area === 'Scholastic' && group.value.subject && skillsAtClassLevel.length > 0))">
+        <ng-container *ngIf="group.value.subject?.length > 1  || noOfExams > 1;else elseSkill">
+            <div class="col-sm-2">
+                <app-single-skill [skills]="skills" [(value)]="group.value.skills" (valueChange)="skillChanged($event)">
+                </app-single-skill>
+            </div>
+        </ng-container>
+        <ng-template #elseSkill>
+            <div class="col-sm-2" *ngIf="skills.length">
+                <app-multiple-skill [skills]="skills" [(value)]="group.value.skills"
+                    (valueChange)="skillChanged($event)"></app-multiple-skill>
+            </div>
+        </ng-template>
+    </ng-container>
+    <div class="col-sm-2">
+        <button class="app-btn outline" (click)="filterChanged()" [disabled]="group.invalid"><i
+                class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</div>

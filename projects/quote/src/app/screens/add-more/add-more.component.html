@@ -1,0 +1,34 @@
+
+<div class="modal-header">
+    <button type="button" class="close pull-left" aria-label="Close" (click)="close()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <tabset type="pills" class="app-tab" #tabs>
+        <ng-container *ngIf="productType == 'Textbooks'">
+            <tab [heading]="title1">
+                <add-more-subjetcs [courseName]="courseName" (isUpdated)="update($event)"></add-more-subjetcs>
+            </tab>
+            <tab [heading]="title2">
+                <publisher-preferences isAddMoreTab="true"></publisher-preferences>
+            </tab>
+        </ng-container>
+        <ng-container *ngIf="productType == 'Notebooks'">
+            <tab [heading]="title3">
+                <notebook-preferences isAddMoreTab="true" (isUpdated)="update($event)"></notebook-preferences>
+            </tab>
+            <tab [heading]="title4">
+                <add-more-notebook-brands></add-more-notebook-brands>
+            </tab>
+        </ng-container>
+        <ng-container *ngIf="productType == 'Stationery'">
+            <tab [heading]="title5">
+                <stationery-preferences isAddMoreTab="true" (isUpdated)="update($event)"></stationery-preferences>
+            </tab>
+            <tab [heading]="title6">
+                <add-more-stationery-brands></add-more-stationery-brands>
+            </tab>
+        </ng-container>
+    </tabset>
+  </div>

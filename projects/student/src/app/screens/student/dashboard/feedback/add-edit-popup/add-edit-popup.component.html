@@ -1,0 +1,65 @@
+<form novalidate [formGroup]="frmFeedbackRequest" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEditMode ? "Edit" : "Add" }} Feedback Request</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Category</label>
+                <ng-select [items]="categoryTypeData" formControlName="category" placeholder="Select Category">
+                </ng-select>
+                <validation-message [control]="frmFeedbackRequest.controls.category" message="Category Type"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Date</label>
+                <input type="text" class="form-control" formControlName="feedbackGivenDate" aria-describedby="Date"
+                    [bsConfig]="bsConfig" [maxDate]="minDate" #dp="bsDatepicker" bsDatepicker />
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                </div>
+                <validation-message [control]="frmFeedbackRequest.controls.feedbackGivenDate" message="Date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Feedback</label>
+                <textarea rows="3" class="form-control" formControlName="message" aria-describedby="Feedback">
+                    </textarea>
+
+                <validation-message [control]="frmFeedbackRequest.controls.message" message="Feedback"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Feedback Given By</label>
+                <ng-select [items]="employees" formControlName="feedBackGivenById"
+                    placeholder="Select Feedback Given By" bindLabel="fullName" bindValue="fullName">
+                </ng-select>
+                <validation-message [control]="frmFeedbackRequest.controls.feedBackGivenById" message="Given By"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>
+
+<swal #issueSwal [allowOutsideClick]="false" title="" text="Request has been {{ isEditMode ? 'edited' : 'added' }} successfully." icon="success"
+    (close)="saveClose()">
+</swal>

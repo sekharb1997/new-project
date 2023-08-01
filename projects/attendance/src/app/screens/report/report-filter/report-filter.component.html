@@ -1,0 +1,44 @@
+<div class="row filter-inputs form-body" [formGroup]="group">
+    <div class="col-sm-5" *ngIf="group?.value?.profileType === 'Student'">
+        <app-single-classroom [(value)]="group.value.classroomId" (valueChange)="classroomChanged($event)">
+        </app-single-classroom>
+    </div>
+    <div class="col-sm-5" *ngIf="group?.value?.profileType === 'Employee'">
+        <ng-select [items]="departmentOptions" formControlName="department" placeholder="Select Department" bindLabel="value" bindValue="value" [multiple]="true"
+            (change)="departmentChange()" [closeOnSelect]="false" groupBy="selectedAllGroup" [selectableGroup]="true" [selectableGroupAsModel]="false">
+            <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index">
+                <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> Select All
+            </ng-template>
+            <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> {{item.value ? item.value : item}}
+            </ng-template>
+            <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                <div class="ng-value">
+                    <ng-container *ngIf="items.length === 1; else moreItems">
+                        <div class="ng-value" *ngFor="let item of items">
+                            <span class="ng-value-label">{{item.value ? item.value : item}}</span>
+                        </div>
+                    </ng-container>
+                    <ng-template #moreItems>
+                        <ng-container *ngIf="items.length === departmentOptions.length;else all">
+                            <span class="ng-value-label">All selected</span>
+                        </ng-container>
+                        <ng-template #all>
+                            <span class="ng-value-label">{{items.length}} selected</span>
+                        </ng-template>
+                    </ng-template>
+                </div>
+            </ng-template>
+        </ng-select>
+    </div>
+    <div class="col-sm-6 form-group">
+        <input type="text" class="form-control" formControlName="dateRange" [bsConfig]="bsConfig" placeholder="Select Date" [maxDate]="maxDate" #dp="bsDaterangepicker"
+            bsDaterangepicker placement="left" />
+        <div class="icon-box">
+            <i class="fa fa-calendar-o" aria-hidden="true"></i>
+        </div>
+    </div>
+    <div class="col-sm-1 form-group">
+        <button class="app-btn outline" (click)="filterChanged()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</div>

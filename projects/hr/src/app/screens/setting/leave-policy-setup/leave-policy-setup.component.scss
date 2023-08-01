@@ -1,0 +1,20 @@
+@import "styles/variables";
+
+.app-box {
+    margin-right: 4rem;
+    margin-left: 4rem;
+}
+
+.app-btn {
+    color: #ffffff;
+}
+
+.accordian-div {
+    font-weight: 700;
+}
+
+.card.panel-accordion-leave-setup {
+    .card-header {
+        border-left: 0.75rem solid $app-color;
+    }
+}

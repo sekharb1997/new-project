@@ -1,0 +1,30 @@
+<div class="row filter-inputs form-body" [formGroup]="group">
+    <!-- <div class="col-sm-2">
+        <button class="btn app-btn" type="button" (click)="download.emit()">
+          <i class="fa fa-download mr-1" aria-hidden="true"></i> Download
+        </button>
+    </div> -->
+    <div class="col-sm-2 form-group">
+        <ng-select [items]="statusData" formControlName="requestStatus" placeholder="Select Status"
+            (change)="statusChanged()" >
+        </ng-select>
+    </div>
+    <div class="col-sm-3 form-group" style="cursor: pointer;">
+        <input type="text" class="form-control" formControlName="startDate" aria-describedby="Start Date"
+            [bsConfig]="bsConfig" #dp="bsDatepicker" placeholder="Start date" bsDatepicker />
+        <div class="icon-box">
+            <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+        </div>
+    </div>
+    <div class="col-sm-3 form-group" style="cursor: pointer;">
+        <input type="text" class="form-control" formControlName="endDate" aria-describedby="End date"
+            [bsConfig]="bsConfig" #dp1="bsDatepicker" placeholder="End date" bsDatepicker />
+        <div class="icon-box">
+            <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp1.toggle()"></i>
+        </div>
+    </div>
+    <div class="col-sm-1">
+        <button class="app-btn outline" (click)="statusChanged()"><i class="fa fa-search"></i>&nbsp;Search</button>
+        
+    </div>
+</div>

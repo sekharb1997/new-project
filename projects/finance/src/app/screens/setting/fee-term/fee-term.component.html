@@ -1,0 +1,154 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="col-sm-6 d-inline-flex">
+                <div class="search-panel">
+                    <div class="wrapper-input">
+                        <i class="fa fa-search" aria-hidden="true"></i>
+                        <input type="text" placeholder="Search here.." [(ngModel)]="searchheadName" />
+                    </div>
+                </div>
+                <button class="app-btn outline" (click)="searchSelectionEvent()"><i class="fa fa-search"></i>&nbsp;Search</button>
+            </div>
+        </div>
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="title">
+                    Fee Head & Terms Setup
+                </span>
+                <div class="col">
+                    <input type="checkbox" name="status" (change)="getFeeHeads()" [(ngModel)]="showInactive" />
+                    <span style="padding-left: 5px;">Show Inactive Heads</span>
+                </div>
+            </div>
+            <!-- <div class="title-row">
+                <span class="col-sm-2 title">Fee Head Setup</span>
+                <div class="col-sm-2">
+                    <input type="checkbox" name="status" (change)="getFeeHeads()" [(ngModel)]="showInactive" />
+                    <span style="padding-left: 5px;">Show Inactive Heads</span>
+                </div>
+                <div class="col-sm-8"></div>
+                <span class="col-sm-10 d-inline-flex">
+                    <input type="checkbox" (change)="filterFeeHead()" [(ngModel)]="isActiveFeeHeads" />
+                    <label class="control-label" style="margin: 0px 0px 0px 10px;">View Inactive Fee Heads</label>
+                </span>
+                <div class="d-inline-flex" *ngIf="selectedCourse">
+                    <button class="app-icon-button outline" (click)="addEditFee(false)"><i class="fa fa-pencil"></i> Edit</button>
+                    <button
+                        type="button"
+                        [swal]="deleteSwal"
+                        (confirm)="delete(deleteConfirmSwal, true, selectedCourse)"
+                        class="app-icon-button danger"
+                    >
+                        <i class="fa fa-trash"></i> Delete
+                    </button>
+                </div>
+            </div> -->
+            <div class="form-body mx-0" *ngIf="feeHeadsList && feeHeadsList.length > 0; else elseBlock">
+                <div class="row">
+                    <div class="col-3">
+                        <a *ngIf="securityRights('FEE_HEAD SETUP_ADD')" class="btn btn-block btn-add-school mb-3" (click)="addEditFee(true)">
+                            <i class="fa fa-plus"></i>
+                            <span>Add Fee Head</span>
+                        </a>
+                        <ul class="list-group">
+                            <li class="list-group-item d-flex justify-content-between align-items-center"
+                                *ngFor="let item of feeHeadsList; let i = index" (click)="getFeeTerms(item)"
+                                [ngClass]="{ active: selectedFees?.feeHeadSetupId === item.feeHeadSetupId }">
+                                {{ item.headName }}
+                                <span class="dropdown" dropdown container="body"
+                                    *ngIf="selectedFees?.feeHeadSetupId === item.feeHeadSetupId && securityRights('FEE_HEAD SETUP_EDIT')">
+                                    <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true" dropdownToggle
+                                        placement="bottom right"></i>
+                                    <ul id="basic-link-dropdown" *dropdownMenu class="dropdown-menu dropdown-menu-right"
+                                        role="menu" aria-labelledby="basic-link">
+                                        <li *ngIf="securityRights('FEE_HEAD SETUP_EDIT')">
+                                            <button class="dropdown-item app-icon-button outline"
+                                                (click)="addEditFee(false)">
+                                                <i class="fa fa-pencil"></i> Edit
+                                            </button>
+                                        </li>
+                                        <!-- <li *ngIf="securityRights('FEE_HEAD SETUP_DELETE')">
+                                            <button type="button" [swal]="deleteSwal"
+                                                (confirm)="delete(deleteConfirmSwal, true, item)"
+                                                class="dropdown-item app-icon-button danger">
+                                                <i class="fa fa-trash"></i> Delete
+                                            </button>
+                                        </li> -->
+                                    </ul>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col pl-0" *ngIf="selectedFees">
+                        <div class="title-row right_sec_title--border justify_content-left">
+                            <!-- <span class="title">Term Setup </span> -->
+                            <span class="title">
+                                <input type="checkbox" (change)="getFeeTerms(selectedFees)" [(ngModel)]="showInactiveTerm" />
+                                <label class="control-label" style="margin: -5px 0px 0px 10px;">Show Inactive Terms</label>
+                            </span>
+                        </div>
+                        <div class="form-body mx-0 right_sec_body--border">
+                            <div class="row">
+                                <div class="col-4">
+                                    <a  *ngIf="securityRights('FEE_HEAD SETUP_ADD')" [ngClass]="{'disabled-div' : showInactive == true}" class="btn btn-block btn-add-school mb-3" (click)="addeditTerm()">
+                                        <i class="fa fa-plus"></i> Add Term
+                                    </a>
+                                    <ul class="list-group">
+                                        <li class="list-group-item d-flex justify-content-between align-items-center"
+                                            *ngFor="let item of termsList; let i = index">
+                                            {{ item.termName }}
+
+                                            <span *ngIf="securityRights('FEE_HEAD SETUP_EDIT')" class="dropdown" dropdown>
+                                                <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true"
+                                                    dropdownToggle placement="bottom right"></i>
+                                                <ul id="basic-link-dropdown" *dropdownMenu
+                                                    class="dropdown-menu dropdown-menu-right" role="menu"
+                                                    aria-labelledby="basic-link">
+                                                    <li>
+                                                        <button class="dropdown-item app-icon-button outline"
+                                                            (click)="addeditTerm(item)">
+                                                            <i class="fa fa-pencil"></i> Edit
+                                                        </button>
+                                                    </li>
+                                                    <!-- <li>
+                                                        <button type="button" [swal]="deleteSwal"
+                                                            (confirm)="delete(deleteConfirmSwal, false, selectedFees.termsList[i])"
+                                                            class="dropdown-item app-icon-button danger">
+                                                            <i class="fa fa-trash"></i> Delete
+                                                        </button>
+                                                    </li> -->
+                                                </ul>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Data has been deleted." icon="success"> </swal>
+
+<ng-template #elseBlock>
+    <div class="app-box card">
+        <!-- <div class="row title-row">
+          <div class="col-sm-3">
+            <span class="title">Fee Head & Terms Setup</span>
+          </div>
+        </div> -->
+       <div class="empty-punch">
+        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+        <p class="empty-message">Fee Head & Term not available. <span *ngIf="securityRights('FEE_HEAD SETUP_ADD') && showInactive == false"> Please <a href (click)="addEditFee(true)">click here</a> to add fee head.</span></p>
+        </div>
+    </div>
+</ng-template>

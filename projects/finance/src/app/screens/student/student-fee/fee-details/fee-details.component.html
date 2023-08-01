@@ -1,0 +1,162 @@
+<div *ngIf="securityRights('STUDENT_FEE_VIEW')">
+    <div class="app-box filter-panel">
+        <div class="col-sm-3">
+            <ng-select [items]="classrooms" bindLabel="classroomName" bindValue="classroomId" [multiple]="false"
+                [(ngModel)]="classroomId" placeholder="Select Class" (change)="classroomChanged($event)">
+            </ng-select>
+        </div>
+        <div class="col-sm-1">
+            <button class="app-btn outline" (click)="getStudentOutstandingFees()"><i class="fa fa-arrow-right"
+                    aria-hidden="true"></i>&nbsp;Submit</button>
+        </div>
+        <div class="col-sm-8"></div>
+    </div>
+    <div *ngIf="!onFilterChange && studentFees?.length > 0; else elseBlock">
+        <!-- Accordian start -->
+        <app-accordion *ngFor="let studentFee of studentFees; let i = index">
+            <!-- Header content start -->
+            <div class="header">
+                <div class="row">
+                    <div class="col-3 heading-center"><b>Academic Year : {{ studentFee?.academicYear }}</b></div>
+                    <div class="col-2 heading-center"><b>Final Amt :
+                            {{ studentFee?.finalAmount | currency:'INR':'symbol-narrow':'.0' }}</b></div>
+                    <div class="col-2 heading-center"><b>Due Amt :
+                            {{ studentFee?.dueAmount | currency:'INR':'symbol-narrow':'.0' }}</b></div>
+                    <div class="col-2 heading-center"><b>Overdue Amt :
+                            {{ studentFee?.overdueAmount | currency:'INR':'symbol-narrow':'.0' }}</b></div>
+                    <div class="col-3" style="display: contents;">
+                        <button *ngIf="academicYear == currAcademicYear && securityRights('STUDENT_FEE_MAKE_PAYMENT')"
+                            class="app-btn" (click)="makePayment($event, studentFee)"><i class="fa fa-inr"
+                                aria-hidden="true"></i>&nbsp;Make
+                            Payment</button>
+                        <button
+                            *ngIf="academicYear != currAcademicYear && securityRights('STUDENT_FEE_PREV_YEAR_MAKE_PAYMENT')"
+                            class="app-btn" (click)="makePayment($event, studentFee)"><i class="fa fa-inr"
+                                aria-hidden="true"></i>&nbsp;Make
+                            Payment</button>
+                        <button *ngIf="academicYear == currAcademicYear && securityRights('STUDENT_FEE_MAKE_PAYMENT')"
+                            class="app-btn" (click)="payAll($event, studentFee)"><i class="fa fa-inr"
+                                aria-hidden="true"></i>&nbsp;Pay All</button>
+                        <button *ngIf="academicYear != currAcademicYear && securityRights('STUDENT_FEE_PREV_YEAR_MAKE_PAYMENT')"
+                                class="app-btn" (click)="payAll($event, studentFee)"><i class="fa fa-inr"
+                                    aria-hidden="true"></i>&nbsp;Pay All</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Header content end -->
+            <!-- Body content start -->
+            <div class="body">
+                <div class="card" *ngFor="let fee of studentFee?.feeHeadList; let j = index; let isLast = last"
+                    [ngClass]="!isLast ? 'b-m-20' : ''">
+                    <div class="card-header">{{ fee?.feeHead }}</div>
+                    <div class="card-body">
+                        <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+                            [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="fee?.feeItemList"
+                            [footerHeight]="0">
+                            <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="studentProfileId">
+                                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                    {{ rowIndex + 1 }}
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column [flexGrow]="1" name="Term" prop="term">
+                                <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                    {{ row?.feeTerm?.termName }}
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column [flexGrow]="1" name="Amount" prop="feeAmount">
+                                <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                    <span>{{ row?.feeAmount | currency:'INR':'symbol-narrow':'.0' }}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column [flexGrow]="1" name="Concession" prop="concessionAmount">
+                                <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                    <span>{{ row?.concessionAmount | currency:'INR':'symbol-narrow':'.0' }}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column [flexGrow]="1" name="Final Amount" prop="finalAmount">
+                                <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                    <span>{{ row?.finalAmount | currency:'INR':'symbol-narrow':'.0' }}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column [flexGrow]="1" name="Due" prop="dueAmount">
+                                <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                    <span>{{ row?.dueAmount | currency:'INR':'symbol-narrow':'.0' }}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column [flexGrow]="1" name="Due Date">
+                                <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                    <span>{{ row?.dueDate | date: 'dd-MMM-yyyy' }}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column [flexGrow]="2" name="Actions" prop="action">
+                                <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                    <div class="d-inline-flex">
+                                        <button type="button"
+                                            *ngIf="academicYear == currAcademicYear && securityRights('STUDENT_FEE_EDIT')"
+                                            class="btn app-icon-button"
+                                            (click)="editStudentFee(row, studentFee?.academicYear, i, j, rowIndex)"><i
+                                                class="fa fa-edit"></i>
+                                            Edit</button>
+                                        <button type="button"
+                                            *ngIf="academicYear != currAcademicYear && securityRights('STUDENT_FEE_PREV_YEAR_EDIT')"
+                                            class="btn app-icon-button"
+                                            (click)="editStudentFee(row, studentFee?.academicYear, i, j, rowIndex)"><i
+                                                class="fa fa-edit"></i>
+                                            Edit</button>
+
+                                        <button type="button"
+                                            *ngIf="academicYear == currAcademicYear && securityRights('STUDENT_FEE_DELETE')"
+                                            [swal]="deleteSwal"
+                                            (confirm)="deleteStudentFee(deleteConfirmSwal, rowIndex, row)"
+                                            class="btn app-icon-button danger"><i class="fa fa-trash"></i>
+                                            Delete</button>
+                                        <button type="button"
+                                            *ngIf="academicYear != currAcademicYear && securityRights('STUDENT_FEE_PREV_YEAR_DELETE')"
+                                            [swal]="deleteSwal"
+                                            (confirm)="deleteStudentFee(deleteConfirmSwal, rowIndex, row)"
+                                            class="btn app-icon-button danger"><i class="fa fa-trash"></i>
+                                            Delete</button>
+                                    </div>
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ngx-datatable>
+                    </div>
+                </div>
+            </div>
+            <!-- Body content end -->
+        </app-accordion>
+        <!-- Accordian end -->
+    </div>
+    <ng-template #elseBlock>
+        <div *ngIf="!onFilterChange && !isImport" class="card empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+            <p class="empty-message">Fees are not available for selected year.</p>
+            <!-- <button *ngIf="academicYear == currAcademicYear" type="button" class="btn app-btn outline"
+                (click)="importFees()"><i class="fa fa-plus"></i>
+                &nbsp;&nbsp;Import Fees</button> -->
+        </div>
+    </ng-template>
+    <div *ngIf="isImport && !onFilterChange">
+        <div class="card empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+            <p class="empty-message">Fees are not added to this student for current year. Would you like import fees
+                setup for
+                {{ student?.classroom?.classroomName }}?</p>
+            <button type="button" class="btn app-btn outline" (click)="importFees()"><i class="fa fa-plus"></i>
+                &nbsp;&nbsp;Import Fees</button>
+        </div>
+    </div>
+    <div *ngIf="onFilterChange">
+        <div class="card empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+            <p class="empty-message">Click Submit to View data</p>
+        </div>
+    </div>
+</div>
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Student Fee has been deleted."
+    icon="success"> </swal>

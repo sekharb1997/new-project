@@ -1,0 +1,13 @@
+<form class="form-body " novalidate [formGroup]="reportForm" (ngSubmit)="generateReport()">
+    <div class="col-auto form-group my-2">
+        <label>Date Range</label>
+        <input type="text" class="form-control" formControlName="bsRangeValue" aria-describedby="Date Range" [bsConfig]="bsConfig" placeholder="Date Range" placement="bottom"
+            [maxDate]="maxDate" #dp="bsDaterangepicker" bsDaterangepicker />
+        <div class="icon-box">
+            <i class="fa fa-calendar-o" aria-hidden="true"></i>
+        </div>
+    </div>
+    <div class="col-12 my-2 ">
+        <button class="app-btn float-right mb-3 mt-1" [disabled]="reportForm.invalid" type="submit"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>

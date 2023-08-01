@@ -1,0 +1,67 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="col-9"></div>
+            <a *ngIf="securityRights('BANK_ACCOUNT_SETUP_ADD')" href="javascript:void(0);" class="btn app-btn" (click)="addEditBankAccount(null)">
+                <i class="fa fa-plus" aria-hidden="true"></i>
+                <span>Add Bank Account</span>
+            </a>
+        </div>
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Bank Accounts</span>
+                </div>
+                <div class="col">
+                </div>
+            </div>
+            <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50"
+                [footerHeight]="50" rowHeight="auto" [rows]="bankAccountData" [count]="total"
+                [loadingIndicator]="loading">
+                <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="bankAccountId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="2.5" name="Nick Name" prop="accountNickName">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="2.5" name="Bank Name" prop="bankName">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Account Number" prop="accountNumber">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="IFSC Code" prop="ifscCode">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Account Start Date">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{row.accountStartDate | date: 'dd-MMM-yyyy'}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Initial Balance" prop="initialBalance">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Active" prop="isActive">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.2" name="Actions" prop="bankAccountId" [sortable]="false">
+                    <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                        <button *ngIf="securityRights('BANK_ACCOUNT_SETUP_EDIT')" class="app-icon-button outline" (click)="addEditBankAccount(rowIndex)">
+                            <i class="fa fa-pencil"></i>
+                        </button>
+                        <button *ngIf="securityRights('BANK_ACCOUNT_SETUP_DELETE')" type="button" [swal]="deleteSwal"
+                            (confirm)="deleteBankAccount(deleteConfirmSwal, rowIndex, row.bankAccountId)"
+                            class="app-icon-button danger">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+        </div>
+    </div>
+</section>
+
+
+<swal #deleteSwal title="Are you sure?"
+    text="Deleting bank account will delete all the associated transactions. Are you sure to proceed?" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Bank account has been deleted." icon="success"> </swal>

@@ -1,0 +1,50 @@
+<form novalidate [formGroup]="frmBusStop" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Maintenance</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Maintenance Date</label>
+                <!-- <input type="date" class="form-control" formControlName="maintenanceDate" aria-describedby="Maintenance Date" /> -->
+                <input type="text" class="form-control" formControlName="maintenanceDate" [bsConfig]="bsConfig" placeholder="Select Date" [dateCustomClasses]="dateCustomClasses"
+                    #dp="bsDatepicker" bsDatepicker>
+                <validation-message [control]="frmBusStop.controls.maintenanceDate" message="Maintenance Date" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+            <div class="col-6 form-group">
+                <label class="required">Maintenance Mileage</label>
+                <input type="text" class="form-control" formControlName="maintenanceMileage" aria-describedby="Maintenance Mileage" />
+                <validation-message [control]="frmBusStop.controls.maintenanceMileage" message="Maintenance Mileage" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-6 form-group">
+                <label class="required">Maintenance Cost</label>
+                <input type="text" class="form-control" formControlName="maintenanceCost" aria-describedby="maintenanceCost" />
+                <validation-message [control]="frmBusStop.controls.maintenanceCost" message="Maintenance Cost" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
+            </div>
+        </div>
+
+
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;{{ isEdit ? "Save" : "Save" }}</button>
+    </div>
+</form>
+
+<swal #issueSwal (confirm)="saveClose()" [allowOutsideClick]="false" title="" text="Maintenance has been {{ isEdit ? 'edited' : 'added' }} successfully." icon="success">
+</swal>

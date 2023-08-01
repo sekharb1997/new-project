@@ -1,0 +1,138 @@
+<section>
+    <div class="container-fluid mb-5">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="app-box count-box">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <div class="title">{{memberCount}}</div>
+                            <div class="sub-title">Number of member</div>
+                        </div>
+                        <div>
+                            <img src="assets/icons/member.png" />
+                        </div>
+                    </div>
+                    <div class="link-box">
+                        <a [routerLink]="['..', 'member','add']">
+                            Add New Member
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="app-box count-box">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <div class="title">{{bookCount}}</div>
+                            <div class="sub-title">Total Books</div>
+                        </div>
+                        <div>
+                            <img src="assets/icons/book.png" />
+                        </div>
+                    </div>
+                    <div class="link-box">
+                        <a [routerLink]="['..', 'inventory','add']">
+                            Add Book
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="app-box count-box">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <div class="title">{{transactionCount}}</div>
+                            <div class="sub-title">Book Issued</div>
+                        </div>
+                        <div>
+                            <img src="assets/icons/transaction.png" />
+                        </div>
+                    </div>
+                    <div class="link-box">
+                        <a href="javascript:void(0);" (click)="issueBookClick()">
+                            Issue Book
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-5">
+            <div class="col-md-4">
+                <div class="app-box">
+                    <div class=" title-row">
+                        <span class="title">Overall Report</span>
+                        <div class="d-inline-flex">
+                            <a class="link" [ngClass]="{'active': activeFilter === 'DAILY'}"
+                                (click)="filterChange('DAILY')" href="javascript:void(0)">Today</a>
+                            <a class="link" [ngClass]="{'active': activeFilter === 'WEEKLY'}"
+                                (click)="filterChange('WEEKLY')" href="javascript:void(0)">Weekly</a>
+                            <a class="link" [ngClass]="{'active': activeFilter === 'MONTHLY'}"
+                                (click)="filterChange('MONTHLY')" href="javascript:void(0)">Monthly</a>
+                        </div>
+                    </div>
+                    <div class="app-list" *ngIf="!noOverAllReportData;else elseBlock">
+                        <ngx-charts-line-chart [xAxis]="true" [showXAxisLabel]="true" xAxisLabel="Day" [yAxis]="true"
+                            [scheme]="colorScheme" [yAxisTickFormatting]="axisFormat" [legend]="false"
+                            [results]="overallReportData">
+                        </ngx-charts-line-chart>
+                    </div>
+                    <ng-template #elseBlock>
+                        <div class="empty-punch">
+                            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                            <p class="empty-message">We don’t have any data for selected filter. </p>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="app-box">
+                    <div class=" title-row">
+                        <span class="title">Subscription Information</span>
+                    </div>
+                    <div class="app-list">
+                        <ngx-charts-pie-chart [results]="statusReportData" [legend]="true" legendPosition="bottom"
+                            [scheme]="colorScheme" [labels]="false" legendTitle="" [doughnut]="true">
+                        </ngx-charts-pie-chart>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="app-box">
+                    <div class=" title-row">
+                        <span class="title">Delayed Returns</span>
+                    </div>
+                    <div class="app-list" *ngIf="transactions && transactions.length > 0;else elseBlock">
+                        <div class="list-item" *ngFor="let item of transactions">
+                            <div class="row m-0 w-100">
+                                <div class="col-12 px-0 title">
+                                    {{item.book.title}}
+                                </div>
+                                <div class="col-12 px-0 author mt-1">
+                                    Author: <b>{{item.book.author}}</b>
+                                </div>
+                                <div class="col-12 px-0 status-row mt-2">
+                                    <span>
+                                        {{item.issueDate | displayDate}} ->
+                                        {{(item.actualReturnDate || item.expectedReturnDate) | displayDate}}
+                                    </span>
+                                    <span class="text-danger">
+                                        {{item.txnStatus}}
+                                    </span>
+                                </div>
+                                <div class="col-12 px-0 author mt-2">
+                                    Book Issued to: <b>{{item.member.firsName}} {{item.member.lastName}}</b>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <ng-template #elseBlock>
+                        <div class="empty-punch">
+                            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                            <p class="empty-message">We don’t have any delayed returns. </p>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

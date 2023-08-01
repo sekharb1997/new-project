@@ -1,0 +1,55 @@
+<form novalidate [formGroup]="chapterForm" (submit)="save(issueSwal)">
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">{{ this.editTopic ? 'Edit' : 'Add' }} Topic</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body">
+        <div class="form-row">
+            <!-- <div class="row">
+                <div class="col-6 mb-3 ">
+                    <label for="validationServer01">Class/Section</label>
+                    <app-single-classroom [(value)]="classroomId" (valueChange)="classroomChangeEvent($event)">
+                    </app-single-classroom>
+                </div>
+                <div class="col-6 mb-3 ">
+                    <label for="validationServer01">Subject</label>
+                    <ng-select [items]="subjectsList" bindLabel="subjectName" bindValue="subjectId"
+                        formControlName="subjectId" placeholder="Select subject">
+                    </ng-select>
+                </div>
+            </div> -->
+            <div class="row col-12 mb-3">
+                <label for="validationServer01">Topic Name</label>
+                <input type="text" class="form-control" formControlName="topicName" placeholder="Topic Name">
+                <validation-message [control]="chapterForm.controls.topicName" message="Topic Name"
+                                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="row col-12 mb-3">
+                <label for="validationServer01">Description</label>
+                <input type="text" class="form-control" formControlName="desciption" placeholder="Description">
+                <validation-message [control]="chapterForm.controls.desciption" message="Description"
+                                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{error}}</div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+    <!-- Modal footer end -->
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Topic has been {{editTopic ? 'updated' : 'created'}} successfully." icon="success" (close)="saveClose()">
+</swal>

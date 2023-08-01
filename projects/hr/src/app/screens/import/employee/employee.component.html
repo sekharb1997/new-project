@@ -1,0 +1,277 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Import Employee Information</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="stepsList">
+                        <ul class="d-flex">
+                            <li [ngClass]="{'current' : currentTab === 'upload', 'previous' : prevTab === 'upload' || prevTab === ''}"
+                                class="w-50 p-2">
+                                Upload
+                            </li>
+                            <li [ngClass]="{'current' : currentTab === 'validate', 'previous' : prevTab === 'validate' || prevTab === ''}"
+                                class="w-50 p-2">
+                                Validate
+                            </li>
+                            <li [ngClass]="{'current' : currentTab === ''}" *ngIf="importSuccessful === true">Status
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="step1" *ngIf="currentTab === 'upload'">
+                        <div class="row justify-content-center">
+                            <div class="col-4 instruction-block">
+                                <h5>Please read this before importing.</h5>
+                                <li>Please make sure you setup lookup values for all the employee data.</li>
+                                <li>Please download the sample file <a href="javascript:void(0)"
+                                        (click)="getEmployeeImportTemplate()">Click
+                                        Here</a></li>
+                                <li>Please Fill-in all the details in that file.</li>
+                                <li>Make sure file extension should be .csv only.</li>
+                                <li>Make sure the employee profiles are not previously imported.</li>
+                            </div>
+                        </div>
+                        <form #emailForm="ngForm">
+                            <div class="row justify-content-center" *ngIf="isUpload">
+                                <div class="col-4">
+                                    <div class="container">
+                                        <div class="form-group">
+                                            <input type="file" #fileDropRef id="fileDropRef" name="fileDrop"
+                                                (change)="fileChangeListener($event)" required />
+                                        </div>
+                                        <img src="assets/icons/upload.svg" *ngIf="!uploaded" />
+                                        <img width="100px" src="assets/images/excel.png" *ngIf="uploaded" />
+
+                                        <h3 *ngIf="!uploaded">Drag and drop file here</h3>
+                                        <h3 *ngIf="uploaded">{{fileName}}</h3>
+                                        <h3>or</h3>
+                                        <label for="fileDropRef" *ngIf="!uploaded"><i class="fa fa-upload mr-1"
+                                                aria-hidden="true"></i>Browse for file</label>
+                                        <label for="fileDropRef" *ngIf="uploaded"><i class="fa fa-upload mr-1"
+                                                aria-hidden="true"></i>Change the file</label>
+
+                                        <p *ngIf="uploaded">Click on Next to validate and import employee data</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="stepBtnGrp mt-3 mb-3 pl-3 pr-3">
+                            <button class="app-btn float-right" (click)="onStep1Next()" [disabled]="disableNextBtn">
+                                <i class="fa fa-step-forward mr-1" aria-hidden="true"></i> Next
+                            </button>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                    <ng-container *ngIf="currentTab === 'validate'">
+                        <div class="step2 w-100" style="height: calc(100vh - 30vh);">
+                            <div class="row">
+                                <div class="col-sm-12" style="text-align: center; color: orange;"></div>
+                            </div>
+                            <div class="overflow-auto row w-100" [ngClass]="{'h-100': finalPush.length > 7}">
+                                <div class="col-12 h-100">
+                                    <div class="table-responsive h-100">
+                                        <table class="table table-striped h-100">
+                                            <thead class="bg-white position-sticky" style="top: 0;">
+                                                <tr>
+                                                    <th colspan="csvTableHeading.length"
+                                                        *ngFor="let heading of csvTableHeading; trackBy: trackByFn">
+                                                        {{heading}}
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let list of finalPush; let j = index; trackBy: trackByFn">
+                                                    <td *ngFor="let data of list; let i = index; trackBy:trackByFn"
+                                                        style="height: 68px;">
+
+                                                        <input class="border-success form-control"
+                                                            [hidden]="data.key == 'DATE_OF_BIRTH' || data.key == 'DATE_OF_JOINING' || data.key == 'DEPARTMENT' || data.key == 'DESIGNATION' || data.key == 'GENDER' || data.key == 'BLOOD_GROUP'"
+                                                            type="text" name="d" [(ngModel)]="data.value"
+                                                            (ngModelChange)="validateInput(data, j)" />
+
+                                                        <input type="text" class="border-success form-control" [(ngModel)]="data.value"
+                                                            *ngIf="data.key == 'DATE_OF_BIRTH' || data.key == 'DATE_OF_JOINING'"
+                                                            [bsConfig]="bsConfig" bsDatepicker />
+
+                                                        <select style="width:100%" *ngIf="data.key == 'GENDER'"
+                                                            [(ngModel)]="data.value" class="border-success form-control"
+                                                            (change)="onSelectDropdown(data, j, $event)"
+                                                            [ngClass]="{'importError' : importInstance[j]?.invalidGender}">
+                                                            <option selected>Select</option>
+                                                            <option *ngFor="let gender of genderList"
+                                                                [value]="gender.value">
+                                                                {{gender.value}}</option>
+                                                        </select>
+
+                                                        <select class="border-success form-control" style="width:100%"
+                                                            *ngIf="data.key == 'BLOOD_GROUP'" [(ngModel)]="data.value"
+                                                            (change)="onSelectDropdown(data, j, $event)"
+                                                            [ngClass]="{'importError' : importInstance[j]?.invalidBloodGrp}">
+                                                            <option selected>Select</option>
+                                                            <option *ngFor="let blood of bloodGrpList"
+                                                                [value]="blood.value">{{blood.value}}
+                                                            </option>
+                                                        </select>
+
+                                                        <select class="border-success form-control" style="width:100%"
+                                                            *ngIf="data.key == 'DEPARTMENT'" [(ngModel)]="data.value"
+                                                            (change)="onSelectDropdown(data, j, $event)"
+                                                            [ngClass]="{'importError' : importInstance[j]?.invalidDepartment}">
+                                                            <option selected>Select</option>
+                                                            <option *ngFor="let deprt of departmentList"
+                                                                [value]="deprt.value">{{deprt.value}}
+                                                            </option>
+                                                        </select>
+
+                                                        <select class="border-success form-control" style="width:100%"
+                                                            *ngIf="data.key == 'DESIGNATION'" [(ngModel)]="data.value"
+                                                            (change)="onSelectDropdown(data, j, $event)"
+                                                            [ngClass]="{'importError' : importInstance[j]?.invalidDesignation}">
+                                                            <option selected>Select</option>
+                                                            <option *ngFor="let dsgn of designationList"
+                                                                [value]="dsgn.value">{{dsgn.value}}
+                                                            </option>
+                                                        </select>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 d-flex justify-content-between p-3">
+                            <button class="app-btn" (click)="onStep2Prev()">
+                                <i class="fa fa-step-backward mr-1" aria-hidden="true"></i> Prev
+                            </button>
+                            <button class="app-btn" (click)="submitFileData()">
+                                <i class="fa fa-step-forward mr-1" aria-hidden="true"></i> Next
+                            </button>
+                        </div>
+                    </ng-container>
+                    <div class="step3" *ngIf="step3 === true">
+                        <h4 *ngIf="importSuccessful === true" class="p-4 text-center">All records have been imported
+                            successfully</h4>
+                        <h5 *ngIf="importSuccessful === false" class="p-4 text-center text-danger">Employee records are
+                            not uploaded</h5>
+                    </div>
+                    <!-- <form-wizard>
+                        <wizard-step [title]="'Upload'" [isValid]="files.length > 0" [showPrev]="step1.showPrev"
+                            [showNext]="step1.showNext" (onNext)="onStep1Next($event)">
+                            <div class="row justify-content-center">
+                                <div class="col-4 instruction-block">
+                                    <h5>Please read this before importing.</h5>
+                                    <li>Please make sure you setup lookup values for all the employee data.</li>
+                                    <li>Please download the sample file <a [attr.href]="filePath">Click Here</a></li>
+                                    <li>Please Fill-in all the details in that file.</li>
+                                    <li>Make sure file extension should be .xlsx only.</li>
+                                    <li>Make sure the employee profiles are not previously imported.</li>
+                                </div>
+                            </div>
+                            <form #emailForm="ngForm">
+                                <div class="row justify-content-center" *ngIf="isUpload">
+                                    <div class="col-4">
+                                        <div class="container" appDnd (fileDropped)="onFileDropped($event)">
+                                            <div class="form-group">
+                                                <input type="file" #fileDropRef id="fileDropRef" name="fileDrop"
+                                                    [(ngModel)]="fileDrop"
+                                                    (change)="fileBrowseHandler($event.target.files)" required />
+                                            </div>
+                                            <i class="fa fa-upload" aria-hidden="true"></i>
+
+                                            <h3>Drag and drop file here</h3>
+                                            <h3>or</h3>
+                                            <label for="fileDropRef">Browse for file</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row justify-content-center">
+                                    <div class="col-4 files-list">
+                                        <div class="single-file" *ngFor="let file of files; let i = index">
+                                            <div class="file-icon" style="width: 50px">
+                                                <img src="assets/icons/excel.svg" />
+                                            </div>
+                                            <div class="info">
+                                                <h4 class="name">
+                                                    {{ file?.name }}
+                                                </h4>
+                                                <p class="size">
+                                                    {{ formatBytes(file?.size, 1) }}
+                                                </p>
+                                                <app-progress [progress]="file?.progress"></app-progress>
+                                            </div>
+
+                                            <div class="delete" (click)="deleteFile(i)">
+                                                <img src="assets/icons/remove-file.svg" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </wizard-step>
+                        <wizard-step [title]="'Validate'" [showPrev]="step2.showPrev" [showNext]="step2.showNext"
+                            (onNext)="onStep2Next($event)">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <table class="table table-responsive-sm table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th *ngFor="let col of headers">
+                                                    {{col}}
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let row of rows;let i = index">
+                                                <td *ngFor="let cols of row;let j = index">
+                                                    <form name="excelForm" [formGroup]="excelForm">
+                                                        <input type="text" [value]="cols.values ? cols.values : ''"
+                                                            formControlName="cols-{{i}}-{{j}}"
+                                                            *ngIf="cols.type === 'String'" />
+                                                        <ng-select
+                                                            [ngClass]="{'has-error': excelForm.controls['cols-' + i + '-' + j].errors?.lookUpError !== null}"
+                                                            *ngIf="cols.type === 'Lookup' || cols.type === 'Dropdown'"
+                                                            [items]="lookuplist" bindLabel="value"
+                                                            (click)="getLookUpData(cols.lookup)"
+                                                            (change)="validLookUps('cols-'+ i +'-' + j, cols.lookup, $event)"
+                                                            formControlName="cols-{{i}}-{{j}}" bindValue="value"
+                                                            placeholder="Select Value" [multiple]="false"
+                                                            >
+                                                        </ng-select>
+                                                        <select *ngIf="cols.type === 'Combo'"
+                                                            formControlName="cols-{{i}}-{{j}}">
+                                                            <option value="">Select Value</option>
+                                                            <option value="Y">Yes</option>
+                                                            <option value="N">No</option>
+                                                        </select>
+                                                        <input type="text" #datePicker
+                                                            formControlName="cols-{{i}}-{{j}}"
+                                                            *ngIf="cols.type === 'Date'" [bsConfig]="bsConfig"
+                                                            bsDatepicker />
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </wizard-step>
+                        <wizard-step [title]="'Status'" [showPrev]="step3.showPrev" [showNext]="step3.showNext"
+                            (onComplete)="onComplete($event)">
+                            <div [ngSwitch]="isCompleted">
+                                <div *ngSwitchDefault style="text-align: center;">
+                                    <h4>{{imported}} of {{this.list.length}} records imported.</h4>
+                                </div>
+                            </div>
+                        </wizard-step>
+                    </form-wizard> -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

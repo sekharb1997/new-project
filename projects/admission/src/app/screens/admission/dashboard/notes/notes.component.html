@@ -1,0 +1,129 @@
+<div class="" *ngIf="securityRights('ENQUIRY_NOTE_VIEW')">
+    <div class="app-box mb-5">
+        <div class="row title-row">
+            <span class="title">Notes</span>
+            <div class="d-inline-flex">
+                <a href="javascript:void(0);" *ngIf="securityRights('ENQUIRY_NOTE_ADD')" class="btn app-btn" (click)="addEditNote(null)">
+                    <i class="fa fa-plus" aria-hidden="true"></i>
+                    <span>Add Note</span>
+                </a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="app-box mb-5" *ngIf="notesData && notesData.length > 0; else elseBlock">
+                    <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex" [headerHeight]="50"
+                        [footerHeight]="50" rowHeight="auto" [rows]="notesData">
+                        <ngx-datatable-column [flexGrow]="0.5" name="S.No." prop="noteId">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ rowIndex + 1 }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1.5" name="Description" prop="description">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1.5" name="Created Date">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                {{ row.auditFields?.createdTs | date : 'dd-MMM-yyyy' }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <!-- <ngx-datatable-column [flexGrow]="1" name="Enquiry Status" prop="enquiryStatus">
+                        </ngx-datatable-column> -->
+                        <ngx-datatable-column [flexGrow]="1" name="Next Follow Up Date" prop="nextFollowUpDate">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                {{ row.nextFollowUpDate | date : 'dd-MMM-yyyy' }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1.5" name="Created By">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                {{ row.auditFields?.createdBy }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1.2" name="Actions" prop="noteId" [sortable]="false">
+                            <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                <button *ngIf="securityRights('ENQUIRY_NOTE_EDIT')" class="app-icon-button outline" (click)="addEditNote(rowIndex)">
+                                    <i class="fa fa-pencil"></i>
+                                </button>
+                                <button type="button" *ngIf="securityRights('ENQUIRY_NOTE_DELETE')" [swal]="deleteSwal"
+                                    (confirm)="delete(deleteConfirmSwal, rowIndex, row)" class="app-icon-button danger">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </ng-template>
+                        </ngx-datatable-column>
+                    </ngx-datatable>
+                </div>
+                <!-- <div class="table-responsive">
+                    <table class="table" *ngIf="(notesData && notesData?.length) || isAdd; else elseBlock">
+                        <thead>
+                            <tr>
+                                <th style="width: 10%;">S. No</th>
+                                <th>Description</th>
+                                <th class="w-25">Edit/Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of notesData;let i = index">
+                                <td>
+                                    <span> {{i + 1}}</span>
+                                </td>
+                                <td>
+                                    <span *ngIf="editNoteId != item.noteId">{{item.description}}</span>
+                                    <input class="form-control" *ngIf="editNoteId == item.noteId"
+                                        [(ngModel)]="item.description" placeholder="Enter value" />
+                                </td>
+                                <td>
+                                    <ng-container *ngIf="editNoteId != item.noteId" let-rowIndex="rowIndex">
+                                        <button class="app-icon-button outline" (click)="edit(item)">
+                                            <i class="fa fa-pencil" aria-hidden="true" title="Edit"></i>
+                                        </button>
+                                        <button class="app-icon-button outline" (click)="delete(item)">
+                                            <i class="fa fa-trash-o" aria-hidden="true" title="Delete"></i>
+                                        </button>
+                                    </ng-container>
+                                    <ng-container *ngIf="editNoteId == item.noteId">
+                                        <button class="app-icon-button outline" [disabled]="!item.description"
+                                            (click)="update(item)">
+                                            <i class="fa fa-floppy-o" aria-hidden="true" title="Update"></i>
+                                        </button>
+                                        <button class="app-icon-button outline" (click)="cancel(item)">
+                                            <i class="fa fa-times" aria-hidden="true" title="Cancel"></i>
+                                        </button>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                            <tr *ngIf="isAdd">
+                                <td>{{notesData.length + 1}}</td>
+                                <td>
+                                    <input class="form-control" [(ngModel)]="addValue"
+                                        placeholder="Enter description" />
+                                </td>
+                                <td>
+                                    <ng-container>
+                                        <button class="app-icon-button outline" [disabled]="!addValue"
+                                            (click)="add(addValue)">
+                                            <i class="fa fa-floppy-o" aria-hidden="true" title="Add"></i>
+                                        </button>
+                                        <button class="app-icon-button outline" (click)="cancelAdd()">
+                                            <i class="fa fa-times" aria-hidden="true" title="Cancel"></i>
+                                        </button>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div> -->
+                <ng-template #elseBlock>
+                    <div class="empty-punch">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                        <p class="empty-message">Notes are not available.</p>
+                    </div>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Note has been deleted." icon="success"> </swal>

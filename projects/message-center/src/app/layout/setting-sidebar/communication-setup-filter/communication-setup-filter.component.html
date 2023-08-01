@@ -1,0 +1,12 @@
+<form class="row form-body" novalidate [formGroup]="filterForm">
+    <div class="col-12">
+        <select class="form-control" formControlName="subcriptionType" >
+            <option value="null">Select Subscription</option>
+            <option value="Day Summary">Day Summary</option>
+        </select>
+    </div>
+    <div class="col-12 my-2">
+        <button class="app-btn float-right" (click)="submit()"><i class="fa fa-arrow-right"
+                aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>

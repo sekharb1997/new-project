@@ -1,0 +1,10 @@
+<div class="container">
+    <div class="col-12 form-group my-2">
+        <app-single-classroom [(value)]="classroomId" (valueChange)="classroomChangeEvent($event)">
+        </app-single-classroom>
+    </div>
+    <div class="col-12 my-2 mb-5">
+        <button class="app-btn float-right" [disabled]="!classroomId" type="button"
+            (click)="viewStudentFeeCategory()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</div>

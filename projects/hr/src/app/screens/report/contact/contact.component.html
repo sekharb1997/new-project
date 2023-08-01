@@ -1,0 +1,80 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <div class="col-sm-3">
+                    <span class="title">Employee Contact Details List</span>
+                </div>
+                <div class="col">
+                    <div class="row filter-inputs justify-content-end form-body">
+                        <div class="col-sm-7 form-group">
+                            <ng-select [items]="columnsData" [multiple]="true" [closeOnSelect]="false" [searchable]="false" bindLabel="name" placeholder="Select Columns"
+                                [(ngModel)]="selectedColumns">
+                                <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                                    <input id="item-{{ index }}" type="checkbox" [ngModel]="item$.selected" />
+                                    {{ item.name }}
+                                </ng-template>
+                            </ng-select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ngx-datatable #aksharTable class="material no-sort" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                [rows]="employeeData" selectionType="single" [externalPaging]="true" [count]="total" [offset]="search.page" [limit]="search.size" [externalSorting]="true"
+                [loadingIndicator]="loading" (sort)="onSort($event)" (page)="setPage($event)">
+                <ngx-datatable-column [flexGrow]="0.5" name="S.No." prop="employeeId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ search.page * 10 + rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Employee Number" prop="employeeId" *ngIf="checkColumns('Employee Number')">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1.5" name="Employee Name" *ngIf="checkColumns('Employee Name')">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row.firstName }}
+                        -
+                        {{ row.lastName }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Phone Number" prop="phonePrimary" *ngIf="checkColumns('Phone Number')">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Phone Number 2" prop="phoneSecondary" *ngIf="checkColumns('Phone Number 2')">
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Email" prop="emailPrimary" *ngIf="checkColumns('Email')">
+                </ngx-datatable-column>
+
+                <ngx-datatable-column [flexGrow]="2" name="Address" *ngIf="checkColumns('Address')">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        <span *ngIf="row.addressLine1">{{ row.addressLine1 }}, </span>
+                        <span *ngIf="row.addressLine2">{{ row.addressLine2 }}, </span>
+                        <span *ngIf="row.city">{{ row.city }}, </span>
+                        <span *ngIf="row.district">{{ row.district }}, </span>
+                        <span *ngIf="row.state">{{ row.state }}, </span>
+                        <span *ngIf="row.country">{{ row.country }} </span>
+                        <span *ngIf="row.postalcode"> - {{ row.postalcode }}</span>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-footer *ngIf="employeeData?.length">
+                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage"
+                        let-offset="offset" let-isVisible="isVisible">
+                        <span class="pl-3">Displaying</span>&nbsp;
+                        <ng-container *ngIf="rowCount && rowCount > 0;else lessRows">
+                            <ng-select appendTo="ngx-datatable" class="col-1" placeholder="Page Size" [items]="pageSizes" dropdownPosition="top" [(ngModel)]="selectedPageSize"
+                                (ngModelChange)="selectedPageChange()">
+                            </ng-select>
+                        </ng-container>
+                        <ng-template #lessRows>
+                            <span>
+                                {{ rowCount }}
+                            </span>&nbsp;
+                        </ng-template>
+                        <span>of {{rowCount?.toLocaleString()}} entries</span>
+                        <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'" [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                            [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize" [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
+                        </datatable-pager>
+                    </ng-template>
+                </ngx-datatable-footer>
+            </ngx-datatable>
+        </div>
+    </div>
+</section>

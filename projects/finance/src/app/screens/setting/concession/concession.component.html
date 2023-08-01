@@ -1,0 +1,65 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="col-sm-7 col-12 d-inline-flex">
+            </div>
+            <a class="btn app-btn" *ngIf="securityRights('CONCESSION_SETUP_ADD')" href="javascript:void(0);" (click)="addEditRequest()">
+                <i class="fa fa-plus" aria-hidden="true"></i>
+                <span>Add Concession</span>
+            </a>
+        </div>
+        <div class="app-box mb-5">
+            <div class="row m-0 title-row">
+                <div class="col-3">
+                    <span class="title">Concession</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50"
+                        [footerHeight]="50" rowHeight="auto" [rows]="concessionData" [count]="total"
+                        [loadingIndicator]="loading" (sort)="onSort($event)" (page)="setPage($event)">
+                        <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="concessionId">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ search.page * 10 + rowIndex + 1 }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1" name="Concession Category" prop="concessionCode">
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1" name="Fee Heads" prop="feeHeadList">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                <span class="badge badge-secondary head-badge" *ngFor="let head of row.feeHeadList">{{ head.headName }}</span>
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1" name="Concession Amount/Percentage">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                <span *ngIf="row.concessionPercentage">{{ row.concessionPercentage }}%</span>
+                                <span *ngIf="row.concessionAmount">{{ row.concessionAmount | currency:'INR':'symbol-narrow':'.0' }}</span>
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1.2" name="Actions" prop="concessionId"
+                            [sortable]="false">
+                            <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                                <button *ngIf="securityRights('CONCESSION_SETUP_EDIT')" class="app-icon-button outline" (click)="addEditRequest(rowIndex)">
+                                    <i class="fa fa-pencil"></i>
+                                </button>
+                                <button *ngIf="securityRights('CONCESSION_SETUP_DELETE')" type="button" [swal]="deleteSwal"
+                                    (confirm)="deleteRequest(deleteConfirmSwal, rowIndex, row.concessionId)"
+                                    class="app-icon-button danger">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </ng-template>
+                        </ngx-datatable-column>
+                    </ngx-datatable>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Feedback has been deleted." icon="success"> </swal>

@@ -1,0 +1,17 @@
+.table-responsive {
+    padding: 20px;
+    font-size: 14px;
+}
+
+.title {
+    font-weight: 600;
+}
+
+.has-error {
+    border: solid 1px red;
+  }
+
+  .required:before {
+    content:" *";
+    color: red;
+  }

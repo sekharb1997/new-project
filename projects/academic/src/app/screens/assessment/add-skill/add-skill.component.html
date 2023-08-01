@@ -1,0 +1,77 @@
+<form novalidate [formGroup]="skillForm" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">Add Skill</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Category Name</label>
+                <ng-select [items]="categoryList" formControlName="categoryId" placeholder="Select Category"
+                     bindLabel="categoryName" bindValue="categoryId" (change)="categoryChangeEvent()">
+                </ng-select>
+                <validation-message [control]="skillForm.controls.categoryId" message="Category Name"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Sub Category Name</label>
+                <ng-select [items]="subCategoryList" formControlName="subCategoryId" placeholder="Select Sub Category"
+                     bindLabel="subCategoryName" bindValue="subCategoryId">
+                </ng-select>
+                <validation-message [control]="skillForm.controls.subCategoryId" message="Sub Category Name"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Skill Name</label>
+                <input type="text" class="form-control" formControlName="skillName" aria-describedby="Skill Name" />
+                <validation-message [control]="skillForm.controls.skillName" message="Skill Name"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Display Order</label>
+                <input type="number" class="form-control" formControlName="displayOrder"
+                    aria-describedby="Display Order" />
+                <validation-message [control]="skillForm.controls.displayOrder" message="Display Order"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <div class="title-row justify_content-left">
+                    <span class="title required">Active: </span>
+                    <div class="d-inline-flex ml-4">
+                        <label class="switch mb-0">
+                            <input type="checkbox" name="status" formControlName="isActive" />
+                            <span
+                                class="slider round"
+                                [ngClass]="{
+                                    active: isActive
+                                }"
+                            ></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Skill has been added successfully." icon="success" (close)="saveClose()">
+</swal>

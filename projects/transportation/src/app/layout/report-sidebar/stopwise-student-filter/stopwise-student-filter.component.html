@@ -1,0 +1,17 @@
+<div class="row form-body" novalidate>
+    <div class="col-12">
+        <select class="form-control" [(ngModel)]="routeType" aria-describedby="Route Type">
+            <option value="Inward">Inward</option>
+            <option value="Outward">Outward</option>
+        </select>
+    </div>
+    <div class="col-12 mt-1">
+        <ng-select [items]="busStops" bindLabel="stopName" bindValue="busStopId" [(ngModel)]="busStopId"
+            placeholder="Select Bus Stop" [multiple]="false">
+        </ng-select>
+    </div>
+    <div class="col-12 my-2">
+        <button class="app-btn float-right" (click)="generateReport()"><i class="fa fa-arrow-right"
+                aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</div>

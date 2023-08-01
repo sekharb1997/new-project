@@ -1,0 +1,60 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box mb-5">
+            <!-- Title Start -->
+            <div class="title-row">
+                <span class="title">Biometric Devices</span>
+            </div>
+            <!-- Title End -->
+            <!-- Device body Start -->
+            <div class="device-body">
+                <div class="row" *ngIf="devices && devices.length > 0; else elseBlock">
+                    <!-- Left panel start -->
+                    <div class="col-3">
+                        <button *ngIf="securityRights('BIOMETRIC_DEVICE_SETUP_ADD')" type="button" class="btn btn-block btn-add-school mb-3" (click)="addDevice()"><i
+                                class="fa fa-plus"></i> Add new device</button>
+                        <ul class="list-group app-ul-list shift-list">
+                            <li class="list-group-item"
+                                [ngClass]="{'active': device?.deviceId === selectedDevice?.deviceId}"
+                                *ngFor="let device of devices; index as i;" (click)="selectDevice(device)">{{ device?.deviceLocation }} ({{ device?.deviceId }})
+                                <div style="float: right">
+                                    <span dropdown container="body">
+                                        <a dropdownToggle (click)="actionButton($event)"
+                                            aria-controls="basic-link-dropdown" type="button" class="list-icon"><i
+                                                class="fa fa-ellipsis-v" aria-hidden="true"></i></a>
+                                        <ul *dropdownMenu class="dropdown-menu" role="menu"
+                                            aria-labelledby="basic-link">
+                                            <li *ngIf="securityRights('BIOMETRIC_DEVICE_SETUP_EDIT')">
+                                                <a class="dropdown-item app-icon-button outline" (click)="edit(device)">
+                                                    <i class="fa fa-pencil"></i>Edit</a>
+                                            </li>
+                                        </ul>
+                                    </span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Left panel end -->
+                    <!-- Main panel start -->
+                    <div class="col-9">
+                        <app-shift-mapping *ngIf="selectedDevice?.id; else elseEmptyDevice" [selectedDevice]="selectedDevice"></app-shift-mapping>
+                        <ng-template #elseEmptyDevice>
+                            <div class="empty-punch">
+                                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                <p class="empty-message">Please select a device to view details.</p>
+                            </div>
+                        </ng-template>
+                    </div>
+                    <!-- Main panel end -->
+                </div>
+                <ng-template #elseBlock>
+                    <div class="empty-punch">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                        <p class="empty-message">Devices are not configured. Please <b><a href="" (click)="addDevice()" *ngIf="securityRights('BIOMETRIC_DEVICE_SETUP_ADD')">Add a device</a></b> now.</p>
+                    </div>
+                </ng-template>
+            </div>
+            <!-- Device body End -->
+        </div>
+    </div>
+</section>

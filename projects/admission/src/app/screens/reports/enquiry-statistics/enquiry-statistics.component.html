@@ -1,0 +1,115 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel">
+            <div class="col-sm-2">
+                <ng-select [items]="academicYears" [(ngModel)]="academicYear" placeholder="Select Academic Year"
+                    [multiple]="false">
+                </ng-select>
+            </div>
+            <div class="col-sm-2">
+                <button class="app-btn outline" (click)="filterChanged()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+            <div class="col-sm-8"></div>
+        </div>
+        <div class="app-box mb-2">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Enquiry Statistics Report</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-12">
+                <div class="app-box">
+                    <div class="title-row">
+                        <span class="title">Campaign Area</span>
+                    </div>
+                    <div class="app-list" *ngIf="campaignArea?.length > 0; else elseCampaignArea">
+                        <ngx-charts-bar-vertical-2d [view]="view" [customColors]="customColors" [results]="campaignArea"
+                            [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend"
+                            [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel" legendPosition="below"
+                            [showGridLines]="false">
+                            <ng-template #tooltipTemplate let-model="model">
+                                <pre class="tooltip-css">{{model.name}}: {{model.value}}</pre>
+                            </ng-template>
+                        </ngx-charts-bar-vertical-2d>
+                    </div>
+                    <ng-template #elseCampaignArea>
+                        <div class="empty-punch-max-height">
+                            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                            <p class="empty-message">Campaign area report doesn't exist.</p>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+            <div class="col-md-6 col-12">
+                <div class="app-box">
+                    <div class="title-row">
+                        <span class="title">Channel</span>
+                    </div>
+                    <div class="app-list" *ngIf="channel?.length > 0; else elseChannel">
+                        <ngx-charts-bar-vertical-2d [view]="view" [customColors]="customColors" [results]="channel"
+                            [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend"
+                            [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel" legendPosition="below"
+                            [showGridLines]="false" [animations]="true">
+                            <ng-template #tooltipTemplate let-model="model">
+                                <pre class="tooltip-css">{{model.name}}: {{model.value}}</pre>
+                            </ng-template>
+                        </ngx-charts-bar-vertical-2d>
+                    </div>
+                    <ng-template #elseChannel>
+                        <div class="empty-punch-max-height">
+                            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                            <p class="empty-message">Channel report doesn't exist.</p>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-md-6 col-12">
+                <div class="app-box">
+                    <div class="title-row">
+                        <span class="title">Lead Source</span>
+                    </div>
+                    <div class="app-list" *ngIf="leadSource?.length > 0; else elseLeadSource">
+                        <ngx-charts-bar-vertical-2d [view]="view" [customColors]="customColors" [results]="leadSource"
+                            [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend"
+                            [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel" legendPosition="below"
+                            [showGridLines]="false">
+                            <ng-template #tooltipTemplate let-model="model">
+                                <pre class="tooltip-css">{{model.name}}: {{model.value}}</pre>
+                            </ng-template>
+                        </ngx-charts-bar-vertical-2d>
+                    </div>
+                    <ng-template #elseLeadSource>
+                        <div class="empty-punch-max-height">
+                            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                            <p class="empty-message">Lead source report doesn't exist.</p>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+            <div class="col-md-6 col-12">
+                <div class="app-box">
+                    <div class="title-row">
+                        <span class="title">Status</span>
+                    </div>
+                    <div class="app-list" *ngIf="status?.length > 0; else elseStatus">
+                        <ngx-charts-pie-chart [view]="view" [customColors]="customColors" [results]="status"
+                            [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
+                            [doughnut]="isDoughnut">
+                        </ngx-charts-pie-chart>
+                    </div>
+                    <ng-template #elseStatus>
+                        <div class="empty-punch-max-height">
+                            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                            <p class="empty-message">status report doesn't exist.</p>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

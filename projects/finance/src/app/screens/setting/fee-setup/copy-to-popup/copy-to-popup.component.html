@@ -1,0 +1,45 @@
+<form novalidate [formGroup]="copyToForm" (submit)="next()">
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">Select Class & Section</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body">
+        <div class="form-row">
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Select Academic Year</label>
+                <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year"
+                     [multiple]="false">
+                </ng-select>
+                <validation-message [control]="copyToForm.controls.academicYear" message="Academic year"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Select Class/Section</label>
+                <app-single-classroom [(value)]="classroomId" (valueChange)="classroomChangeEvent($event)">
+                </app-single-classroom>
+                <validation-message [control]="copyToForm.controls.classroomId" message="Class/Section"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="validationServer01">Fee Category</label>
+                <ng-select [items]="categories" formControlName="feeCategory" placeholder="Select Category"
+                     [multiple]="false">
+                </ng-select>
+                <validation-message [control]="copyToForm.controls.feeCategory" message="Fee category"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+    </div>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-step-forward" aria-hidden="true"></i>&nbsp;Next</button>
+    </div>
+    <!-- Modal footer end -->
+</form>

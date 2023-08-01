@@ -1,0 +1,14 @@
+.disabled-div {
+    pointer-events: none;
+    background: #ccc;
+  }
+  .app-text-danger{
+    width: 100%;
+    // margin-top: 0.25rem;
+}
+
+.date-field .icon-box-dob{
+    position: absolute;
+    right: 28px;
+    bottom: 17px !important;
+}

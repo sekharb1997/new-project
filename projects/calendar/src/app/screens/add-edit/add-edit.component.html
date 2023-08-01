@@ -1,0 +1,107 @@
+<form novalidate [formGroup]="eventForm" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} {{type == 'event' ? 'Event' : 'Holiday'}}</h4>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-6 form-group">
+                <label>Select Profile Type</label>
+                <ng-select [items]="profiles" formControlName="profileType" bindValue="name" bindLabel="name">
+                </ng-select>
+                
+            </div>
+        </div>
+        <ng-container *ngIf="this.eventForm.value['profileType'] == 'Student'">
+            <div class="row">
+                <div class="col-6 form-group">
+                    <label class="required">Title</label>
+                    <input type="text" class="form-control" formControlName="name" />
+                    <validation-message [control]="eventForm.controls.name" message="Title"
+                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                </div>
+                <div class="col-6 form-group">
+                    <label>Description</label>
+                    <input type="text" class="form-control" formControlName="description" />
+                    <!-- <validation-message [control]="eventForm.controls.description" message="Description"
+                        [isFormSubmitted]="isFormSubmitted"></validation-message> -->
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6 form-group">
+                    <app-multiple-classroom [(value)]="classroomIdList" (valueChange)="classroomChanged($event)">
+                    </app-multiple-classroom>
+                    <div class="app-text-danger" *ngIf="isClassroom">*Classroom is required</div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6 form-group">
+                    <label class="required">From Date</label>
+                    <input type="text" class="form-control" formControlName="fromDate"
+                        aria-describedby="From Date" [bsConfig]="bsConfig" bsDatepicker />
+                    <div class="icon-box">
+                        <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                    </div>
+                    <validation-message [control]="eventForm.controls.fromDate" message="From Date"
+                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                </div>
+                <div class="col-3" *ngIf="type === 'event'">
+                    <label for="validationServer01"><span class="required"></span>Start Time</label>
+                    <input type="text" #customInput class="form-control" formControlName="startTime" mask="Hh:m0"
+                    [leadZeroDateTime]="true" required placeholder="--:--" (keyup)="requiredStartTime()">
+                    <div class="app-text-danger" *ngIf="isStartTime">*Start Time is required</div>
+                </div>
+                <div class="col-3" *ngIf="type === 'event'">
+                    <label for="validationServer01"><span class="required"></span>End Time</label>
+                    <input type="text" #customInput1 class="form-control" formControlName="endTime" mask="Hh:m0"
+                    [leadZeroDateTime]="true" placeholder="--:--" (keyup)="requiredEndTime()">
+                    <div class="app-text-danger" *ngIf="isEndTime">*End Time is required</div>
+                </div>
+                <div class="col-6 form-group" *ngIf="type === 'holiday'">
+                    <label class="required">To Date</label>
+                    <input type="text" class="form-control" formControlName="toDate"
+                        aria-describedby="To Date" [bsConfig]="bsConfig" bsDatepicker (keyup)="requiredToDate()" />
+                    <div class="icon-box">
+                        <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                    </div>
+                    <div class="app-text-danger" *ngIf="isToDate">*To Date is required</div>
+                </div>
+            </div>
+            <small *ngIf="type === 'event'" id="emailHelp" class="form-text text-muted">Add time in 24-hour format</small>
+            <div class="row mt-3" *ngIf="error">
+                <div class="col-12 form-group">
+                    <div class="app-text-danger text-center">{{ error }}</div>
+                </div>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="this.eventForm.value['profileType'] == 'Employee'">
+            <div class="row">
+                <div class="col-6 form-group">
+                    <label class="required">Title</label>
+                    <input type="text" class="form-control" formControlName="name" />
+                    <validation-message [control]="eventForm.controls.name" message="Title"
+                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                </div>
+                <div class="col-6 form-group">
+                    <label>Description</label>
+                    <input type="text" class="form-control" formControlName="description" />
+                    <!-- <validation-message [control]="eventForm.controls.description" message="Description"
+                        [isFormSubmitted]="isFormSubmitted"></validation-message> -->
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-check form-check-inline" >
+                    <button type="button" class="btn btn-link" (click)="selectTeacher()">
+                        {{ totalEmployees }} employees selected</button>
+                </div>
+            </div>
+        </ng-container>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn save-btn pull-right"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been {{ isEdit ? 'edited' : 'added' }} successfully." icon="success"
+    (close)="saveClose()">
+</swal>
