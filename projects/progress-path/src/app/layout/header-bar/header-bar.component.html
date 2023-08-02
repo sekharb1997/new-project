@@ -1,0 +1,34 @@
+<header class="header-menu">
+    <top-header-bar [apps]="apps"></top-header-bar>
+    <div class="bottom-header px-5">
+        <div class="container-fluid wrapper_services">
+            <div class="tabs">
+                <ul>
+                    <li>
+                        <a >
+                            
+                            <i class="inactive"> <img src="assets/icons/dashboard.svg" alt="Icon" /></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="actions">
+                <!--  -->
+                <a
+                href="javascript:void(0);" (click)="openSlider.emit()">
+                    <i class="fa fa-cog" aria-hidden="true"></i>
+                    <span>Settings</span>
+                </a>
+                <a 
+                    href="javascript:void(0);" (click)="openReport.emit()">
+                    <i class="fa fa-bar-chart" aria-hidden="true"></i>
+                    <span>Reports</span>
+                </a>
+            </div>
+
+
+        </div>
+    </div>
+</header>
