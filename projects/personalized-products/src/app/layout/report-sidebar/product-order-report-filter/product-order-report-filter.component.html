@@ -1,24 +1,65 @@
 <form class="row form-body " novalidate [formGroup]="productForm" (ngSubmit)="generate()">
     <div class="col-12 form-group my-2">
-        <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year"
-        >
+        <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year">
         </ng-select>
     </div>
     <div class="col-12 form-group my-2">
+        <ng-select [items]="profileTypes" formControlName="profileType" placeholder="Select Profile Type"
+            (change)="onProfileTypeChanged()">
+        </ng-select>
+    </div>
+    <div class="col-12 form-group my-2" *ngIf="profileType === 'Employee'">
+        <select class="form-control" formControlName="productType" aria-describedby="Status">
+            <option value="">Select Product Type</option>
+            <option value="IdCard">ID Card</option>
+        </select>
+    </div>
+    <div class="col-12 form-group my-2" *ngIf="profileType === 'Employee'">
+        <ng-select [items]="departmentOptions" formControlName="department" placeholder="Select Department"
+            bindLabel="value" bindValue="value" [multiple]="true" groupBy="selectedAllGroup"
+            [selectableGroup]="true" [selectableGroupAsModel]="false">
+            <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index">
+                <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> Select All
+            </ng-template>
+            <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> {{item.value ?
+                item.value : item}}
+            </ng-template>
+            <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                <div class="ng-value">
+                    <ng-container *ngIf="items.length === 1; else moreItems">
+                        <div class="ng-value" *ngFor="let item of items">
+                            <span class="ng-value-label">{{item.value ? item.value : item}}</span>
+                        </div>
+                    </ng-container>
+                    <ng-template #moreItems>
+                        <ng-container *ngIf="items.length === departmentOptions.length;else all">
+                            <span class="ng-value-label">All selected</span>
+                        </ng-container>
+                        <ng-template #all>
+                            <span class="ng-value-label">{{items.length}} selected</span>
+                        </ng-template>
+                    </ng-template>
+                </div>
+            </ng-template>
+        </ng-select>
+    </div>
+    <div class="col-12 form-group my-2" *ngIf="profileType === 'Student'">
         <ng-select [items]="products" formControlName="productType" placeholder="Select Product Type"
-        bindLabel="productName" bindValue="productType">
+            bindLabel="productName" bindValue="productType">
         </ng-select>
     </div>
-    <div class="col-12 form-group my-2">
+    <div class="col-12 form-group my-2" *ngIf="profileType === 'Student'">
         <app-multiple-classroom [(value)]="newClassroomIdList" (valueChange)="newClassroomChanged($event)">
-        </app-multiple-classroom> 
+        </app-multiple-classroom>
     </div>
     <div class="col-12 form-group my-2">
-        <ng-select [items]="orderStatus" formControlName="status" placeholder="Select Order Status"
-        bindLabel="name" bindValue="name">
+        <ng-select [items]="orderStatus" formControlName="status" placeholder="Select Order Status" bindLabel="name"
+            bindValue="name">
         </ng-select>
     </div>
     <div class=" col-12 form-group my-2">
-        <button class=" app-btn float-right" [disabled]="productForm.invalid" type="submit"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+        <button class=" app-btn float-right" [disabled]="productForm.invalid" type="submit"><i class="fa fa-arrow-right"
+                aria-hidden="true"></i>&nbsp;Submit</button>
     </div>
 </form>

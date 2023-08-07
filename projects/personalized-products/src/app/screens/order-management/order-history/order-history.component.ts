@@ -13,24 +13,32 @@ export class OrderHistoryComponent implements OnInit {
   academicYears: string[] = [];
   orderDetails: any = [];
   academicYear: string;
-  productType:any = "";
-  loading:any = false;
+  productType: any = "";
+  loading: any = false;
   @ViewChild('orderHistoryTable') table: any;
-  orderData: any =[];
-  isSubmitted:any = false;
-  
+  orderData: any = [];
+  isSubmitted: any = false;
+  profileTypes = ['Student', 'Employee'];
+  profileType: any = 'Student';
+
   constructor(
     private spinner: NgxSpinnerService,
     private roleService: RoleService,
     private toastr: ToastrService,
     private lookupService: LookupService,
-    private productService:PersonalizedProductsService,
+    private productService: PersonalizedProductsService,
   ) { }
 
   ngOnInit(): void {
     this.getAcademicData();
   }
-  
+
+  onProfileTypeChanged() {
+    if (this.profileType == 'Employee') {
+      this.productType = 'IdCard';
+    }
+  }
+
   securityRights(group: string) {
     return this.roleService.securityRights(group);
   }
@@ -50,44 +58,54 @@ export class OrderHistoryComponent implements OnInit {
     );
   }
 
-  submit()
-  {
+  submit() {
     this.isSubmitted = true;
     this.getOrdersByProductTypeAcademicYear();
-    console.log("od "+JSON.stringify(this.orderData))
+    console.log("od " + JSON.stringify(this.orderData))
   }
 
-  getOrdersByProductTypeAcademicYear()
-  {
+  getOrdersByProductTypeAcademicYear() {
     this.loading = true;
     this.spinner.show();
-    this.productService.getOrdersByProductTypeAcademicYear(this.productType,this.academicYear).subscribe((response) =>
-     {
+    this.productService.getOrdersByProductTypeAcademicYear(this.productType, this.academicYear, this.profileType).subscribe((response) => {
       this.spinner.hide();
       this.loading = false;
-       this.orderData = response;
-     }, (error) => {
-      if(error.status == 406)
-      {
+      this.orderData = response;
+    }, (error) => {
+      if (error.status == 406) {
         this.orderData = [];
         this.spinner.hide();
       }
-     });
+    });
   }
 
-  onAccordianClick(order)
-  {
+  onAccordianClick(order) {
     order.isOpen = !order.isOpen
-    console.log('order '+JSON.stringify(order));
+    console.log('order ' + JSON.stringify(order));
     const schoolCode = window.sessionStorage.getItem('orgCode');
-    this.getStudentOrdersByOrderId(order?.orderId , schoolCode);
+    if(this.profileType === 'Student') {
+      this.getStudentOrdersByOrderId(order?.orderId, schoolCode);
+    } else if (this.profileType === 'Employee') {
+      this.getStationaryEmployeeOrdersByOrderId(order?.orderId, schoolCode);
+    }
   }
 
-  
+
   getStudentOrdersByOrderId(orderId, schoolCode) {
     this.spinner.show();
     this.productService.getStationaryStudentOrdersByOrderId(orderId, schoolCode).subscribe((response) => {
 
+      this.orderDetails = response;
+      this.spinner.hide();
+    }, (error) => {
+      this.orderDetails = [];
+      this.spinner.hide();
+    });
+  }
+
+  getStationaryEmployeeOrdersByOrderId(orderId, schoolCode) {
+    this.spinner.show();
+    this.productService.getStationaryEmployeeOrdersByOrderId(orderId, schoolCode).subscribe((response) => {
       this.orderDetails = response;
       this.spinner.hide();
     }, (error) => {

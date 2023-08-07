@@ -16,6 +16,22 @@ export class PersonalizedProductsService extends CRUDService<any> {
         super(baseService, APIConstant.personalizedproducts + "/");
     }
 
+    getDepartments() {
+        return this.baseService.get(`${APIConstant.departments}`);
+    }
+
+    getEmployeeByDepartmentListAndVerificationStatus(departments, isVerified): Observable<any> {
+        return this.baseService.post<any>(`${APIConstant.employeeByDepartmentAndVerificationStatus}` + "?isVerified=" + isVerified, departments);
+    }
+
+    verifyEmployees(employeeProfileIds) {
+        return this.baseService.put(`${APIConstant.verifyEmployees}`, employeeProfileIds);
+    }
+
+    getEmployeeOrdersByProductTypeAndOrderStatus(departments, productType, orderStatus): Observable<any> {
+        return this.baseService.post<any>(`${APIConstant.employeeOrdersByProductTypeAndOrderStatus}` + "?productType=" + productType + "&orderStatus=" + orderStatus, departments);
+    }
+
     getStudentsByClassroomListAndVerificationStatus(classrooms, isVerified): Observable<any> {
         return this.baseService.put<any>(`${APIConstant.studentsByClassroomAndVerificationStatus}` + "?isVerified=" + isVerified + "&includeContactDetails=true", classrooms);
     }
@@ -24,12 +40,12 @@ export class PersonalizedProductsService extends CRUDService<any> {
         return this.baseService.post<any>(`${APIConstant.studentOrdersByProductTypeAndOrderStatus}` + "?productType=" + productType + "&orderStatus=" + orderStatus, classrooms);
     }
 
-    placeOrder(studentProfileIdList, productType) {
-        return this.baseService.post<any>(`${APIConstant.placeOrder}` + "?productType=" + productType, studentProfileIdList);
+    placeOrder(studentProfileIdList, productType, profileType) {
+        return this.baseService.post<any>(`${APIConstant.placeOrder}` + "?profileType=" + profileType + "&productType=" + productType, studentProfileIdList);
     }
 
-    getOrdersByProductTypeAcademicYear(productType, academicYear) {
-        return this.baseService.get(`${APIConstant.ordersByProductTypeAcademicYear}` + "?productType=" + productType + "&academicYear=" + academicYear);
+    getOrdersByProductTypeAcademicYear(productType, academicYear, profileType) {
+        return this.baseService.get(`${APIConstant.ordersByProductTypeAcademicYear}` + "?profileType="+ profileType +"&productType=" + productType + "&academicYear=" + academicYear);
     }
 
     verifyStudents(studentProfileIds) {
@@ -44,12 +60,12 @@ export class PersonalizedProductsService extends CRUDService<any> {
         return this.baseService.get(`${APIConstant.byOrderId}` + "?orderId=" + orderId);
     }
 
-    getPersonalizedProductDesignsBySchool() {
-        return this.baseService.get(`${APIConstant.productDesigns}`+"?includeUrl=true");
+    getPersonalizedProductDesignsBySchool(profileType) {
+        return this.baseService.get(`${APIConstant.productDesigns}?profileType=${profileType}&includeUrl=true`);
     }
 
-    createPersonalizedProductDesignsFromDefaultSetup() {
-        return this.baseService.post(`${APIConstant.createPersonalizedProductDesignsFromDefaultSetup}`, {});
+    createPersonalizedProductDesignsFromDefaultSetup(profileType) {
+        return this.baseService.post(`${APIConstant.createPersonalizedProductDesignsFromDefaultSetup}?profileType=${profileType}`, {});
     }
 
     getAllPendingSchoolsOrdersByOrderStatusList(orderStatus) {
@@ -73,6 +89,21 @@ export class PersonalizedProductsService extends CRUDService<any> {
             headers['APP_NAME'] = 'Spectrum';
         }
         return this.http.get(`${PublicAPI[0]}` + "?orderId=" + orderId, { headers: headers });
+    }
+
+    getStationaryEmployeeOrdersByOrderId(orderId, selectedSchool) {
+        const headers = {};
+        headers["Authorization"] = `${window.sessionStorage.getItem(CommonConstant.token)}`;
+        headers['SCHOOL_CODE'] = selectedSchool;
+        headers['EMPLOYEE_PROFILE_ID'] = `${window.sessionStorage.getItem(CommonConstant.employeeId)}`;
+        headers['Accept'] = '*/*';
+        if ((`${window.sessionStorage.getItem(CommonConstant.appName)}` === 'SmartParent')) {
+            headers['APP_NAME'] = 'SmartParent';
+            headers['STUDENT_PROFILE_ID'] = `${window.sessionStorage.getItem(CommonConstant.studentProfileId)}`;
+        } else {
+            headers['APP_NAME'] = 'Spectrum';
+        }
+        return this.http.get(`${PublicAPI[1]}` + "?orderId=" + orderId, { headers: headers });
     }
 
     getDocument(data: any): Observable<any> {

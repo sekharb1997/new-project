@@ -1,6 +1,7 @@
 <div>
     <div class="alert alert-primary" *ngIf="showNote" role="alert">
-        <i class="fa fa-info-circle"></i>&nbsp;Only verified students will be displayed here. <a [routerLink]="['/student-verification']" style="color: inherit;">Click here to Verify Students</a>
+        <i class="fa fa-info-circle"></i>&nbsp;Only verified {{profileType}}s will be displayed here. <a
+            [routerLink]="['/student-verification']" style="color: inherit;">Click here to Verify {{profileType}}s</a>
         <button type="button" class="close" data-dismiss="alert" aria-label="Close" (click)="showNote = false">
             <span aria-hidden="true">&times;</span>
         </button>
@@ -9,35 +10,77 @@
     <div class="">
         <div class="app-box filter-panel">
             <div class="col-sm-2">
+                <ng-select [items]="profileTypes" [(ngModel)]="profileType" placeholder="Select Profile Type"
+                    (change)="onProfileTypeChanged()">
+                </ng-select>
+            </div>
+            <div class="col-sm-2" *ngIf="profileType === 'Employee'">
+                <select class="form-control" [(ngModel)]="productType" aria-describedby="Status">
+                    <option value="">Select Product Type</option>
+                    <option value="IdCard">ID Card</option>
+                </select>
+            </div>
+            <div class="col-sm-2" *ngIf="profileType === 'Employee'">
+                <ng-select [items]="departmentOptions" [(ngModel)]="department" placeholder="Select Department"
+                    bindLabel="value" bindValue="value" [multiple]="true" groupBy="selectedAllGroup"
+                    [selectableGroup]="true" [selectableGroupAsModel]="false">
+                    <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index">
+                        <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> Select All
+                    </ng-template>
+                    <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                        <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> {{item.value ?
+                        item.value : item}}
+                    </ng-template>
+                    <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                        <div class="ng-value">
+                            <ng-container *ngIf="items.length === 1; else moreItems">
+                                <div class="ng-value" *ngFor="let item of items">
+                                    <span class="ng-value-label">{{item.value ? item.value : item}}</span>
+                                </div>
+                            </ng-container>
+                            <ng-template #moreItems>
+                                <ng-container *ngIf="items.length === departmentOptions.length;else all">
+                                    <span class="ng-value-label">All selected</span>
+                                </ng-container>
+                                <ng-template #all>
+                                    <span class="ng-value-label">{{items.length}} selected</span>
+                                </ng-template>
+                            </ng-template>
+                        </div>
+                    </ng-template>
+                </ng-select>
+            </div>
+            <div class="col-sm-2" *ngIf="profileType === 'Student'">
                 <select class="form-control" [(ngModel)]="productType" aria-describedby="Status">
                     <option value="">Select Product Type</option>
                     <option value="IdCard">ID Card</option>
                     <option value="ProgressReport">Progress Report</option>
                     <option value="File">File</option>
                     <option value="Calendar">Calendar</option>
-                </select> 
+                </select>
             </div>
-            <div class="col-sm-2">
+            <div class="col-sm-2" *ngIf="profileType === 'Student'">
                 <app-multiple-classroom [(value)]="newClassroomIdList" (valueChange)="newClassroomChanged($event)">
-                    </app-multiple-classroom> 
+                </app-multiple-classroom>
             </div>
             <div class="col-sm-2">
                 <div class="custom-control custom-radio custom-control-inline">
                     <input type="radio" id="notOrdered" [(ngModel)]="orderStatus" class="custom-control-input"
-                        value="NotOrdered" (change)="orderStatusChanged()"/>
+                        value="NotOrdered" (change)="orderStatusChanged()" />
                     <label class="custom-control-label" for="notOrdered">Not Ordered</label>
                 </div>
                 <div class="custom-control custom-radio custom-control-inline">
-                    <input type="radio" id="all" [(ngModel)]="orderStatus" class="custom-control-input"
-                        value="all" (change)="orderStatusChanged()"/>
+                    <input type="radio" id="all" [(ngModel)]="orderStatus" class="custom-control-input" value="all"
+                        (change)="orderStatusChanged()" />
                     <label class="custom-control-label" for="all">All</label>
                 </div>
-            </div> 
-            <div class="col-sm-1">
-                <button class="app-btn outline" (click)="submit()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
             </div>
-            <div class="col-sm-9">
-                
+            <div class="col-sm-1">
+                <button class="app-btn outline" (click)="submit()"><i class="fa fa-arrow-right mr-1"
+                        aria-hidden="true"></i>Submit</button>
+            </div>
+            <div class="col-sm-7">
+
             </div>
         </div>
         <div class="app-box mb-5">
@@ -46,21 +89,34 @@
                     <span class="title">New Order</span>
                 </div>
                 <div class="d-inline-flex col-sm-10">
-                    <div class="col-auto" *ngIf="securityRights('ORDER_MANAGEMENT_VIEW')">
-                        <button type="button" class="app-btn" [disabled]="(studentsData.length == 0) || (selected.length == 0)" (click)="placeOrder()" ><i class="fa fa-pencil" aria-hidden="true"></i>&nbsp;Place Order</button>
+                    <div class="col-auto" *ngIf="profileType === 'Student' && securityRights('ORDER_MANAGEMENT_VIEW')">
+                        <button type="button" class="app-btn"
+                            [disabled]="(studentsData.length == 0) || (selected.length == 0)" (click)="placeOrder()"><i
+                                class="fa fa-pencil" aria-hidden="true"></i>&nbsp;Place Order</button>
                     </div>
-                   
+                    <div class="col-auto" *ngIf="profileType === 'Employee' && securityRights('ORDER_MANAGEMENT_VIEW')">
+                        <button type="button" class="app-btn"
+                            [disabled]="(studentsData.length == 0) || (selected.length == 0)" (click)="placeOrder()"><i
+                                class="fa fa-pencil" aria-hidden="true"></i>&nbsp;Place Order</button>
+                    </div>
                 </div>
             </div>
-            <div *ngIf="studentsData && studentsData.length > 0 else elseNoData">
-                <ngx-datatable #studentVerificationTable columnMode="flex" class="material" [virtualization]="false" [scrollbarH]="true" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="studentsData"
-                        (select)="onSelect($event)" [externalPaging]="false" [externalSorting]="false"
-                        [loadingIndicator]="loading" [selectionType]="SelectionType.checkbox" [selected]="selected">
-                        <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false" [draggable]="false" [resizeable]="false">
-                            <ng-template ngx-datatable-header-template let-value="value" let-allRowsSelected="allRowsSelected" let-selectFn="selectFn">
-                                <input type="checkbox" [checked]="allRowsSelected" (change)="selectFn(!allRowsSelected)" />
+            <div *ngIf="profileType === 'Student'">
+                <div *ngIf="studentsData && studentsData.length > 0 else elseNoData">
+                    <ngx-datatable #studentVerificationTable columnMode="flex" class="material" [virtualization]="false"
+                        [scrollbarH]="true" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                        [rows]="studentsData" (select)="onSelect($event)" [externalPaging]="false"
+                        [externalSorting]="false" [loadingIndicator]="loading" [selectionType]="SelectionType.checkbox"
+                        [selected]="selected">
+                        <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false"
+                            [draggable]="false" [resizeable]="false">
+                            <ng-template ngx-datatable-header-template let-value="value"
+                                let-allRowsSelected="allRowsSelected" let-selectFn="selectFn">
+                                <input type="checkbox" [checked]="allRowsSelected"
+                                    (change)="selectFn(!allRowsSelected)" />
                             </ng-template>
-                            <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected" let-onCheckboxChangeFn="onCheckboxChangeFn">
+                            <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected"
+                                let-onCheckboxChangeFn="onCheckboxChangeFn">
                                 <input type="checkbox" [checked]="isSelected" (change)="onCheckboxChangeFn($event)" />
                             </ng-template>
                         </ngx-datatable-column>
@@ -71,23 +127,24 @@
                         </ngx-datatable-column>
                         <ngx-datatable-column [flexGrow]="1.5" name="Image" prop="imageUrl">
                             <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
-                                <img [src]="row.imageUrl" style="border-radius: 50%;" class="img img-thumbnail icon-img"/>
+                                <img [src]="row.imageUrl" style="border-radius: 50%;"
+                                    class="img img-thumbnail icon-img" />
                             </ng-template>
-                        </ngx-datatable-column>           
+                        </ngx-datatable-column>
                         <ngx-datatable-column [flexGrow]="3" name="Student Name" prop="firstName">
                             <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
                                 {{ row?.firstName }} {{ row?.lastName }}
                             </ng-template>
-                        </ngx-datatable-column>                        
-                        <ngx-datatable-column [flexGrow]="2" name="Roll Number"  prop="rollNbr">
-                            
                         </ngx-datatable-column>
-                        <ngx-datatable-column [flexGrow]="3" name="Class of Admission" >
+                        <ngx-datatable-column [flexGrow]="2" name="Roll Number" prop="rollNbr">
+
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="3" name="Class of Admission">
                             <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
                                 {{ row?.classroom?.courseName }}&nbsp; {{ row?.classroom?.classroomName }}
                             </ng-template>
                         </ngx-datatable-column>
-                        
+
                         <ngx-datatable-column [flexGrow]="3" name="Parent Name">
                             <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
                                 {{ row?.studentContact?.primaryParentName }}
@@ -133,33 +190,153 @@
                                 {{ row?.studentContact?.address?.country }}
                             </ng-template>
                         </ngx-datatable-column>
-                    <ngx-datatable-footer *ngIf="studentsData?.length">
-                        <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage"
-                            let-offset="offset" let-isVisible="isVisible">
-                            <span class="pl-3">Displaying</span>&nbsp;
-                            <ng-container *ngIf="rowCount && rowCount > 10;else lessRows">
-                                                </ng-container>
-                            <ng-template #lessRows>
-                                <span>
-                                    {{ rowCount }}
-                                </span>&nbsp;
+                        <ngx-datatable-footer *ngIf="studentsData?.length">
+                            <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
+                                let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset"
+                                let-isVisible="isVisible">
+                                <span class="pl-3">Displaying</span>&nbsp;
+                                <ng-container *ngIf="rowCount && rowCount > 10;else lessRows">
+                                </ng-container>
+                                <ng-template #lessRows>
+                                    <span>
+                                        {{ rowCount }}
+                                    </span>&nbsp;
+                                </ng-template>
+                                <span>of {{rowCount?.toLocaleString()}} entries</span>
+                                <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'"
+                                    [pagerRightArrowIcon]="'datatable-icon-right'"
+                                    [pagerPreviousIcon]="'datatable-icon-prev'" [pagerNextIcon]="'datatable-icon-skip'"
+                                    [page]="curPage" [size]="pageSize" [count]="rowCount" [hidden]="false"
+                                    (change)="table.onFooterPage($event)">
+                                </datatable-pager>
                             </ng-template>
-                            <span>of {{rowCount?.toLocaleString()}} entries</span>
-                            <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'" [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
-                                [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize" [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
-                            </datatable-pager>
-                        </ng-template>
-                    </ngx-datatable-footer>
-                </ngx-datatable>
+                        </ngx-datatable-footer>
+                    </ngx-datatable>
+                </div>
+            </div>
+            <div *ngIf="profileType === 'Employee'">
+                <div *ngIf="studentsData && studentsData.length > 0 else elseNoData">
+                    <ngx-datatable #studentVerificationTable columnMode="flex" class="material" [virtualization]="false"
+                        [scrollbarH]="true" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                        [rows]="studentsData" (select)="onSelect($event)" [externalPaging]="false"
+                        [externalSorting]="false" [loadingIndicator]="loading" [selectionType]="SelectionType.checkbox"
+                        [selected]="selected">
+                        <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false"
+                            [draggable]="false" [resizeable]="false">
+                            <ng-template ngx-datatable-header-template let-value="value"
+                                let-allRowsSelected="allRowsSelected" let-selectFn="selectFn">
+                                <input type="checkbox" [checked]="allRowsSelected"
+                                    (change)="selectFn(!allRowsSelected)" />
+                            </ng-template>
+                            <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected"
+                                let-onCheckboxChangeFn="onCheckboxChangeFn">
+                                <input type="checkbox" [checked]="isSelected" (change)="onCheckboxChangeFn($event)" />
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="1.5" name="S.No" prop="employeeProfileId">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ rowIndex + 1 }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <!-- <ngx-datatable-column [flexGrow]="1.5" name="Image" prop="imageUrl">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                <img [src]="row.imageUrl" style="border-radius: 50%;"
+                                    class="img img-thumbnail icon-img" />
+                            </ng-template>
+                        </ngx-datatable-column> -->
+                        <ngx-datatable-column [flexGrow]="3" name="Employee Name" prop="firstName">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ row?.firstName }} {{ row?.lastName }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="3" name="Department" prop="department">
+
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="2" name="Designation">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ row?.designation }}
+                            </ng-template>
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column [flexGrow]="2" name="Gender">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ row?.gender }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="2" name="Mobile">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ row?.phonePrimary }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="2" name="Adress Line 1">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ row?.address?.addressLine1 }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="2" name="Adress Line 2">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ row?.address?.addressLine2 }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="2" name="City">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ row?.address?.city }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="2" name="District">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ row?.address?.district }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="2" name="State">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ row?.address?.state }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="2" name="Postal Code">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ row?.address?.postalcode }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column [flexGrow]="2" name="Country">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                {{ row?.address?.country }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-footer *ngIf="studentsData?.length">
+                            <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
+                                let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset"
+                                let-isVisible="isVisible">
+                                <span class="pl-3">Displaying</span>&nbsp;
+                                <ng-container *ngIf="rowCount && rowCount > 10;else lessRows">
+                                </ng-container>
+                                <ng-template #lessRows>
+                                    <span>
+                                        {{ rowCount }}
+                                    </span>&nbsp;
+                                </ng-template>
+                                <span>of {{rowCount?.toLocaleString()}} entries</span>
+                                <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'"
+                                    [pagerRightArrowIcon]="'datatable-icon-right'"
+                                    [pagerPreviousIcon]="'datatable-icon-prev'" [pagerNextIcon]="'datatable-icon-skip'"
+                                    [page]="curPage" [size]="pageSize" [count]="rowCount" [hidden]="false"
+                                    (change)="table.onFooterPage($event)">
+                                </datatable-pager>
+                            </ng-template>
+                        </ngx-datatable-footer>
+                    </ngx-datatable>
+                </div>
             </div>
         </div>
         <ng-template #elseNoData>
             <div class="app-box mb-5 empty-punch">
                 <img src="assets/images/empty-punch.png" alt="Empty Punch" />
-                <ng-container *ngIf="productType && newClassroomIdList && newClassroomIdList.length > 0 && orderStatus && isSubmitted">
+                <ng-container
+                    *ngIf="productType && newClassroomIdList && newClassroomIdList.length > 0 && orderStatus && isSubmitted">
                     <p class="empty-message">No Students data found to Verify.</p>
                 </ng-container>
-                <ng-container *ngIf="(!productType || (newClassroomIdList && newClassroomIdList.length == 0) || !orderStatus) || !isSubmitted">
+                <ng-container
+                    *ngIf="(!productType || (newClassroomIdList && newClassroomIdList.length == 0) || !orderStatus) || !isSubmitted">
                     <p class="empty-message">Please select input filters to view the records.</p>
                 </ng-container>
             </div>

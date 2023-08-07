@@ -22,7 +22,7 @@ export class ChangeTemplateComponent implements OnInit {
     reportCardTemplateUrl: string;
     chooseTemplateUrl: string;
     productDesign:any;
-
+    profileType: any;
     productType:any;
 
     constructor(
@@ -42,6 +42,7 @@ export class ChangeTemplateComponent implements OnInit {
     getPreviewTemplate() {
         let data = {
             productType: this.productType,
+            profileType: this.profileType
         };
         this.spinner.show();
         this._libService.getDocumentTemplates(data, this.reportCardTemplateUrl).subscribe((data) => {
