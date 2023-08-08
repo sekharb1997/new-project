@@ -1,7 +1,99 @@
 <header class="header-menu">
     <top-header-bar [apps]="apps"></top-header-bar>
     <div class="bottom-header">
-        <div class="container-fluid wrapper_services">
+        <div class="sidebar">
+        <div class="logo_details" style="text-align: center;">
+          <div class="logo_name">Expand Menu</div>
+          <i class="fa fa-bars" id="btn"></i>
+        </div>
+        <hr style="background-color: rgb(0, 58, 128); margin-top: 0px;">
+        <ul class="nav-list" *ngIf="securityRights('FINANCE_DASHBOARD')">
+          <li>
+            <a [routerLink]="['/dashboard']" routerLinkActive="active">
+                <i class="fas fa-poll active"></i>
+              <span class="link_name">Dashboard</span>
+            </a>
+
+          </li>
+          <li *ngIf="securityRights('FINANCE_STUDENT_SEARCH')">
+            <a [routerLink]="['/student']" routerLinkActive="active">
+            <i class="fas fa-hand-holding-usd active"></i>
+              <span class="link_name">Fees</span>
+            </a>
+            
+          </li>
+          <li *ngIf="securityRights('FINANCE_EMPLOYEE_SEARCH')">
+            <a [routerLink]="['/payroll']" routerLinkActive="active">
+                <i class="fas fa-coins active"></i>
+              <span class="link_name">Salaries</span>
+            </a>
+           
+          </li>
+          <li *ngIf="securityRights('EMPLOYEE_PAYROLL_VIEW')">
+            <a [routerLink]="['/generate']" routerLinkActive="active">
+            <i class="fas fa-file-invoice-dollar active"></i>
+              <span class="link_name">Payroll</span>
+            </a>
+         
+          </li>
+          <li *ngIf="securityRights('OTHER_INCOME_EXPENSE_VIEW')">
+            <a [routerLink]="['/other-expense-income']" routerLinkActive="active">
+                <i class="fa fa-money active" aria-hidden="true"></i>
+              <span class="link_name">Other Income/Expenses</span>
+            </a>
+            
+          </li>
+          <li *ngIf="securityRights('PURCHASES_VIEW') || securityRights('PURCHASE_PAYMENTS_VIEW') || securityRights('SUPPLIER_PROFILE_VIEW')">
+            <a [routerLink]="['/purchase-payment']" routerLinkActive="active">
+                <i class="fa fa-credit-card active" aria-hidden="true"></i>
+              <span class="link_name">Purchases & Payments</span>
+            </a>
+            
+          </li>
+          <li *ngIf="securityRights('UNCLEARED_FEE_PAYMENTS_VIEW')">
+            <a [routerLink]="['/uncleared-fee-payment']" routerLinkActive="active">
+                <i class="fas fa-file-invoice active"></i>
+              <span class="link_name">Uncleared fee payment</span>
+            </a>
+            
+</li>
+
+          <li class="profile">
+            <div class="profile_details">
+              <div class="profile_content">
+                <hr style="background-color: rgb(0, 58, 128);width: 200px;">
+                <li>
+                    <a *ngIf="securityRights('FEE_HEAD SETUP_VIEW') || securityRights('CLASSWISE_FEE_SETUP_VIEW')
+                        || securityRights('CONCESSION_SETUP_VIEW') || securityRights('PAYMENT_GATEWAY_SETUP_VIEW')
+                        || securityRights('FEE_CATEGORY_MAPPING_VIEW') || securityRights('SALARY_COMPONENT_SETUP_VIEW')
+                        || securityRights('BANK_ACCOUNT_SETUP_VIEW')" href="javascript:void(0);" (click)="openSlider.emit()">
+                        <i class="fa fa-cog" aria-hidden="true"></i>
+                      <span class="link_name">Settings</span>
+                        </a>
+                    </li>
+        
+                  <li>
+                    <a *ngIf="securityRights('STUDENT_FEE_SUMMARY_REPORT') || securityRights('EMPLOYEE_SALARY_PAYMENT_REPORT')
+                        || securityRights('STUDENT_FEE_DUE_REPORT') || securityRights('BANK_STATEMENT_REPORT')
+                        || securityRights('PURCHASE_PAYMENT_REPORT') || securityRights('FEE_PAYMENT_BY_STATUS_REPORT')
+                        || securityRights('STUDENT_FEE_COLLECTION_REPORT')" href="javascript:void(0);"
+                            (click)="openReport.emit()">
+                            <i class="fa fa-bar-chart" aria-hidden="true"></i>
+                            <span class="link_name">Reports</span>
+                        </a>
+                
+                  </li>
+              </div>
+            </div>
+            <i class="bx bx-log-out" id="log_out"></i>
+          </li>
+        </ul>
+      </div>
+
+
+
+
+        <!-- <div class="container-fluid wrapper_services">
             <div class="tabs">
                 <ul *ngIf="securityRights('FINANCE_DASHBOARD')">
                     <li>
@@ -86,6 +178,6 @@
                     <span>Reports</span>
                 </a>
             </div>
-        </div>
+        </div>  -->
     </div>
 </header>
