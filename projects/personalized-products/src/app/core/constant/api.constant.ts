@@ -13,6 +13,7 @@ export const APIConstant = {
     verifyStudents:`${apiPath}/students/verify`,
     ordersByStatus:`${apiPath}/personalizedproducts/orders/student/by-product-type-order-status`,
     byOrderId:`${apiPath}/personalizedproducts/orders/student`,
+    byOrderIdEmployee:`${apiPath}/personalizedproducts/orders/employee`,
     productDesigns:`${apiPath}/personalizedproducts/designs`,
     defaultPersonalizedProductDesignsByProductType:`${apiPath}/personalizedproducts/designs/default`,
     personalizedProductDesigns:`${apiPath}/personalizedproducts/designs/`,
@@ -25,11 +26,16 @@ export const APIConstant = {
     studentDetails: `${apiPath}/students/profile-and-contact`,
     defaultDesignSetup: `${apiPath}/personalizedproducts/designs/default`,
     defaultTemplateSetup: `${apiPath}/personalizedproducts/templates/default`,
+    employeeByDepartmentAndVerificationStatus :`${apiPath}/hr/employees/byDept/verification-status`,
+    verifyEmployees:`${apiPath}/hr/employees/verify`,
+    employeeOrdersByProductTypeAndOrderStatus:`${apiPath}/personalizedproducts/orders/employee/by-product-type-order-status`,
+    departments: `${apiPath}/hr/employees/departments`,
 };
 
 
 export const PublicAPI = [
     APIConstant.byOrderId,
+    APIConstant.byOrderIdEmployee,
     APIConstant.printDocument,
     APIConstant.reOrder,
     APIConstant.studentOrder,

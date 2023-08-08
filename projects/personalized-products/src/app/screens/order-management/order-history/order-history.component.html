@@ -2,23 +2,37 @@
     <div class="">
         <div class="app-box filter-panel">
             <div class="col-sm-2">
-                <ng-select [items]="academicYears" [(ngModel)]="academicYear" placeholder="Select Academic Year" [multiple]="false">
+                <ng-select [items]="academicYears" [(ngModel)]="academicYear" placeholder="Select Academic Year"
+                    [multiple]="false">
                 </ng-select>
             </div>
             <div class="col-sm-2">
-                <select class="form-control" [(ngModel)]="productType" placeholder="Select Academic Year" aria-describedby="Status">
+                <ng-select [items]="profileTypes" [(ngModel)]="profileType" placeholder="Select Profile Type"
+                    (change)="onProfileTypeChanged()">
+                </ng-select>
+            </div>
+            <div class="col-sm-2" *ngIf="profileType === 'Employee'">
+                <select class="form-control" [(ngModel)]="productType" aria-describedby="Status">
+                    <option value="">Select Product Type</option>
+                    <option value="IdCard">ID Card</option>
+                </select>
+            </div>
+            <div class="col-sm-2" *ngIf="profileType === 'Student'">
+                <select class="form-control" [(ngModel)]="productType" placeholder="Select Academic Year"
+                    aria-describedby="Status">
                     <option value="">Select Product Type</option>
                     <option value="IdCard">ID Card</option>
                     <option value="ProgressReport">Progress Report</option>
                     <option value="File">File</option>
                     <option value="Calendar">Calendar</option>
-                </select> 
-            </div> 
-            <div class="col-sm-1">
-                <button class="app-btn outline" (click)="submit()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+                </select>
             </div>
-            <div class="col-sm-9">
-                
+            <div class="col-sm-1">
+                <button class="app-btn outline" (click)="submit()"><i class="fa fa-arrow-right mr-1"
+                        aria-hidden="true"></i>Submit</button>
+            </div>
+            <div class="col-sm-7">
+
             </div>
         </div>
         <div class="app-box mb-5">
@@ -28,85 +42,146 @@
                 </div>
             </div>
             <ng-container *ngIf="orderData && orderData.length > 0; else elseNoData">
-            <accordion [closeOthers]="true">
-                <accordion-group panelClass="customClass" class="mb-3"
-                    *ngFor="let order of orderData;let i = index;" (click)="onAccordianClick(order)">
-                    <button class="btn btn-block justify-content-between d-flex w-100  shadow-none"
-                        accordion-heading type="button">
-                        <div class="header">
-                            <div class="row">
-                                <div class="col-12 heading-center">
-                                    <span class="col-1">Order Id :<b>{{order.orderId}}</b></span>
-                                    <span class="col-2">Quantity Ordered : <b>{{order.quantityOrdered}}</b></span>
-                                    <span class="col-3">Ordered Date : <b> {{order.createdTs | date}}</b></span>
-                                    <span class="col-3">Order Status : <b> {{order.orderStatus}}</b></span>
-                                    <ng-container *ngIf="order.orderStatus == 'Completed'">
-                                    <span class="col-3">Quantity Completed : <b> {{order.quantityCompleted}}</b></span>
-                                    <span class="col-3">Quantity Reordered : <b> {{order.quantityReordered}}</b></span>
-                                    </ng-container>
-                                    
+                <accordion [closeOthers]="true">
+                    <accordion-group panelClass="customClass" class="mb-3"
+                        *ngFor="let order of orderData;let i = index;" (click)="onAccordianClick(order)">
+                        <button class="btn btn-block justify-content-between d-flex w-100  shadow-none"
+                            accordion-heading type="button">
+                            <div class="header">
+                                <div class="row">
+                                    <div class="col-12 heading-center">
+                                        <span class="col-1">Order Id :<b>{{order.orderId}}</b></span>
+                                        <span class="col-2">Quantity Ordered : <b>{{order.quantityOrdered}}</b></span>
+                                        <span class="col-3">Ordered Date : <b> {{order.createdTs | date}}</b></span>
+                                        <span class="col-3">Order Status : <b> {{order.orderStatus}}</b></span>
+                                        <ng-container *ngIf="order.orderStatus == 'Completed'">
+                                            <span class="col-3">Quantity Completed : <b>
+                                                    {{order.quantityCompleted}}</b></span>
+                                            <span class="col-3">Quantity Reordered : <b>
+                                                    {{order.quantityReordered}}</b></span>
+                                        </ng-container>
+
+                                    </div>
                                 </div>
                             </div>
+                            <div style="float: right"><i class="fa"
+                                    [ngClass]="!order.isOpen ? 'fa-chevron-right' : 'fa-chevron-down'"></i></div>
+                        </button>
+                        <div *ngIf="profileType === 'Student'">
+                            <ngx-datatable columnMode="flex" #orderHistoryTable class="material"
+                                [virtualization]="false" [scrollbarH]="true" [headerHeight]="50" [footerHeight]="50"
+                                rowHeight="auto" [rows]="orderDetails" [externalPaging]="false"
+                                [externalSorting]="false" [loadingIndicator]="loading">
+                                <ngx-datatable-column [flexGrow]="1.5" name="S.No" prop="orderId">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ rowIndex + 1 }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="4" name="Student Name" prop="firstName">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.student?.firstName }} {{ row?.student?.lastName }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="3" name="Roll Number" prop="rollNbr">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.student?.rollNbr }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="4" name="Class of Admission">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.student?.classroom?.courseName }}&nbsp; {{
+                                        row?.student?.classroom?.classroomName }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+
+                                <ngx-datatable-column [flexGrow]="4" name="Parent Name">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.student?.studentContact?.primaryParentName }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="3" name="Mobile">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.student?.studentContact?.primaryParentMobile }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-footer *ngIf="orderDetails?.length">
+                                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount"
+                                        let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage"
+                                        let-offset="offset" let-isVisible="isVisible">
+                                        <span class="pl-3">Displaying</span>&nbsp;
+                                        <ng-container *ngIf="rowCount && rowCount > 10;else lessRows">
+                                        </ng-container>
+                                        <ng-template #lessRows>
+                                            <span>
+                                                {{ rowCount }}
+                                            </span>&nbsp;
+                                        </ng-template>
+                                        <span>of {{rowCount?.toLocaleString()}} entries</span>
+                                        <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'"
+                                            [pagerRightArrowIcon]="'datatable-icon-right'"
+                                            [pagerPreviousIcon]="'datatable-icon-prev'"
+                                            [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize"
+                                            [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
+                                        </datatable-pager>
+                                    </ng-template>
+                                </ngx-datatable-footer>
+                            </ngx-datatable>
                         </div>
-                        <div style="float: right"><i class="fa"
-                                [ngClass]="!order.isOpen ? 'fa-chevron-right' : 'fa-chevron-down'"></i></div>
-                    </button>
-                    <div class="">
-                        <ngx-datatable columnMode="flex" #orderHistoryTable class="material" [virtualization]="false" [scrollbarH]="true" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="orderDetails"
-                        [externalPaging]="false" [externalSorting]="false"
-                        [loadingIndicator]="loading">
-                        <ngx-datatable-column [flexGrow]="1.5" name="S.No" prop="orderId">
-                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
-                                {{ rowIndex + 1 }}
-                            </ng-template>
-                        </ngx-datatable-column>      
-                        <ngx-datatable-column [flexGrow]="4" name="Student Name" prop="firstName">
-                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
-                                {{ row?.student?.firstName }} {{ row?.student?.lastName }}
-                            </ng-template>
-                        </ngx-datatable-column>                        
-                        <ngx-datatable-column [flexGrow]="3" name="Roll Number"  prop="rollNbr">
-                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
-                                {{ row?.student?.rollNbr }}
-                            </ng-template>
-                        </ngx-datatable-column>
-                        <ngx-datatable-column [flexGrow]="4" name="Class of Admission" >
-                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
-                                {{ row?.student?.classroom?.courseName }}&nbsp; {{ row?.student?.classroom?.classroomName }}
-                            </ng-template>
-                        </ngx-datatable-column>
-                        
-                        <ngx-datatable-column [flexGrow]="4" name="Parent Name">
-                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
-                                {{ row?.student?.studentContact?.primaryParentName }}
-                            </ng-template>
-                        </ngx-datatable-column>
-                        <ngx-datatable-column [flexGrow]="3" name="Mobile">
-                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
-                                {{ row?.student?.studentContact?.primaryParentMobile }}
-                            </ng-template>
-                        </ngx-datatable-column>
-                    <ngx-datatable-footer *ngIf="orderDetails?.length">
-                        <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage"
-                            let-offset="offset" let-isVisible="isVisible">
-                            <span class="pl-3">Displaying</span>&nbsp;
-                            <ng-container *ngIf="rowCount && rowCount > 10;else lessRows">
-                                                </ng-container>
-                            <ng-template #lessRows>
-                                <span>
-                                    {{ rowCount }}
-                                </span>&nbsp;
-                            </ng-template>
-                            <span>of {{rowCount?.toLocaleString()}} entries</span>
-                            <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'" [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
-                                [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize" [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
-                            </datatable-pager>
-                        </ng-template>
-                    </ngx-datatable-footer>
-                </ngx-datatable>
-                    </div>
-                </accordion-group>
-            </accordion>
+                        <div *ngIf="profileType === 'Employee'">
+                            <ngx-datatable columnMode="flex" #orderHistoryTable class="material"
+                                [virtualization]="false" [scrollbarH]="true" [headerHeight]="50" [footerHeight]="50"
+                                rowHeight="auto" [rows]="orderDetails" [externalPaging]="false"
+                                [externalSorting]="false" [loadingIndicator]="loading">
+                                <ngx-datatable-column [flexGrow]="1.5" name="S.No" prop="orderId">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ rowIndex + 1 }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="4" name="Employee Name" prop="firstName">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.employee?.firstName }} {{ row?.employee?.lastName }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="3" name="Department" prop="department">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.employee?.department }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="4" name="Designation">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.employee?.designation }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="3" name="Mobile">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ row?.employee?.phonePrimary }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-footer *ngIf="orderDetails?.length">
+                                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount"
+                                        let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage"
+                                        let-offset="offset" let-isVisible="isVisible">
+                                        <span class="pl-3">Displaying</span>&nbsp;
+                                        <ng-container *ngIf="rowCount && rowCount > 10;else lessRows">
+                                        </ng-container>
+                                        <ng-template #lessRows>
+                                            <span>
+                                                {{ rowCount }}
+                                            </span>&nbsp;
+                                        </ng-template>
+                                        <span>of {{rowCount?.toLocaleString()}} entries</span>
+                                        <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'"
+                                            [pagerRightArrowIcon]="'datatable-icon-right'"
+                                            [pagerPreviousIcon]="'datatable-icon-prev'"
+                                            [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize"
+                                            [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
+                                        </datatable-pager>
+                                    </ng-template>
+                                </ngx-datatable-footer>
+                            </ngx-datatable>
+                        </div>
+                    </accordion-group>
+                </accordion>
             </ng-container>
             <ng-template #elseNoData>
                 <div class="app-box mb-5 empty-punch">

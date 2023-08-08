@@ -15,30 +15,34 @@ import { AddEditSignatureComponent } from "../add-edit-signature/add-edit-signat
 export class DesignSetupComponent implements OnInit {
     productDesigns: any = [];
     @ViewChild('designTable') table: any;
-   
-    loading:boolean = false;
+    profileTypes = ['Student', 'Employee'];
+    profileType: any = 'Student';
+    loading: boolean = false;
     previewModalRef: BsModalRef;
     itemModalRef: BsModalRef;
 
     uploadedImage: File;
-    image:string;
+    image: string;
 
-    constructor(private productService : PersonalizedProductsService,
-         private modalService: BsModalService, private roleService: RoleService,
-         private uploadService: UploadService,) {}
+    constructor(private productService: PersonalizedProductsService,
+        private modalService: BsModalService, private roleService: RoleService,
+        private uploadService: UploadService,) { }
 
     ngOnInit() {
         this.getPersonalizedProductDesignsBySchool();
     }
 
-       securityRights(group: string) {
+    onProfileTypeChanged() {
+        this.getPersonalizedProductDesignsBySchool();
+    }
+
+    securityRights(group: string) {
         return this.roleService.securityRights(group);
     }
 
-    getPersonalizedProductDesignsBySchool()
-    {
+    getPersonalizedProductDesignsBySchool() {
         this.loading = true;
-        this.productService.getPersonalizedProductDesignsBySchool().subscribe((response) => {
+        this.productService.getPersonalizedProductDesignsBySchool(this.profileType).subscribe((response) => {
             this.loading = false;
             this.productDesigns = response;
         })
@@ -47,8 +51,9 @@ export class DesignSetupComponent implements OnInit {
     changeTemplate(rowIndex?: number, productType?: any) {
         let initialState;
         if (rowIndex !== undefined && rowIndex !== null) {
-        
+
             initialState = {
+                profileType: this.profileType,
                 productType: productType,
                 productDesign: this.productDesigns[rowIndex],
                 reportCardTemplateUrl: `${APIConstant.defaultPersonalizedProductDesignsByProductType}`,
@@ -62,34 +67,31 @@ export class DesignSetupComponent implements OnInit {
         });
     }
 
-    createPersonalizedProductDesigns()
-    {
-        this.productService.createPersonalizedProductDesignsFromDefaultSetup().subscribe((response) => {
+    createPersonalizedProductDesigns() {
+        this.productService.createPersonalizedProductDesignsFromDefaultSetup(this.profileType).subscribe((response) => {
             this.getPersonalizedProductDesignsBySchool();
         });
     }
 
 
 
-    uploadSignature(rowIndex)
-    {
+    uploadSignature(rowIndex) {
         const initialState = {
-            designData : this.productDesigns[rowIndex]
+            designData: this.productDesigns[rowIndex]
         };
-        this.itemModalRef =  this.modalService.show(AddEditSignatureComponent,{initialState,class:"modal-lg",backdrop:"static"});
+        this.itemModalRef = this.modalService.show(AddEditSignatureComponent, { initialState, class: "modal-lg", backdrop: "static" });
         this.itemModalRef.content.onClose.subscribe((result) => {
             this.getPersonalizedProductDesignsBySchool();
         });
-        
+
     }
 
-    
+
     openDocument = (document: { signatureUrl: string; }) => {
         window.open(document.signatureUrl, '_blank');
     }
 
-    viewSignature(rowIndex)
-    {
-        this.openDocument(this.productDesigns[rowIndex]);        
+    viewSignature(rowIndex) {
+        this.openDocument(this.productDesigns[rowIndex]);
     }
 }
