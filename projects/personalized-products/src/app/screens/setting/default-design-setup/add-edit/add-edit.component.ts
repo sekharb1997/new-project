@@ -19,7 +19,8 @@ export class AddEditDefaultDesignSetupComponent implements OnInit {
     currentTab = 'details';
     prevTab = 'upload';
     templates: any = [];
-
+    profileTypes = ['Student', 'Employee'];
+    profileType = 'Student';
     isFormSubmitted: boolean;
     isEdit: boolean;
     error: string;
@@ -49,9 +50,19 @@ export class AddEditDefaultDesignSetupComponent implements OnInit {
         }
     }
 
+    onProfileTypeChanged() {
+        if (this.templateSetupForm.value['profileType'] == 'Employee') {
+          this.profileType = 'Employee';
+          this.templateSetupForm.value['productType'] = 'IdCard';
+        } else if (this.templateSetupForm.value['profileType'] == 'Student') {
+          this.profileType = 'Student';
+        }
+      }
+
     private createForm() {
         this.templateSetupForm = this.formBuilder.group({
             designId: [],
+            profileType: [this.designData && this.designData?.profileType ? this.designData?.profileType : 'Student', Validators.required],
             productType: ['', [Validators.required]],
             templateName: ['', [Validators.required]],
             displayName: ['', [Validators.required]],
@@ -61,9 +72,10 @@ export class AddEditDefaultDesignSetupComponent implements OnInit {
 
     private setFormData() {
         const tempData: any = { ...this.designData };
-        this.getTemplates(tempData.productType);
+        this.getTemplates(tempData.productType, tempData.profileType,);
         const data = {
             designId: tempData.designId,
+            profileType: tempData.profileType,
             productType: tempData.productType,
             templateName: tempData.templateName,
             displayName: tempData.displayName,
@@ -72,8 +84,8 @@ export class AddEditDefaultDesignSetupComponent implements OnInit {
         this.templateSetupForm.patchValue(data);
     }
 
-    getTemplates(productType) {
-        this.productService.getTemplates(productType).subscribe(
+    getTemplates(productType, profileType) {
+        this.productService.getTemplates(productType, profileType).subscribe(
             (res) => {
                 this.spinner.hide();
                 this.templates = res;

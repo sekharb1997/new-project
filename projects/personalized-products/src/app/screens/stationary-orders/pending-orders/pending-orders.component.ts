@@ -22,6 +22,8 @@ export class PendingOrdersComponent implements OnInit {
   isSubmitted: any = false;
   loading: any = false;
   school: any;
+  profileTypes = ['Student', 'Employee'];
+  profileType: any = 'Student';
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -35,11 +37,14 @@ export class PendingOrdersComponent implements OnInit {
     this.getAllSchoolsOrdersByOrderStatusList();
   }
 
+  submit() {
+    this.getAllSchoolsOrdersByOrderStatusList();
+  }
 
   getAllSchoolsOrdersByOrderStatusList() {
     this.loading = true;
     this.spinner.show();
-    this.productService.getAllPendingSchoolsOrdersByOrderStatusList('Pending').subscribe((response) => {
+    this.productService.getAllPendingSchoolsOrdersByOrderStatusList('Pending', this.profileType).subscribe((response) => {
       this.spinner.hide();
       this.loading = false;
       this.orderData = response;
@@ -91,13 +96,28 @@ export class PendingOrdersComponent implements OnInit {
 
   onAccordianClick(order) {
     order.isOpen = !order.isOpen;
-    this.getStudentOrdersByOrderId(order?.orderId, order.schoolProfile?.schoolCd);
+    if(this.profileType === 'Student') {
+      this.getStudentOrdersByOrderId(order?.orderId, order.schoolProfile?.schoolCd);
+    } else if (this.profileType === 'Employee') {
+      this.getStationaryEmployeeOrdersByOrderId(order?.orderId, order.schoolProfile?.schoolCd);
+    }
   }
 
   getStudentOrdersByOrderId(orderId, schoolCode) {
     this.spinner.show();
     this.productService.getStationaryStudentOrdersByOrderId(orderId, schoolCode).subscribe((response) => {
 
+      this.orderDetails = response;
+      this.spinner.hide();
+    }, (error) => {
+      this.orderDetails = [];
+      this.spinner.hide();
+    });
+  }
+
+  getStationaryEmployeeOrdersByOrderId(orderId, schoolCode) {
+    this.spinner.show();
+    this.productService.getStationaryEmployeeOrdersByOrderId(orderId, schoolCode).subscribe((response) => {
       this.orderDetails = response;
       this.spinner.hide();
     }, (error) => {
@@ -130,7 +150,7 @@ export class PendingOrdersComponent implements OnInit {
         }).then((result) => {
           if (result.isConfirmed) {
             this.spinner.show();
-            this.productService.printDocument(order.productType, order.orderId, order.schoolProfile?.schoolCd).subscribe((link: any) => {
+            this.productService.printDocument(order.productType, order.orderId, order.schoolProfile?.schoolCd, this.profileType).subscribe((link: any) => {
               window.open(link.value, '_blank');
               this.spinner.hide();
             },
@@ -140,7 +160,7 @@ export class PendingOrdersComponent implements OnInit {
               });
           } else if (result.isDismissed) {
             this.spinner.show();
-            this.productService.printDocument(order.productType, order.orderId, order.schoolProfile?.schoolCd).subscribe((link: any) => {
+            this.productService.printDocument(order.productType, order.orderId, order.schoolProfile?.schoolCd, this.profileType).subscribe((link: any) => {
               window.open(link.value, '_blank');
               this.spinner.hide();
             },
@@ -156,8 +176,8 @@ export class PendingOrdersComponent implements OnInit {
 
   updateOrderStatus(event, order) {
     event.stopPropagation();
-    this.productService.updateOrderStatus(order.schoolProfile?.schoolCd, order.orderId).subscribe(res => {
-      this.productService.printDocument(order.productType, order.orderId, order.schoolProfile?.schoolCd).subscribe((link: any) => {
+    this.productService.updateOrderStatus(order.schoolProfile?.schoolCd, order.orderId, this.profileType).subscribe(res => {
+      this.productService.printDocument(order.productType, order.orderId, order.schoolProfile?.schoolCd, this.profileType).subscribe((link: any) => {
         
         this.spinner.hide();
       },

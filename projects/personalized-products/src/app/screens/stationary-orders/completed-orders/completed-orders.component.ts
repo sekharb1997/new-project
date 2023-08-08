@@ -21,6 +21,8 @@ export class CompletedOrdersComponent implements OnInit {
   school: any;
   selected = [];
   SelectionType = SelectionType;
+  profileTypes = ['Student', 'Employee'];
+  profileType: any = 'Student';
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -34,11 +36,14 @@ export class CompletedOrdersComponent implements OnInit {
     this.getAllSchoolsOrdersByOrderStatusList();
   }
 
+  onProfileTypeChanged() {
+    this.getAllSchoolsOrdersByOrderStatusList();
+  }
 
   getAllSchoolsOrdersByOrderStatusList() {
     this.loading = true;
     this.spinner.show();
-    this.productService.getAllSchoolsOrdersByOrderStatusList('Completed', 'Processing').subscribe((response) => {
+    this.productService.getAllSchoolsOrdersByOrderStatusList('Completed', 'Processing', this.profileType).subscribe((response) => {
       this.spinner.hide();
       this.loading = false;
       this.orderData = response;
@@ -91,7 +96,11 @@ export class CompletedOrdersComponent implements OnInit {
   onAccordianClick(order) {
     console.log(' onAccordianClick '+JSON.stringify(order));
     order.isOpen = !order.isOpen;
-    this.getStudentOrdersByOrderId(order?.orderId, order.schoolProfile?.schoolCd);
+    if(this.profileType === 'Student') {
+      this.getStudentOrdersByOrderId(order?.orderId, order.schoolProfile?.schoolCd);
+    } else if (this.profileType === 'Employee') {
+      this.getStationaryEmployeeOrdersByOrderId(order?.orderId, order.schoolProfile?.schoolCd);
+    }
   }
 
   getStudentOrdersByOrderId(orderId, schoolCode) {
@@ -106,14 +115,30 @@ export class CompletedOrdersComponent implements OnInit {
     });
   }
 
+  getStationaryEmployeeOrdersByOrderId(orderId, schoolCode) {
+    this.spinner.show();
+    this.productService.getStationaryEmployeeOrdersByOrderId(orderId, schoolCode).subscribe((response) => {
+      this.orderDetails = response;
+      this.spinner.hide();
+    }, (error) => {
+      this.orderDetails = [];
+      this.spinner.hide();
+    });
+  }
+
   changeStudentOrder(event, row, order) {
     event.stopPropagation();
     this.spinner.show();
     row['orderStatus'] = 'Completed';
+    row['profileType'] = this.profileType;
     this.productService.updateStudentOrder(row, order.schoolProfile?.schoolCd).subscribe(res => {
       this.spinner.hide();
       this.toastr.success('Order changed successfully', 'Success');
-      this.getStudentOrdersByOrderId(order.orderId,order.schoolProfile?.schoolCd);
+      if(this.profileType === 'Student') {
+        this.getStudentOrdersByOrderId(order.orderId,order.schoolProfile?.schoolCd);
+      } else if (this.profileType === 'Employee') {
+        this.getStationaryEmployeeOrdersByOrderId(order.orderId,order.schoolProfile?.schoolCd);
+      }
     }, err => {
       this.spinner.hide();
       this.toastr.error(err?.error?.message, 'Error');
@@ -150,7 +175,7 @@ export class CompletedOrdersComponent implements OnInit {
       });
     }
     this.spinner.show();
-    this.productService.reOrder(row.orderId, row.productType, params, row.schoolProfile?.schoolCd).subscribe(res => {
+    this.productService.reOrder(row.orderId, row.productType, params, row.schoolProfile?.schoolCd, this.profileType).subscribe(res => {
       this.spinner.hide();
       this.toastr.success('Order placed successfully', 'Success');
     }, err => {

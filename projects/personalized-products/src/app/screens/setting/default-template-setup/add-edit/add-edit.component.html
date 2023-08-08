@@ -9,13 +9,34 @@
                 <form [formGroup]="templateSetupForm">
                     <div class="row">
                         <div class="col-12 form-group">
+                            <label class="required">Profile Type</label>
+                            <ng-select [items]="profileTypes" formControlName="profileType"
+                                placeholder="Select Profile Type" (change)="onProfileTypeChanged()">
+                            </ng-select>
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="profileType === 'Student'">
+                        <div class="col-12 form-group">
                             <label class="required">Product Type</label>
-                            <select class="form-control" formControlName="productType" [ngClass]="{ 'disabled-div' : isEdit }" aria-describedby="Status">
+                            <select class="form-control" formControlName="productType"
+                                [ngClass]="{ 'disabled-div' : isEdit }" aria-describedby="Status">
                                 <option value="">Select Product Type</option>
                                 <option value="IdCard">ID Card</option>
                                 <option value="ProgressReport">Progress Report</option>
                                 <option value="File">File</option>
                                 <option value="Calendar">Calendar</option>
+                            </select>
+                            <validation-message [control]="templateSetupForm.controls.productType"
+                                message="Product Type" [isFormSubmitted]="isFormSubmitted"></validation-message>
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="profileType === 'Employee'">
+                        <div class="col-12 form-group">
+                            <label class="required">Product Type</label>
+                            <select class="form-control" formControlName="productType"
+                                [ngClass]="{ 'disabled-div' : isEdit }" aria-describedby="Status">
+                                <option value="">Select Product Type</option>
+                                <option value="IdCard">ID Card</option>
                             </select>
                             <validation-message [control]="templateSetupForm.controls.productType"
                                 message="Product Type" [isFormSubmitted]="isFormSubmitted"></validation-message>
@@ -66,7 +87,8 @@
                 <div class="row mt-3">
                     <div class="col-sm-2 my-2">Preview :</div>
                     <div class="col-sm-4">
-                        <input type="file" accept="pdf/*" #file1 (change)="uploadedFile($event.target.files, 'preview')">
+                        <input type="file" accept="pdf/*" #file1
+                            (change)="uploadedFile($event.target.files, 'preview')">
                         <button type="button" (click)="file1.click()" class="app-btn outline medium my-2 mx-auto"><i
                                 class="fa fa-picture-o" aria-hidden="true"></i>&nbsp;Upload Preview</button>
                     </div>

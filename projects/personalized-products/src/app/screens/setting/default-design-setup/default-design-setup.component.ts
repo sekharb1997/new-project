@@ -17,7 +17,8 @@ export class DefaultDesignSetupComponent implements OnInit {
     productDesigns: any = [];
     productType: any = "";
     @ViewChild('designTable') table: any;
-
+    profileTypes = ['Student', 'Employee'];
+    profileType: any = 'Student';
     loading: boolean = false;
     uploadModalRef: BsModalRef;
     modalRef: BsModalRef;
@@ -37,12 +38,12 @@ export class DefaultDesignSetupComponent implements OnInit {
     }
 
     getPersonalizedProductDesignsBySchool() {
-        if(this.productType != "") {
+        if (this.productType != "") {
             this.loading = true;
-            this.productService.getDefaultPersonalizedProductDesignsByProductType(this.productType).subscribe((response) => {
+            this.productService.getDefaultPersonalizedProductDesignsByProductType(this.productType, this.profileType).subscribe((response) => {
                 this.loading = false;
                 this.productDesigns = response;
-            }, err=> {
+            }, err => {
                 this.productDesigns = [];
             });
         } else {
@@ -55,11 +56,11 @@ export class DefaultDesignSetupComponent implements OnInit {
         if (rowIndex !== undefined && rowIndex !== null) {
             const tempData = this.productDesigns[rowIndex];
             initialState = {
-                designData: { ...tempData },
+                designData: { profileType: this.profileType, ...tempData },
             };
         } else {
             initialState = {
-                designData: null,
+                designData: { profileType: this.profileType },
             };
         }
 
