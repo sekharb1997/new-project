@@ -16,6 +16,8 @@ import { UploadTemplateComponent } from "./upload-template/upload-template.compo
 export class DefaultTemplateSetupComponent implements OnInit {
     productDesigns: any = [];
     productType: any = "";
+    profileTypes = ['Student', 'Employee'];
+    profileType: any = 'Student';
     @ViewChild('designTable') table: any;
 
     loading: boolean = false;
@@ -39,10 +41,10 @@ export class DefaultTemplateSetupComponent implements OnInit {
     getPersonalizedProductTemplatesBySchool() {
         if (this.productType != "") {
             this.loading = true;
-            this.productService.getDefaultPersonalizedProductTemplatesByProductType(this.productType).subscribe((response) => {
+            this.productService.getDefaultPersonalizedProductTemplatesByProductType(this.productType, this.profileType).subscribe((response) => {
                 this.loading = false;
                 this.productDesigns = response;
-            }, err=> {
+            }, err => {
                 this.productDesigns = [];
             });
         } else {
@@ -55,11 +57,11 @@ export class DefaultTemplateSetupComponent implements OnInit {
         if (rowIndex !== undefined && rowIndex !== null) {
             const data = this.productDesigns[rowIndex];
             initialState = {
-                templateData: { ...data },
+                templateData: { profileType: this.profileType, ...data },
             };
         } else {
             initialState = {
-                templateData: null,
+                templateData: { profileType: this.profileType },
             };
         }
 

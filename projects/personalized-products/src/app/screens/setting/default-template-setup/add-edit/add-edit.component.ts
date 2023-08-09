@@ -18,7 +18,8 @@ export class AddEditDefaultTemplateSetupComponent implements OnInit {
     onClose: Subject<boolean> = new Subject();
     currentTab = 'details';
     prevTab = 'upload';
-
+    profileTypes = ['Student', 'Employee'];
+    profileType = 'Student';
     isFormSubmitted: boolean;
     isEdit: boolean;
     error: string;
@@ -46,9 +47,19 @@ export class AddEditDefaultTemplateSetupComponent implements OnInit {
         }
     }
 
+    onProfileTypeChanged() {
+        if (this.templateSetupForm.value['profileType'] == 'Employee') {
+          this.profileType = 'Employee';
+          this.templateSetupForm.value['productType'] = 'IdCard';
+        } else if (this.templateSetupForm.value['profileType'] == 'Student') {
+          this.profileType = 'Student';
+        }
+      }
+
     private createForm() {
         this.templateSetupForm = this.formBuilder.group({
             templateId: [],
+            profileType: [this.templateData && this.templateData?.profileType ? this.templateData?.profileType : 'Student', Validators.required],
             productType: ['', [Validators.required]],
             templateName: ['', [Validators.required]],
             displayName: ['', [Validators.required]],
@@ -60,6 +71,7 @@ export class AddEditDefaultTemplateSetupComponent implements OnInit {
         const tempData: any = { ...this.templateData };
         const data = {
             templateId: tempData.templateId,
+            profileType: tempData.profileType,
             productType: tempData.productType,
             templateName: tempData.templateName,
             displayName: tempData.displayName,

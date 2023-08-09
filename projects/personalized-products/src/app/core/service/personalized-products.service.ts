@@ -68,12 +68,12 @@ export class PersonalizedProductsService extends CRUDService<any> {
         return this.baseService.post(`${APIConstant.createPersonalizedProductDesignsFromDefaultSetup}?profileType=${profileType}`, {});
     }
 
-    getAllPendingSchoolsOrdersByOrderStatusList(orderStatus) {
-        return this.baseService.get(`${APIConstant.schoolOrders}?orderStatus=${orderStatus}`);
+    getAllPendingSchoolsOrdersByOrderStatusList(orderStatus, profileType) {
+        return this.baseService.get(`${APIConstant.schoolOrders}?profileType=${profileType}&orderStatus=${orderStatus}`);
     }
 
-    getAllSchoolsOrdersByOrderStatusList(status1, status2) {
-        return this.baseService.get(`${APIConstant.schoolOrders}?orderStatus=${status1}&orderStatus=${status2}`);
+    getAllSchoolsOrdersByOrderStatusList(status1, status2, profileType) {
+        return this.baseService.get(`${APIConstant.schoolOrders}?profileType=${profileType}&orderStatus=${status1}&orderStatus=${status2}`);
     }
 
     getStationaryStudentOrdersByOrderId(orderId, selectedSchool) {
@@ -125,7 +125,7 @@ export class PersonalizedProductsService extends CRUDService<any> {
     }
 
 
-    printDocument(orderStatus, orderId, selectedSchool) {
+    printDocument(orderStatus, orderId, selectedSchool, profileType) {
         const headers = {};
         headers["Authorization"] = `${window.sessionStorage.getItem(CommonConstant.token)}`;
         headers['SCHOOL_CODE'] = selectedSchool;
@@ -137,10 +137,10 @@ export class PersonalizedProductsService extends CRUDService<any> {
         } else {
             headers['APP_NAME'] = 'Spectrum';
         }
-        return this.http.get(`${PublicAPI[1]}?productType=${orderStatus}&orderId=${orderId}&selectedSchool=${selectedSchool}`, { headers: headers });
+        return this.http.get(`${PublicAPI[1]}?productType=${orderStatus}&orderId=${orderId}&profileType=${profileType}&selectedSchool=${selectedSchool}`, { headers: headers });
     }
 
-    updateOrderStatus(selectedSchool, orderId) {
+    updateOrderStatus(selectedSchool, orderId, profileType) {
         const headers = {};
         headers["Authorization"] = `${window.sessionStorage.getItem(CommonConstant.token)}`;
         headers['SCHOOL_CODE'] = selectedSchool;
@@ -152,7 +152,7 @@ export class PersonalizedProductsService extends CRUDService<any> {
         } else {
             headers['APP_NAME'] = 'Spectrum';
         }
-        return this.http.put(`${APIConstant.orderStatus}?orderId=${orderId}&orderStatus=Processing`, null, { headers: headers });
+        return this.http.put(`${APIConstant.orderStatus}?orderId=${orderId}&profileType=${profileType}&orderStatus=Processing`, null, { headers: headers });
     }
 
     updateStudentOrder(params: any, selectedSchool) {
@@ -170,7 +170,7 @@ export class PersonalizedProductsService extends CRUDService<any> {
         return this.http.put(`${APIConstant.studentOrder}`, params, { headers: headers });
     }
 
-    reOrder(orderId: any, productType: any, params: any, selectedSchool: any) {
+    reOrder(orderId: any, productType: any, params: any, selectedSchool: any, profileType: any) {
         const headers = {};
         headers["Authorization"] = `${window.sessionStorage.getItem(CommonConstant.token)}`;
         headers['SCHOOL_CODE'] = selectedSchool;
@@ -182,19 +182,19 @@ export class PersonalizedProductsService extends CRUDService<any> {
         } else {
             headers['APP_NAME'] = 'Spectrum';
         }
-        return this.http.post(`${APIConstant.reOrder}?orderId=${orderId}&productType=${productType}`, params, { headers: headers });
+        return this.http.post(`${APIConstant.reOrder}?orderId=${orderId}&productType=${productType}&profileType=${profileType}`, params, { headers: headers });
     }
 
     updateStudentDetails(request) {
         return this.baseService.put(`${APIConstant.studentDetails}`, request);
     }
 
-    getDefaultPersonalizedProductDesignsByProductType(productType) {
-        return this.baseService.get(`${APIConstant.defaultDesignSetup}?productType=${productType}&includeDesignUrl=true`);
+    getDefaultPersonalizedProductDesignsByProductType(productType, profileType) {
+        return this.baseService.get(`${APIConstant.defaultDesignSetup}?profileType=${profileType}&productType=${productType}&includeDesignUrl=true`);
     }
 
-    getDefaultPersonalizedProductTemplatesByProductType(productType) {
-        return this.baseService.get(`${APIConstant.defaultTemplateSetup}?productType=${productType}&includeTemplteUrl=true`);
+    getDefaultPersonalizedProductTemplatesByProductType(productType, profileType) {
+        return this.baseService.get(`${APIConstant.defaultTemplateSetup}?profileType=${profileType}&productType=${productType}&includeTemplteUrl=true`);
     }
 
     deleteDefaultPersonalizeProductDesign(designId) {
@@ -221,7 +221,7 @@ export class PersonalizedProductsService extends CRUDService<any> {
         return this.baseService.put(`${APIConstant.defaultDesignSetup}`, data);
     }
 
-    getTemplates(productType: any) {
-        return this.baseService.get(`${APIConstant.defaultTemplateSetup}?productType=${productType}`);
+    getTemplates(productType: any, profileType: any) {
+        return this.baseService.get(`${APIConstant.defaultTemplateSetup}?profileType=${profileType}&productType=${productType}`);
     }
 }

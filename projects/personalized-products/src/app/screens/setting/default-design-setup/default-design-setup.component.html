@@ -2,12 +2,22 @@
     <div class="container-fluid">
         <div class="app-box filter-panel">
             <div class="col-sm-2">
+                <ng-select [items]="profileTypes" [(ngModel)]="profileType" placeholder="Select Profile Type">
+                </ng-select>
+            </div>
+            <div class="col-sm-2" *ngIf="profileType === 'Student'">
                 <select class="form-control" [(ngModel)]="productType" aria-describedby="Status">
                     <option value="">Select Product Type</option>
                     <option value="IdCard">ID Card</option>
                     <option value="ProgressReport">Progress Report</option>
                     <option value="File">File</option>
                     <option value="Calendar">Calendar</option>
+                </select>
+            </div>
+            <div class="col-sm-2" *ngIf="profileType === 'Employee'">
+                <select class="form-control" [(ngModel)]="productType" aria-describedby="Status">
+                    <option value="">Select Product Type</option>
+                    <option value="IdCard">ID Card</option>
                 </select>
             </div>
             <div class="col-sm-1">
