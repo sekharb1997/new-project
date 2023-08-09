@@ -223,6 +223,12 @@
                                 </ng-template>
                             </ngx-datatable-column>
                         </ng-container> -->
+                        <ngx-datatable-column [flexGrow]="1.5" name="Image" prop="imageUrl">
+                            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                <img [src]="row.imageUrl" style="border-radius: 50%;"
+                                    class="img img-thumbnail icon-img" />
+                            </ng-template>
+                        </ngx-datatable-column>
                         <ngx-datatable-column [flexGrow]="4" name="Employee Name" prop="fullName">
                             <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
                                 {{ row?.fullName }}

@@ -56,6 +56,11 @@ export class PersonalizedProductsService extends CRUDService<any> {
         return this.baseService.get<any>(`${APIConstant.basePath}/documents/allFilesInFolder?module=Students`);
     }
 
+    getAllEmployeeImages(): Observable<any> {
+        return this.baseService.get<any>(`${APIConstant.basePath}/documents/allFilesInFolder?module=Employees`);
+    }
+
+
     getStudentOrdersByOrderId(orderId) {
         return this.baseService.get(`${APIConstant.byOrderId}` + "?orderId=" + orderId);
     }

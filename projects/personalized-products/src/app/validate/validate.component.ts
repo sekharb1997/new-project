@@ -19,6 +19,7 @@ export class ValidateComponent implements OnInit {
         this.getToken();
         this.getSecurityGroups();
         this.getAllStudentImages();
+        this.getAllEmployeeImages();
     }
 
     private async getToken() {
@@ -58,6 +59,15 @@ export class ValidateComponent implements OnInit {
         this.productService.getAllStudentImages().subscribe((response) => {
            this.images = response;
               sessionStorage.setItem('studentImages',JSON.stringify(this.images));
+    
+        });
+      }
+
+      private getAllEmployeeImages() {
+        this.productService.getAllEmployeeImages().subscribe((response) => {
+           this.images = response;
+           console.log("images "+JSON.stringify(this.images))
+              sessionStorage.setItem('employeeImages',JSON.stringify(this.images));
     
         });
       }

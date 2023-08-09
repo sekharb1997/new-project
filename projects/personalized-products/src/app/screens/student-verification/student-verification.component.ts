@@ -150,7 +150,7 @@ export class StudentVerificationComponent implements OnInit {
       this.loading = false;
       this.spinner.hide();
       this.studentsData = response;
-      // this.mapStudentImage();
+      this.mapEmployeeImage();
       console.log('sd ' + JSON.stringify(this.studentsData))
     }, (error) => {
       if (error.status == 406) {
@@ -168,6 +168,27 @@ export class StudentVerificationComponent implements OnInit {
         console.log('student ' + student.studentProfileId)
         if(studentImages) {
           const filter = studentImages.filter(image => image['name'].startsWith(student.studentProfileId));
+          console.log('filtered list ' + JSON.stringify(filter))
+          if (filter && filter.length > 0) {
+            student['imageUrl'] = filter[0].url;
+          }
+          else {
+            student['imageUrl'] = Images.user;
+          }
+        }
+      });
+    }
+    console.log(' studentsData la ' + JSON.stringify(this.studentsData))
+  }
+
+  mapEmployeeImage() {
+    const employeeImages: any[] = JSON.parse(sessionStorage.getItem('employeeImages'));
+    console.log('studentImages get' + employeeImages);
+    if(this.studentsData && this.studentsData.length > 0) {
+      this.studentsData.forEach((student) => {
+        console.log('student ' + student.employeeProfileId)
+        if(employeeImages) {
+          const filter = employeeImages.filter(image => image['name'].startsWith(student.employeeProfileId));
           console.log('filtered list ' + JSON.stringify(filter))
           if (filter && filter.length > 0) {
             student['imageUrl'] = filter[0].url;
