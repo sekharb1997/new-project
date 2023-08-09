@@ -1,0 +1,222 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel flex-end">
+            <a class="btn app-btn" (click)="addCourse()">
+                <i class="fa fa-plus" aria-hidden="true" style="color: white;"></i>
+                <span>Add New Course</span>
+            </a>
+        </div>
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="title">
+                    Courses
+                </span>
+                <div class="col">
+                </div>
+            </div>
+            <div class="form-body mx-0" *ngIf="courseList && courseList.length > 0; else elseNoData">
+                <div class="row">
+                    <div class="col-3">
+                        <ul class="list-group app-ul-list">
+                            <li class="list-group-item" *ngFor="let item of courseList; let i = index"
+                                (click)="getClassesByCourseId(item);"
+                                [ngClass]="{ active: selectedCourse?.courseId === item.courseId }">
+                                {{ item.courseName }}
+                                <div class="dropdown" dropdown container="body">
+                                    <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true" dropdownToggle
+                                        placement="bottom right"></i>
+                                    <ul id="basic-link-dropdown" *dropdownMenu class="dropdown-menu dropdown-menu-right"
+                                        role="menu" aria-labelledby="basic-link">
+                                        <li>
+                                            <button class="dropdown-item app-icon-button outline"
+                                                (click)="editCourseFromList(item)">
+                                                <i class="fa fa-pencil"></i> Edit
+                                            </button>
+                                        </li>
+                                        <li>
+                                            <button type="button" [swal]="deleteSwal"
+                                                (confirm)="deleteCourse(deleteConfirmSwal, item)"
+                                                class="dropdown-item app-icon-button danger">
+                                                <i class="fa fa-trash"></i> Delete
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col pl-0" *ngIf="selectedCourse">
+                        <div class="title-row right_sec_title--border">
+                            <!-- <span class="title"> -->
+                            <!-- <div class="row"> -->
+                            <div class="col-md-3"> Classes</div>
+                            <div class="col-md-3"> Subjects</div>
+                            <div class="col-md-3">Chapters</div>
+                            <div class="col-md-3">Topics</div>
+                            <!-- </div> -->
+                            <!-- </span> -->
+                        </div>
+                        <div class="form-body right_sec_body--border mx-0 my-0">
+                            <div class="row">
+                                <div class="col-3">
+                                    <a class="btn btn-block btn-add-school mb-3" (click)="addClass()">
+                                        <i class="fa fa-plus"></i> Add Class
+                                    </a>
+                                    <ul class="list-group app-ul-list">
+                                        <li class="list-group-item d-flex justify-content-between align-items-center"
+                                            *ngFor="let item of classes; let i = index"
+                                            (click)="getSubjectsByClassId(item);"
+                                            [ngClass]="{ active: selectedClass?.gradeId === item.gradeId }"> {{
+                                            item.gradeName }}
+                                            <span class="dropdown" dropdown container="body">
+                                                <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true"
+                                                    dropdownToggle placement="bottom right"></i>
+                                                <ul id="basic-link-dropdown" *dropdownMenu
+                                                    class="dropdown-menu dropdown-menu-right" role="menu"
+                                                    aria-labelledby="basic-link">
+                                                    <li>
+                                                        <button class="dropdown-item app-icon-button outline"
+                                                            (click)="editClass(item)">
+                                                            <i class="fa fa-pencil"></i> Edit
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button type="button" [swal]="deleteSwal"
+                                                            (confirm)="deleteClass(deleteConfirmSwal, item)"
+                                                            class="dropdown-item app-icon-button danger">
+                                                            <i class="fa fa-trash"></i> Delete
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-3" *ngIf="selectedClass">
+                                    <a class="btn btn-block btn-add-school mb-3" (click)="addSubject()">
+                                        <i class="fa fa-plus"></i> Add Subject
+                                    </a>
+                                    <ul class="list-group app-ul-list">
+                                        <li class="list-group-item d-flex justify-content-between align-items-center"
+                                            *ngFor="let item of subjects; let i = index"
+                                            (click)="getChaptersBySubjectId(item);"
+                                            [ngClass]="{ active: selectedClass?.subjectId === item.subjectId }"> {{
+                                            item.subjectName }}
+                                            <span class="dropdown" dropdown container="body">
+                                                <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true"
+                                                    dropdownToggle placement="bottom right"></i>
+                                                <ul id="basic-link-dropdown" *dropdownMenu
+                                                    class="dropdown-menu dropdown-menu-right" role="menu"
+                                                    aria-labelledby="basic-link">
+                                                    <li>
+                                                        <button class="dropdown-item app-icon-button outline"
+                                                            (click)="editSubject(item)">
+                                                            <i class="fa fa-pencil"></i> Edit
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button type="button" [swal]="deleteSwal"
+                                                            (confirm)="deleteSubject(deleteConfirmSwal, item)"
+                                                            class="dropdown-item app-icon-button danger">
+                                                            <i class="fa fa-trash"></i> Delete
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-3" *ngIf="selectedSubject">
+                                    <a class="btn btn-block btn-add-school mb-3" (click)="addChapter()">
+                                        <i class="fa fa-plus"></i> Add Chapter
+                                    </a>
+                                    <ul class="list-group app-ul-list">
+                                        <li class="list-group-item d-flex justify-content-between align-items-center"
+                                            *ngFor="let item of chapters; let i = index"
+                                            (click)="getTopicsByChapterId(item);"
+                                            [ngClass]="{ active: selectedSubject?.chapterId === item.chapterId }"> {{
+                                            item.chapterName }}
+                                            <span class="dropdown" dropdown container="body">
+                                                <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true"
+                                                    dropdownToggle placement="bottom right"></i>
+                                                <ul id="basic-link-dropdown" *dropdownMenu
+                                                    class="dropdown-menu dropdown-menu-right" role="menu"
+                                                    aria-labelledby="basic-link">
+                                                    <li>
+                                                        <button class="dropdown-item app-icon-button outline"
+                                                            (click)="editChapter(item)">
+                                                            <i class="fa fa-pencil"></i> Edit
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button type="button" [swal]="deleteSwal"
+                                                            (confirm)="deleteChapter(deleteConfirmSwal, item)"
+                                                            class="dropdown-item app-icon-button danger">
+                                                            <i class="fa fa-trash"></i> Delete
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-3" *ngIf="selectedChapter">
+                                    <a class="btn btn-block btn-add-school mb-3" (click)="addTopic()">
+                                        <i class="fa fa-plus"></i> Add Topic
+                                    </a>
+                                    <ul class="list-group app-ul-list">
+                                        <li class="list-group-item d-flex justify-content-between align-items-center"
+                                            *ngFor="let item of topics; let i = index"> {{
+                                            item.topicName }}
+                                            <span class="dropdown" dropdown container="body">
+                                                <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true"
+                                                    dropdownToggle placement="bottom right"></i>
+                                                <ul id="basic-link-dropdown" *dropdownMenu
+                                                    class="dropdown-menu dropdown-menu-right" role="menu"
+                                                    aria-labelledby="basic-link">
+                                                    <li>
+                                                        <button class="dropdown-item app-icon-button outline"
+                                                            (click)="editTopic(item)">
+                                                            <i class="fa fa-pencil"></i> Edit
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button type="button" [swal]="deleteSwal"
+                                                            (confirm)="deleteTopic(deleteConfirmSwal, item)"
+                                                            class="dropdown-item app-icon-button danger">
+                                                            <i class="fa fa-trash"></i> Delete
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <ng-template #elseNoData>
+            <div class="app-box mb-5">
+                <!-- <div class="title-row">
+                    <span class="title">
+                        Class & Section
+                    </span>
+                </div> -->
+                <div class="empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">Course doesn't exist.</p>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</section>
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [allowOutsideClick]="false" [focusCancel]="true" confirmButtonColor="#3085d6"
+    cancelButtonColor="#d33" confirmButtonText="Yes, delete it!">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Data has been deleted." icon="success">
+</swal>

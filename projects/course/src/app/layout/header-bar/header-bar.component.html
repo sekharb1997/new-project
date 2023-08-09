@@ -1,0 +1,30 @@
+<header class="header-menu">
+    <top-header-bar [apps]="apps"></top-header-bar>
+    <div class="bottom-header px-5">
+        <div class="container-fluid wrapper_services">
+            <div class="tabs">
+                <ul>
+                    <!-- *ngIf="securityRights('CLASSROOM_SETUP_VIEW')" -->
+                    <li>
+                        <a [routerLink]="['/course']" routerLinkActive="active">
+                            <i class="fa fa-th-large active" aria-hidden="true"></i>
+                            <i class="fa fa-th-large inactive" aria-hidden="true"></i>
+                            <span>Course</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="tabs">
+                <ul>
+                    <li>
+                        <a href="javascript:void(0);" (click)="openSetting.emit()" routerLinkActive="active">
+                            <i class="fa fa-cog active" aria-hidden="true"></i>
+                            <i class="fa fa-cog inactive" aria-hidden="true"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</header>

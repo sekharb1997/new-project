@@ -907,6 +907,115 @@
                 }
             }
         },
+        "course": {
+            "projectType": "application",
+            "schematics": {
+                "@schematics/angular:component": {
+                    "style": "scss"
+                }
+            },
+            "root": "projects/course",
+            "sourceRoot": "projects/course/src",
+            "prefix": "app",
+            "architect": {
+                "build": {
+                    "builder": "@angular-devkit/build-angular:browser",
+                    "options": {
+                        "outputPath": "dist/course",
+                        "index": "projects/course/src/index.html",
+                        "main": "projects/course/src/main.ts",
+                        "polyfills": "projects/course/src/polyfills.ts",
+                        "tsConfig": "projects/course/tsconfig.app.json",
+                        "aot": true,
+                        "assets": [
+                            "projects/course/src/favicon.ico",
+                            "projects/course/src/assets",
+                            {
+                                "glob": "**/*",
+                                "input": "assets/",
+                                "output": "assets/"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "htaccess/",
+                                "output": "./"
+                            }
+                        ],
+                        "styles": [
+                            "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
+                            "node_modules/font-awesome/css/font-awesome.css",
+                            "projects/course/src/styles.scss"
+                        ],
+                        "stylePreprocessorOptions": {
+                            "includePaths": [
+                                "styles"
+                            ]
+                        },
+                        "scripts": []
+                    },
+                    "configurations": {
+                        "production": {
+                            "fileReplacements": [
+                                {
+                                    "replace": "projects/course/src/environments/environment.ts",
+                                    "with": "projects/course/src/environments/environment.prod.ts"
+                                }
+                            ],
+                            "optimization": true,
+                            "outputHashing": "all",
+                            "sourceMap": false,
+                            "extractCss": true,
+                            "namedChunks": false,
+                            "extractLicenses": true,
+                            "vendorChunk": false,
+                            "buildOptimizer": true,
+                            "budgets": [
+                                {
+                                    "type": "initial",
+                                    "maximumWarning": "2mb",
+                                    "maximumError": "5mb"
+                                },
+                                {
+                                    "type": "anyComponentStyle",
+                                    "maximumWarning": "6kb",
+                                    "maximumError": "10kb"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "serve": {
+                    "builder": "@angular-devkit/build-angular:dev-server",
+                    "options": {
+                        "browserTarget": "course:build"
+                    },
+                    "configurations": {
+                        "production": {
+                            "browserTarget": "course:build:production"
+                        }
+                    }
+                },
+                "extract-i18n": {
+                    "builder": "@angular-devkit/build-angular:extract-i18n",
+                    "options": {
+                        "browserTarget": "course:build"
+                    }
+                },
+                "lint": {
+                    "builder": "@angular-devkit/build-angular:tslint",
+                    "options": {
+                        "tsConfig": [
+                            "projects/course/tsconfig.app.json",
+                            "projects/course/tsconfig.spec.json",
+                            "projects/course/e2e/tsconfig.json"
+                        ],
+                        "exclude": [
+                            "**/node_modules/**"
+                        ]
+                    }
+                }
+            }
+        },
         "progress-path": {
             "projectType": "application",
             "schematics": {
