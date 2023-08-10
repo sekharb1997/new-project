@@ -1,0 +1,16 @@
+<input type="text" class="form-control"  name="search" [(ngModel)]="searchText" autocomplete="off" placeholder="Search cards" mt-3/>
+<div>
+  <button (click)="toggleUsers()">Toggle User Data</button>
+</div>
+<div class="d-flex"  cdkDropListGroup>
+    <div 
+      class="board-dnd-list"
+      proboardlist
+      *ngFor="let lane of lanes | searchName: searchText"
+      [lane]="lane"
+    ></div>
+  </div>
+
+  <app-card-view></app-card-view>
+
+  
