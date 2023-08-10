@@ -194,6 +194,14 @@ export class PersonalizedProductsService extends CRUDService<any> {
         return this.baseService.put(`${APIConstant.studentDetails}`, request);
     }
 
+    updateEmployeeDetails(employeeProfileId, request) {
+        return this.baseService.put(`${APIConstant.employeeDetails}/${employeeProfileId}`, request);
+    }
+
+    getEmployeeDetails(employeeProfileId) {
+        return this.baseService.get<any>(`${APIConstant.employeeDetails}?employeeProfileId=${employeeProfileId}`);
+    }
+
     getDefaultPersonalizedProductDesignsByProductType(productType, profileType) {
         return this.baseService.get(`${APIConstant.defaultDesignSetup}?profileType=${profileType}&productType=${productType}&includeDesignUrl=true`);
     }
