@@ -142,7 +142,7 @@ export class PersonalizedProductsService extends CRUDService<any> {
         } else {
             headers['APP_NAME'] = 'Spectrum';
         }
-        return this.http.get(`${PublicAPI[1]}?productType=${orderStatus}&orderId=${orderId}&profileType=${profileType}&selectedSchool=${selectedSchool}`, { headers: headers });
+        return this.http.get(`${PublicAPI[2]}?productType=${orderStatus}&orderId=${orderId}&profileType=${profileType}&selectedSchool=${selectedSchool}`, { headers: headers });
     }
 
     updateOrderStatus(selectedSchool, orderId, profileType) {
