@@ -1,0 +1,138 @@
+<form novalidate [formGroup]="editDetailsForm" (submit)="save()">
+    <div class="modal-header">
+        <h5 class="modal-title">Edit Employee Details</h5>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" formControlName="firstName" />
+                        <label class="label">First Name</label>
+                    </span>
+                    <validation-message [control]="editDetailsForm.controls.firstName" message="First Name"
+                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" formControlName="lastName">
+                        <label class="label">Last Name</label>
+                    </span>
+                    <validation-message [control]="editDetailsForm.controls.lastName" message="Last Name"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+                </div>
+            </div>
+        </div><br />
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <ng-select [items]="departmentOptions" formControlName="department"
+                            placeholder="Select Department" bindLabel="value" bindValue="value">
+                        </ng-select>
+                        <label class="label">Department</label>
+                    </span>
+                    <validation-message [control]="editDetailsForm.controls.department" message="Department"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+                </div>
+            </div>
+        </div><br />
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <ng-select [items]="genderOptions" formControlName="gender" placeholder="Select Gender"
+                            bindLabel="value" bindValue="value">
+                        </ng-select>
+                        <label class="label">Gender</label>
+                    </span>
+                    <validation-message [control]="editDetailsForm.controls.gender" message="Gender"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" formControlName="phonePrimary">
+                        <label class="label">Mobile Number</label>
+                    </span>
+                    <validation-message [control]="editDetailsForm.controls.phonePrimary" message="Mobile Number"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+                </div>
+            </div>
+        </div><br />
+        <div class="row" formGroupName="address">
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" formControlName="addressLine1" />
+                        <label class="label">Address Line 1</label>
+                    </span>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" formControlName="addressLine2">
+                        <label class="label">Address Line 2</label>
+                    </span>
+                </div>
+            </div>
+        </div><br />
+        <div class="row" formGroupName="address">
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" formControlName="city" />
+                        <label class="label">City</label>
+                    </span>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" formControlName="district">
+                        <label class="label">District</label>
+                    </span>
+                </div>
+            </div>
+        </div><br />
+        <div class="row" formGroupName="address">
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" formControlName="state" />
+                        <label class="label">State</label>
+                    </span>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" formControlName="postalcode">
+                        <label class="label">Postal Code</label>
+                    </span>
+                </div>
+            </div>
+        </div><br />
+        <div class="row" formGroupName="address">
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <span class="has-float-label">
+                        <input type="text" class="form-control" formControlName="country" />
+                        <label class="label">Country</label>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>

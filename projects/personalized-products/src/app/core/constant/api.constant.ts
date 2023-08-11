@@ -30,6 +30,7 @@ export const APIConstant = {
     verifyEmployees:`${apiPath}/hr/employees/verify`,
     employeeOrdersByProductTypeAndOrderStatus:`${apiPath}/personalizedproducts/orders/employee/by-product-type-order-status`,
     departments: `${apiPath}/hr/employees/departments`,
+    employeeDetails: `${apiPath}/hr/employees`
 };
 
 

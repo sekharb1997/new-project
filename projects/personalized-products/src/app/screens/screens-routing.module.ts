@@ -4,6 +4,7 @@ import { ScreensComponent } from "./screens.component";
 import { AuthGuard } from "projects/common/src/public-api";
 import { StudentVerificationComponent } from "./student-verification/student-verification.component";
 import { EditStudentDetails } from "./student-verification/edit-student-details/edit-student-details.component";
+import { EditEmployeeDetails } from "./student-verification/edit-employee-details/edit-employee-details.component";
 
 
 const routes: Routes = [
@@ -44,6 +45,7 @@ export const ScreensComponents = [
     ScreensComponent,
     StudentVerificationComponent,
     EditStudentDetails,
+    EditEmployeeDetails
 ];
 
 export const ScreensEntryComponents = [];

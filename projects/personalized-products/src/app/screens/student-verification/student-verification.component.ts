@@ -9,6 +9,7 @@ import { Images } from 'projects/personalized-products/src/app/core/constant';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { EditStudentDetails } from './edit-student-details/edit-student-details.component';
 import { LookupCategory } from 'models';
+import { EditEmployeeDetails } from './edit-employee-details/edit-employee-details.component';
 @Component({
   selector: 'student-verification',
   templateUrl: './student-verification.component.html',
@@ -146,7 +147,7 @@ export class StudentVerificationComponent implements OnInit {
   getEmployeeByDepartmentListAndVerificationStatus() {
     this.loading = true;
     this.spinner.show();
-    this.productService.getEmployeeByDepartmentListAndVerificationStatus(this.department, 'Y').subscribe((response) => {
+    this.productService.getEmployeeByDepartmentListAndVerificationStatus(this.department, 'N').subscribe((response) => {
       this.loading = false;
       this.spinner.hide();
       this.studentsData = response;
@@ -209,6 +210,17 @@ export class StudentVerificationComponent implements OnInit {
     this.itemModalRef = this.modalService.show(EditStudentDetails, { initialState, class: "modal-lg", backdrop: "static" });
     this.itemModalRef.content.onClose.subscribe((response) => {
       this.getStudentsByClassroomListAndVerificationStatus();
+    })
+
+  }
+
+  editEmployeeDetails(rowIndex) {
+    const initialState = {
+      studentData: this.studentsData[rowIndex],
+    };
+    this.itemModalRef = this.modalService.show(EditEmployeeDetails, { initialState, class: "modal-lg", backdrop: "static" });
+    this.itemModalRef.content.onClose.subscribe((response) => {
+      this.getEmployeeByDepartmentListAndVerificationStatus();
     })
 
   }
