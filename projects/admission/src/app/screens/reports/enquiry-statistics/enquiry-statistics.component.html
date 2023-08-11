@@ -28,7 +28,7 @@
                         <ngx-charts-bar-vertical-2d [view]="view" [customColors]="customColors" [results]="campaignArea"
                             [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend"
                             [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel" legendPosition="below"
-                            [showGridLines]="false">
+                            [showGridLines]="false" [xAxisTickFormatting]="tickFormat">
                             <ng-template #tooltipTemplate let-model="model">
                                 <pre class="tooltip-css">{{model.name}}: {{model.value}}</pre>
                             </ng-template>
@@ -51,7 +51,7 @@
                         <ngx-charts-bar-vertical-2d [view]="view" [customColors]="customColors" [results]="channel"
                             [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend"
                             [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel" legendPosition="below"
-                            [showGridLines]="false" [animations]="true">
+                            [showGridLines]="false" [animations]="true" [xAxisTickFormatting]="tickFormat">
                             <ng-template #tooltipTemplate let-model="model">
                                 <pre class="tooltip-css">{{model.name}}: {{model.value}}</pre>
                             </ng-template>
@@ -77,7 +77,7 @@
                         <ngx-charts-bar-vertical-2d [view]="view" [customColors]="customColors" [results]="leadSource"
                             [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend"
                             [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel" legendPosition="below"
-                            [showGridLines]="false">
+                            [showGridLines]="false" [xAxisTickFormatting]="tickFormat">
                             <ng-template #tooltipTemplate let-model="model">
                                 <pre class="tooltip-css">{{model.name}}: {{model.value}}</pre>
                             </ng-template>
