@@ -1,7 +1,7 @@
 <header class="header-menu">
     <top-header-bar [apps]="apps"></top-header-bar>
     <div class="bottom-header">
-        <div class="container-fluid wrapper_services">
+        <!-- <div class="container-fluid wrapper_services">
             <div class="tabs">
                 <ul>
                     <li *ngIf="securityRights('DATA_TABLE_SETUP_VIEW')">
@@ -20,7 +20,30 @@
                     </li>
                 </ul>
             </div>
+        </div> -->
 
-        </div>
+        
+        <div class="sidebar">
+            <div class="logo_details" style="text-align: center;">
+              <img style="width: 18px; height: 18px; margin-left:20px;" src="assets/icons/Vector.png" id="btn"/>
+              <div class="logo_name">Expand Menu</div>
+            </div>
+            <hr style="background-color: #5A50FF; margin-top: 0px;">
+            <ul class="nav-list" *ngIf="securityRights('DATA_TABLE_SETUP_VIEW')">
+              <li>
+                <a [routerLink]="['/dashboard']" routerLinkActive="active">
+                <i class="fa fa-table active" aria-hidden="true"></i>
+                  <span class="link_name">Data Table Setup</span>
+                </a>
+    
+              </li>
+              <li *ngIf="securityRights('APPLICATION_SETTINGS_VIEW')">
+                <a [routerLink]="['/application-setting']" routerLinkActive="active">
+                    <i class="fa fa-cog active" aria-hidden="true"></i>
+                  <span class="link_name">Application Settings</span>
+                </a>
+                </li>
+            </ul>
+          </div> 
     </div>
 </header>
