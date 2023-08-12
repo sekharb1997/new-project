@@ -1,22 +1,23 @@
 <div class="status-list">
     <div class="px-3 pb-4 pt-3">
-      {{ lane.title }}
+      
+      {{ lane.status }}
     </div>
     <div
       class="issue-card-container pl-2"
       cdkDropList
-      [cdkDropListData]="lane.issues"
+      [cdkDropListData]="lane.value"
       (cdkDropListDropped)="drop($event)"
-      [id]="lane.id"
+      [id]="lane.status"
     >
       <cardInfo
-        *ngFor="let issue of lane.issues"
+        *ngFor="let issue of lane.value"
         [issue]="issue"
         [cdkDragData]="issue"
         cdkDrag
       >
       </cardInfo>
     </div>
-  </div>
+   </div>
   
 

@@ -10,7 +10,7 @@ const routes: Routes = [
         canActivate: [AuthGuard],
         component: ScreensComponent,
         children: [
-            { path: "", component: ProBoardComponent },
+            { path: "scrum-board", component: ProBoardComponent },
            
         ],
     },

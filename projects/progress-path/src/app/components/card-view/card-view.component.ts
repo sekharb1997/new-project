@@ -36,6 +36,14 @@ this.lanes = this.data;
       this.lanes = this.data
       console.log(this.data,this.lanes, 'check data')
       console.log(this.lanes, 'check lanes');
+
+      this.data = Object.keys(res).map(key => {
+        return {
+            status: key,
+            value: res[key]
+        }
+    })
+    console.log('data '+JSON.stringify(this.data));
     })}
 
     
