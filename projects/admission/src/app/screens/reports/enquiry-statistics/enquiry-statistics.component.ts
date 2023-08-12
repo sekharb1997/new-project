@@ -84,6 +84,10 @@ export class EnquiryStatisticsComponent implements OnInit {
     }
   }
 
+  tickFormat(name: string) {
+    return name.startsWith('REPLACE_ME') ? '' : name;
+  }
+
   private getEnquiryStats(status: string) {
     this.spinner.show();
     let searchParams = {
@@ -100,7 +104,11 @@ export class EnquiryStatisticsComponent implements OnInit {
                 this.campaignArea.push(obj);
               }
             }
-            console.log(this.campaignArea);
+            if(this.campaignArea && this.campaignArea.length > 0) {
+              for (let i = this.campaignArea.length; i < 5; i++) {
+                this.campaignArea.push({ name: 'REPLACE_ME_' + i + '', series: [] });
+              }
+            }
           }
           break;
         case 'Channel':
@@ -111,6 +119,11 @@ export class EnquiryStatisticsComponent implements OnInit {
                 this.channel.push(obj);
               }
             }
+            if(this.channel && this.channel.length > 0) {
+              for (let i = this.channel.length; i < 5; i++) {
+                this.channel.push({ name: 'REPLACE_ME_' + i + '', series: [] });
+              }
+            }
           }
           break;
         case 'LeadSource':
@@ -119,6 +132,11 @@ export class EnquiryStatisticsComponent implements OnInit {
               if (result[key] && Array.isArray(result[key])) {
                 const obj: any = this.generateObj(result, key);
                 this.leadSource.push(obj);
+              }
+            }
+            if(this.leadSource && this.leadSource.length > 0) {
+              for (let i = this.leadSource.length; i < 5; i++) {
+                this.leadSource.push({ name: 'REPLACE_ME_' + i + '', series: [] });
               }
             }
           }
@@ -154,7 +172,7 @@ export class EnquiryStatisticsComponent implements OnInit {
         name: res?.status,
         value: res?.count
       }
-      obj.series.push(innerObj); 
+      obj.series.push(innerObj);
     }
     return obj;
   }
