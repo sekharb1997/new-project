@@ -46,6 +46,8 @@ import { TreeviewModule } from 'ngx-treeview';
 import { PreviewComponent } from './components/preview/preview.component';
 import { ChangeTemplateComponent } from './components/change-template/change-template.component';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
+import {NguCarouselModule} from "@ngu/carousel";
+import { SinglePreviewComponent } from './components/single-preview/single-preview.component';
 
 const components = [
 	ValidationMessage,
@@ -69,7 +71,8 @@ const components = [
 	SingleYearHeadComponent,
 	ColumnConfigComponent,
 	PreviewComponent,
-	ChangeTemplateComponent
+	ChangeTemplateComponent,
+	SinglePreviewComponent
 ];
 
 const directives = [
@@ -116,7 +119,8 @@ const entryComponents = [
 		ToastrModule.forRoot({
 			preventDuplicates: true,
 		}),
-		TreeviewModule.forRoot()
+		TreeviewModule.forRoot(),
+		NguCarouselModule
 	],
 	entryComponents: [
 		...entryComponents
