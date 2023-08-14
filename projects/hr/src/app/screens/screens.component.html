@@ -11,7 +11,7 @@
 
     <!-- Page content -->
     <div ng-sidebar-content>
-        <header-bar (openSlider)="sidebar.open()" (openSetting)="sidebarSetting.open()"></header-bar>
+        <header-bar (openSlider)="sidebar.open()" (close)="sidebar.close()" (openSetting)="sidebarSetting.open()" (closeSetting)="sidebarSetting.close()"></header-bar>
         <router-outlet></router-outlet>
     </div>
 
