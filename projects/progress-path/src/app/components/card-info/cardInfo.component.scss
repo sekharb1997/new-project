@@ -1,7 +1,4 @@
-:host {
-    display: flex;
-    flex: 1;
-  }
+
   
   .issue-wrap {
     touch-action: manipulation;
@@ -15,7 +12,6 @@
   }
   
   .issue {
-      display: flex;
       flex-grow: 1;
       flex-direction: column;
       border-radius: .125rem;    
@@ -28,7 +24,20 @@
       user-select: none;
       padding: 10px;
       height: 151px;
+      width :95%;
       border-left: 3px solid;
     border-left-color:  orange;
+    border-radius: 0.25rem;
 
   }
+
+  .issue-text{
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 20px;
+    color: #0E3E69;
+    text-align: left;
+    height:calc(75%);
+}
