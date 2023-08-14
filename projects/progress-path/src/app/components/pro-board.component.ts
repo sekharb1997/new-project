@@ -12,6 +12,11 @@ export class ProBoardComponent implements OnInit {
   searchText='';
   
   lanes: any;
+  isBlue: boolean = false;
+
+
+
+  
 
 
   constructor(private proserv:ProtrackService) { }
@@ -19,6 +24,14 @@ export class ProBoardComponent implements OnInit {
   ngOnInit() {
     //this.lanes = ["ABC","DEF"];
     this.getTaskDefinationData();
+    this.findCards();
+  }
+
+
+  
+
+  toggleColor() {
+    this.isBlue = !this.isBlue;
   }
 
   toggleUsers() {
@@ -42,6 +55,12 @@ export class ProBoardComponent implements OnInit {
     console.log(" this lanes "+JSON.stringify(this.lanes))
   });
     
+  }
+
+  findCards(){
+    this.proserv.SearchTasks().subscribe((res)=>{
+      console.log(res, 'find cards')
+    })
   }
   
   

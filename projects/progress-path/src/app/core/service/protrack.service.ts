@@ -13,11 +13,17 @@ export class ProtrackService  extends CRUDService<any> {
   constructor(private http:HttpClient, protected baseService: BaseService) { 
     super(baseService, APIConstant.progressPath + "/");
 
+
   }
 
   getUsersData(): Observable<any>{
 
     return this.baseService.get<any>(`${APIConstant.progressPath}` + "?assignedEmpId=234", );
  
+  }
+
+  SearchTasks(): Observable<any>{
+    return this.baseService.get<any>(`${APIConstant.searchCards}` + "?searchString=Basha" );
+
   }
 }

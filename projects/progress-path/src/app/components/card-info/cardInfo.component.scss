@@ -9,6 +9,10 @@
     cursor: grab;
     margin-bottom: 5px;
   }
+
+  .user{
+    color: green;
+  }
   
   .issue {
       display: flex;
@@ -23,4 +27,8 @@
       -ms-user-select: none;
       user-select: none;
       padding: 10px;
+      height: 151px;
+      border-left: 3px solid;
+    border-left-color:  orange;
+
   }

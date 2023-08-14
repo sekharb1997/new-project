@@ -9,3 +9,44 @@
     min-height: 400px;
     min-width: 200px;
   }
+
+  :host {
+    display: flex;
+    width: 100%;
+}
+
+.button-container {
+  display: flex;
+  gap: 10px;
+}
+
+.blue-button {
+  background-color: blue;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.toggle-button {
+  background-color: white;
+  color: blue;
+  border: 2px solid blue;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.toggle-button.blue {
+  background-color: blue;
+  color: white;
+}
+
+
+.img-filter {
+    left: -22px;
+    top: -6px;
+    cursor: pointer;
+}
+
+
+

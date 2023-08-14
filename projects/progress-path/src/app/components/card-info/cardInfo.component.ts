@@ -8,7 +8,7 @@ import { ProtrackService } from '../../core/service/protrack.service';
   styleUrls: ['./cardInfo.component.scss']
 })
 export class cardInfoComponent implements OnInit {
-  @Input() issue: JIssue;
+  @Input() issue: any;
   data : []
 
   constructor(private proserv:ProtrackService) { }

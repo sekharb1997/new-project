@@ -15,7 +15,7 @@ import {
 })
 export class ProListComponent implements OnInit {
 
-  @Input() lane: JLane;
+  @Input() lane: any;
 
   constructor() {}
 
