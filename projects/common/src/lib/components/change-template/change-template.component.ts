@@ -5,6 +5,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { DomSanitizer } from "@angular/platform-browser";
 import { AppService } from "../../service";
 import { DocumentTemplateSetup } from "models";
+import { NguCarouselConfig } from "@ngu/carousel";
 declare var $: any;
 
 @Component({
@@ -23,6 +24,18 @@ export class ChangeTemplateComponent implements OnInit {
     isDualTermReportCard: any;
     reportCardTemplateUrl: string;
     chooseTemplateUrl: string;
+    public carouselTile: NguCarouselConfig = {
+        grid: { xs: 1, sm: 1, md: 1, lg: 1, all: 0 },
+        slide: 1,
+        speed: 250,
+        point: {
+            visible: true
+        },
+        load: 2,
+        velocity: 0,
+        touch: true,
+        easing: 'cubic-bezier(0, 0, 0.2, 1)'
+    };
 
     constructor(
         private _libService: AppService,
