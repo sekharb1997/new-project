@@ -16,6 +16,15 @@ export class HeaderBarComponent {
     @Output()
     openSetting: EventEmitter<void> = new EventEmitter();
 
+
+    @Output()
+    close: EventEmitter<void> = new EventEmitter();
+    @Output()
+    closeSetting: EventEmitter<void> = new EventEmitter();
+
+    openSettingsNavBar: boolean = false;
+    openReportsNavBar: boolean = false;
+
     apps: Apps[];
     employeeName: string;
     image: any;
@@ -27,6 +36,7 @@ export class HeaderBarComponent {
         this.getAppData();
         this.employeeName = this.userService.getEmployeeName();
         this.getImage(this.userService.getEmployeeId());
+        this.sidenav()
     }
 
     getImage(employeeProfileId) {
@@ -55,4 +65,48 @@ export class HeaderBarComponent {
     securityRights(group: string) {
         return this.roleService.securityRights(group);
     }
+
+    sidenav(){
+        const sidebar = document.querySelector(".sidebar");
+          const closeBtn = document.querySelector("#btn");
+          const searchBtn = document.querySelector(".bx-search")
+      
+          closeBtn.addEventListener("click",function(){
+              sidebar.classList.toggle("open")
+              menuBtnChange()
+          })
+      
+          searchBtn.addEventListener("click",function(){
+              sidebar.classList.toggle("open")
+              menuBtnChange()
+          })
+      
+          function menuBtnChange(){
+              if(sidebar.classList.contains("open")){
+                  closeBtn.classList.replace("bx-menu","bx-menu-alt-right")
+              }else{
+                  closeBtn.classList.replace("bx-menu-alt-right","bx-menu")
+              }
+          
+      }
+  }
+
+  openSettings(){
+
+    this.close.emit()
+    this.openSettingsNavBar = !this.openSettingsNavBar
+    if(this.openSettingsNavBar)this.openSetting.emit();
+    else this.closeSetting.emit();
+
+  }
+  openReports(){
+   this.closeSetting.emit()
+   this.openReportsNavBar= !this.openReportsNavBar
+   if(this.openReportsNavBar)this.openSlider.emit();
+   else this.close.emit();
+  }
+  closeSettingReports(){
+    this.close.emit()
+    this.closeSetting.emit()
+  }
 }

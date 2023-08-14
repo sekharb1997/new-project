@@ -1,5 +1,5 @@
 <section *ngIf="securityRights('EMPLOYEE_SEARCH')">
-    <div class="container-fluid">
+    <div class="container-fluid class1">
         <div class="app-box filter-panel">
             <div class="col-sm-7 col-12 d-inline-flex" *ngIf="securityRights('EMPLOYEE_SEARCH')">
                 <employee-search-box (search)="searchData($event, 'html')" (searchString)="getSearchString($event)"

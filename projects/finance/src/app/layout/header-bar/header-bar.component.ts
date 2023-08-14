@@ -15,13 +15,23 @@ export class HeaderBarComponent {
     openReport: EventEmitter<void> = new EventEmitter();
     apps: Apps[];
 
+    @Output()
+    close: EventEmitter<void> = new EventEmitter();
+    @Output()
+    closeReport: EventEmitter<void> = new EventEmitter();
+
     isSchool: boolean;
 
-    constructor(private appService: AppService, private router: Router, private roleService: RoleService) { }
+    openSettingsNavBar: boolean = false;
+    openReportsNavBar: boolean = false;
+
+    constructor(private appService: AppService, private router: Router, private roleService: RoleService) {
+        
+     }
 
     ngOnInit() {
         this.getAppData();
-        this. sidenav()
+        this.sidenav()   
     }
 
     private getAppData() {
@@ -35,8 +45,7 @@ export class HeaderBarComponent {
     }
     
     sidenav(){
-        window.onload = function(){
-            const sidebar = document.querySelector(".sidebar");
+          const sidebar = document.querySelector(".sidebar");
             const closeBtn = document.querySelector("#btn");
             const searchBtn = document.querySelector(".bx-search")
         
@@ -56,7 +65,24 @@ export class HeaderBarComponent {
                 }else{
                     closeBtn.classList.replace("bx-menu-alt-right","bx-menu")
                 }
-            }
+            
         }
+    }
+    openCloseSettings(){
+        this.closeReport.emit()
+        this.openSettingsNavBar = !this.openSettingsNavBar
+        if(this.openSettingsNavBar)this.openSlider.emit();
+        else this.close.emit();
+    }
+    openReports(){
+        this.close.emit()
+        this.openReportsNavBar = !this.openReportsNavBar;
+        if(this.openReportsNavBar) this.openReport.emit();
+        else this.closeReport.emit();
+    }
+
+    clearnavBars(){
+        this.close.emit();
+        this.closeReport.emit();
     }
 }
