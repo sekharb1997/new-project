@@ -7,7 +7,13 @@
                   </div>
             </div>
         </div>
-        <div class="app-box filter-panel">           
+        <div class="app-box filter-panel">      
+            <div class="d-inline-flex">
+                <a *ngIf="securityRights('SUBJECT_SETUP_ADD')" class="btn app-btn" href="javascript:void(0);" (click)="openQuickFix()">
+                    
+                    <span><i class="fa fa-bolt"></i>&nbsp;&nbsp;Quick Setup</span>
+                </a>
+            </div>&nbsp;&nbsp;  
             <div class="d-inline-flex">
                 <a *ngIf="securityRights('SUBJECT_SETUP_ADD')" class="btn app-btn" href="javascript:void(0);" (click)="addSubjectSetup()">
                     <i class="fa fa-plus" aria-hidden="true"></i>

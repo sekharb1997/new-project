@@ -18,4 +18,9 @@ export class SubjectSetupService extends CRUDService<SchoolSubject> {
         return this.baseService.put(`${APIConstant.subjectChangeOrder}?${query}`, {});
     }
 
+    getDefaultSubjects(boardName){
+        const query = CommonUtility.convertToUrlParams(boardName);
+        return this.baseService.get(`${APIConstant.defaultSubjects}?${query}`);
+    }
+
 }

@@ -46,7 +46,8 @@ export const APIConstant = {
     hallTicket: `${apiPath}/academics/hallticket`,
     hallTicketDownload: `${apiPath}/academics/hallticket/download`,
     deleteExam: `${apiPath}/academics/exams`,
-    generateProgressReport: `${apiPath}/documents/get`
+    generateProgressReport: `${apiPath}/documents/get`,
+    defaultSubjects: `${apiPath}/academics/subjects/default`,
 };
 
 export const PublicAPI = [];

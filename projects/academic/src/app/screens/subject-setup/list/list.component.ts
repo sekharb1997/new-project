@@ -8,6 +8,7 @@ import { SchoolSubject } from 'models';
 import { ActivatedRoute } from '@angular/router';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { RoleService } from 'projects/common/src/lib';
+import { SubjectQuickSetupComponent } from '../quick-setup/quick-setup-popup.component';
 
 @Component({
     templateUrl: './list.component.html',
@@ -27,6 +28,7 @@ export class SubjectSetupListComponent implements OnInit {
     }
     loading: boolean;
     subjectSetupModalRef: BsModalRef;
+    quickSetupModalRef: BsModalRef;
     frmRequest: FormGroup;
 
     ngOnInit() {
@@ -120,5 +122,16 @@ export class SubjectSetupListComponent implements OnInit {
 
     securityRights(group: string) {
         return this.roleService.securityRights(group);
+    }
+
+    openQuickFix()
+    {
+        const initialState = {};
+        this.quickSetupModalRef = this.modalService.show(SubjectQuickSetupComponent, { initialState,class: "modal-lg" });
+        this.subjectSetupModalRef.content.onClose.subscribe((result) => {
+            if (result) {
+                this.getSubjects();
+            }
+        });
     }
 }

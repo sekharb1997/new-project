@@ -12,7 +12,7 @@ import { AddEditWeekOffComponent } from '../add-edit-week-off/add-edit-week-off.
 import { AddEditCalendarEventComponent } from '../add-edit/add-edit.component';
 import { ExamScheduleComponent } from '../exam-schedule/exam-schedule.component';
 import { ImportHolidayComponent } from '../import-holiday/import-holiday.component';
-import { CustomDateFormatter } from './ custom-date-formatter.provider';
+import { CustomDateFormatter } from './custom-date-formatter.provider';
 import { EventColor } from 'calendar-utils';
 import { addDays, addHours, endOfMonth, startOfDay, subDays } from 'date-fns';
 import { Observable } from 'rxjs';

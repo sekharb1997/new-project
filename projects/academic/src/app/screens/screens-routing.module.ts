@@ -25,6 +25,7 @@ import { EditExaminationPopupComponent } from "./examination-setup/examination-s
 import { AcademicYearSetupListComponent } from "./academic-year-setup/list/list.component";
 import { AddEditAcademicYearSetupComponent } from "./academic-year-setup/academic-year-add-edit-popup/academic-year-add-edit-popup.component";
 import { AddEditChangeCurrentYearComponent } from "./academic-year-setup/change-current-year-popup/change-current-year-add-edit-popup.component";
+import { SubjectQuickSetupComponent } from "./subject-setup/quick-setup/quick-setup-popup.component";
 
 const routes: Routes = [
     {
@@ -69,7 +70,7 @@ export class ScreensRoutingModule { }
 export const ScreensComponents = [
     ScreensComponent, SubjectSetupListComponent, SubjectTeacherMappingListComponent, AcademicYearSetupListComponent,
     AssessmentComponent, RemarksComponent, ResultComponent, GradeSetupComponent, ReportCardSetupComponent,
-    ExaminationSetupComponent, StudentHouseMapping, StudentPromoteDemoteComponent, StudentSubjectPopupComponent, TimetableComponent, EditExaminationPopupComponent
-];
+    ExaminationSetupComponent, StudentHouseMapping, StudentPromoteDemoteComponent, StudentSubjectPopupComponent, TimetableComponent, EditExaminationPopupComponent,
+    ];
 
-export const ScreensEntryComponents = [AddEditSubjectSetupComponent, SubjectTeacherAddEditPopupComponent, AddEditGradeSetupComponent, AddEditReportCardSetupComponent, EditExaminationPopupComponent, AddEditAcademicYearSetupComponent,AddEditChangeCurrentYearComponent];
+export const ScreensEntryComponents = [AddEditSubjectSetupComponent, SubjectTeacherAddEditPopupComponent, AddEditGradeSetupComponent, AddEditReportCardSetupComponent, EditExaminationPopupComponent, AddEditAcademicYearSetupComponent,AddEditChangeCurrentYearComponent,SubjectQuickSetupComponent];
