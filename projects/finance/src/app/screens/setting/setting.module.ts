@@ -5,6 +5,7 @@ import { BsDatepickerModule } from "ngx-bootstrap/datepicker";
 import { ModalModule } from "ngx-bootstrap/modal";
 import { SettingRoutingComponents, SettingRoutingModule, SettingEntryComponents } from "./setting-routing.module";
 import { AccordionModule } from "ngx-bootstrap/accordion";
+import { NguCarouselModule } from "@ngu/carousel";
 
 @NgModule({
     declarations: [...SettingRoutingComponents, ...SettingEntryComponents],
@@ -15,6 +16,7 @@ import { AccordionModule } from "ngx-bootstrap/accordion";
         BsDatepickerModule.forRoot(),
         ModalModule.forRoot(),
         AccordionModule.forRoot(),
+        NguCarouselModule
     ],
     providers: [],
     entryComponents: [...SettingEntryComponents],
