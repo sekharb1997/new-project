@@ -1,7 +1,6 @@
 <header class="header-menu">
     <top-header-bar [apps]="apps"></top-header-bar>
-    <div class="bottom-header">
-        <div class="container-fluid wrapper_services">
+        <!-- <div class="container-fluid wrapper_services">
             <div class="tabs">
                 <ul>
                     <li *ngIf="securityRights('STUDENT_SEARCH')">
@@ -42,6 +41,47 @@
                     </li>
                 </ul>
             </div>
-        </div>
-    </div>
+        </div> -->
+
+<div class="sidebar">
+                <div class="logo_details" style="text-align: center;">
+                  <div class="logo_name">Expand Menu</div>
+                  <img style="width: 18px; height: 18px; margin-left:20px;" src="assets/icons/Vector.png" id="btn"/>
+                </div>
+                <hr style="background-color: #5A50FF; margin-top: 0px;">
+                <ul class="nav-list" *ngIf="securityRights('STUDENT_SEARCH')">
+                    <li (click)="closeReports()">
+                      <a [routerLink]="['/student']" routerLinkActive="active">
+                          <i class="fa fa-id-badge active" aria-hidden="true"></i>
+                        <span class="link_name">Student Management</span>
+                      </a>
+                    </li>
+                    <li (click)="closeReports()" *ngIf="securityRights('STUDENT_BULK_UPDATE')">
+                        <a [routerLink]="['/import/bulkupdate']" routerLinkActive="active">
+                        <i class="fa fa-list-ol active" aria-hidden="true"></i>
+                          <span class="link_name">Bulk Update</span>
+                        </a>
+                    </li>
+                    <li (click)="closeReports()" *ngIf="securityRights('STUDENT_IMPORT')">
+                        <a [routerLink]="['/import/student']" routerLinkActive="active">
+                            <i class="fa fa-upload active" aria-hidden="true"></i>
+                            <span class="link_name">Import</span>
+                        </a>
+                    </li>
+                    <li class="profile">
+                    <hr style="background-color: #5A50FF; margin-top: 0px;">
+                    <div class="profile_details">
+                      <div class="profile_content">
+                        <li *ngIf="securityRights('STUDENT_BIRTHDAY_REPORT') || securityRights('STUDENT_CONTACT_REPORT') || securityRights('STUDENT_DROPOUT_REPORT')
+                        || securityRights('STUDENT_MISSING_INFO_REPORT') || securityRights('STUDENT_STRENGTH_REPORT') || securityRights('STUDENT_REPORT')">
+                        <a href="javascript:void(0);" routerLinkActive="active" (click)="openReports()">
+                            <i class="fa fa-bar-chart active" aria-hidden="true"></i>
+                                  <span class="link_name">Reports</span>
+                              </a>
+                         </li>
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
 </header>
