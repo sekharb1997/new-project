@@ -46,7 +46,7 @@ import { TreeviewModule } from 'ngx-treeview';
 import { PreviewComponent } from './components/preview/preview.component';
 import { ChangeTemplateComponent } from './components/change-template/change-template.component';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
-import {NguCarouselModule} from "@ngu/carousel";
+import { NguCarouselModule } from "@ngu/carousel";
 import { SinglePreviewComponent } from './components/single-preview/single-preview.component';
 
 const components = [

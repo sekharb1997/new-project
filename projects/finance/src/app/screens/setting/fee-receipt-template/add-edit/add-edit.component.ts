@@ -5,6 +5,7 @@ import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { DocumentTemplateSetup, FeeHead, FeeReceiptTemplate } from "models";
 import { NgxSpinnerService } from 'ngx-spinner';
 import { FeeReceiptTemplateService } from "@finance-core";
+import { NguCarouselConfig } from "@ngu/carousel";
 
 @Component({
     selector: "app-add-edit-fee-receipt-template",
@@ -22,6 +23,18 @@ export class AddEditFeeReceiptTemplateComponent implements OnInit {
     selectedTemplate: any;
     tableData: any;
     feeHeadsList: FeeHead[] = [];
+    public carouselTile: NguCarouselConfig = {
+        grid: { xs: 1, sm: 1, md: 1, lg: 1, all: 0 },
+        slide: 1,
+        speed: 250,
+        point: {
+            visible: true
+        },
+        load: 2,
+        velocity: 0,
+        touch: true,
+        easing: 'cubic-bezier(0, 0, 0.2, 1)'
+    };
 
     constructor(
         private feeReceiptTemplateService: FeeReceiptTemplateService,
