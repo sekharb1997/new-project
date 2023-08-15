@@ -5,7 +5,7 @@
 
     <!-- Page content -->
     <div ng-sidebar-content>
-        <header-bar (openSlider)="sidebar.open()"></header-bar>
+        <header-bar (openSlider)="sidebar.open()" (close)="sidebar.close()"></header-bar>
         <router-outlet></router-outlet>
     </div>
 
