@@ -1,4 +1,4 @@
-import { NgModule } from "@angular/core";
+import { NgModule , CUSTOM_ELEMENTS_SCHEMA} from "@angular/core";
 import { ScreensComponents, ScreensEntryComponents, ScreensRoutingModule } from "./screens-routing.module";
 import { LayoutModule } from "../layout";
 import { SharedModule } from "../shared/shared.module";
@@ -7,11 +7,20 @@ import { ModalModule } from "ngx-bootstrap/modal";
 import { BsDropdownModule } from "ngx-bootstrap/dropdown";
 import { DragDropModule } from "@angular/cdk/drag-drop";
 import { SidebarModule } from "ng-sidebar";
+import { ProBoardComponent } from "../components/pro-board.component";
+import { cardInfoComponent } from "../components/card-info/cardInfo.component";
+import { ProListComponent } from "../components/pro-list/pro-list.component";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { SearchNamePipe } from "../shared/pipes/search.pipe";
+import { CardViewComponent } from "../components/card-view/card-view.component";
+
+
 
 @NgModule({
-    declarations: [...ScreensComponents, ...ScreensEntryComponents],
+    declarations: [...ScreensComponents, ...ScreensEntryComponents, ProBoardComponent, cardInfoComponent, ProListComponent, CardViewComponent, SearchNamePipe],
     imports: [
         LayoutModule,
+        FormsModule,
         ScreensRoutingModule,
         SharedModule,
         BsDatepickerModule.forRoot(),
@@ -19,6 +28,7 @@ import { SidebarModule } from "ng-sidebar";
         ModalModule.forRoot(),
         BsDropdownModule.forRoot(),
         DragDropModule,
+        ReactiveFormsModule  
     ],
     entryComponents: [ScreensEntryComponents],
     providers: [],

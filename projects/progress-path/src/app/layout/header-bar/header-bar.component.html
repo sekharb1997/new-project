@@ -5,10 +5,18 @@
             <div class="tabs">
                 <ul>
                     <li>
-                        <a >
-                            
+                        <a>
                             <i class="inactive"> <img src="assets/icons/dashboard.svg" alt="Icon" /></i>
                             <span>Dashboard</span>
+                        </a>
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+
+                        <a [routerLink]="['/scrum-board']" routerLinkActive="active">
+                            <i class="fa fa-tachometer" aria-hidden="true"></i>
+                            <span>Scrum Board</span>
                         </a>
                     </li>
                 </ul>

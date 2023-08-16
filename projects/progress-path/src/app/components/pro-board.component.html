@@ -1,0 +1,79 @@
+<section>
+  <div class="container-fluid" >
+
+    <!-- <div class="app-box filter-panel">
+       <input type="text" class="form-control"  name="search" [(ngModel)]="searchText" autocomplete="off" placeholder="Search cards" mt-3/>
+    </div> -->
+    <div class="app-box filter-panel">
+      <div class="col-sm-7 col-12 d-inline-flex">
+    <div class="search-panel">
+      <div class="wrapper-input">
+          <i class="fa fa-search" aria-hidden="true"></i>
+          <input type="text" placeholder="Search here using responsible person, due date and task tile"
+              aria-describedby="button-addon2"  outSideClick
+               >
+          <a class="filter-icon"  id="button-addon2">
+              <img class="img-filter" src="assets/images/advance_filter.png">
+          </a>
+      </div>
+      <div class="serach-items " >
+          <ul>
+              <!-- <li *ngFor="let item of student$ | async">
+                  <a href="javascript:void(0);" (click)="itemClicked($event,item)">
+                      <label>{{ item.firstName }} {{item.lastName}}
+                          <ng-container *ngIf="isSchool">
+                              <ng-container *ngIf="item.rollNbr">&nbsp;|&nbsp;{{ item.rollNbr }}</ng-container>
+                              <ng-container *ngIf="item.classroom?.courseName">&nbsp;|&nbsp;{{ item.classroom?.courseName }}</ng-container>
+                              <ng-container *ngIf="item.classroom?.classroomName">-{{item.classroom?.classroomName}}</ng-container>
+                          </ng-container>
+                          <ng-container *ngIf="!isSchool">
+                              <ng-container *ngIf="item.rollNbr">&nbsp;|&nbsp;{{ item.rollNbr }}</ng-container>
+                              <ng-container *ngIf="item.classroom?.degreeName">&nbsp;|&nbsp;{{ item.classroom?.degreeName }}</ng-container>
+                              <ng-container *ngIf="item.classroom?.deptName">-{{item.classroom?.deptName}}</ng-container>
+                              <ng-container *ngIf="item.classroom?.courseName">-{{ item.classroom?.courseName }}</ng-container>
+                              <ng-container *ngIf="item.classroom?.classroomName">-{{item.classroom?.classroomName}}</ng-container>
+                          </ng-container>
+                      </label>
+                      <ng-container *ngIf ="item.recordStatus == 'DROPPED'"><span class="badge badge-primary" style="font-size: 70%; color:white">Dropped</span></ng-container>
+                  </a>
+              </li> -->
+          </ul>
+      </div>
+      
+      
+  </div>
+  
+</div>
+<div class="button-container">
+    <button class="blue-button">My Tasks</button>
+    <button class="toggle-button" (click)="toggleButton.toggleColor()" #toggleButton>Team Tasks</button>
+
+</div>
+  
+  
+<div>
+    <a class="btn app-btn"  [routerLink]="['..', 'add']">
+        <i class="fa fa-plus" aria-hidden="true"></i>
+        <span>Add New Task</span>
+    </a>
+</div>
+</div>
+    <div class="app-box mb-5 card-panel">
+        <!-- <div>
+          <button (click)="toggleUsers()">Toggle User Data</button>
+        </div> -->
+        <div class="d-flex"  cdkDropListGroup>
+          
+            <div 
+              class="board-dnd-list"
+              proboardlist
+              *ngFor="let lane of lanes"
+              [lane]="lane"
+              >{{lane}}</div>
+            </div>
+
+          
+
+        </div>
+  </div>
+</section>

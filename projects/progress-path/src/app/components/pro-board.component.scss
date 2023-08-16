@@ -1,0 +1,54 @@
+.board-dnd-list {
+    margin-right: .5rem;
+    flex-direction: column;
+    border-radius: .125rem;  
+    flex-shrink: 0;
+    //width: calc(25% - 8px);
+    min-height: calc(100vh - 10vh);;
+    min-width: 20%;
+  }
+
+  :host {
+    width: 100%;
+}
+
+.card-panel
+{
+  overflow-x: scroll;
+}
+
+.button-container {
+  display: flex;
+  gap: 10px;
+}
+
+.blue-button {
+  background-color: blue;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.toggle-button {
+  background-color: white;
+  color: blue;
+  border: 2px solid blue;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.toggle-button.blue {
+  background-color: blue;
+  color: white;
+}
+
+
+.img-filter {
+    left: -22px;
+    top: -6px;
+    cursor: pointer;
+}
+
+
+
