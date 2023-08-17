@@ -18,6 +18,7 @@ import { SubjectQuickSetupComponent } from '../quick-setup/quick-setup-popup.com
 export class SubjectSetupListComponent implements OnInit {
 
     data: SchoolSubject[] = [];
+    selectedSubjects = new Set();
     constructor(private spinner: NgxSpinnerService,
         private subjectSetupService: SubjectSetupService,
         private modalService: BsModalService,
@@ -67,6 +68,9 @@ export class SubjectSetupListComponent implements OnInit {
                 const bOrder = b.displayOrder || 9999;
                 return aOrder - bOrder;
             });
+            this.data.forEach((subject:any)=>{
+                this.selectedSubjects.add(subject.defaultSchoolSubjectSetupId)
+            })
             this.loading = false;
             this.spinner.hide();
         }, (error) => {
@@ -126,7 +130,9 @@ export class SubjectSetupListComponent implements OnInit {
 
     openQuickFix()
     {
-        const initialState = {};
+        const initialState = {
+            selectedSubjects:this.selectedSubjects
+        };
         this.quickSetupModalRef = this.modalService.show(SubjectQuickSetupComponent, { initialState,class: "modal-lg" });
         this.subjectSetupModalRef.content.onClose.subscribe((result) => {
             if (result) {
