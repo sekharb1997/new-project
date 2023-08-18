@@ -20,4 +20,23 @@ export class ProgressPathService extends CRUDService<any> {
         return this.baseService.get(`${APIConstant.departments}`);
     }
 
+    getStatusByDepatment(department) {
+        return this.baseService.get(`${APIConstant.statusByDepartment}?departmentName=${department}`);
+    }
+
+    deleteStatus(statusId, department) {
+        return this.baseService.delete(`${APIConstant.deleteStatusByDepartment}?departmentName=${department}&statusId=${statusId}`);
+    }
+
+    getDefaultTaskStates() {
+        return this.baseService.get(`${APIConstant.defaultTaskStates}`);
+    }
+
+    addStatus(data) {
+        return this.baseService.post(`${APIConstant.addStatus}?departmentName=${data.departmentName}`, data);
+    }
+
+    updateStatus(data) {
+        return this.baseService.put(`${APIConstant.updateStatus}?departmentName=${data.departmentName}&statusId=${data.statusId}`, data);
+    }
 }

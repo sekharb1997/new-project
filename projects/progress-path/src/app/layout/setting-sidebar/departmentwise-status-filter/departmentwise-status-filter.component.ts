@@ -21,9 +21,9 @@ export class DepartmentWiseStatusFilterComponent implements OnInit {
 
     getDepartmentOptions() {
         this.progressPathService.getDepartments().subscribe((x) => {
-          this.departmentOptions = x;
+            this.departmentOptions = x;
         });
-      }
+    }
 
     submit() {
         this.reportClick.emit({
