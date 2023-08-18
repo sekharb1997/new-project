@@ -10,7 +10,7 @@
                 <div *ngFor="let tile of additionalSubjects; let i = index">
                     <div class="card mb-3 " role="button" style="border:none;margin:20px;">
                         <div class="card-body" style="padding:0.5rem 1rem 0.5rem 1rem;"
-                         [ngStyle]="{background: tile.isSelected ? '#D6E7CB' : '#FFFFFF'}">
+                         [ngStyle]="{background:selectedSubjects.has(tile.defaultSchoolSubjectSetupId) ? '#D6E7CB' : '#FFFFFF'}">
                             <span class="card-title">{{tile.subjectName}}</span>
                         </div>
                     </div>

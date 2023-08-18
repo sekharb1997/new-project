@@ -20,6 +20,7 @@ export class SubjectQuickSetupComponent implements OnInit {
     isEditMode: boolean;
     nextDisplayOrder: number;
     additionalSubjects: any = [];
+    selectedSubjects:any
 
     constructor(
         private formBuilder: FormBuilder,
@@ -33,7 +34,10 @@ export class SubjectQuickSetupComponent implements OnInit {
         const request = {boardName : 'CBSE'};
         this.subjectSetupService.getDefaultSubjects(request).subscribe((response) => {
             this.additionalSubjects = response;
+            console.log( this.additionalSubjects)
         });
+        
+        console.log(this.selectedSubjects)
 
     }
 
