@@ -1,0 +1,158 @@
+import { Component, OnInit } from '@angular/core';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { RoleService } from 'projects/common/src/lib';
+import _ from 'lodash';
+import { ProgressPathService } from '../../core/service/progress-path.service';
+import { CommonConstant } from '../../core';
+
+@Component({
+  selector: 'app-dashboard',
+  templateUrl: './dashboard.component.html',
+  styleUrls: ['./dashboard.component.scss']
+})
+export class DashboardComponent implements OnInit {
+
+  constructor(private progressPathService: ProgressPathService,
+    private roleService: RoleService,
+    private spinner: NgxSpinnerService) { }
+
+  myTaskStatusList: any[];
+  teamTaskStatusList: any[];
+  allTaskReport: any[];
+  agingReport: any[];
+  colorScheme = {
+    domain: ['#5AA454', '#A10A28', '#C7B42C', '#AAAAAA']
+  };
+  colorScheme1 = {
+    domain: ['#9D96FF']
+  };
+  colorScheme2 = {
+    domain: ['#e46e6a']
+  };
+  randomColourScheme = { domain: [] };
+  randomColourSchemeForAll = { domain: [] };
+  colour: any;
+
+  view: any[] = [700, 400];
+  view1: any[] = [250, 200];
+
+  // options
+  showXAxis: boolean = true;
+  showYAxis: boolean = true;
+  gradient: boolean = true;
+  showLegend: boolean = true;
+  showXAxisLabel: boolean = false;
+  showYAxisLabel: boolean = false;
+  showLabels: boolean = true;
+  isDoughnut: boolean = true;
+  legendPosition: string = 'below';
+
+  ngOnInit(): void {
+    this.getMyTaskStatus();
+    this.getTeamTaskStatus();
+    this.getAllTasks();
+    this.getAgingReport();
+  }
+
+  getMyTaskStatus() {
+    this.spinner.show();
+    this.myTaskStatusList = [];
+    this.progressPathService.getMyTaskStatus(window.sessionStorage.getItem(CommonConstant.employeeId)).subscribe(
+      (result: any) => {
+        if (result) {
+          for (const [key, value] of Object.entries(result)) {
+            let obj = {
+              name: key,
+              value: value
+            }
+
+            this.myTaskStatusList.push(obj);
+          }
+        }
+        this.spinner.hide();
+      },
+      (error) => {
+        this.myTaskStatusList = [];
+        this.spinner.hide();
+      }
+    );
+  }
+
+  getTeamTaskStatus() {
+    this.spinner.show();
+    this.teamTaskStatusList = [];
+    this.progressPathService.getEmployeeInfo(window.sessionStorage.getItem(CommonConstant.employeeId)).subscribe(res => {
+      if (res) {
+        this.progressPathService.getTeamTaskStatus(res['department']).subscribe(
+          (result: any) => {
+            if (result) {
+              for (const [key, value] of Object.entries(result)) {
+                let obj = {
+                  name: key,
+                  value: value
+                }
+    
+                this.teamTaskStatusList.push(obj);
+              }
+            }
+            this.spinner.hide();
+          },
+          (error) => {
+            this.teamTaskStatusList = [];
+            this.spinner.hide();
+          }
+        );
+      }
+    });
+  }
+
+  getAllTasks() {
+    this.spinner.show();
+    this.allTaskReport = [];
+    this.progressPathService.getAllTasksByEmployeeProfileId(window.sessionStorage.getItem(CommonConstant.employeeId)).subscribe(
+      (result: any) => {
+        if (result && result.length > 0) {
+          this.allTaskReport = result;
+        }
+      },
+      (error) => {
+        this.allTaskReport = [];
+        this.spinner.hide();
+      }
+    );
+  }
+
+  getAgingReport() {
+    this.spinner.show();
+    this.agingReport = [];
+    this.progressPathService.getAgingReport(window.sessionStorage.getItem(CommonConstant.employeeId)).subscribe(
+      (result: any) => {
+        this.colour = [];
+        for (const [key, value] of Object.entries(result)) {
+          let obj = {
+            value: value,
+            name: key,
+            legend: key
+          }
+          this.agingReport.push(obj);
+          let color = Math.floor(0x1000000 * Math.random()).toString(16);
+          this.randomColourScheme.domain.push('#' + ('000000' + color).slice(-6));
+          this.colour.push({
+            colour: '#' + ('000000' + color).slice(-6),
+            name: key
+          });
+        }
+        this.spinner.hide();
+      },
+      (error) => {
+        this.agingReport = [];
+        this.spinner.hide();
+      }
+    );
+  }
+
+  securityRights(group: string) {
+    return this.roleService.securityRights(group);
+  }
+
+}

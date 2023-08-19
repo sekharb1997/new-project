@@ -39,4 +39,24 @@ export class ProgressPathService extends CRUDService<any> {
     updateStatus(data) {
         return this.baseService.put(`${APIConstant.updateStatus}?departmentName=${data.departmentName}&statusId=${data.statusId}`, data);
     }
+
+    getMyTaskStatus(employeeProfileId) {
+        return this.baseService.get(`${APIConstant.getAllTasksStatisticsByEmployeeProfileId}?assignedEmpId=${employeeProfileId}`);
+    }
+
+    getTeamTaskStatus(departmentName) {
+        return this.baseService.get(`${APIConstant.getAllTasksStatisticsByDeptName}?deptName=${departmentName}`);
+    }
+
+    getEmployeeInfo(employeeProfileId: any): Observable<any> {
+        return this.baseService.get<any>(`${APIConstant.employeeInfo}/basicInfo?employeeProfileId=` + employeeProfileId);
+    }
+
+    getAllTasksByEmployeeProfileId(employeeProfileId) {
+        return this.baseService.get(`${APIConstant.getAllTasks}?assignedEmpId=${employeeProfileId}`);
+    }
+
+    getAgingReport(employeeProfileId) {
+        return this.baseService.get(`${APIConstant.getAgingReport}?assignedEmpId=${employeeProfileId}`);
+    }
 }

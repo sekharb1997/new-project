@@ -12,7 +12,12 @@ export const APIConstant = {
     deleteStatusByDepartment: `${apiPath}/progresspath/statusdefinition/DeleteStatus/ByDepartmentName`,
     defaultTaskStates: `${apiPath}/progresspath/statedefinition/GetAllDefaultTaskStates`,
     addStatus: `${apiPath}/progresspath/statusdefinition/AddStatus/ByDepartmentName`,
-    updateStatus: `${apiPath}/progresspath/statusdefinition/UpdateStatus/ByDepartmentName`
+    updateStatus: `${apiPath}/progresspath/statusdefinition/UpdateStatus/ByDepartmentName`,
+    getAllTasksStatisticsByEmployeeProfileId: `${apiPath}/progresspath/taskdefinition/task-statistics/by-empid`,
+    getAllTasksStatisticsByDeptName: `${apiPath}/progresspath/taskdefinition/task-statistics/by-deptname`,
+    employeeInfo: `${apiPath}/hr/employees`,
+    getAllTasks: `${apiPath}/progresspath/taskdefinition/getAllTasks/EmployeeProfileId`,
+    getAgingReport: `${apiPath}/progresspath/taskdefinition/task-agingreport/by-empid`
 };
 
 export const PublicAPI = [];

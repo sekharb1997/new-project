@@ -12,6 +12,10 @@ const routes: Routes = [
         children: [
             { path: "scrum-board", component: ProBoardComponent },
             {
+                path: "dashboard",
+                loadChildren: () => import("./dashboard/dashboard.module").then(m => m.DashboardModule),
+            },
+            {
                 path: "setting",
                 loadChildren: () => import("./setting/setting.module").then((m) => m.SettingModule),
             },
