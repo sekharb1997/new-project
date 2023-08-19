@@ -1,0 +1,40 @@
+<form novalidate [formGroup]="statusForm" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Status Setup</h4>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Status Name<span class="required">*</span></label>
+                <input type="text" class="form-control" formControlName="statusCd" placeholder="Status Name" />
+                <validation-message [control]="statusForm.controls.statusCd" message="Status Name"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label>Task State<span class="required">*</span></label>
+                <ng-select [items]="taskStates" formControlName="stateId" bindLabel="stateCd"
+                    bindValue="stateId" [multiple]="false" placeholder="Select Task State">
+                </ng-select>
+                <validation-message [control]="statusForm.controls.stateId" message="Task State"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row mt-3" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger text-center">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i
+                class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn pull-right save-btn"><i class="fa fa-floppy-o"
+                aria-hidden="true"></i>&nbsp;Save </button>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false"
+    text="Request has been {{ isEdit ? 'edited' : 'added' }} successfully." icon="success" (close)="saveClose()">
+</swal>
