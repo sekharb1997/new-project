@@ -13,6 +13,7 @@ export class ProBoardComponent implements OnInit {
   
   lanes: any;
   isBlue: boolean = false;
+  myTask: any = true;
 
 
 
@@ -63,6 +64,10 @@ export class ProBoardComponent implements OnInit {
     })
   }
   
+  switchBoard()
+  {
+    this.myTask = !this.myTask;
+  }
   
 
 }
