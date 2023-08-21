@@ -89,6 +89,10 @@ export class EnquiryStatisticsComponent implements OnInit {
   }
 
   private getEnquiryStats(status: string) {
+    this.campaignArea = [];
+    this.channel = [];
+    this.leadSource = [];
+    this.status = [];
     this.spinner.show();
     let searchParams = {
       reportType: status,
