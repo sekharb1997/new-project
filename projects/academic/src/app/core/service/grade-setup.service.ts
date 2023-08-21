@@ -11,4 +11,7 @@ export class GradeSetupService extends CRUDService<GradeSetup> {
         super(baseService, APIConstant.gradeSetup);
     }
 
+    copyGradeSetup(data: any) {
+        return this.baseService.post<any>(`${APIConstant.copyGradeSetup}`, data);
+    }
 }

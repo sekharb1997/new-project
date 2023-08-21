@@ -13,9 +13,15 @@
             <div class="col-1">
                 <button class="app-btn outline" (click)="get()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
             </div>
-            <div class="col-5"></div>
-            
+            <div class="col-3"></div>
             <div class="col-2 d-inline-flex" style="justify-content: end;">
+                <a *ngIf="classroomIdList && subjectId" href="javascript:void(0);" class="btn app-btn"
+                    (click)="copyGradeSetup()" [ngClass]="{'disabled-div' : !resultData || resultData.length == 0}">
+                    <i class="fa fa-plus" aria-hidden="true"></i>
+                    <span>Copy Grade Setup</span>
+                </a>
+            </div>
+            <div class="col-2 d-inline-flex">
                 <a *ngIf="securityRights('GRADE_SETUP_ADD') && classroomIdList" href="javascript:void(0);" class="btn app-btn"
                     (click)="addEditGradeSetup(null)">
                     <i class="fa fa-plus" aria-hidden="true"></i>
