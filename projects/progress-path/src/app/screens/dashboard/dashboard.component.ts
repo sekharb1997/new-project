@@ -33,7 +33,7 @@ export class DashboardComponent implements OnInit {
   randomColourSchemeForAll = { domain: [] };
   colour: any;
 
-  view: any[] = [700, 400];
+  view: any[] = [500, 400];
   view1: any[] = [250, 200];
 
   // options
@@ -91,7 +91,7 @@ export class DashboardComponent implements OnInit {
                   name: key,
                   value: value
                 }
-    
+
                 this.teamTaskStatusList.push(obj);
               }
             }
