@@ -219,28 +219,31 @@ export class MarksEntryComponent implements OnInit {
               }
             }
             if ((!s?.marksList[m].skillId && ((s?.marksList[m].marksScored === null || s?.marksList[m].marksScored === '') || (s?.marksList[m].maxMarks === null))) && s?.marksList[m].isMapped != false) {
-              Swal.fire({
-                title: `Warning`,
-                text: "Please enter marks for all students",
-                icon: 'warning',
-                showCancelButton: false,
-                confirmButtonColor: '#3085d6',
-                confirmButtonText: 'Ok',
-                allowOutsideClick: false
-              });
-              return;
+              // Swal.fire({
+              //   title: `Warning`,
+              //   text: "Please enter marks for all students",
+              //   icon: 'warning',
+              //   showCancelButton: false,
+              //   confirmButtonColor: '#3085d6',
+              //   confirmButtonText: 'Ok',
+              //   allowOutsideClick: false
+              // });
+              // return;
+              s.marksList[m].marksScored = null;
+              // s.marksList[m].maxMarks = null;
             }
             if (s?.marksList[m].skillId && (!s?.marksList[m].grade || s?.marksList[m].grade === '') && s?.marksList[m].isMapped != false) {
-              Swal.fire({
-                title: `Warning`,
-                text: "Please enter marks for all students",
-                icon: 'warning',
-                showCancelButton: false,
-                confirmButtonColor: '#3085d6',
-                confirmButtonText: 'Ok',
-                allowOutsideClick: false
-              });
-              return;
+              // Swal.fire({
+              //   title: `Warning`,
+              //   text: "Please enter marks for all students",
+              //   icon: 'warning',
+              //   showCancelButton: false,
+              //   confirmButtonColor: '#3085d6',
+              //   confirmButtonText: 'Ok',
+              //   allowOutsideClick: false
+              // });
+              // return;
+              s.marksList[m].grade = null;
             }
           }
         }
