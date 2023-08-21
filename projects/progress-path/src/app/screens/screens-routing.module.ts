@@ -2,6 +2,7 @@ import { Routes, RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
 import { ScreensComponent } from "./screens.component";
 import { AuthGuard } from "projects/common/src/public-api";
+import { ProBoardComponent } from "../components/pro-board.component";
 
 const routes: Routes = [
     {
@@ -9,7 +10,15 @@ const routes: Routes = [
         canActivate: [AuthGuard],
         component: ScreensComponent,
         children: [
-           
+            { path: "scrum-board", component: ProBoardComponent },
+            {
+                path: "dashboard",
+                loadChildren: () => import("./dashboard/dashboard.module").then(m => m.DashboardModule),
+            },
+            {
+                path: "setting",
+                loadChildren: () => import("./setting/setting.module").then((m) => m.SettingModule),
+            },
         ],
     },
 ];

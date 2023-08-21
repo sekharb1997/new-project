@@ -1,0 +1,43 @@
+
+  
+  .issue-wrap {
+    touch-action: manipulation;
+    cursor: -webkit-grab;
+    cursor: grab;
+    margin-bottom: 5px;
+  }
+
+  .user{
+    color: green;
+  }
+  
+  .issue {
+      flex-grow: 1;
+      flex-direction: column;
+      border-radius: .125rem;    
+      background-color: #fff;    
+      transition-property: all;
+      transition-duration: .1s;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      padding: 10px;
+      height: 151px;
+      width :95%;
+      border-left: 3px solid;
+    border-left-color:  orange;
+    border-radius: 0.25rem;
+
+  }
+
+  .issue-text{
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 20px;
+    color: #0E3E69;
+    text-align: left;
+    height:calc(75%);
+}

@@ -1,0 +1,24 @@
+<div class="status-list">
+    <div class="status-box">
+      
+       <p class="status-text">{{ lane.status }}</p>
+    </div>
+    <br/>
+    <div
+      class="issue-card-container pl-2"
+      cdkDropList
+      [cdkDropListData]="lane.value"
+      (cdkDropListDropped)="drop($event)"
+      [id]="lane.status"
+    >
+      <cardInfo
+        *ngFor="let issue of lane.value"
+        [issue]="issue"
+        [cdkDragData]="issue"
+        cdkDrag
+      >
+      </cardInfo>
+    </div>
+   </div>
+  
+

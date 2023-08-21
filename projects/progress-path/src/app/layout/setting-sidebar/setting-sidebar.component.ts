@@ -4,6 +4,7 @@ import { CommonUtility, LookupService } from 'projects/common/src/public-api';
 import { RoleService } from 'projects/common/src/lib';
 
 enum Setting {
+    DepartmentWiseStatus = 'departmentwise-status-setup'
 }
 
 @Component({

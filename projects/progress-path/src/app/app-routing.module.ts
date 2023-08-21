@@ -2,6 +2,7 @@ import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { ModuleLoadGuard } from "projects/common/src/lib";
 import { ValidateComponent } from "./validate/validate.component";
+import { ProBoardComponent } from "./components/pro-board.component";
 
 const routes: Routes = [
     {

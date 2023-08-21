@@ -1,0 +1,119 @@
+.board-dnd-list {
+    margin-right: .5rem;
+    flex-direction: column;
+    border-radius: .125rem;  
+    flex-shrink: 0;
+    //width: calc(25% - 8px);
+    min-height: calc(100vh - 10vh);;
+    min-width: 20%;
+  }
+
+  :host {
+    width: 100%;
+}
+
+.card-panel
+{
+  overflow-x: scroll;
+}
+
+.button-container {
+  display: flex;
+  gap: 10px;
+}
+
+.blue-button {
+  background-color: blue;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.toggle-button {
+  background-color: white;
+  color: blue;
+  border: 2px solid blue;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.toggle-button.blue {
+  background-color: blue;
+  color: white;
+}
+
+
+.img-filter {
+    left: -22px;
+    top: -6px;
+    cursor: pointer;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 145px;
+  height: 34px;
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #5B50FF;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #5B50FF;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(100px);
+  -ms-transform: translateX(100px);
+  transform: translateX(100px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 30px;
+  padding: 8px;
+}
+
+.on {
+   padding: 26px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+
+

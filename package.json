@@ -77,6 +77,7 @@
     "angular-wizard-form": "^0.4.1",
     "angularx-qrcode": "^2.3.7",
     "bootstrap": "^4.5.0",
+    "ng2-search-filter": "0.4.7",
     "date-fns": "^2.15.0",
     "dom-to-image": "^2.6.0",
     "file-saver": "^2.0.2",
