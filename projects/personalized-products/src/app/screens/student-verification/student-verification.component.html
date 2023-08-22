@@ -62,7 +62,8 @@
                     <div class="col-auto" *ngIf="profileType === 'Employee' && securityRights('VERIFY_STUDENTS')">
                         <button type="button" class="app-btn"
                             [disabled]="(studentsData.length == 0) || (selected.length ==0)"
-                            (click)="verifyEmployees()"><i class="fa fa-pencil" aria-hidden="true"></i>&nbsp;&nbsp;Verify
+                            (click)="verifyEmployees()"><i class="fa fa-pencil"
+                                aria-hidden="true"></i>&nbsp;&nbsp;Verify
                             {{profileType}}</button>
                     </div>
                 </div>

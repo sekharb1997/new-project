@@ -55,8 +55,15 @@ export class NewOrderComponent implements OnInit {
 
   getDepartmentOptions() {
     this.productService.getDepartments().subscribe((x) => {
-      this.departmentOptions = x;
-      // this.selectAllForDropdownItems(this.departmentOptions);
+      // this.departmentOptions = x;
+      if(x && x.length > 0) {
+        x.forEach(element => {
+          this.departmentOptions.push({
+            value: element
+          })
+        });
+      }
+      this.selectAllForDropdownItems(this.departmentOptions);
     });
   }
 
