@@ -8,6 +8,7 @@ import { SchoolSubject } from 'models';
 import { ActivatedRoute } from '@angular/router';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { RoleService } from 'projects/common/src/lib';
+import { ClasswiseSubjectQuickSetupComponent } from '../quick-setup/quick-setup-popup.component';
 
 @Component({
     templateUrl: './list.component.html',
@@ -17,6 +18,7 @@ import { RoleService } from 'projects/common/src/lib';
 export class SubjectTeacherMappingListComponent implements OnInit {
 
     data: SchoolSubject[] = [];
+    selectedSubjects = new Set();
     constructor(private spinner: NgxSpinnerService,
         private academicService: AcademicSubjectsClassroomService,
         private modalService: BsModalService,
@@ -28,6 +30,7 @@ export class SubjectTeacherMappingListComponent implements OnInit {
     options: string[] = OptionSubject;
     classroomId: number = null;
     showNote = true;
+    quickSetupModalRef: BsModalRef;
 
     ngOnInit() {
         //this.getAllEmployeeData();
@@ -61,6 +64,13 @@ export class SubjectTeacherMappingListComponent implements OnInit {
         this.spinner.show();
         this.academicService.get({ classroomId: classroomId, showTeacher: true }).subscribe((result) => {
             if(result && result.length > 0) {
+                result.forEach(subject => {
+                    console.log("selectedSubjects "+JSON.stringify(subject))
+                    if(subject.defaultSchoolSubjectSetupId)
+                    {
+                        this.selectedSubjects.add(subject.defaultSchoolSubjectSetupId);
+                    }
+                })
                 this.data = result.sort((a, b) => {
                     return a.displayOrder - b.displayOrder;
                 });
@@ -133,5 +143,11 @@ export class SubjectTeacherMappingListComponent implements OnInit {
 
     securityRights(group: string) {
         return this.roleService.securityRights(group);
+    }
+
+    openQuickFix()
+    {
+        const initialState = { selectedSubjects : this.selectedSubjects };
+        this.quickSetupModalRef = this.modalService.show(ClasswiseSubjectQuickSetupComponent, { initialState,class: "modal-lg" });
     }
 }

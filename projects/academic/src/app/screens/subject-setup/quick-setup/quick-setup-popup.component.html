@@ -1,4 +1,4 @@
-<form novalidate [formGroup]="frmSubjectSetup" (submit)="save(issueSwal)">
+
     <div class="modal-header">
         <h4 class="title">Quick Subject Setup</h4>
         <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
@@ -26,7 +26,7 @@
         <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
         <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
     </div>
-</form>
+
 
 <swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been {{ isEditMode ? 'edited' : 'added' }} successfully." icon="success"
     (close)="close()">

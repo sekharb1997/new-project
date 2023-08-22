@@ -14,12 +14,20 @@
                 </app-single-classroom>
                 <button class="app-btn outline" style="margin-left: 10px;" (click)="filter()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
             </div>
+            <div class="col-sm-3 col-12 d-inline-flex">
+            <div class="d-inline-flex">
+                <a *ngIf="securityRights('SUBJECT_SETUP_ADD')" class="btn app-btn" href="javascript:void(0);" (click)="openQuickFix()">
+                    
+                    <span><i class="fa fa-bolt"></i>&nbsp;&nbsp;Quick Setup</span>
+                </a>
+            </div>&nbsp;&nbsp;  
 
             <a *ngIf="securityRights('SUBJECT_TEACHER_MAPPING_ADD')" [ngClass]="{'disabled-div' : !classroomId}" class="btn app-btn"
                 href="javascript:void(0);" (click)="classroomId && add()">
                 <i class="fa fa-plus" aria-hidden="true"></i>
                 <span>Add Subject</span>
             </a>
+            </div>
         </div>
         <div class="app-box mb-5">
             <div class="row title-row">

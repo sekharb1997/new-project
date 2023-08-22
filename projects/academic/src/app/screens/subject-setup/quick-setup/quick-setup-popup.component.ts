@@ -13,7 +13,7 @@ export class SubjectQuickSetupComponent implements OnInit {
 
     subjectSetup: any = {};
     onClose: Subject<boolean> = new Subject();
-    frmSubjectSetup: FormGroup;
+    
     isFormSubmitted: boolean;
 
     error: string;
