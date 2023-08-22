@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { RoleService, UserAuthService } from 'projects/common/src/public-api';
 import { Location } from '@angular/common';
+import { SchoolService } from './core/service';
+
 
 @Component({
   selector: 'app-root',
@@ -11,13 +13,16 @@ export class AppComponent implements OnInit {
 
   constructor(
     private authService: UserAuthService,
-    private roleService: RoleService) {
+    private roleService: RoleService,
+    private schoolService: SchoolService) {
   }
 
   ngOnInit() {
     // this.getToken();
     this.getSecurityGroups();
+    
   }
+ 
 
   private getToken() {
     const urlParams = new URLSearchParams(window.location.search);

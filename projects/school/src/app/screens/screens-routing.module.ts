@@ -6,6 +6,9 @@ import { SchoolProfileComponent } from "./profile/profile.component";
 import { SchoolClassSectionComponent } from "./class-section/class-section.component";
 import { SchoolDegreeDepartmentComponent } from "./degree-department/degree-department.component";
 import { ClassSectionCreationComponent } from "./class-section/class-section-creation/class-section-creation.component";
+import { BranchComponent } from "./branch/branch.component";
+import { SettingsBarComponent } from "../layout/settings-bar/settings-bar.component";
+
 
 const routes: Routes = [
     {
@@ -16,8 +19,9 @@ const routes: Routes = [
             { path: "class-section", component: SchoolClassSectionComponent },
             { path: "degree-department", component: SchoolDegreeDepartmentComponent },
             { path: "profile", component: SchoolProfileComponent },
-        ],
+            {path:'branch',component: BranchComponent,canActivateChild:[AuthGuard]}],
     },
+    {path:'settings',component: SettingsBarComponent},
 ];
 
 @NgModule({
@@ -30,7 +34,8 @@ export const ScreensComponents = [
     ScreensComponent,
     SchoolClassSectionComponent,
     SchoolDegreeDepartmentComponent,
-    SchoolProfileComponent
+    SchoolProfileComponent,
+    BranchComponent
 ];
 
 export const ScreensEntryComponents = [];
