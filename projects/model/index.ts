@@ -57,3 +57,4 @@ export * from "./assessment-category";
 export * from "./assignment";
 export * from "./biometric-config";
 export * from "./communication-setup";
+export * from "./new-schools";

@@ -1,0 +1,176 @@
+  <div class="container-fluid mt-4 class1">
+    <div class="app-box filter-panel">
+        <div class="col-sm-6 d-inline-flex">
+            <div class="search-panel">
+                <div class="wrapper-input">
+                    <i class="fa fa-search" aria-hidden="true"></i>
+                    <input type="text" placeholder="Search here.." />
+                </div>
+            </div>
+            <button class="app-btn outline" (click)="searchSelectionEvent()"><i
+                    class="fa fa-search"></i>&nbsp;Search</button>
+        </div>
+
+        <a *ngIf="securityRights('CLASSROOM_SETUP_ADD') && courseList.length==0" class="btn app-btn"
+           >
+            <span><i class="fa fa-bolt"></i>&nbsp;&nbsp;Quick Setup</span>
+        </a>
+        <a class="btn app-btn" (click)="addClass()">
+            <i class="fa fa-plus" aria-hidden="true" style="color: white;" ></i>
+            <span>Add New Branch</span>
+        </a>
+    </div>
+    <div class="app-box mb-5">
+        <div class="title-row">
+            <span class="title">
+                Branches
+            </span>
+            <!-- <div class="col">
+                <input type="checkbox" name="status" (change)="getCourses()">
+                <span style="padding-left: 5px;">Show Inactive Classes</span>
+            </div> -->
+        </div>
+        <div class="form-body mx-0" *ngIf="courseList && courseList.length > 0;">
+            <div class="row">
+                <div class="col-3">
+                    <ul class="list-group app-ul-list" cdkDropList (cdkDropListDropped)="classDrop($event)">
+                        <li cdkDrag class="list-group-item" *ngFor="let item of schools; let i = index"
+                            (click)="getSections(item)" [ngClass]="{ active: selectedCourse?.courseId === item.courseId }">
+                            {{ item.schoolName }}
+                            <div class="dropdown" dropdown container="body">
+                                <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true" dropdownToggle
+                                    placement="bottom right"></i>
+                                <ul id="basic-link-dropdown" *dropdownMenu class="dropdown-menu dropdown-menu-right"
+                                    role="menu" aria-labelledby="basic-link">
+                                    <li *ngIf="securityRights('CLASSROOM_SETUP_EDIT')">
+                                        <button class="dropdown-item app-icon-button outline"
+                                            (click)="editClassFromList(item)">
+                                            <i class="fa fa-pencil"></i> Edit
+                                        </button>
+                                    </li>
+                                    <li *ngIf="securityRights('CLASSROOM_SETUP_DELETE')">
+                                        <button type="button"
+                                            
+                                            class="dropdown-item app-icon-button danger">
+                                            <i class="fa fa-trash"></i> Delete
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col pl-0" *ngIf="selectedCourse">
+                    
+                    <form novalidate [formGroup]="schoolForm" (submit)="save()">
+                        <div class="app-box mb-5">
+                            <div class="title-row">
+                                <span class="title">{{ isEdit ? 'Edit' : ''}} Branch Details</span>
+                                <div class="d-inline-flex" *ngIf="isEdit">
+                                    <!-- <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button> -->
+                                    <!-- <button type="button" (click)="cancel()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button> -->
+                                </div>
+                                <div class="d-inline-flex" *ngIf="!isEdit && securityRights('SCHOOL_PROFILE_EDIT')">
+                                    <button type="button" class="app-btn" (click)="isEdit = true;isEditButton = false; disableEnableFormControl()">
+                                        <i class="fa fa-pencil mr-1"></i>Edit</button>
+                                </div>
+                            </div>
+                            <div class="form-body">
+                                <div class="row mt-3 mb-2">
+                                    <div class="col-12">
+                                        <p class="title">General Information</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-8">
+                                        <div class="row">
+                                            <div class="col-6 form-group">
+                                                <label>Institute Name</label>
+                                                <input type="text" class="form-control" formControlName="schoolName" aria-describedby="instituteName" readonly />
+                                            </div>
+                                            <div class="col-6 form-group">
+                                                <label>Institute Type</label>
+                                                <input type="text" class="form-control"  formControlName="instituteType" aria-describedby="instituteType" readonly />
+                                            </div>
+                                            <div class="col-6 form-group">
+                                                <label>Institute Code</label>
+                                                <input type="text" class="form-control"  formControlName="schoolCd" aria-describedby="schoolCd" readonly />
+                                            </div>
+                                            <div class="col-6 form-group">
+                                                <label>Educational Board</label>
+                                                <input type="text" class="form-control"  formControlName="educationBoard" aria-describedby="schoolCd" readonly />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4 py-2 text-center">
+                                        <app-image-upload [isEditMode]="isEditButton" [imageUrl]="image" (uploadedFile)="uploadedFile($event)"> </app-image-upload>
+                                    </div>
+                                </div>
+                                <hr />
+                                <div class="row mt-3 mb-2">
+                                    <div class="col-12">
+                                        <p class="title">Contact Information</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4 form-group">
+                                        <label>Email 1</label>
+                                        <input type="email" class="form-control"  formControlName="emailAddress1" aria-describedby="emailAddress1" readonly />
+                                    </div>
+                                    <div class="col-4 form-group">
+                                        <label>Email 2</label>
+                                        <input type="email" class="form-control"  formControlName="emailAddress2" aria-describedby="emailAddress2" readonly/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4 form-group">
+                                        <label>Mobile No. 1</label>
+                                        <input type="tel" class="form-control"  formControlName="phoneNumber1" aria-describedby="Phone Number 1" readonly/>
+                                    </div>
+                                    <div class="col-4 form-group">
+                                        <label>Mobile No. 2</label>
+                                        <input type="tel" class="form-control" formControlName="phoneNumber2" aria-describedby="Phone Number 2" readonly/>
+                                    </div>
+                                    <!-- <div class="col-4 form-group">
+                                        <label>Mobile No. 3</label>
+                                        <input type="text" class="form-control" formControlName="phoneNumber3" aria-describedby="Phone Number 3" />
+                                        <validation-message [control]="schoolForm.controls.phoneNumber3" message="Phone Number 3" [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                    </div>
+                                    <div class="col-4 form-group">
+                                        <label>Mobile No. 4</label>
+                                        <input type="text" class="form-control" formControlName="phoneNumber4" aria-describedby="Phone Number 4" />
+                                        <validation-message [control]="schoolForm.controls.phoneNumber4" message="Phone Number 4" [isFormSubmitted]="isFormSubmitted"></validation-message>
+                                    </div> -->
+                                </div>
+                                <div class="row">
+                                    <div class="col-4 form-group">
+                                        <label>Stree Address</label>
+                                        <input type="text" class="form-control" formControlName="streetAddress" aria-describedby="Stree Address" readonly/>
+                                    </div>
+                                    <div class="col-4 form-group">
+                                        <label>City</label>
+                                        <input type="text" class="form-control" formControlName="cityNm" aria-describedby="City" readonly/>
+                                    </div>
+                                    <div class="col-4 form-group">
+                                        <label>District</label>
+                                        <input type="text" class="form-control"  formControlName="district" aria-describedby="District" readonly/>
+                                    </div>
+                                    <div class="col-4 form-group">
+                                        <label>State</label>
+                                        <input type="text" class="form-control" formControlName="state" aria-describedby="State" readonly/>
+                                    </div>
+                                    <div class="col-4 form-group">
+                                        <label>Postal code</label>
+                                        <input type="text" class="form-control" formControlName="postalCd" aria-describedby="Postal code" readonly/>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

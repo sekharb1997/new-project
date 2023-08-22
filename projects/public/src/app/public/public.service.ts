@@ -33,6 +33,10 @@ export class PublicService {
         return this.baseService.post(`${APIConstant.schoolcreation}`, data);
     }
 
+    getSchool(){
+        return this.baseService.get(`${APIConstant.schoolcreation}`)
+    }
+
     createDefaultSetup(schoolCode: any){
         return this.baseService.post(`${APIConstant.defaultSetup}?schoolCode=${schoolCode}`, null);
     }

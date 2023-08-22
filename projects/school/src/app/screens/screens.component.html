@@ -1,11 +1,12 @@
 <ng-sidebar-container>
     <ng-sidebar #sidebar mode="over" [showBackdrop]="true" [animate]="true" position="right" [autoFocus]="true"
         sidebarClass="app-box sidebarClass" [(opened)]="sidebarOpened">
+        <app-settings-bar *ngIf="sidebarOpened" (close)="sidebar.close()"></app-settings-bar>
     </ng-sidebar>
 
     <!-- Page content -->
     <div ng-sidebar-content>
-        <header-bar (openSlider)="sidebar.open()"></header-bar>
+        <header-bar (openSlider)="sidebar.open()" (close)="sidebar.close()"></header-bar>
         <router-outlet></router-outlet>
     </div>
 
