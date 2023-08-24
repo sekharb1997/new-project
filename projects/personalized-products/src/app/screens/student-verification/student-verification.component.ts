@@ -52,8 +52,14 @@ export class StudentVerificationComponent implements OnInit {
 
   getDepartmentOptions() {
     this.productService.getDepartments().subscribe((x) => {
-      this.departmentOptions = x;
-      // this.selectAllForDropdownItems(this.departmentOptions);
+      if(x && x.length > 0) {
+        x.forEach(element => {
+          this.departmentOptions.push({
+            value: element
+          })
+        });
+      }
+      this.selectAllForDropdownItems(this.departmentOptions);
     });
   }
 

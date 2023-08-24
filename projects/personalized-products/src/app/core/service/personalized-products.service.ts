@@ -17,7 +17,7 @@ export class PersonalizedProductsService extends CRUDService<any> {
     }
 
     getDepartments() {
-        return this.baseService.get(`${APIConstant.departments}`);
+        return this.baseService.get<any>(`${APIConstant.departments}`);
     }
 
     getEmployeeByDepartmentListAndVerificationStatus(departments, isVerified): Observable<any> {
