@@ -16,14 +16,21 @@ export class ProtrackService  extends CRUDService<any> {
 
   }
 
-  getUsersData(): Observable<any>{
+  getUsersData(employeeId): Observable<any>{
 
-    return this.baseService.get<any>(`${APIConstant.progressPath}` + "?assignedEmpId=234", );
+    return this.baseService.get<any>(`${APIConstant.progressPath}` + "?assignedEmpId="+employeeId, );
  
   }
+
+  getAllEmployeeImages(): Observable<any> {
+    return this.baseService.get<any>(`${APIConstant.basePath}/documents/allFilesInFolder?module=Employees`);
+}
+
 
   SearchTasks(): Observable<any>{
     return this.baseService.get<any>(`${APIConstant.searchCards}` + "?searchString=Basha" );
 
   }
+
+
 }

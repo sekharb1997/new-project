@@ -1,6 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { JLane, MOCK_LANES } from "../shared/card-model";
 import { ProtrackService } from '../core/service/protrack.service';
+import { EmployeeService } from '@hr-core';
+import { Images } from '../core/constant';
+import { ProgressPathService } from '../core/service/progress-path.service';
+import { AddEditTaskComponent } from './add-task/add-edit-task.component';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
   selector: 'proboard',
@@ -14,16 +19,19 @@ export class ProBoardComponent implements OnInit {
   lanes: any;
   isBlue: boolean = false;
   myTask: any = true;
-
-
-
+  AddTaskModal: BsModalRef;
+  modalRef: BsModalRef;
+  department : String;
   
 
-
-  constructor(private proserv:ProtrackService) { }
+  constructor(private proserv:ProtrackService,
+              private hrService:EmployeeService,
+              private progressService:ProgressPathService,
+              private modalService: BsModalService) { }
 
   ngOnInit() {
-    //this.lanes = ["ABC","DEF"];
+    
+    this.getDepartment();
     this.getTaskDefinationData();
     this.findCards();
   }
@@ -43,10 +51,10 @@ export class ProBoardComponent implements OnInit {
 
   getTaskDefinationData()
   {
-    console.log(" inisid e task")
-    this.proserv.getUsersData().subscribe((res)=>{
+    console.log(" inisid e task");
+    const employeeId = sessionStorage.getItem("employeeId");
+    this.proserv.getUsersData(employeeId).subscribe((res)=>{
       
-
       this.lanes = Object.keys(res).map(key => {
         return {
             status: key,
@@ -67,7 +75,65 @@ export class ProBoardComponent implements OnInit {
   switchBoard()
   {
     this.myTask = !this.myTask;
+    const employeeId = sessionStorage.getItem("employeeId");
+    if(!this.myTask)
+    {
+      
+         this.progressService.getTaskDefByDeptName(this.department).subscribe((res) => {
+          this.lanes = Object.keys(res).map(key => {
+            return {
+                status: key,
+                value: res[key]
+            }
+         })
+      })
+    }
+    else
+    {
+      const employeeId = sessionStorage.getItem("employeeId");
+      this.proserv.getUsersData(employeeId).subscribe((res)=>{
+        
+        this.lanes = Object.keys(res).map(key => {
+          return {
+              status: key,
+              value: res[key]
+          }
+      });
+    });
+    }
   }
-  
 
+  getDepartment()
+  {
+    const employeeId = sessionStorage.getItem("employeeId");
+    this.progressService.getEmployeeInfo(employeeId).subscribe((res )=>{
+      this.department = res.department;
+    });
+  }
+
+  addTask()
+  {
+    const initialState = {};
+    this.AddTaskModal = this.modalService.show(AddEditTaskComponent, {initialState, class:"modal-xl" });
+  }
+
+  searchData(event)
+  {
+    console.log('eve '+event.keyCode)
+    if(event.keyCode === 13)
+    {
+      this.progressService.searchTaskWithInputText(this.searchText, this.department).subscribe((res) => {
+        this.lanes = Object.keys(res).map(key => {
+          return {
+              status: key,
+              value: res[key]
+          }
+      })
+    
+      });
+    }
+  }
+
+
+  
 }

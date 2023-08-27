@@ -17,7 +17,10 @@ export const APIConstant = {
     getAllTasksStatisticsByDeptName: `${apiPath}/progresspath/taskdefinition/task-statistics/by-deptname`,
     employeeInfo: `${apiPath}/hr/employees`,
     getAllTasks: `${apiPath}/progresspath/taskdefinition/getAllTasks/EmployeeProfileId`,
-    getAgingReport: `${apiPath}/progresspath/taskdefinition/task-agingreport/by-empid`
+    getAgingReport: `${apiPath}/progresspath/taskdefinition/task-agingreport/by-empid`,
+    tasksByDeptName: `${apiPath}/progresspath/taskdefinition/getAllTasks/responsibleTeam`,
+    searchWithString: `${apiPath}/progresspath/taskdefinition/search`,
+    advanceSearch: `${apiPath}/progresspath/taskdefinition/search`,
 };
 
 export const PublicAPI = [];
