@@ -13,11 +13,12 @@ import { ProListComponent } from "../components/pro-list/pro-list.component";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { SearchNamePipe } from "../shared/pipes/search.pipe";
 import { CardViewComponent } from "../components/card-view/card-view.component";
+import { ScrumSearchBoxComponent } from "../components/search-box/search-box.component";
 
 
 
 @NgModule({
-    declarations: [...ScreensComponents, ...ScreensEntryComponents, ProBoardComponent, cardInfoComponent, ProListComponent, CardViewComponent, SearchNamePipe],
+    declarations: [...ScreensComponents, ...ScreensEntryComponents, ProBoardComponent, ScrumSearchBoxComponent, cardInfoComponent, ProListComponent, CardViewComponent, SearchNamePipe],
     imports: [
         LayoutModule,
         FormsModule,

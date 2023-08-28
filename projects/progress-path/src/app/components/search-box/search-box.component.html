@@ -1,0 +1,71 @@
+<div class="search-panel">
+    <div class="wrapper-input">
+        <i class="fa fa-search" aria-hidden="true"></i>
+        <input type="text" placeholder="Search here using responsible person, due date and task tile" 
+            (keyup)="getSearch($event)" [(ngModel)]="searchStr" />
+        <!-- <a [ngClass]="{'d-none' : !isToggleItems}" href="#">Clear Search</a> -->
+        <a class="filter-icon" (click)="openSearch()" id="button-addon2">
+            <img class="img-filter" src="assets/images/advance_filter.png">
+        </a>
+    </div>
+    <!-- <div class="serach-items " [ngClass]="{'d-none' : !isToggleItems}">
+        <ul>
+            <li *ngFor="let item of employee$ | async">
+                <a href="javascript:void(0);" (click)="itemClicked($event,item)">
+                    <label>{{ item.firstName }} {{item.lastName}}</label>
+                    <span>{{item.employeeId}}</span>
+                </a>
+            </li>
+        </ul>
+    </div> -->
+</div>
+
+<ng-template #filterModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="exampleModalLongTitle">Advanced Search</h4>
+        <button type="button" id="modalClose" class="close" (click)="modalRef.hide()" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="form-section">
+            <form [formGroup]="filterForm">
+                <div class="form-rows">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Title</label>
+                                <input type="text" placeholder="Title" class="form-control" formControlName="title">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Assigned To</label>
+                                <input type="text" placeholder="Assigned To" class="form-control" formControlName="assignedTo">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Due Date</label>
+                                <div style="position: relative;">
+                                    <input type="text" class="form-control" formControlName="dueDate" placeholder="Due Date"
+                                        [bsConfig]="bsConfig" bsDatepicker required role="button">
+                                    <div class="icon-box caledar-icon">
+                                        <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="app-btn outline" (click)="modalRef.hide()"><i class="fa fa-times mr-1"></i>Cancel</button>
+        <!-- <button type="button" class="btn btn-info" (click)="resetFilter()"><i class="fa fa-refresh" aria-hidden="true"></i>&nbsp;Reset</button> -->
+        <button type="button" class="app-btn" (click)="searchData()"><i class="fa fa-search"></i>&nbsp;Search</button>
+    </div>
+</ng-template>
