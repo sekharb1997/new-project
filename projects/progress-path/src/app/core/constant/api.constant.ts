@@ -22,6 +22,7 @@ export const APIConstant = {
     tasksByDeptName: `${apiPath}/progresspath/taskdefinition/getAllTasks/responsibleTeam`,
     searchWithString: `${apiPath}/progresspath/taskdefinition/search`,
     advanceSearch: `${apiPath}/progresspath/taskdefinition/search`,
+    addTask:`${apiPath}/progresspath/taskdefinition`,
 };
 
 export const PublicAPI = [];

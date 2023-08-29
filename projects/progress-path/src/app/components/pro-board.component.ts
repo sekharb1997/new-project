@@ -6,7 +6,6 @@ import { ProgressPathService } from '../core/service/progress-path.service';
 import { CommonConstant } from '../core';
 import { EmployeeService } from '@hr-core';
 import { Images } from '../core/constant';
-import { ProgressPathService } from '../core/service/progress-path.service';
 import { AddEditTaskComponent } from './add-task/add-edit-task.component';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
@@ -30,11 +29,7 @@ export class ProBoardComponent implements OnInit {
   searchInput: any;
   isSearch = false;
 
-  constructor(private proserv: ProtrackService,
-    private progressService: ProgressPathService,
-    private spinner: NgxSpinnerService) { }
 
-  ngOnInit() {
   AddTaskModal: BsModalRef;
   modalRef: BsModalRef;
   department : String;
@@ -43,7 +38,8 @@ export class ProBoardComponent implements OnInit {
   constructor(private proserv:ProtrackService,
               private hrService:EmployeeService,
               private progressService:ProgressPathService,
-              private modalService: BsModalService) { }
+              private modalService: BsModalService,
+              private spinner: NgxSpinnerService) { }
 
   ngOnInit() {
     
@@ -121,7 +117,7 @@ export class ProBoardComponent implements OnInit {
     this.AddTaskModal = this.modalService.show(AddEditTaskComponent, {initialState, class:"modal-xl" });
   }
 
-  searchData(event)
+/*  searchData(event)
   {
     console.log('eve '+event.keyCode)
     if(event.keyCode === 13)
@@ -137,7 +133,7 @@ export class ProBoardComponent implements OnInit {
       });
     }
   }
-
+*/
 
   getSearchString(event) {
     this.searchString = event;
@@ -188,7 +184,7 @@ export class ProBoardComponent implements OnInit {
     }
   }
 
-  searchData(event, triggerOrigin?: string) {
+   searchData(event, triggerOrigin?: string) {
     this.searchInput = event;
     this.isSearch = true;
     // this.loading = true;
@@ -213,5 +209,5 @@ export class ProBoardComponent implements OnInit {
         });
       }
     });
-  }
+  } 
 }

@@ -3,6 +3,10 @@ import { BsModalRef } from "ngx-bootstrap/modal";
 import { Subject } from "rxjs";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { NgxSpinnerService } from "ngx-spinner";
+import { EmployeeService } from "@hr-core";
+import { ProgressPathService } from "../../core/service/progress-path.service";
+import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
+import { DefaultDateOption, UploadService } from "projects/common/src/public-api";
 
 @Component({
     templateUrl: "./add-edit-task.component.html",
@@ -13,24 +17,44 @@ import { NgxSpinnerService } from "ngx-spinner";
 export class AddEditTaskComponent implements OnInit {
 
     taskForm: FormGroup;
+    imageUrl: any;
+    uploadedFile: File;
+    uploadeFiles: File[] = [];
     onClose: Subject<boolean> = new Subject();
     isFormSubmitted: boolean;
     error: string;
     isEdit: boolean;
+    employees:any = [];
+    defaultSkill:any =[];
+    employeeData: any = [];
+    departments :any = [];
+    bsConfig: Partial<BsDatepickerConfig> = {
+        ...DefaultDateOption,
+    };
 
+    
     constructor(private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
-        private spinner: NgxSpinnerService,) {
+        private spinner: NgxSpinnerService,
+        private employeeService : EmployeeService,
+        private progressService : ProgressPathService,
+        private uploadService : UploadService) {
         this.createForm();
     }
 
     ngOnInit() {
-        
+        this.allEmployees();
+        this.getDepartments();
     }
 
     private createForm() {
         this.taskForm = this.formBuilder.group({
-            
+            title:["", Validators.required],
+            description:["", Validators.required],
+            assignedTo:[null, Validators.required],
+            participants:[[]],
+            responsibleTeam:["", Validators.required],
+            dueDate:[""],
         });
     }
 
@@ -48,5 +72,69 @@ export class AddEditTaskComponent implements OnInit {
     }
 
     save(modal: any) {
-    }    
+        this.isFormSubmitted = true;
+        if(this.taskForm.invalid)
+        {
+            return;
+        }
+        console.log("value "+this.uploadeFiles.length);
+        let participant1:any = [];
+            this.taskForm.value.participants.forEach(element => {
+                const participant = {
+                assignedEmpId : element.value,
+                assignedTo : element.display
+                }
+                participant1.push(participant) ;
+            });
+        
+        this.taskForm.get('participants').setValue(participant1)
+        console.log(this.taskForm.value);
+        this.progressService.addTask(this.taskForm.value).subscribe((response:any) => {
+            console.log(response);
+            this.uploadeFiles.forEach(file => {
+                this.UploadFilesForAssignment(response.taskId,file);
+            })
+        })
+        this.onClose.next(true);
+        this.bsModalRef.hide();
+    }  
+    
+    
+    allEmployees()
+    {
+        this.employeeService.getAllEmployees().subscribe((response) => {
+
+            this.employees = response;
+            this.employeeData = this.employees.map(x => ({ display: x.fullName, value: x.employeeProfileId }));
+        })
+    }
+
+    getDepartments()
+    {
+        this.progressService.getDepartments().subscribe((response) => {
+            this.departments = response;
+        });
+    }
+
+    handleFileInput(files: FileList) {
+        if (files.length > 0) {
+            const file = files[0];
+            this.uploadeFiles.push(file);
+        }
+    }
+
+    UploadFilesForAssignment(taskId: string, uploadfile: File ) {
+        this.spinner.show();
+        this.error = '';
+        if (uploadfile && taskId) {
+            let fileName = taskId ;
+            this.uploadService.uploadDocument('ProgressPath', fileName, '', uploadfile).subscribe(() => {
+                this.spinner.hide();
+            }, (error) => {
+                this.spinner.hide();
+                this.error = "Error occurred while uploading document."
+            })
+        }
+    }
+
 }
