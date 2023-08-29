@@ -18,6 +18,7 @@ export const APIConstant = {
     employeeInfo: `${apiPath}/hr/employees`,
     getAllTasks: `${apiPath}/progresspath/taskdefinition/getAllTasks/EmployeeProfileId`,
     getAgingReport: `${apiPath}/progresspath/taskdefinition/task-agingreport/by-empid`,
+    searchProBoard: `${apiPath}/progresspath/taskdefinition/search`,
     tasksByDeptName: `${apiPath}/progresspath/taskdefinition/getAllTasks/responsibleTeam`,
     searchWithString: `${apiPath}/progresspath/taskdefinition/search`,
     advanceSearch: `${apiPath}/progresspath/taskdefinition/search`,
