@@ -1,10 +1,12 @@
-import { Component, Input } from "@angular/core";
+import { Component, Input,Output,EventEmitter } from "@angular/core";
 import { Apps } from "models";
 import { AppService } from "projects/common/src/public-api";
 import { Router } from "@angular/router";
 import { RoleService, ThemeHelpersService } from "projects/common/src/lib";
 import { SchoolService } from "../../core/service";
 import { Type } from "../../core/constant";
+
+
 @Component({
     selector: "header-bar",
     templateUrl: "./header-bar.component.html",
@@ -13,7 +15,15 @@ import { Type } from "../../core/constant";
 export class HeaderBarComponent {
     apps: Apps[];
 
+    @Output()
+    openSlider: EventEmitter<void> = new EventEmitter();
+    @Output()
+    close: EventEmitter<void> = new EventEmitter();
+
     isSchool: boolean;
+
+    isSettings: boolean= false;
+    
 
     constructor(private appService: AppService,
         private router: Router,
@@ -24,6 +34,7 @@ export class HeaderBarComponent {
          }
 
     ngOnInit() {
+      
         
         this.schoolService.getSchoolProfileType().subscribe((response) => {
             this.isSchool = response.type === Type.school ? true : false;
@@ -33,7 +44,7 @@ export class HeaderBarComponent {
             // });
         });
         this.getAppData(); 
-        this.sidenav()
+        this.sidenav();
     }
 
     private getAppData() {
@@ -71,5 +82,18 @@ export class HeaderBarComponent {
                 }
             }
         
+    }
+
+    settingFunc(){
+      this.isSettings= !this.isSettings
+      if(this.isSettings){
+        this.openSlider.emit()
+      }else{
+        this.close.emit()
+      }
+    }
+
+    closeSettings(){
+        this.close.emit()
     }
 }

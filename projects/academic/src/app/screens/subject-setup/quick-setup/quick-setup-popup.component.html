@@ -1,4 +1,4 @@
-<form novalidate [formGroup]="frmSubjectSetup" (submit)="save(issueSwal)">
+
     <div class="modal-header">
         <h4 class="title">Quick Subject Setup</h4>
         <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
@@ -10,7 +10,7 @@
                 <div *ngFor="let tile of additionalSubjects; let i = index">
                     <div class="card mb-3 " role="button" style="border:none;margin:20px;">
                         <div class="card-body" style="padding:0.5rem 1rem 0.5rem 1rem;"
-                         [ngStyle]="{background: tile.isSelected ? '#D6E7CB' : '#FFFFFF'}">
+                         [ngStyle]="{background:selectedSubjects.has(tile.defaultSchoolSubjectSetupId) ? '#D6E7CB' : '#FFFFFF'}">
                             <span class="card-title">{{tile.subjectName}}</span>
                         </div>
                     </div>
@@ -26,7 +26,7 @@
         <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
         <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
     </div>
-</form>
+
 
 <swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been {{ isEditMode ? 'edited' : 'added' }} successfully." icon="success"
     (close)="close()">

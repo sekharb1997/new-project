@@ -48,6 +48,7 @@ export class SchoolSubject {
   classroomId: number;
   classroomSubjectId: number;
   teacherName: string;
+    defaultSchoolSubjectSetupId: any;
 }
 
 

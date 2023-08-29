@@ -1,0 +1,55 @@
+<form novalidate>
+    <div class="modal-header">
+        <h4 class="title">Copy Grade Setup</h4>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Source Classroom</label>
+                <app-single-classroom [value]="sourceClassroomId" (valueChange)="classroomChanged($event)">
+                </app-single-classroom>
+                <div class="app-text-danger" *ngIf="isFormSubmitted && !sourceClassroomId">Source Classroom is required
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Source Subject</label>
+                <ng-select [items]="subjectsList" bindLabel="subjectName" bindValue="subjectId"
+                    [(ngModel)]="sourceSubjectId" placeholder="Select subject" [ngModelOptions]="{standalone: true}">
+                </ng-select>
+                <div class="app-text-danger" *ngIf="isFormSubmitted && !sourceSubjectId">Source Subject is required
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Destination Classroom</label>
+                <app-multiple-classroom [(value)]="destionationClassroomIdList"
+                    (valueChange)="classroomChangedMultiple($event)">
+                </app-multiple-classroom>
+                <div class="app-text-danger"
+                    *ngIf="isFormSubmitted && (!destionationClassroomIdList || destionationClassroomIdList.length == 0)">
+                    Destination
+                    Classroom is required</div>
+            </div>
+        </div>
+        <div class="row mt-3" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger text-center">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i
+                class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="button" (click)="save(issueSwal)" class="app-btn pull-right"><i class="fa fa-floppy-o"
+                aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+    <!-- Modal footer end -->
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Grades has been copied successfully." icon="success"
+    (close)="saveClose()">
+</swal>

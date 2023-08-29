@@ -7,12 +7,17 @@ import { ModalModule } from "ngx-bootstrap/modal";
 import { BsDropdownModule } from "ngx-bootstrap/dropdown";
 import { DragDropModule } from "@angular/cdk/drag-drop";
 import { SidebarModule } from "ng-sidebar";
+import { FormsModule,ReactiveFormsModule } from "@angular/forms";
+import { BrowserModule } from "@angular/platform-browser";
+import { CommonModule } from "@angular/common";
+import { BranchComponent } from "./branch/branch.component";
 
 @NgModule({
     declarations: [...ScreensComponents, ...ScreensEntryComponents],
     imports: [
         LayoutModule,
         ScreensRoutingModule,
+        CommonModule,
         SharedModule,
         BsDatepickerModule.forRoot(),
         SidebarModule.forRoot(),

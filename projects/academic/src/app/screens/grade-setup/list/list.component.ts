@@ -6,6 +6,7 @@ import { AddEditGradeSetupComponent } from '../add-edit/add-edit.component';
 import { ActivatedRoute } from '@angular/router';
 import { AssessmentService } from "@academic-core";
 import { RoleService } from "projects/common/src/lib";
+import { CopyGradeSetupComponent } from "../copy-grade/copy-grade.component";
 
 @Component({
     templateUrl: "./list.component.html",
@@ -17,6 +18,7 @@ export class GradeSetupComponent implements OnInit {
     subjectsList: any[];
     subjectId: number;
     gradeSetupModalRef: BsModalRef;
+    copyGradeSetupModalRef: BsModalRef;
 
     constructor(
         private gradeSetupService: GradeSetupService,
@@ -70,6 +72,20 @@ export class GradeSetupComponent implements OnInit {
                 this.resultData = [];
             }
         );
+    }
+
+    copyGradeSetup() {
+        let initialState = {
+            sourceClassroomId: this.classroomIdList,
+            sourceSubjectId: this.subjectId,
+            gradeList: this.resultData
+        }
+        this.copyGradeSetupModalRef = this.modalService.show(CopyGradeSetupComponent, { initialState, class: "modal-md" });
+        this.copyGradeSetupModalRef.content.onClose.subscribe((result) => {
+            if (result) {
+                this.get();
+            }
+        });
     }
 
     addEditGradeSetup(rowIndex) {

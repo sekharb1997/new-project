@@ -15,6 +15,7 @@ import { AddEditSectionComponent } from "./components/add-edit-section/add-edit-
 import { AddEditDegreeComponent } from "./components/add-edit-degree/add-edit-degree.component";
 import { AddEditDepartmentComponent } from "./components/add-edit-department/add-edit-department.component";
 import { AddEditYearComponent } from "./components/add-edit-year/add-edit-year.component";
+import { BranchPopupComponent } from './components/branch-popup/branch-popup.component';
 
 const sharedModule = [
     CommonModule,
@@ -46,7 +47,7 @@ const sharedComponents = [
 const sharedServices = [];
 @NgModule({
     imports: [...sharedModule, ModalModule.forRoot(), BsDatepickerModule.forRoot()],
-    declarations: [...sharedDirectives, ...sharedComponents, ...sharedPipes, ...entryComponents],
+    declarations: [...sharedDirectives, ...sharedComponents, ...sharedPipes, ...entryComponents, BranchPopupComponent],
     providers: [...sharedServices],
     exports: [...sharedModule, ...sharedDirectives, ...sharedComponents, ...sharedPipes],
     entryComponents: [...entryComponents],

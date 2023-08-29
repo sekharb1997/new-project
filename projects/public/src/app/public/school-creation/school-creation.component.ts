@@ -72,6 +72,7 @@ export class SchoolCreationComponent {
             adminLastName: ["", Validators.required],
             adminEmail: ["", Validators.required],
             adminMobile: ["", [Validators.required, ValidationService.phoneNoValidator]],
+            isCentralOfficer:["N", Validators.required],
             address: this.formBuilder.group({
                 addressLine1: ["", Validators.required],
                 city: [""],
@@ -123,7 +124,10 @@ export class SchoolCreationComponent {
         this.spinner.hide();
         console.log('in save')
         this.publicService.addSchool(formData).subscribe((x: any) => {
-            this.createDefaultSetup(x.schoolCd);
+            if(this.schoolForm.controls['isCentralOfficer'].value == 'N')
+            {
+             this.createDefaultSetup(x.schoolCd);
+            }
             //this.spinner.hide();
             modal.fire();
         }, err => {

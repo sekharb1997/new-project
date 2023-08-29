@@ -48,6 +48,7 @@ export const APIConstant = {
     deleteExam: `${apiPath}/academics/exams`,
     generateProgressReport: `${apiPath}/documents/get`,
     defaultSubjects: `${apiPath}/academics/subjects/default`,
+    copyGradeSetup: `${apiPath}/academics/grade/copy-grade-setup`,
 };
 
 export const PublicAPI = [];

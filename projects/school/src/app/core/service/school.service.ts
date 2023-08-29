@@ -158,6 +158,10 @@ export class SchoolService extends CRUDService<any> {
         return this.baseService.getWithResponseType<string>(`${APIConstant.school}/logo`, "text").pipe(catchError(() => of(Images.user)));
     }
 
+    getSchoolBranches(){
+        return this.baseService.get("https://schooladminportal.com/spectrum-api/school/branches?groupCode=1012")
+    }
+
     uploadImage(file: File): Observable<any> {
         const queryParams = CommonUtility.convertObjectToParams({
             contentType: file.type,

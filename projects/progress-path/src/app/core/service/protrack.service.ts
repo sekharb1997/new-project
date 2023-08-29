@@ -16,11 +16,6 @@ export class ProtrackService extends CRUDService<any> {
 
   }
 
-  getUsersData(): Observable<any> {
-
-    return this.baseService.get<any>(`${APIConstant.progressPath}` + "?assignedEmpId=234",);
-
-  }
 
   search(seach: string, department: any): Observable<any> {
     const params = CommonUtility.convertObjectToParams({
@@ -29,8 +24,25 @@ export class ProtrackService extends CRUDService<any> {
     });
     return this.baseService.get<any>(`${APIConstant.searchProBoard}?${params}`);
   }
+  
+  getUsersData(employeeId): Observable<any>{
+
+    return this.baseService.get<any>(`${APIConstant.progressPath}` + "?assignedEmpId="+employeeId, );
+ 
+  }
+
+  getAllEmployeeImages(): Observable<any> {
+    return this.baseService.get<any>(`${APIConstant.basePath}/documents/allFilesInFolder?module=Employees`);
+}
+
+
+  SearchTasks(): Observable<any>{
+    return this.baseService.get<any>(`${APIConstant.searchCards}` + "?searchString=Basha" );
+  }
 
   advanceSearchFilter(params: any, data: any): Observable<any> {
     return this.baseService.post(`${APIConstant.searchProBoard}?departmentName=${params}`, data);
   }
+
+
 }

@@ -81,6 +81,7 @@ export class ChapterSetupComponent implements OnInit {
                 }
             }, err => {
                 if (err.status == 406) {
+                    this.chapterData = [];
                     this.toastr.error(err['error'].message, 'Error');
                 }
             });

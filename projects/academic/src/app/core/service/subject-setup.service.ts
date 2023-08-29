@@ -23,4 +23,10 @@ export class SubjectSetupService extends CRUDService<SchoolSubject> {
         return this.baseService.get(`${APIConstant.defaultSubjects}?${query}`);
     }
 
+    getAllSubjectsBySchoolCode()
+    {
+       
+        return this.baseService.get(`${APIConstant.academicSubjects}`);
+    }
+
 }
