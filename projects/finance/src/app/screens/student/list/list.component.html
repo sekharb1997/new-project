@@ -58,7 +58,7 @@
                 [rowClass]="getRowClass" [rows]="studentData" selectionType="single" (select)="onSelect($event)"
                 [externalPaging]="true" [count]="total" [offset]="search.page" [limit]="search.size"
                 [externalSorting]="true" [loadingIndicator]="loading" (sort)="onSort($event)" (page)="setPage($event)">
-                <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="studentProfileId">
+                <ngx-datatable-column [flexGrow]="0.3" name="S.No" prop="studentProfileId">
                     <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
                         {{ isSearch ? advanceSearch.page * (originalPageSize ? originalPageSize : 10) + rowIndex + 1 :
                         search.page *

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from "@angular/core";
+import { Component, EventEmitter, Input, Output,HostListener } from "@angular/core";
 import { Apps } from "models";
 import { AppService } from "projects/common/src/public-api";
 import { Router } from "@angular/router";
@@ -21,7 +21,7 @@ export class HeaderBarComponent {
     closeReport: EventEmitter<void> = new EventEmitter();
 
     isSchool: boolean;
-
+    closeBtn:any;
     openSettingsNavBar: boolean = false;
     openReportsNavBar: boolean = false;
 
@@ -44,34 +44,47 @@ export class HeaderBarComponent {
         return this.roleService.securityRights(group);
     }
     
-    sidenav(){
-          const sidebar = document.querySelector(".sidebar");
-            const closeBtn = document.querySelector("#btn");
-            const searchBtn = document.querySelector(".bx-search")
+        sidenav(){
+            const sidebar = document.getElementById("sidebar_menu");
+            this.closeBtn = document.querySelector("#btn");
+                const searchBtn = document.querySelector(".bx-search")
+              document.addEventListener('mousedown',(event:any)=>{
+                const target= event.touches && event.touches.length>0? event.touches[0].target: event.target
+                  console.log(!sidebar.contains(target))
+                  if(!sidebar.contains(target)){
+                        sidebar.classList.remove('open')
+                        this.closeBtn.classList.replace("bx-menu-alt-right","bx-menu")
+                  }
+              })
         
-            closeBtn.addEventListener("click",function(){
-                sidebar.classList.toggle("open")
-                menuBtnChange()
-            })
-        
-            searchBtn.addEventListener("click",function(){
-                sidebar.classList.toggle("open")
-                menuBtnChange()
-            })
-        
-            function menuBtnChange(){
-                if(sidebar.classList.contains("open")){
-                    closeBtn.classList.replace("bx-menu","bx-menu-alt-right")
-                }else{
-                    closeBtn.classList.replace("bx-menu-alt-right","bx-menu")
-                }
             
+                this.closeBtn.addEventListener("click",function(){
+                    sidebar.classList.toggle("open")
+                    menuBtnChange()
+                })
+            
+                searchBtn.addEventListener("click",function(){
+                    sidebar.classList.toggle("open")
+                    menuBtnChange()
+                })
+            
+                function menuBtnChange(){
+                    const closeBtn = document.querySelector("#btn");
+                    if(sidebar.classList.contains("open")){
+                        closeBtn.classList.replace("bx-menu","bx-menu-alt-right")
+                    }else{
+                        closeBtn.classList.replace("bx-menu-alt-right","bx-menu")
+                    }
+            }
         }
-    }
+              
+        
+
     openCloseSettings(){
         this.closeReport.emit()
         this.openSettingsNavBar = !this.openSettingsNavBar
-        if(this.openSettingsNavBar)this.openSlider.emit();
+        if(this.openSettingsNavBar)
+        this.openSlider.emit();
         else this.close.emit();
     }
     openReports(){
@@ -80,9 +93,8 @@ export class HeaderBarComponent {
         if(this.openReportsNavBar) this.openReport.emit();
         else this.closeReport.emit();
     }
-
     clearnavBars(){
         this.close.emit();
-        this.closeReport.emit();
+        this.closeReport.emit()
     }
 }

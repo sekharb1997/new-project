@@ -1,5 +1,5 @@
 <section *ngIf="securityRights('FINANCE_STUDENT_SEARCH')">
-    <div class="container-fluid mb-5">
+    <div class="container-fluid mb-5 class1">
         <!-- Page Header start -->
         <div class="app-box summary-row" [ngClass]="studentData?.recordStatus == 'DROPPED' ? 'dropped' : ''">
             <div>
@@ -38,7 +38,7 @@
                     (click)="editHouseName()">
                     <i class="fa fa-pencil"></i> </button> -->
             </div>
-            <a style="float: right" class="btn app-btn" *ngIf="securityRights('STUDENT_FEE_ADD')"
+            <a style="float: right" class="btn app-btn class2" *ngIf="securityRights('STUDENT_FEE_ADD')"
                 (click)="addStudentFee()">
                 <i style="color: white;" class="fa fa-plus" aria-hidden="true"></i>
                 <span style="margin-left: 0em;">Add Student Fee</span>

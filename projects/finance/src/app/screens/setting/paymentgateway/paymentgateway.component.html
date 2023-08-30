@@ -1,5 +1,5 @@
 <section>
-    <div class="container-fluid">
+    <div class="container-fluid class1">
         <div class="alert alert-primary" style="font-size: 15px;" *ngIf="showNote" role="alert">
             <i class="fa fa-info-circle"></i>&nbsp;Payment gateway setup should be done for every fee head. This will help you to maintain different bank accounts for every fee head. Please contact us for more details.
             <button type="button" class="close" data-dismiss="alert" aria-label="Close" (click)="showNote = false">
@@ -9,7 +9,7 @@
         <div class="app-box filter-panel">
             <div class="col-sm-7 col-12 d-inline-flex">
             </div>
-            <a *ngIf="securityRights('PAYMENT_GATEWAY_SETUP_ADD')" class="btn app-btn" href="javascript:void(0);" (click)="addEditRequest()">
+            <a *ngIf="securityRights('PAYMENT_GATEWAY_SETUP_ADD')" class="btn app-btn class2" href="javascript:void(0);" (click)="addEditRequest()">
                 <i class="fa fa-plus" aria-hidden="true"></i>
                 <span>Add Payment Gateway Setup</span>
             </a>
