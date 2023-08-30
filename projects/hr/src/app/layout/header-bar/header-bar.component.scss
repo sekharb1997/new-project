@@ -34,11 +34,11 @@
   margin-right: 1px;
 }
 
-// .tooltip-css {
-//   color: white;
-//   padding: 10px;
-//   font-size: 15px;
-// }
+.tooltip-css {
+  color: white;
+  padding: 10px;
+  font-size: 15px;
+}
 
 .d-inline-flex {
 a {
@@ -231,33 +231,33 @@ list-style: none;
 
 }
 
-// .sidebar li .tooltip{
-// position: absolute;
-// top:-20px;
-// left:calc(100% + 15px);
-// z-index: 3;
-// background-color: white;
-// box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
-// padding: 6px 14px;
-// font-size: 10px;
-// font-weight: 200;
-// border-radius: 5px;
-// white-space: nowrap;
-// opacity: 0;
-// pointer-events: none;
-// }
+.sidebar li .tooltip{
+position: absolute;
+top:-20px;
+left:calc(100% + 15px);
+z-index: 3;
+background-color: white;
+box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+padding: 6px 14px;
+font-size: 10px;
+font-weight: 200;
+border-radius: 5px;
+white-space: nowrap;
+opacity: 0;
+pointer-events: none;
+}
 
-// .sidebar li:hover .tooltip{
-// opacity: 1;
-// pointer-events: auto;
-// transition: all 0.4s ease;
-// top:50%;
-// transform: translateY(-50%);
-// }
+.sidebar li:hover .tooltip{
+opacity: 1;
+pointer-events: auto;
+transition: all 0.4s ease;
+top:50%;
+transform: translateY(-50%);
+}
 
-// .sidebar.open li .tooltip{
-// display: none;
-// }
+.sidebar.open li .tooltip{
+display: none;
+}
 
 .sidebar input{
 font-size: 14px;
