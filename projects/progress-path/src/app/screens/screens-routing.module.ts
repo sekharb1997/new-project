@@ -17,6 +17,10 @@ const routes: Routes = [
                 loadChildren: () => import("./dashboard/dashboard.module").then(m => m.DashboardModule),
             },
             {
+                path: "sprints",
+                loadChildren: () => import("./sprints/sprints.module").then(m => m.SprintsModule),
+            },
+            {
                 path: "setting",
                 loadChildren: () => import("./setting/setting.module").then((m) => m.SettingModule),
             },
