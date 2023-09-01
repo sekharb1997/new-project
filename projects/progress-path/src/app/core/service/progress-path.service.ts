@@ -16,11 +16,10 @@ export class ProgressPathService extends CRUDService<any> {
         super(baseService, APIConstant.progresspath + "/");
     }
 
-    
-  getTaskDefByDeptName(departmentName)
-  {
-   return this.baseService.get<any>(`${APIConstant.tasksByDeptName}`+"?responsibleTeam="+departmentName)
-  }
+
+    getTaskDefByDeptName(departmentName) {
+        return this.baseService.get<any>(`${APIConstant.tasksByDeptName}` + "?responsibleTeam=" + departmentName)
+    }
     getAllEmployeeImages(): Observable<any> {
         return this.baseService.get<any>(`${APIConstant.basePath}/documents/allFilesInFolder?module=Employees`);
     }
@@ -69,19 +68,32 @@ export class ProgressPathService extends CRUDService<any> {
         return this.baseService.get(`${APIConstant.getAgingReport}?assignedEmpId=${employeeProfileId}`);
     }
 
-    searchTaskWithInputText(searchString,departmentName)
-    {
-        
-        return this.baseService.get(`${APIConstant.searchWithString}?searchString=`+searchString);
+    searchTaskWithInputText(searchString, departmentName) {
+
+        return this.baseService.get(`${APIConstant.searchWithString}?searchString=` + searchString);
     }
 
-    searchTasksWithInputObject(data,departmentName)
-    {
-        return this.baseService.post(`${APIConstant.advanceSearch}`, data); 
+    searchTasksWithInputObject(data, departmentName) {
+        return this.baseService.post(`${APIConstant.advanceSearch}`, data);
     }
 
-    addTask(input)
-    {
-        return this.baseService.post(`${APIConstant.addTask}`, input); 
+    addTask(input) {
+        return this.baseService.post(`${APIConstant.addTask}`, input);
+    }
+
+    getAllSprintsData(department) {
+        return this.baseService.get(`${APIConstant.allSprints}?departmentName=${department}`);
+    }
+
+    deleteSprint(sprintId) {
+        return this.baseService.delete(`${APIConstant.sprint}?sprintId=${sprintId}`);
+    }
+
+    addSprint(data) {
+        return this.baseService.post(`${APIConstant.sprint}`, data);
+    }
+
+    updateSprint(data) {
+        return this.baseService.put(`${APIConstant.sprint}?sprintId=${data.sprintId}`, data);
     }
 }

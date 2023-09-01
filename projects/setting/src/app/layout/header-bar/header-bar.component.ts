@@ -13,6 +13,8 @@ export class HeaderBarComponent {
     @Output()
     openSlider: EventEmitter<void> = new EventEmitter();
 
+    closeBtn:any;
+
     apps: Apps[];
 
     constructor(private appService: AppService, private roleService: RoleService) {
@@ -33,28 +35,37 @@ export class HeaderBarComponent {
         return this.roleService.securityRights(group);
     }
 
+   
     sidenav(){
-        const sidebar = document.querySelector(".sidebar");
-          const closeBtn = document.querySelector("#btn");
-          const searchBtn = document.querySelector(".bx-search")
-      
-          closeBtn.addEventListener("click",function(){
-              sidebar.classList.toggle("open")
-              menuBtnChange()
-          })
-      
-          searchBtn.addEventListener("click",function(){
-              sidebar.classList.toggle("open")
-              menuBtnChange()
-          })
-      
-          function menuBtnChange(){
-              if(sidebar.classList.contains("open")){
-                  closeBtn.classList.replace("bx-menu","bx-menu-alt-right")
-              }else{
-                  closeBtn.classList.replace("bx-menu-alt-right","bx-menu")
+        const sidebar = document.getElementById("sidebar_menu");
+        this.closeBtn = document.querySelector("#btn");
+            const searchBtn = document.querySelector(".bx-search")
+          document.addEventListener('mousedown',(event:any)=>{
+            const target= event.touches && event.touches.length>0? event.touches[0].target: event.target
+              if(!sidebar.contains(target)){
+                    sidebar.classList.remove('open')
+                    this.closeBtn.classList.replace("bx-menu-alt-right","bx-menu")
               }
-          
-      }
-  }
+          })
+    
+        
+            this.closeBtn.addEventListener("click",function(){
+                sidebar.classList.toggle("open")
+                menuBtnChange()
+            })
+        
+            searchBtn.addEventListener("click",function(){
+                sidebar.classList.toggle("open")
+                menuBtnChange()
+            })
+        
+            function menuBtnChange(){
+                const closeBtn = document.querySelector("#btn");
+                if(sidebar.classList.contains("open")){
+                    closeBtn.classList.replace("bx-menu","bx-menu-alt-right")
+                }else{
+                    closeBtn.classList.replace("bx-menu-alt-right","bx-menu")
+                }
+        }
+    }
 }

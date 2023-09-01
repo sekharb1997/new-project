@@ -23,7 +23,7 @@
         </div> -->
 
         
-        <div class="sidebar">
+        <div class="sidebar" id="sidebar_menu">
             <div class="logo_details" style="text-align: center;">
               <img style="width: 18px; height: 18px; margin-left:20px;" src="assets/icons/Vector.png" id="btn"/>
               <div class="logo_name">Expand Menu</div>
@@ -35,13 +35,14 @@
                 <i class="fa fa-table active" aria-hidden="true"></i>
                   <span class="link_name">Data Table Setup</span>
                 </a>
-    
+                 <span class="tooltip">Data Table Setup</span>
               </li>
               <li *ngIf="securityRights('APPLICATION_SETTINGS_VIEW')">
                 <a [routerLink]="['/application-setting']" routerLinkActive="active">
                     <i class="fa fa-cog active" aria-hidden="true"></i>
                   <span class="link_name">Application Settings</span>
                 </a>
+                <span class="tooltip">Application Settings</span>
                 </li>
             </ul>
           </div> 

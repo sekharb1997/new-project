@@ -43,7 +43,7 @@
             </div>
         </div> -->
 
-<div class="sidebar">
+              <div class="sidebar" id="sidebar_menu">
                 <div class="logo_details" style="text-align: center;">
                   <div class="logo_name">Expand Menu</div>
                   <img style="width: 18px; height: 18px; margin-left:20px;" src="assets/icons/Vector.png" id="btn"/>
@@ -55,18 +55,21 @@
                           <i class="fa fa-id-badge active" aria-hidden="true"></i>
                         <span class="link_name">Student Management</span>
                       </a>
+                      <span class="tooltip">Student Management</span>
                     </li>
                     <li (click)="closeReports()" *ngIf="securityRights('STUDENT_BULK_UPDATE')">
                         <a [routerLink]="['/import/bulkupdate']" routerLinkActive="active">
                         <i class="fa fa-list-ol active" aria-hidden="true"></i>
                           <span class="link_name">Bulk Update</span>
                         </a>
+                        <span class="tooltip">Bulk Update</span>
                     </li>
                     <li (click)="closeReports()" *ngIf="securityRights('STUDENT_IMPORT')">
                         <a [routerLink]="['/import/student']" routerLinkActive="active">
                             <i class="fa fa-upload active" aria-hidden="true"></i>
                             <span class="link_name">Import</span>
                         </a>
+                        <span class="tooltip">Import</span>
                     </li>
                     <li class="profile">
                     <hr style="background-color: #5A50FF; margin-top: 0px;">

@@ -1,19 +1,20 @@
 <header class="header-menu">
     <top-header-bar [apps]="apps"></top-header-bar>
     <div class="bottom-header">
-        <div class="sidebar">
+
+        <div class="sidebar" id="sidebar_menu">
         <div class="logo_details" style="text-align: center;">
           <div class="logo_name">Expand Menu</div>
-          <!-- <i class="fa fa-bars" id="btn"></i> -->
           <img style="width: 18px; height: 18px; margin-left:20px;" src="assets/icons/Vector.png" id="btn"/>
         </div>
         <hr style="background-color: #5A50FF; margin-top: 0px;">
         <ul class="nav-list" *ngIf="securityRights('FINANCE_DASHBOARD')">
           <li (click)="clearnavBars()">
             <a [routerLink]="['/dashboard']" routerLinkActive="active">
-                <i class="fas fa-poll active"></i>
+                <i class="fas fa-poll active" id="btn"></i>
               <span class="link_name">Dashboard</span>
             </a>
+            <span class="tooltip">Dashboard</span>
          </li>
 
           <li (click)="clearnavBars()" *ngIf="securityRights('FINANCE_STUDENT_SEARCH')">
@@ -21,6 +22,7 @@
             <i class="fas fa-hand-holding-usd active"></i>
               <span class="link_name">Fees</span>
             </a>
+            <span class="tooltip">Fees</span>
           </li>
 
           <li (click)="clearnavBars()" *ngIf="securityRights('FINANCE_EMPLOYEE_SEARCH')">
@@ -28,6 +30,7 @@
                 <i class="fas fa-coins active"></i>
               <span class="link_name">Salaries</span>
             </a>
+            <span class="tooltip">Salaries</span>
         </li>
 
           <li (click)="clearnavBars()" *ngIf="securityRights('EMPLOYEE_PAYROLL_VIEW')">
@@ -35,6 +38,7 @@
             <i class="fas fa-file-invoice-dollar active"></i>
               <span class="link_name">Payroll</span>
             </a>
+            <span class="tooltip">Payroll</span>
          </li>
 
           <li (click)="clearnavBars()" *ngIf="securityRights('OTHER_INCOME_EXPENSE_VIEW')">
@@ -42,6 +46,7 @@
                 <i class="fa fa-money active" aria-hidden="true"></i>
               <span class="link_name">Other Income/Expenses</span>
             </a>
+            <span class="tooltip">Other Income/Expenses</span>
         </li>
 
           <li (click)="clearnavBars()" *ngIf="securityRights('PURCHASES_VIEW') || securityRights('PURCHASE_PAYMENTS_VIEW') || securityRights('SUPPLIER_PROFILE_VIEW')">
@@ -49,6 +54,7 @@
                 <i class="fa fa-credit-card active" aria-hidden="true"></i>
               <span class="link_name">Purchases & Payments</span>
             </a>
+            <span class="tooltip">Purchases & Payments</span>
         </li>
 
           <li (click)="clearnavBars()" *ngIf="securityRights('UNCLEARED_FEE_PAYMENTS_VIEW')">
@@ -56,8 +62,8 @@
                 <i class="fas fa-file-invoice active"></i>
               <span class="link_name">Uncleared fee payment</span>
             </a>
-            
-</li>
+            <span class="tooltip">Uncleared fee payment</span>
+          </li>
 
           <li class="profile">
             <hr style="background-color: #5A50FF; margin-top: 0px;">
@@ -69,8 +75,8 @@
                         || securityRights('CONCESSION_SETUP_VIEW') || securityRights('PAYMENT_GATEWAY_SETUP_VIEW')
                         || securityRights('FEE_CATEGORY_MAPPING_VIEW') || securityRights('SALARY_COMPONENT_SETUP_VIEW')
                         || securityRights('BANK_ACCOUNT_SETUP_VIEW')" href="javascript:void(0);" (click)="openCloseSettings()">
-                        <i class="fa fa-cog" aria-hidden="true"></i>
-                      <span class="link_name">Settings</span>
+                        <i class="fa fa-cog" aria-hidden="true" id="btn"></i>
+                      <span class="link_name" >Settings</span>
                         </a>
                     </li>
         
@@ -81,16 +87,15 @@
                         || securityRights('STUDENT_FEE_COLLECTION_REPORT')" href="javascript:void(0);"
                         (click)="openReports()">
                             <i class="fa fa-bar-chart" aria-hidden="true"></i>
-                            <span class="link_name">Reports</span>
+                            <span class="tooltip">Reports</span>
                         </a>
-                
                   </li>
               </div>
             </div>
           </li>
         </ul>
       </div>
-
+    
 
 
 

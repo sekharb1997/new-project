@@ -23,6 +23,8 @@ export const APIConstant = {
     searchWithString: `${apiPath}/progresspath/taskdefinition/search`,
     advanceSearch: `${apiPath}/progresspath/taskdefinition/search`,
     addTask:`${apiPath}/progresspath/taskdefinition`,
+    allSprints: `${apiPath}/progresspath/sprintdefinition/all-sprints`,
+    sprint: `${apiPath}/progresspath/sprintdefinition`
 };
 
 export const PublicAPI = [];

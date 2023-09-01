@@ -1,5 +1,5 @@
 <section>
-    <div class="container-fluid">
+    <div class="container-fluid class1">
         <div class="app-box filter-panel"  *ngIf="securityRights('ACADEMIC_YEAR_SETUP_ADD')">
             <div class="col-auto col-sm-6 col-12 d-inline-flex">
                 <a class="btn app-btn" href="javascript:void(0);" (click)="changeCurrentYear()">
@@ -8,7 +8,7 @@
             </div>
             
             <div  *ngIf="securityRights('ACADEMIC_YEAR_SETUP_ADD')">
-                <a class="btn app-btn" href="javascript:void(0);" (click)="addAcademicYearSetup()">
+                <a class="btn app-btn class2" href="javascript:void(0);" (click)="addAcademicYearSetup()">
                     <i class="fa fa-plus" aria-hidden="true"></i>
                     <span>Add New Academic Year</span>
                 </a>
