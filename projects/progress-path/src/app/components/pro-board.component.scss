@@ -1,121 +1,231 @@
 .board-dnd-list {
-    margin-right: .5rem;
-    flex-direction: column;
-    border-radius: .125rem;  
-    flex-shrink: 0;
-    //width: calc(25% - 8px);
-    min-height: calc(100vh - 10vh);;
-    min-width: 20%;
-  }
+  margin-right: .5rem;
+  flex-direction: column;
+  border-radius: .125rem;  
+  flex-shrink: 0;
+  //width: calc(25% - 8px);
+  min-height: calc(100vh - 10vh);;
+  min-width: 20%;
+}
 
-  :host {
-    width: 100%;
+:host {
+  width: 100%;
 }
 
 .card-panel
 {
-  overflow-x: scroll;
+overflow-x: scroll;
 }
 
 .button-container {
-  display: flex;
-  gap: 10px;
+display: flex;
+gap: 10px;
 }
 
 .blue-button {
-  background-color: blue;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  cursor: pointer;
+background-color: blue;
+color: white;
+border: none;
+padding: 10px 20px;
+cursor: default;
 }
 
 .toggle-button {
-  background-color: white;
-  color: blue;
-  border: 2px solid blue;
-  padding: 10px 20px;
-  cursor: pointer;
+background-color: white;
+color: blue;
+border: 2px solid blue;
+padding: 10px 20px;
+cursor: default;
 }
 
 .toggle-button.blue {
-  background-color: blue;
-  color: white;
+background-color: blue;
+color: white;
 }
 
 
 .img-filter {
-    left: -22px;
-    top: -6px;
-    cursor: pointer;
+  left: -22px;
+  top: -6px;
+  cursor: default;
 }
 
 .switch {
-  position: relative;
-  display: inline-block;
-  width: 145px;
-  height: 34px;
+position: relative;
+display: inline-block;
+width: 145px;
+height: 34px;
 }
 
 .switch input { 
-  opacity: 0;
-  width: 0;
-  height: 0;
+opacity: 0;
+width: 0;
+height: 0;
 }
 
 .slider {
-  position: absolute;
-  cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: #ccc;
-  -webkit-transition: .4s;
-  transition: .4s;
+position: absolute;
+cursor: default;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background-color: #ccc;
+-webkit-transition: .4s;
+transition: .4s;
 }
 
 .slider:before {
-  position: absolute;
-  content: "";
-  height: 26px;
-  width: 26px;
-  left: 4px;
-  bottom: 4px;
-  background-color: white;
-  -webkit-transition: .4s;
-  transition: .4s;
+position: absolute;
+content: "";
+height: 26px;
+width: 26px;
+left: 4px;
+bottom: 4px;
+background-color: white;
+-webkit-transition: .4s;
+transition: .4s;
 }
 
 input:checked + .slider {
-  background-color: #5B50FF;
+background-color: #5B50FF;
 }
 
 input:focus + .slider {
-  box-shadow: 0 0 1px #5B50FF;
+box-shadow: 0 0 1px #5B50FF;
 }
 
 input:checked + .slider:before {
-  -webkit-transform: translateX(100px);
-  -ms-transform: translateX(100px);
-  transform: translateX(100px);
+-webkit-transform: translateX(100px);
+-ms-transform: translateX(100px);
+transform: translateX(100px);
 }
 
 /* Rounded sliders */
 .slider.round {
-  border-radius: 30px;
-  padding: 8px;
+border-radius: 30px;
+padding: 8px;
 }
 
 .on {
-   padding: 26px;
+ padding: 26px;
+ color: black;
 }
 
 .slider.round:before {
-  border-radius: 50%;
+border-radius: 50%;
 }
 .class1{
   margin-left: 40px;
 }
 
 
+
+/*switch styles*/
+
+div.btn-container{
+display: table-cell;
+vertical-align: middle;
+text-align: center;
+}
+
+div.btn-container i{
+display: inline-block;
+position: relative;
+top: -9px;
+}
+
+label {
+font-size: 15px;
+color: #000;
+font-weight: 500;
+}
+
+.btn-color-mode-switch{
+display: inline-block;
+margin: 0px;
+position: relative;
+}
+
+.btn-color-mode-switch > label.btn-color-mode-switch-inner{
+margin: 0px;
+width: 245px;
+height: 40px;
+background: #F2F2F2;
+border-radius: 50px;
+overflow: hidden;
+position: relative;
+transition: all 0.3s ease;
+display: block;
+}
+
+.btn-color-mode-switch > label.btn-color-mode-switch-inner:before{
+content: attr(data-on);
+position: absolute;
+font-size: 15px;
+font-weight: 400;
+top: 10px;
+right: 20px;
+
+}
+
+.btn-color-mode-switch > label.btn-color-mode-switch-inner:after{
+content: attr(data-off);
+width: 130px;
+height: auto;
+background: #5248E6;
+color: #fff;
+border-radius: 50px;
+position: absolute;
+left: 1px;
+top: 1px;
+text-align: center;
+transition: all 0.3s ease;
+padding: 10px 0px;
+}
+
+.btn-color-mode-switch > .alert{
+display: none;
+background: #FF9800;
+border: none;
+color: #fff;
+}
+
+.btn-color-mode-switch input[type="checkbox"]{
+cursor: default;
+width: 90px;
+height: 40px;
+opacity: 0;
+position: absolute;
+top: 0;
+z-index: 1;
+margin: 0px;
+}
+
+.btn-color-mode-switch input[type="checkbox"]:checked + label.btn-color-mode-switch-inner{
+
+color: #000;
+}
+
+.btn-color-mode-switch input[type="checkbox"]:checked + label.btn-color-mode-switch-inner:after{
+content: attr(data-on);
+left: 108px;
+
+}
+
+.btn-color-mode-switch input[type="checkbox"]:checked + label.btn-color-mode-switch-inner:before{
+content: attr(data-off);
+right: auto;
+left: 20px;
+}
+
+
+body{
+font-family: Poppins,sans-serif;
+font-weight: 400;
+font-style: normal;
+}
+
+div,input,span {
+font-family: 'Poppins';
+}

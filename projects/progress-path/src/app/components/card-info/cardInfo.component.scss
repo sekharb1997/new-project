@@ -3,7 +3,7 @@
   .issue-wrap {
     touch-action: manipulation;
     cursor: -webkit-grab;
-    cursor: grab;
+    cursor: default;
     margin-bottom: 5px;
   }
 
@@ -33,11 +33,21 @@
 
   .issue-text{
     font-family: 'Poppins';
-    font-style: normal;
     font-weight: 500;
-    font-size: 12px;
-    line-height: 20px;
-    color: #0E3E69;
+    font-size: 13px;
+    line-height: 30px;
     text-align: left;
-    height:calc(75%);
+    height:calc(70%);
+    
+}
+
+.img-thumbnail
+{
+    border:none;
+    border-radius: 50%;
+}
+
+.issue .img-thumbnail
+{
+    height: 30px;
 }

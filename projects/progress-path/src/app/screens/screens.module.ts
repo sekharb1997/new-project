@@ -13,12 +13,15 @@ import { ProListComponent } from "../components/pro-list/pro-list.component";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { SearchNamePipe } from "../shared/pipes/search.pipe";
 import { CardViewComponent } from "../components/card-view/card-view.component";
-
+import { ScrumSearchBoxComponent } from "../components/search-box/search-box.component";
+import { AddEditTaskComponent } from "../components/add-task/add-edit-task.component";
+import { TagInputModule } from 'ngx-chips';
 
 
 @NgModule({
-    declarations: [...ScreensComponents, ...ScreensEntryComponents, ProBoardComponent, cardInfoComponent, ProListComponent, CardViewComponent, SearchNamePipe],
+    declarations: [...ScreensComponents, ...ScreensEntryComponents, ProBoardComponent, cardInfoComponent, ProListComponent, CardViewComponent, SearchNamePipe, AddEditTaskComponent, ScrumSearchBoxComponent],
     imports: [
+        TagInputModule,
         LayoutModule,
         FormsModule,
         ScreensRoutingModule,

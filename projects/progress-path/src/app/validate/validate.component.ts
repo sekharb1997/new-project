@@ -2,19 +2,23 @@ import { Component, OnInit } from "@angular/core";
 import { AppService, RoleService, UserAuthService } from 'projects/common/src/public-api';
 import { Router } from "@angular/router";
 import { Type } from "../core/constant";
+import { ProgressPathService } from "../core/service/progress-path.service";
 
 @Component({
     template: "",
 })
 export class ValidateComponent implements OnInit {
 
+    private images: any[] =[];
     constructor(private authService: UserAuthService,
         private router: Router,
         private appService: AppService,
-        private roleService: RoleService,) { }
+        private roleService: RoleService,
+        private proService:ProgressPathService) { }
 
     ngOnInit() {
         this.getToken();
+        this.getAllEmployeeImages();
         this.getSecurityGroups();
     }
 
@@ -51,4 +55,14 @@ export class ValidateComponent implements OnInit {
     private getSecurityGroups() {
         this.roleService.getSecurityGroups('School');
       }
+
+      private getAllEmployeeImages() {
+        this.proService.getAllEmployeeImages().subscribe((response) => {
+           this.images = response;
+           console.log("images "+JSON.stringify(this.images))
+              sessionStorage.setItem('employeeImages',JSON.stringify(this.images));
+    
+        });
+      }
+
 }

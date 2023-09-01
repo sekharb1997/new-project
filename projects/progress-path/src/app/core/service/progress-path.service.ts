@@ -16,6 +16,15 @@ export class ProgressPathService extends CRUDService<any> {
         super(baseService, APIConstant.progresspath + "/");
     }
 
+    
+  getTaskDefByDeptName(departmentName)
+  {
+   return this.baseService.get<any>(`${APIConstant.tasksByDeptName}`+"?responsibleTeam="+departmentName)
+  }
+    getAllEmployeeImages(): Observable<any> {
+        return this.baseService.get<any>(`${APIConstant.basePath}/documents/allFilesInFolder?module=Employees`);
+    }
+
     getDepartments() {
         return this.baseService.get(`${APIConstant.departments}`);
     }
@@ -58,5 +67,21 @@ export class ProgressPathService extends CRUDService<any> {
 
     getAgingReport(employeeProfileId) {
         return this.baseService.get(`${APIConstant.getAgingReport}?assignedEmpId=${employeeProfileId}`);
+    }
+
+    searchTaskWithInputText(searchString,departmentName)
+    {
+        
+        return this.baseService.get(`${APIConstant.searchWithString}?searchString=`+searchString);
+    }
+
+    searchTasksWithInputObject(data,departmentName)
+    {
+        return this.baseService.post(`${APIConstant.advanceSearch}`, data); 
+    }
+
+    addTask(input)
+    {
+        return this.baseService.post(`${APIConstant.addTask}`, input); 
     }
 }
