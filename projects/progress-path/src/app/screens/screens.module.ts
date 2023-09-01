@@ -15,11 +15,12 @@ import { SearchNamePipe } from "../shared/pipes/search.pipe";
 import { CardViewComponent } from "../components/card-view/card-view.component";
 import { ScrumSearchBoxComponent } from "../components/search-box/search-box.component";
 import { AddEditTaskComponent } from "../components/add-task/add-edit-task.component";
+import { ViewTaskInfoComponent } from "../components/view-task-info/view-task-info.component";
 import { TagInputModule } from 'ngx-chips';
 
 
 @NgModule({
-    declarations: [...ScreensComponents, ...ScreensEntryComponents, ProBoardComponent, cardInfoComponent, ProListComponent, CardViewComponent, SearchNamePipe, AddEditTaskComponent, ScrumSearchBoxComponent],
+    declarations: [...ScreensComponents, ...ScreensEntryComponents, ProBoardComponent, cardInfoComponent, ProListComponent, CardViewComponent, SearchNamePipe, AddEditTaskComponent, ScrumSearchBoxComponent, ViewTaskInfoComponent],
     imports: [
         TagInputModule,
         LayoutModule,

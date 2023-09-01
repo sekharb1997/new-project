@@ -2,6 +2,8 @@ import { Component, OnInit, Input } from '@angular/core';
 import { JIssue } from '../../shared/card-model';
 import { ProtrackService } from '../../core/service/protrack.service';
 import { Images } from '../../core/constant';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { ViewTaskInfoComponent } from '../view-task-info/view-task-info.component';
 
 @Component({
   selector: 'cardInfo',
@@ -10,9 +12,11 @@ import { Images } from '../../core/constant';
 })
 export class cardInfoComponent implements OnInit {
   @Input() issue: any;
-  data : []
+  data : [];
+  AddTaskModal: BsModalRef;
 
-  constructor(private proserv:ProtrackService) { }
+  constructor(private proserv:ProtrackService,
+    private modalService: BsModalService) { }
 
   ngOnInit(): void {
     this.showCards();
@@ -36,6 +40,13 @@ export class cardInfoComponent implements OnInit {
       this.issue['imageUrl'] = Images.user;
     }
   }
+  }
+
+  openCardInfo(issue)
+  {
+    const initialState = {taskInfo : issue};
+    console.log(issue);
+    this.AddTaskModal = this.modalService.show(ViewTaskInfoComponent, {initialState, class:"modal-xl" });
   }
 
 }
