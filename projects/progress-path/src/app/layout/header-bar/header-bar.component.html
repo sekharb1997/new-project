@@ -1,7 +1,7 @@
 <header class="header-menu">
     <top-header-bar [apps]="apps"></top-header-bar>
     <div class="bottom-header px-5">
-        <div class="container-fluid wrapper_services">
+        <!-- <div class="container-fluid wrapper_services">
             <div class="tabs">
                 <ul>
                     <li>
@@ -24,7 +24,6 @@
             </div>
 
             <div class="actions">
-                <!--  -->
                 <a
                 href="javascript:void(0);" (click)="openSlider.emit()">
                     <i class="fa fa-cog" aria-hidden="true"></i>
@@ -38,6 +37,57 @@
             </div>
 
 
-        </div>
+        </div> -->
+
+        <div class="sidebar" id="sidebar_menu">
+            <div class="logo_details" style="text-align: center;">
+              <div class="logo_name">Expand Menu</div>
+              <!-- <i class="fa fa-bars" id="btn"></i> -->
+              <img style="width: 18px; height: 18px; margin-left:20px;" src="assets/icons/Vector.png" id="btn"/>
+            </div>
+            <hr style="background-color: rgb(0, 58, 128); margin-top: 0px;">
+            <ul class="nav-list">
+              <li (click)="closeSettingReports()">
+                <a [routerLink]="['/dashboard']" routerLinkActive="active">
+                    <!-- <i class="inactive"> <img src="assets/icons/dashboard.svg" alt="Icon" /></i> -->
+                    <i class="active"> <img style="width: 20px; height: 20px; margin-left: 10px;" src="assets/icons/dashboard.svg" alt="Icon" /></i>
+                  <span class="link_name">Dashboard</span>
+                </a>
+                <span class="tooltip">Dashboard</span>
+             </li>
+    
+              <li (click)="closeSettingReports()">
+                <a [routerLink]="['/scrum-board']" routerLinkActive="active">
+                    <i class="fa fa-tachometer" aria-hidden="true"></i>
+                  <span class="link_name">Scrum Board</span>
+                </a>
+                <span class="tooltip">Scrum Board</span>
+              </li>
+    
+                <li class="profile">
+                <hr style="background-color: #5A50FF; margin-top: 0px;">
+                <div class="profile_details">
+                  <div class="profile_content">
+                    
+                    <li>
+                        <a href="javascript:void(0);" (click)="openSettings()" routerLinkActive="active">
+                            <i class="fa fa-cog" aria-hidden="true"></i>
+                          <span class="link_name">Settings</span>
+                            </a>
+                            <span class="tooltip">Settings</span>
+                        </li>
+            
+                      <li>
+                        <a href="javascript:void(0);" (click)="openReports()" routerLinkActive="active">
+                          <i class="fa fa-bar-chart active" aria-hidden="true"></i>
+                                <span class="link_name">Reports</span>
+                            </a>
+                    
+                      </li>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
     </div>
 </header>

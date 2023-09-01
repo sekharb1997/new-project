@@ -1,5 +1,5 @@
 <section>
-    <div class="container-fluid mb-5">
+    <div class="container-fluid mb-5 class">
         <div class="app-box summary-row">
             <div>
                 <img appImgFallback [src]="image || defaultImage" class="rounded" [alt]="employeeData?.firstName" />
@@ -32,7 +32,7 @@
                     ></span>
                 </label>
             </div> -->
-            <a *ngIf="securityRights('EMPLOYEE_LEAVE_REQUESTS_ADD')" class="btn app-btn"
+            <a *ngIf="securityRights('EMPLOYEE_LEAVE_REQUESTS_ADD')" class="btn app-btn class2"
                 (click)="addEditLeaveRequest()">
                 <i class="fa fa-plus" aria-hidden="true" style="color: white;" ></i>
                 <div class="text-white">Apply Leave</div>

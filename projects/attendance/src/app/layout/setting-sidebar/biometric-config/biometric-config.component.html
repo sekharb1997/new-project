@@ -1,5 +1,5 @@
 <section>
-    <div class="container-fluid">
+    <div class="container-fluid class1">
        <form novalidate [formGroup]="configForm" (submit)="save(issueSwal)">
             <div class="app-box filter-panel">
                 <div class="col-3">
@@ -13,7 +13,7 @@
                 <div class="title-row">
                     <span class="title">{{ profileType }} Biometric Config Setup (at School Level)</span>
                     <div class="d-inline-flex">
-                        <button type="button" class="app-btn" *ngIf="isEdit && securityRights('BIOMETRIC_CONFIGURATION_EDIT')"
+                        <button type="button" class="app-btn class2" *ngIf="isEdit && securityRights('BIOMETRIC_CONFIGURATION_EDIT')"
                                 (click)="edit()"><i class="fa fa-pencil"></i>&nbsp;Edit</button>
                         <button type="submit" class="app-btn" *ngIf="!isEdit"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
                         <button type="button" (click)="cancel()" class="app-btn outline" *ngIf="!isEdit"><i class="fa fa-times"></i>&nbsp;Cancel</button>
