@@ -18,6 +18,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 export class ProBoardComponent implements OnInit {
   showAllUsers: boolean = false;
   searchText = '';
+  
 
   lanes: any;
   isBlue: boolean = false;
@@ -63,10 +64,12 @@ export class ProBoardComponent implements OnInit {
     const employeeId = sessionStorage.getItem("employeeId");
     this.proserv.getUsersData(employeeId).subscribe((res)=>{
      
-      this.lanes = Object.keys(res).map(key => {
+      this.lanes = Object.keys(res).map((key,index) => {
+        
         return {
           status: key,
-          value: res[key]
+          value: res[key],
+          count: res[key].length,
         }
       })
       console.log(" this lanes " + JSON.stringify(this.lanes))
@@ -81,6 +84,7 @@ export class ProBoardComponent implements OnInit {
       
          this.progressService.getTaskDefByDeptName(this.department).subscribe((res) => {
           this.lanes = Object.keys(res).map(key => {
+            
             return {
                 status: key,
                 value: res[key]

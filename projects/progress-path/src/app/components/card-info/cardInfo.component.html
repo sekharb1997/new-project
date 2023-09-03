@@ -1,7 +1,8 @@
 <div class="issue-wrap" (click)="openCardInfo(issue)">
-  <div class="issue">
+  <div class="issue" [ngStyle] = "{'border-left-color' : issue.color }">
     <p class="pb-3 text-15 text-textDarkest issue-text">    
-      {{ issue.title }}
+      <span style="color: #28236D; font-weight:500">{{ issue.title }}</span><br/>
+      <span style="color: #000;font-weight:400;position: relative;">{{ issue.description | slice:0:35 }}</span>
     </p>
    
     <div style="display:inline-flex;">

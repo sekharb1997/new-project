@@ -2,9 +2,6 @@
 
   <div class="container-fluid class1">
   
-      <!-- <div class="app-box filter-panel">
-         <input type="te xt" class="form-control"  name="search" [(ngModel)]="searchText" autocomplete="off" placeholder="Search cards" mt-3/>
-      </div> -->
       <div class="app-box filter-panel">
       <div  class="col-9 d-inline-flex">
           <div class="col-sm-3 col-3 d-inline-flex">
@@ -16,41 +13,12 @@
                   </label>
           </div>
           </div>
-          
-          <!-- <div class="col-sm-7 col-12 d-inline-flex">
-              <div class="search-panel">
-                  <div class="wrapper-input">
-                      <i class="fa fa-search" aria-hidden="true"></i>
-                      <input type="text" placeholder="Search here using responsible person, due date and task title"
-                          aria-describedby="button-addon2" [(ngModel)]="searchText" (keyup)="searchData($event)"
-                          >
-                      <a class="filter-icon" id="button-addon2">
-                          <img class="img-filter" src="assets/images/advance_filter.png">
-                      </a>
-                  </div>
-                  <div class="serach-items" >
-                      <ul>
-                      </ul>
-                  </div>
-              </div>
-            </div>  -->
-        
           <div class="col-sm-7 col-12 d-inline-flex">
                 <progress-path-scrum-search-box (search)="searchData($event, 'html')"
                     (searchString)="getSearchString($event)">
                 </progress-path-scrum-search-box>
-                <button class="app-btn outline" (click)="searchEmployee()"><i
-                        class="fa fa-search"></i>&nbsp;Search</button>
             </div>
       </div>
-  <!-- <div class="button-container">
-      <button class="blue-button">My Tasks</button>
-      <button class="toggle-button" (click)="toggleButton.toggleColor()" #toggleButton>Team Tasks</button>
-  
-  </div>  -->
-      
-    
-    
   <div>
       <a class="btn app-btn"  href="javascript:void(0);" (click)="addTask()">
           <i class="fa fa-plus" aria-hidden="true"></i>

@@ -29,39 +29,36 @@
         <div class="row">
             <div class="col-sm-3">
                 <div class="form-group">
-                    <span class="has-float-label">
-                        <label>Assigned To</label>
-                        <p> {{this.taskInfo.assignedTo}} </p>
-                       <!-- <div style="display:inline-flex;">
+                    
+                        <label style="font-weight: 400;font-size: 12px;">Assigned To</label>
+                        
+                        <div  style="display:inline-flex;">
                             <img [src]="taskInfo.imageUrl" class="img img-thumbnail icon-img" />&nbsp;
-                            <h6 class="issue-text" style="color: #084;">{{taskInfo.assignedTo}}</h6>
-                          </div> --> 
-                    </span>
+                            <p style="font-weight: 500;font-size: 13px;"> {{this.taskInfo.assignedTo}} </p>
+                        </div> 
+                    
                 </div>
             </div>
             <div class="col-sm-3">
                 <div class="form-group">
-                    <span class="has-float-label">
-                        <label>Created By</label>
+                    
+                        <label style="font-weight: 400;font-size: 12px;">Created By</label>
                         
-                    </span>
+                    
                 </div>
             </div>
             <div class="col-sm-3">
                 <div class="form-group">
-                    <span class="has-float-label">
-                        <label>Participants</label>
+                    
+                        <label style="font-weight: 400;font-size: 12px;">Participants</label>
                         
-                    </span>
+                    
                 </div>
             </div>
             <div class="col-sm-3">
                 <div class="form-group">
-                    <span class="has-float-label">
-                        <label>Responsible Team</label>
-                        <span> {{this.taskInfo.responsibleTeam}} </span>
-                        
-                    </span>
+                        <label style="font-weight: 400;font-size: 12px;">Responsible Team</label>
+                        <p style="font-weight: 500;font-size: 13px;"> {{this.taskInfo.responsibleTeam}} </p>
                 </div>
             </div>
         </div>

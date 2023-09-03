@@ -14,6 +14,9 @@ export class cardInfoComponent implements OnInit {
   @Input() issue: any;
   data : [];
   AddTaskModal: BsModalRef;
+  colors = ["#77bbff", "#FFE9B2", "#C6F2D5", "#C6F2D5", "#C0F0E8", "#B2ECFF", "#C8CEFF", "#E5C3FB", "#FFB2E5", "#FFB2B7", "#E2C7C7", "#E2C7C7", "#FFCFCF",
+        "#77bbff", "#FFE9B2", "#C6F2D5", "#C6F2D5", "#C0F0E8", "#B2ECFF", "#C8CEFF", "#E5C3FB", "#FFB2E5", "#FFB2B7", "#E2C7C7", "#E2C7C7", "#FFCFCF",
+    ];
 
   constructor(private proserv:ProtrackService,
     private modalService: BsModalService) { }
@@ -39,7 +42,9 @@ export class cardInfoComponent implements OnInit {
     else {
       this.issue['imageUrl'] = Images.user;
     }
-  }
+    let color = Math.floor(0x900000 * Math.random()).toString(16);
+    this.issue['color'] = '#' + ('000000' + color).slice(-6);
+   }
   }
 
   openCardInfo(issue)
