@@ -58,8 +58,9 @@
             <ul class="nav-list">
               <li (click)="closeSettingReports()">
                 <a [routerLink]="['/dashboard']" routerLinkActive="active">
+                  <i class="fa fa-area-chart" aria-hidden="true"></i>
                     <!-- <i class="inactive"> <img src="assets/icons/dashboard.svg" alt="Icon" /></i> -->
-                    <i class="active"> <img style="width: 20px; height: 20px; margin-left: 10px;" src="assets/icons/dashboard.svg" alt="Icon" /></i>
+                    <!-- <i class="active"> <img style="width: 20px; height: 20px; margin-left: 10px;" src="assets/icons/dashboard.svg" alt="Icon" /></i> -->
                   <span class="link_name">Dashboard</span>
                 </a>
                 <span class="tooltip">Dashboard</span>
@@ -74,8 +75,16 @@
               </li>
 
               <li (click)="closeSettingReports()">
+                <a [routerLink]="['/sprints']" routerLinkActive="active">
+                    <i class="fa fa-th-large" aria-hidden="true"></i>
+                  <span class="link_name">Sprint</span>
+                </a>
+                <span class="tooltip">Sprint</span>
+              </li>
+
+              <li (click)="closeSettingReports()">
                 <a [routerLink]="['/sprint-planning']" routerLinkActive="active">
-                    <i class="fa fa-tachometer" aria-hidden="true"></i>
+                    <i class="fa fa-tasks" aria-hidden="true"></i>
                   <span class="link_name">Sprint Planning</span>
                 </a>
                 <span class="tooltip">Sprint Planning</span>
