@@ -96,4 +96,20 @@ export class ProgressPathService extends CRUDService<any> {
     updateSprint(data) {
         return this.baseService.put(`${APIConstant.sprint}?sprintId=${data.sprintId}`, data);
     }
+
+    getAllBacklogSprintTasks(department) {
+        return this.baseService.get(`${APIConstant.backlogSprintTasks}?teamName=${department}`);
+    }
+
+    getAllSprintTasks(department) {
+        return this.baseService.get(`${APIConstant.allSprintTasks}?teamName=${department}`);
+    }
+
+    moveFromBacklogToActive(taskId:any, sprintId: any) {
+        return this.baseService.put(`${APIConstant.moveFromBacklogToActive}?taskId=${taskId}&sprintId=${sprintId}`, null);
+    }
+
+    moveFromActiveToBacklog(taskId:any) {
+        return this.baseService.put(`${APIConstant.moveFromActiveToBacklog}?taskId=${taskId}`, null);
+    }
 }
