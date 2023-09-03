@@ -72,6 +72,14 @@
                 </a>
                 <span class="tooltip">Scrum Board</span>
               </li>
+
+              <li (click)="closeSettingReports()">
+                <a [routerLink]="['/sprint-planning']" routerLinkActive="active">
+                    <i class="fa fa-tachometer" aria-hidden="true"></i>
+                  <span class="link_name">Sprint Planning</span>
+                </a>
+                <span class="tooltip">Sprint Planning</span>
+              </li>
     
                 <li class="profile">
                 <hr style="background-color: #5A50FF; margin-top: 0px;">

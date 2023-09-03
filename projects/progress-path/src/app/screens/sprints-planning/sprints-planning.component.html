@@ -1,0 +1,97 @@
+<section>
+    <div class="container-fluid class1">
+        <div class="app-box filter-panel">
+            <!-- <div class="row"> -->
+            <div class="col-sm-3">
+                <ng-select [items]="departmentOptions" [(ngModel)]="department" placeholder="Select Department"
+                    bindLabel="value" bindValue="value">
+                </ng-select>
+            </div>
+            <div class="col-sm-2">
+                <button class="app-btn outline" (click)="submit()">Submit</button>
+            </div>
+            <div class="col-sm-7"></div>
+            <!-- </div> -->
+        </div>
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="title">
+                    Sprint Planning
+                </span>
+                <div class="col">
+                </div>
+            </div>
+            <div class="row" style="padding: 5px;" cdkDropListGroup>
+                <div class="col-md-5">
+                    <div class="card">
+                        <div class="card-header" style="display: grid;">
+                            <span style="color: #5B50FF; font-weight: 500;">BackLog Tasks</span>
+                            <span style="font-size: 12px; color: #5B50FF;">Tasks: {{totalBackLogs}}</span>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group app-ul-list" cdkDropList #backlogList="cdkDropList"
+                                [cdkDropListData]="backlogSprintData"
+                                (cdkDropListDropped)="sprintTaskDrop($event, 'backlog')">
+                                <li cdkDrag class="list-group-item"
+                                    *ngFor="let item of backlogSprintData; let i = index">
+                                    <div>
+                                        <div>{{ item.title }} <i class="fa fa-info-circle" [tooltip]="item.description"
+                                                placement="bottom" content="body"></i></div>
+                                        <div><i class="fa fa-clock-o" aria-hidden="true"></i> {{item.dueDate}}
+                                        </div>
+                                    </div>
+                                    <div style="display: inline-flex;">
+                                        <div class="user-image"><img src="{{ item.assignedToImage }}" alt="UserImage" />
+                                        </div>
+                                        <div style="margin-top: 5px;">{{ item.assignedTo }}</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <div class="card scroll" *ngFor="let maps of sprintData">
+                        <div class="card-header" style="display: flex; justify-content: space-between;">
+                            <div style="display: grid;">
+                                <span style="color: #5B50FF; font-weight: 500;">{{maps.sprintName}}</span>
+                                <span style="color: #5B50FF; font-size: 12px;">Tasks: {{maps.tasksBySprint?.length}}
+                                    &nbsp; &nbsp;<i class="fa fa-clock-o" aria-hidden="true"></i>
+                                    {{maps.sprintStartDate}}/{{maps.sprintEndDate}} </span>
+                            </div>
+                            <div>
+                                <span class="badge badge-primary">
+                                    {{maps.sprintStatus}}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group app-ul-list" id="{{maps.sprintId}}" cdkDropList
+                                #connectedTo="cdkDropList" [cdkDropListConnectedTo]="[backlogList]"
+                                [cdkDropListData]="maps.tasksBySprint"
+                                (cdkDropListDropped)="sprintTaskDrop($event, 'active')">
+                                <li cdkDrag class="list-group-item"
+                                    *ngFor="let item of maps.tasksBySprint; let i = index">
+                                    <div>
+                                        <div>{{ item.title }} <i class="fa fa-info-circle" [tooltip]="item.description"
+                                                placement="bottom" content="body"></i></div>
+                                        <div><i class="fa fa-clock-o" aria-hidden="true"></i> {{item.dueDate}}
+                                        </div>
+                                    </div>
+                                    <div style="display: inline-flex;">
+                                        <div class="user-image"><img src="{{ item.assignedToImage }}" alt="UserImage" />
+                                        </div>
+                                        <div style="margin-top: 5px;">{{ item.assignedTo }}</div>
+                                    </div>
+                                </li>
+                                <div style="height: 40px;" *ngIf="maps.tasksBySprint.length === 0">
+                                    <span>Sprint Task don't exist. </span>
+                                </div>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
