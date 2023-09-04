@@ -10,5 +10,7 @@ export class ScreensComponent implements OnInit {
 
     constructor() {}
 
-    ngOnInit() {}
+    ngOnInit() {
+        console.log("New Hiii")
+    }
 }

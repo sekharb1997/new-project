@@ -84,4 +84,12 @@ export class ProgressPathService extends CRUDService<any> {
     {
         return this.baseService.post(`${APIConstant.addTask}`, input); 
     }
+
+    getAllEmployees(){
+        return this.baseService.get('https://schooladminportal.com/spectrum-api/hr/employees/all')
+    }
+
+    getAllSprints(){
+        return this.baseService.get("https://schooladminportal.com/spectrum-api/progresspath/sprintdefinition/all-sprints-bydeptname?departmentName=Developer")
+    }
 }

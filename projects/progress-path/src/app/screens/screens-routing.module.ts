@@ -20,6 +20,10 @@ const routes: Routes = [
                 path: "setting",
                 loadChildren: () => import("./setting/setting.module").then((m) => m.SettingModule),
             },
+            {
+                path: "report",
+                loadChildren: () => import("./report/report.module").then((m) => m.ReportModule),
+            },
         ],
     },
 ];

@@ -4,6 +4,10 @@ import { RoleService } from 'projects/common/src/lib';
 
 enum Reports {
   ProductOrder = 'product-order',
+  taskFilter='task-filter',
+  empsummery= 'emp-summery'
+  
+  
 }
 
 @Component({
@@ -15,6 +19,9 @@ export class ReportSidebarComponent implements OnInit {
 
   @Output()
   close: EventEmitter<void> = new EventEmitter();
+  @Output()
+  closeReport: EventEmitter<void> = new EventEmitter();
+
   reports = Reports;
   constructor(
     private router: Router,
@@ -25,12 +32,18 @@ export class ReportSidebarComponent implements OnInit {
   }
 
   reportClick(type: string, data: Record<string, any>) {
+
+    // this.router.navigate(['report/emp-summery'],{ queryParams: data });
     let route: string[] = ['/report', type];
+    console.log(route)
     this.router.navigate(route, { queryParams: data });
     this.close.emit();
   }
 
   securityRights(group: string) {
     return this.roleService.securityRights(group);
+  }
+  viewSummaryReport(){
+    
   }
 }
