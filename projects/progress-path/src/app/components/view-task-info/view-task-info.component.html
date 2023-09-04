@@ -43,8 +43,12 @@
                 <div class="form-group">
                     
                         <label style="font-weight: 400;font-size: 12px;">Created By</label>
-                        
-                    
+                       
+                        <div  style="display:inline-flex;">
+                            <img [src]="taskInfo.createdByImageUrl" class="img img-thumbnail icon-img" />&nbsp;
+                            <p style="font-weight: 500;font-size: 13px;"> {{this.taskInfo.createdBy}} </p>
+                        </div> 
+                       
                 </div>
             </div>
             <div class="col-sm-3">
