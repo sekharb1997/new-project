@@ -10,6 +10,7 @@ export class EmpSummeryComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
+    console.log("dfd")
   }
 
 }

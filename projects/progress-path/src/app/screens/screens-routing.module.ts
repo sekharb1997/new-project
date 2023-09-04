@@ -11,6 +11,7 @@ const routes: Routes = [
         canActivate: [AuthGuard],
         component: ScreensComponent,
         children: [
+            { path: "", redirectTo: "dashboard", pathMatch: "full" },
             { path: "scrum-board", component: ProBoardComponent },
             {
                 path: "dashboard",
