@@ -17,6 +17,32 @@
     padding:0 1px;
     background: white;
 }
+
+.user{
+    display: inline-flex;
+    padding-top: 15%;
+}
+.sub-title{
+    font-size: 70%;
+    padding-left: 9%;
+
+}
+
+.task-comments{
+    display: flex;
+    text-align: left;
+    padding-left: 3%;
+
+}
+
+
+.img-thumbnail
+{
+    border:none;
+    border-radius: 50%;
+    height: 30px;
+}
+
 .has-float-label label::after,.has-float-label>span::after{
     content:" ";
     display:block;

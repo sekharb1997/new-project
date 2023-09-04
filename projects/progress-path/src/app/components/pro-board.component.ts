@@ -59,7 +59,7 @@ export class ProBoardComponent implements OnInit {
 
   getTaskDefinationData()
   {
-    console.log(" inisid e task");
+    // console.log(" inisid e task");
     const employeeId = sessionStorage.getItem("employeeId");
     this.proserv.getUsersData(employeeId).subscribe((res)=>{
      
@@ -69,7 +69,7 @@ export class ProBoardComponent implements OnInit {
           value: res[key]
         }
       })
-      console.log(" this lanes " + JSON.stringify(this.lanes))
+      // console.log(" this lanes " + JSON.stringify(this.lanes))
     });
   }
 

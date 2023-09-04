@@ -31,11 +31,15 @@
                 <div class="form-group">
                     <span class="has-float-label">
                         <label>Assigned To</label>
-                        <p> {{this.taskInfo.assignedTo}} </p>
-                       <!-- <div style="display:inline-flex;">
-                            <img [src]="taskInfo.imageUrl" class="img img-thumbnail icon-img" />&nbsp;
+                        <!-- <div style="display:inline-flex;">
+                            <img [src]="" class="img img-thumbnail icon-img" />&nbsp; -->
+                        <!-- <p class="user"> {{this.taskInfo.assignedTo}} </p> -->
+                        <!-- </div> -->
+                        <div class="user">
+                            <img [src]="taskInfo.imageUrl" class="img img-thumbnail icon-img " />&nbsp;
                             <h6 class="issue-text" style="color: #084;">{{taskInfo.assignedTo}}</h6>
-                          </div> --> 
+                          </div> 
+                          <p class="sub-title">Created on:</p>
                     </span>
                 </div>
             </div>
@@ -43,6 +47,8 @@
                 <div class="form-group">
                     <span class="has-float-label">
                         <label>Created By</label>
+                        <p class="user"> {{this.taskInfo.assignedTo}} </p>
+                        <p class="sub-title">Actual Time Spent:</p>
                         
                     </span>
                 </div>
@@ -51,6 +57,8 @@
                 <div class="form-group">
                     <span class="has-float-label">
                         <label>Participants</label>
+                        <p class="user"> {{this.taskInfo.assignedTo}} </p>
+                        <p class="sub-title">Estimate:</p>
                         
                     </span>
                 </div>
@@ -60,11 +68,30 @@
                     <span class="has-float-label">
                         <label>Responsible Team</label>
                         <span> {{this.taskInfo.responsibleTeam}} </span>
+                        <p class="user"> {{this.taskInfo.assignedTo}} </p>
+                        <p class="sub-title">Due Date:</p>
                         
                     </span>
                 </div>
             </div>
         </div>
+    </div>
+    <div class="task-comments">
+        <button type="button"  class="app-btn outline"><i ></i>&nbsp;Comments</button>
+        <button type="submit" class="app-btn"><i  aria-hidden="true"></i>&nbsp;History</button>
+    </div>
+    <div>
+        <ngx-datatable 
+[rows]="rows" 
+class="material" 
+[loadingIndicator]="loadingIndicator"
+[columnMode]="'force'" 
+[headerHeight]="50" 
+[footerHeight]="50" 
+[rowHeight]="'auto'"
+[columns]="columns" 
+[reorderable]="reorderable">
+</ngx-datatable>
     </div>
     <div class="modal-footer">
         <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>

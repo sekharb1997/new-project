@@ -38,7 +38,7 @@ this.lanes = this.data;
     this.proserv.getUsersData(employeeId).subscribe((res)=>{
       this.data = res;
       this.lanes = this.data
-      console.log(this.data,this.lanes, 'check data')
+      // console.log(this.data,this.lanes, 'check data')
       
 
       this.data = Object.keys(res).map(key => {
