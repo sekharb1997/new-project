@@ -46,10 +46,10 @@ export class cardInfoComponent implements OnInit {
     this.issue['color'] = '#' + ('000000' + color).slice(-6);
     const date = new Date();
     const dueDate = new Date(this.issue.dueDate);
-    console.log(date);
+    console.log("date "+date);
     console.log("dueDate "+dueDate);
 
-    if(date > dueDate)
+    if(date < dueDate)
     {
       this.issue['showOverDueFlag'] = true;
     }
