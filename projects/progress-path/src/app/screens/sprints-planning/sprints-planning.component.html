@@ -35,9 +35,13 @@
                                 <li cdkDrag class="list-group-item"
                                     *ngFor="let item of backlogSprintData; let i = index">
                                     <div>
-                                        <div>{{ item.title }} <i class="fa fa-info-circle" [tooltip]="item.description"
-                                                placement="bottom" content="body"></i></div>
-                                        <div><i class="fa fa-clock-o" aria-hidden="true"></i> {{item.dueDate}}
+                                        <div>{{ item.title }}
+                                            <!-- <i class="fa fa-info-circle" [tooltip]="item.description"
+                                                placement="bottom" content="body"></i> -->
+                                        </div>
+                                        <div>
+                                            <!-- <i class="fa fa-clock-o" aria-hidden="true"></i>  -->
+                                            {{item.dueDate}}
                                         </div>
                                     </div>
                                     <div style="display: inline-flex;">
@@ -51,13 +55,65 @@
                     </div>
                 </div>
                 <div class="col-md-7">
-                    <div class="card scroll" *ngFor="let maps of sprintData">
+                    <accordion [closeOthers]="oneAtATime">
+                        <accordion-group [panelClass]="customClass" class="mb-3" *ngFor="let maps of sprintData">
+                            <button class="btn btn-block" accordion-heading type="button">
+                                <div class="header" style="display: flex; justify-content: space-between;">
+                                    <div style="display: grid;">
+                                        <span style="color: #5B50FF; font-weight: 500; text-align: initial;">{{maps.sprintName}}</span>
+                                        <span style="color: #5B50FF; font-size: 12px;">Tasks:
+                                            {{maps.tasksBySprint?.length}}
+                                            &nbsp; &nbsp;<i class="fa fa-clock-o" aria-hidden="true"></i>
+                                            {{maps.sprintStartDate | date: 'dd MMMM' }} - {{maps.sprintEndDate | date:
+                                            'dd MMMM'}} </span>
+                                    </div>
+                                    <div>
+                                        <span class="badge badge-primary">
+                                            {{maps.sprintStatus}}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div style="float: right">
+                                    <!-- <i class="fa"
+                                        [ngClass]="!isOpen ? 'fa-chevron-right' : 'fa-chevron-down'"></i> -->
+                                </div>
+                            </button>
+                            <div class="card-body">
+                                <ul class="list-group app-ul-list" id="{{maps.sprintId}}" cdkDropList
+                                    #connectedTo="cdkDropList" [cdkDropListConnectedTo]="[backlogList]"
+                                    [cdkDropListData]="maps.tasksBySprint"
+                                    (cdkDropListDropped)="sprintTaskDrop($event, 'active')">
+                                    <li cdkDrag class="list-group-item"
+                                        *ngFor="let item of maps.tasksBySprint; let i = index">
+                                        <div>
+                                            <div>{{ item.title }}
+                                            </div>
+                                            <div>
+                                                {{item.dueDate}}
+                                            </div>
+                                        </div>
+                                        <div style="display: inline-flex;">
+                                            <div class="user-image"><img src="{{ item.assignedToImage }}"
+                                                    alt="UserImage" />
+                                            </div>
+                                            <div style="margin-top: 5px;">{{ item.assignedTo }}</div>
+                                        </div>
+                                    </li>
+                                    <div style="height: 40px;" *ngIf="maps.tasksBySprint.length === 0">
+                                        <span>Sprint Task don't exist. </span>
+                                    </div>
+                                </ul>
+                            </div>
+                        </accordion-group>
+                    </accordion>
+                    <!-- <div class="card scroll" *ngFor="let maps of sprintData">
                         <div class="card-header" style="display: flex; justify-content: space-between;">
                             <div style="display: grid;">
                                 <span style="color: #5B50FF; font-weight: 500;">{{maps.sprintName}}</span>
                                 <span style="color: #5B50FF; font-size: 12px;">Tasks: {{maps.tasksBySprint?.length}}
                                     &nbsp; &nbsp;<i class="fa fa-clock-o" aria-hidden="true"></i>
-                                    {{maps.sprintStartDate}}/{{maps.sprintEndDate}} </span>
+                                    {{maps.sprintStartDate | date: 'dd MMMM' }} - {{maps.sprintEndDate | date: 'dd
+                                    MMMM'}} </span>
                             </div>
                             <div>
                                 <span class="badge badge-primary">
@@ -73,9 +129,10 @@
                                 <li cdkDrag class="list-group-item"
                                     *ngFor="let item of maps.tasksBySprint; let i = index">
                                     <div>
-                                        <div>{{ item.title }} <i class="fa fa-info-circle" [tooltip]="item.description"
-                                                placement="bottom" content="body"></i></div>
-                                        <div><i class="fa fa-clock-o" aria-hidden="true"></i> {{item.dueDate}}
+                                        <div>{{ item.title }}
+                                        </div>
+                                        <div>
+                                            {{item.dueDate}}
                                         </div>
                                     </div>
                                     <div style="display: inline-flex;">
@@ -89,7 +146,7 @@
                                 </div>
                             </ul>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
             </div>
         </div>

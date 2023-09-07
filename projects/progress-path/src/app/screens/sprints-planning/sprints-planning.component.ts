@@ -13,6 +13,8 @@ import { CdkDragDrop, moveItemInArray, transferArrayItem } from "@angular/cdk/dr
   styleUrls: ['./sprints-planning.component.scss']
 })
 export class SprintsPlanningComponent implements OnInit {
+  oneAtATime = true;
+  customClass = 'customClass';
   departmentOptions: any = [];
   department: any;
   connectedTo: any = [];
