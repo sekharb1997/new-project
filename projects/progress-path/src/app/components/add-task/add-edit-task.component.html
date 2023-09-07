@@ -70,14 +70,14 @@
             <div class="col-sm-4 form-group">
                 <div class="form-group">                    
                         <label class="required">Set Project Duration & Time</label>    
-                        <div style="position: relative;">
+                        <!-- <div style="position: relative;">
                             <input type="text" class="form-control" formControlName="dueDate" placeholder="Due Date"
                                 [bsConfig]="bsConfig" bsDatepicker required role="button">
                             <div class="icon-box caledar-icon">
                                 <i class="fa fa-calendar-o" aria-hidden="true"></i>
                             </div>
-                        </div>               
-                        
+                        </div>                -->
+                        <app-date-time-picker formControlName="dueDate" name="dueDate"></app-date-time-picker>   
                 </div>
             </div>
         </div>
