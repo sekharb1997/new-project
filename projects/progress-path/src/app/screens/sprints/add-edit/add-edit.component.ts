@@ -24,6 +24,7 @@ export class AddEditSprintComponent implements OnInit {
         showWeekNumbers: false,
         adaptivePosition: true
     };
+    statusList: any = ['Not Started', 'In Progress', 'Completed', 'Future'];
     sprintForm: FormGroup;
     isFormSubmitted: boolean;
     isEdit: boolean;
@@ -57,7 +58,7 @@ export class AddEditSprintComponent implements OnInit {
             retrospectPoints: ['', [Validators.required]],
             goals: ['', [Validators.required]],
             achievements: ['', [Validators.required]],
-            status: ['', Validators.required],
+            status: ['Not Started', Validators.required],
             recordStatus: ['CURRENT', Validators.required]
         });
     }
