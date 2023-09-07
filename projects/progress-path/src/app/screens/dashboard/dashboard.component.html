@@ -18,7 +18,7 @@
                                     <ngx-charts-bar-vertical [view]="view" [results]="myTaskStatusList"
                                         [xAxis]="showXAxis" [yAxis]="showYAxis" [showXAxisLabel]="showXAxisLabel"
                                         [showYAxisLabel]="showYAxisLabel" [showGridLines]="false"
-                                        [scheme]="colorScheme2">
+                                        [scheme]="colorScheme">
                                         <ng-template #tooltipTemplate let-model="model">
                                             <pre class="tooltip-css">{{model.name}}: {{model.value}}</pre>
                                         </ng-template>
@@ -44,7 +44,7 @@
                                     <ngx-charts-bar-vertical [view]="view" [results]="teamTaskStatusList"
                                         [xAxis]="showXAxis" [yAxis]="showYAxis" [showXAxisLabel]="showXAxisLabel"
                                         [showYAxisLabel]="showYAxisLabel" [showGridLines]="false"
-                                        [scheme]="colorScheme2">
+                                        [scheme]="colorScheme">
                                         <ng-template #tooltipTemplate let-model="model">
                                             <pre class="tooltip-css">{{model.name}}: {{model.value}}</pre>
                                         </ng-template>
@@ -105,11 +105,11 @@
                             <div class="title-row">
                                 <span class="title">Aging Report</span>
                             </div>
-                            <div class="app-list">
+                            <div>
                                 <div
                                     *ngIf="agingReport && agingReport.length > 0; else elseAgingChart">
                                     <div class="row">
-                                        <div class="col-md-12 col-12" style="height: 200px;display: flex; justify-content: center">
+                                        <div class="col-md-12 col-12" style="height: 290px;display: flex; justify-content: center">
                                             <ngx-charts-pie-chart [view]="view1" [results]="agingReport" [legend]="false"
                                                 legendPosition="bottom" [scheme]="randomColourScheme" [labels]="false"
                                                 legendTitle="" [doughnut]="true">
