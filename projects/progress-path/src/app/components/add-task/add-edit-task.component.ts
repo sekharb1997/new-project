@@ -54,7 +54,7 @@ export class AddEditTaskComponent implements OnInit {
             assignedTo:[null, Validators.required],
             participants:[[]],
             responsibleTeam:["", Validators.required],
-            dueDate:[""],
+            dueDate:[new Date()],
         });
     }
 

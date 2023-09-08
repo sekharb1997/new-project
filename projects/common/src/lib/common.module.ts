@@ -19,7 +19,8 @@ import {
 	SingleTestComponent,
 	SchoolChangePopupComponent,
 	SingleYearHeadComponent,
-	ColumnConfigComponent
+	ColumnConfigComponent,
+	DateTimePickerComponent
 } from './components';
 import {
 	HrefPreventDefaultDirective,
@@ -48,6 +49,7 @@ import { ChangeTemplateComponent } from './components/change-template/change-tem
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { NguCarouselModule } from "@ngu/carousel";
 import { SinglePreviewComponent } from './components/single-preview/single-preview.component';
+import { NgbDatepickerModule, NgbPopoverModule, NgbTimepickerModule } from '@ng-bootstrap/ng-bootstrap';
 
 const components = [
 	ValidationMessage,
@@ -72,7 +74,8 @@ const components = [
 	ColumnConfigComponent,
 	PreviewComponent,
 	ChangeTemplateComponent,
-	SinglePreviewComponent
+	SinglePreviewComponent,
+	DateTimePickerComponent
 ];
 
 const directives = [
@@ -114,6 +117,9 @@ const entryComponents = [
 	],
 	imports: [
 		...modules,
+		NgbDatepickerModule,
+		NgbTimepickerModule,
+		NgbPopoverModule,
 		ModalModule.forRoot(),
 		BsDropdownModule.forRoot(),
 		ToastrModule.forRoot({

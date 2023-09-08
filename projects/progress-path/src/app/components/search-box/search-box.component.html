@@ -1,6 +1,7 @@
 <div class="search-panel">
     <div class="wrapper-input">
         <i class="fa fa-search" aria-hidden="true"></i>
+
         <input type="text" placeholder="Search here using responsible person, due date and task title" 
             (keyup)="getSearch($event)" [(ngModel)]="searchStr" />
         <!-- <a [ngClass]="{'d-none' : !isToggleItems}" href="#">Clear Search</a> -->

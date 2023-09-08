@@ -10,6 +10,8 @@ export * from './spinner-box/spinner-box.component';
 
 export * from './top-header-bar/top-header-bar.component';
 
+export * from './date-time-picker/date-time-picker.component';
+
 //Progree bar for upload file
 export * from './progress/progress.component';
 

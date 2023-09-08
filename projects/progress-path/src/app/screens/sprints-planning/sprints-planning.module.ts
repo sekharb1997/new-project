@@ -4,8 +4,8 @@ import { SharedModule } from '../../shared';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { ModalModule } from 'ngx-bootstrap/modal';
 import { TooltipModule } from 'ngx-bootstrap/tooltip';
-import { AlertModule } from 'ngx-bootstrap/alert';
 import { DragDropModule } from '@angular/cdk/drag-drop';
+import { AccordionModule } from 'ngx-bootstrap/accordion';
 
 @NgModule({
   declarations: [SprintsPlanningRoutingComponents],
@@ -15,7 +15,7 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
     BsDatepickerModule.forRoot(),
     ModalModule.forRoot(),
     TooltipModule.forRoot(),
-    AlertModule.forRoot(),
+    AccordionModule.forRoot(),
     DragDropModule
   ]
 })
