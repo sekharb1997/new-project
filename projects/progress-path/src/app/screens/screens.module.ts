@@ -17,10 +17,12 @@ import { ScrumSearchBoxComponent } from "../components/search-box/search-box.com
 import { AddEditTaskComponent } from "../components/add-task/add-edit-task.component";
 import { ViewTaskInfoComponent } from "../components/view-task-info/view-task-info.component";
 import { TagInputModule } from 'ngx-chips';
+import { FinishSprintComponent } from "../components/finish-sprint/finish-sprint.component";
+import { AngularEditorModule } from "@kolkov/angular-editor";
 
 
 @NgModule({
-    declarations: [...ScreensComponents, ...ScreensEntryComponents, ProBoardComponent, cardInfoComponent, ProListComponent, CardViewComponent, SearchNamePipe, AddEditTaskComponent, ScrumSearchBoxComponent, ViewTaskInfoComponent],
+    declarations: [...ScreensComponents, ...ScreensEntryComponents, ProBoardComponent, cardInfoComponent, ProListComponent, CardViewComponent, SearchNamePipe, AddEditTaskComponent, ScrumSearchBoxComponent, ViewTaskInfoComponent, FinishSprintComponent],
     imports: [
         TagInputModule,
         LayoutModule,
@@ -32,7 +34,8 @@ import { TagInputModule } from 'ngx-chips';
         ModalModule.forRoot(),
         BsDropdownModule.forRoot(),
         DragDropModule,
-        ReactiveFormsModule  
+        ReactiveFormsModule,
+        AngularEditorModule
     ],
     entryComponents: [ScreensEntryComponents],
     providers: [],

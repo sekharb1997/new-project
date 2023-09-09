@@ -6,6 +6,7 @@ import { ModalModule } from 'ngx-bootstrap/modal';
 import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { AccordionModule } from 'ngx-bootstrap/accordion';
+import { AngularEditorModule } from '@kolkov/angular-editor';
 
 @NgModule({
   declarations: [SprintsPlanningRoutingComponents],
@@ -16,7 +17,8 @@ import { AccordionModule } from 'ngx-bootstrap/accordion';
     ModalModule.forRoot(),
     TooltipModule.forRoot(),
     AccordionModule.forRoot(),
-    DragDropModule
+    DragDropModule,
+    AngularEditorModule
   ]
 })
 export class SprintsPlanningModule { }

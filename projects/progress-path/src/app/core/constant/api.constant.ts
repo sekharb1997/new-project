@@ -29,6 +29,9 @@ export const APIConstant = {
     allSprintTasks: `${apiPath}/progresspath/taskdefinition/sprint-tasks`,
     moveFromBacklogToActive: `${apiPath}/progresspath/taskdefinition/active-sprint`,
     moveFromActiveToBacklog: `${apiPath}/progresspath/taskdefinition/backlog`,
+    startSprint: `${apiPath}/progresspath/sprintdefinition/start-sprint`,
+    activeSprint: `${apiPath}/progresspath/sprintdefinition/activeSprint`,
+    incompletedTasks: `${apiPath}/progresspath/taskdefinition/incomplete-tasks`
 };
 
 export const PublicAPI = [];
