@@ -37,6 +37,7 @@ export class ProBoardComponent implements OnInit {
   department: String;
   sprintModalRef: BsModalRef;
   sprintData: any = {};
+  statusList : any =[];
 
   constructor(private proserv: ProtrackService,
     private hrService: EmployeeService,
@@ -45,8 +46,9 @@ export class ProBoardComponent implements OnInit {
     private spinner: NgxSpinnerService) { }
 
   ngOnInit() {
-    this.getDepartment();
-    this.getTaskDefinationData();
+    this.getDepartment();    
+    this.getStatusByDepatment();
+    
     this.getActiveSprint();
   }
 
@@ -59,15 +61,33 @@ export class ProBoardComponent implements OnInit {
   }
 
 
-
+  getStatusByDepatment()
+  {
+    console.log("department "+this.department);
+    this.progressService.getStatusByDepatment(this.department).subscribe((res) => {
+        this.statusList =res;
+        this.getTaskDefinationData();
+    })
+  }
   getTaskDefinationData() {
     console.log(" inisid e task");
     const employeeId = sessionStorage.getItem("employeeId");
+    
     this.proserv.getUsersData(employeeId).subscribe((res) => {
 
       this.lanes = Object.keys(res).map((key, index) => {
-
+        let statusId;
+        console.log("ss "+JSON.stringify(this.statusList))
+        this.statusList.forEach( st => {
+          console.log(" st.statusCd "+st.statusCd+" key "+key)
+          if(st.statusCd == key)
+          {
+            statusId = st.statusId;
+          }
+        });
+        console.log(" statusId "+statusId)
         return {
+          statusId :statusId,
           status: key,
           value: res[key],
           count: res[key].length,
@@ -83,11 +103,20 @@ export class ProBoardComponent implements OnInit {
     if (!this.myTask) {
 
       this.progressService.getTaskDefByDeptName(this.department).subscribe((res) => {
+        let statusId;
         this.lanes = Object.keys(res).map(key => {
-
+          this.statusList.forEach( st => {
+            if(st.statusCd == key)
+            {
+              statusId = st.statusId;
+            }
+          });
+          console.log("status id "+statusId)
           return {
+            statusId :statusId,
             status: key,
-            value: res[key]
+            value: res[key],
+            count: res[key].length,
           }
         })
       })
@@ -110,6 +139,7 @@ export class ProBoardComponent implements OnInit {
     const employeeId = sessionStorage.getItem("employeeId");
     this.progressService.getEmployeeInfo(employeeId).subscribe((res) => {
       this.department = res.department;
+      this.getStatusByDepatment();
     });
   }
 
@@ -138,11 +168,22 @@ export class ProBoardComponent implements OnInit {
 
   getSearchString(event) {
     this.searchString = event;
+    console.log(" 171 "+JSON.stringify(this.searchString))
     if (this.searchString) {
+      let statusId;
       this.lanes = Object.keys(this.searchString).map(key => {
+        let statusId;
+            this.statusList.forEach( st => {
+              if(st.statusCd == key)
+              {
+                statusId = st.statusId;
+              }
+            });
         return {
+          statusId: statusId,
           status: key,
-          value: this.searchString[key]
+          value: this.searchString[key],
+          count: this.searchString[key].length,
         }
       })
       this.spinner.hide();
@@ -165,9 +206,18 @@ export class ProBoardComponent implements OnInit {
           this.proserv.search(this.searchString, res['department']).subscribe(result => {
             if (result) {
               this.lanes = Object.keys(result).map(key => {
+                let statusId;
+            this.statusList.forEach( st => {
+              if(st.statusCd == key)
+              {
+                statusId = st.statusId;
+              }
+            });
                 return {
+                  statusId: statusId,
                   status: key,
-                  value: result[key]
+                  value: result[key],
+                  count:result[key].length,
                 }
               })
               this.spinner.hide();
@@ -194,9 +244,18 @@ export class ProBoardComponent implements OnInit {
       if (res) {
         this.proserv.advanceSearchFilter(res['department'], this.searchInput).subscribe((result) => {
           this.lanes = Object.keys(result).map(key => {
+            let statusId;
+            this.statusList.forEach( st => {
+              if(st.statusCd == key)
+              {
+                statusId = st.statusId;
+              }
+            });
             return {
+              statusId: statusId,
               status: key,
-              value: result[key]
+              value: result[key],
+              count:result[key].length,
             }
           })
           this.spinner.hide();

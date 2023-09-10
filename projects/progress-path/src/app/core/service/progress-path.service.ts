@@ -81,6 +81,10 @@ export class ProgressPathService extends CRUDService<any> {
         return this.baseService.post(`${APIConstant.addTask}`, input);
     }
 
+    updateTask(input) {
+        return this.baseService.put(`${APIConstant.addTask}`, input);
+    }
+
     getAllSprintsData(department) {
         return this.baseService.get(`${APIConstant.allSprints}?departmentName=${department}`);
     }
