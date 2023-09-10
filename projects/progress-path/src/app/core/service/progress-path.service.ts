@@ -16,11 +16,14 @@ export class ProgressPathService extends CRUDService<any> {
         private http: HttpClient) {
         super(baseService, APIConstant.progresspath + "/");
     }
+
     
-  getTaskDefByDeptName(departmentName)
-  {
-   return this.baseService.get<any>(`${APIConstant.tasksByDeptName}`+"?responsibleTeam="+departmentName)
-  }
+  
+
+
+    getTaskDefByDeptName(departmentName) {
+        return this.baseService.get<any>(`${APIConstant.tasksByDeptName}` + "?responsibleTeam=" + departmentName)
+    }
     getAllEmployeeImages(): Observable<any> {
         return this.baseService.get<any>(`${APIConstant.basePath}/documents/allFilesInFolder?module=Employees`);
     }
@@ -69,20 +72,65 @@ export class ProgressPathService extends CRUDService<any> {
         return this.baseService.get(`${APIConstant.getAgingReport}?assignedEmpId=${employeeProfileId}`);
     }
 
-    searchTaskWithInputText(searchString,departmentName)
-    {
-        
-        return this.baseService.get(`${APIConstant.searchWithString}?searchString=`+searchString);
+    searchTaskWithInputText(searchString, departmentName) {
+
+        return this.baseService.get(`${APIConstant.searchWithString}?searchString=` + searchString);
     }
 
-    searchTasksWithInputObject(data,departmentName)
-    {
-        return this.baseService.post(`${APIConstant.advanceSearch}`, data); 
+    searchTasksWithInputObject(data, departmentName) {
+        return this.baseService.post(`${APIConstant.advanceSearch}`, data);
     }
 
-    addTask(input)
-    {
-        return this.baseService.post(`${APIConstant.addTask}`, input); 
+    addTask(input) {
+        return this.baseService.post(`${APIConstant.addTask}`, input);
+    }
+
+    updateTask(input) {
+        return this.baseService.put(`${APIConstant.addTask}`, input);
+    }
+
+    getAllSprintsData(department) {
+        return this.baseService.get(`${APIConstant.allSprints}?departmentName=${department}`);
+    }
+
+    deleteSprint(sprintId) {
+        return this.baseService.delete(`${APIConstant.sprint}?sprintId=${sprintId}`);
+    }
+
+    addSprint(data) {
+        return this.baseService.post(`${APIConstant.sprint}`, data);
+    }
+
+    updateSprint(data) {
+        return this.baseService.put(`${APIConstant.sprint}?sprintId=${data.sprintId}`, data);
+    }
+
+    getAllBacklogSprintTasks(department) {
+        return this.baseService.get(`${APIConstant.backlogSprintTasks}?teamName=${department}`);
+    }
+
+    getAllSprintTasks(department) {
+        return this.baseService.get(`${APIConstant.allSprintTasks}?teamName=${department}`);
+    }
+
+    moveFromBacklogToActive(taskId:any, sprintId: any) {
+        return this.baseService.put(`${APIConstant.moveFromBacklogToActive}?taskId=${taskId}&sprintId=${sprintId}`, null);
+    }
+
+    moveFromActiveToBacklog(taskId:any) {
+        return this.baseService.put(`${APIConstant.moveFromActiveToBacklog}?taskId=${taskId}`, null);
+    }
+
+    startSprint(data) {
+        return this.baseService.put(`${APIConstant.startSprint}`, data);
+    }
+
+    getActiveSprint(department) {
+        return this.baseService.get(`${APIConstant.activeSprint}?teamName=${department}`);
+    }
+
+    getIncompletedTasks(department, sprintId) {
+        return this.baseService.get(`${APIConstant.incompletedTasks}?teamName=${department}&sprintId=${sprintId}`);
     }
 
     getAllEmployees(){
@@ -91,13 +139,7 @@ export class ProgressPathService extends CRUDService<any> {
     // getAllEmps(data:any){
     //     return this.baseService.get(`https://schooladminportal.com/spectrum-api/hr/employees/all?employeeProfileId=${data}`)
     // }
-    getEmployeeById(employeeProfileId: number) {
-        return this.http.get('https://schooladminportal.com/spectrum-api/hr/employees/all').pipe(
-          map((employees: any[]) =>
-            employees.find((employee) => employee.employeeProfileId === employeeProfileId)
-          )
-        );
-      }
+   
 
 
     getAllSprints(){

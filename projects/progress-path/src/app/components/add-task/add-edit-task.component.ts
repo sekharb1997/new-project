@@ -54,7 +54,9 @@ export class AddEditTaskComponent implements OnInit {
             assignedTo:[null, Validators.required],
             participants:[[]],
             responsibleTeam:["", Validators.required],
-            dueDate:[""],
+            dueDate:[new Date()],
+            startDate:[new Date()],
+            timeEstimateHours:[1, Validators.required],
         });
     }
 
@@ -128,7 +130,7 @@ export class AddEditTaskComponent implements OnInit {
         this.error = '';
         if (uploadfile && taskId) {
             let fileName = taskId ;
-            this.uploadService.uploadDocument('ProgressPath', fileName, '', uploadfile).subscribe(() => {
+            this.uploadService.uploadDocument('ProgressPath', taskId+"/"+uploadfile.name, '', uploadfile).subscribe(() => {
                 this.spinner.hide();
             }, (error) => {
                 this.spinner.hide();

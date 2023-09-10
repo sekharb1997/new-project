@@ -4,7 +4,7 @@
     touch-action: manipulation;
     cursor: -webkit-grab;
     cursor: default;
-    margin-bottom: 5px;
+    margin-bottom: 15px;
   }
 
   .user{
@@ -23,22 +23,43 @@
       -ms-user-select: none;
       user-select: none;
       padding: 10px;
-      height: 151px;
+      height: auto;
       width :95%;
-      border-left: 3px solid;
-    border-left-color:  orange;
-    border-radius: 0.25rem;
+      border-left: 4px solid;
+    border-radius: 5px;
+    box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
 
   }
 
   .issue-text{
-    font-family: 'Poppins';
     font-weight: 500;
     font-size: 13px;
     line-height: 30px;
     text-align: left;
     height:calc(70%);
     
+}
+
+.row{
+  position:relative;
+  width: 300px;
+  margin-bottom: 5px;
+  padding-bottom: 5px;
+  border-bottom: 3px solid #777;
+  max-height:200px;
+  overflow:hidden;
+  color:#fff;
+  background:#000;
+}
+.row:after {
+  content:"";
+  position:absolute;
+  top:160px;
+  left:0;
+  height:40px;
+  width:100%;
+  background: -webkit-linear-gradient(#fff, #000);
+  background: linear-gradient(rgba(0,0,0,0), #000);
 }
 
 .img-thumbnail

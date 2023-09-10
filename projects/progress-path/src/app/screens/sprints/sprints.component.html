@@ -1,0 +1,73 @@
+<section>
+    <div class="container-fluid class1">
+        <div class="app-box filter-panel">
+            <!-- <div class="row"> -->
+            <div class="col-sm-3">
+                <ng-select [items]="departmentOptions" [(ngModel)]="department" placeholder="Select Department"
+                    bindLabel="value" bindValue="value">
+                </ng-select>
+            </div>
+            <div class="col-sm-2">
+                <button class="app-btn outline" (click)="submit()">Submit</button>
+            </div>
+            <div class="col-sm-7"></div>
+            <!-- </div> -->
+        </div>
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="title">
+                    Sprints
+                </span>
+                <div class="col-2 d-flex">
+                    <a href="javascript:void(0);" class="btn app-btn" (click)="addEditSprint(null)">
+                        <i class="fa fa-plus" aria-hidden="true"></i>
+                        <span>Add Sprint</span>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+                    [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="sprintData" [count]="total">
+                    <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="sprintId">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ rowIndex + 1 }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="2.5" name="Sprint Name" prop="sprintName">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1.5" name="Start Date" prop="startDate">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1.5" name="End Date" prop="endDate">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="2" name="Goals" prop="goals">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Retrospect Points" prop="retrospectPoints">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Status" prop="status">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1.2" name="Actions" prop="sprintId" [sortable]="false">
+                        <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                            <button class="app-icon-button outline" (click)="addEditSprint(rowIndex)">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                            <button type="button" [swal]="deleteSwal"
+                                (confirm)="deleteSprint(deleteConfirmSwal, rowIndex, row.sprintId)"
+                                class="app-icon-button danger">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Sprint has been deleted." icon="success">
+</swal>
