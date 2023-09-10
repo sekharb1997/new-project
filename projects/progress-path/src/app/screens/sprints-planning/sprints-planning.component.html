@@ -68,7 +68,8 @@
                                             'dd MMMM'}} </span>
                                     </div>
                                     <div>
-                                        <span class="badge badge-primary">
+                                        <button *ngIf="maps.sprintStatus !== 'In Progress'" class="app-btn" (click)="startSprint(maps)">Start Sprint</button>
+                                        <span *ngIf="maps.sprintStatus === 'In Progress'" class="badge badge-primary">
                                             {{maps.sprintStatus}}
                                         </span>
                                     </div>

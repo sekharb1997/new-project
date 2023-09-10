@@ -6,6 +6,7 @@ import { CommonConstant, Images } from '../../core';
 import { ToastrService } from 'ngx-toastr';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { CdkDragDrop, moveItemInArray, transferArrayItem } from "@angular/cdk/drag-drop";
+import { StartSprintComponent } from './start-sprint/start-sprint.component';
 
 @Component({
   selector: 'app-sprints-planning',
@@ -175,6 +176,20 @@ export class SprintsPlanningComponent implements OnInit {
       }
     }, err => {
       this.spinner.hide();
+    });
+  }
+
+  startSprint(sprint) {
+    let initialState = {
+      sprintData: sprint,
+      department: this.department
+    };
+  
+    this.sprintModalRef = this.modalService.show(StartSprintComponent, { initialState, class: "modal-lg" });
+    this.sprintModalRef.content.onClose.subscribe((result) => {
+      if (result) {
+        this.submit();
+      }
     });
   }
 

@@ -8,6 +8,7 @@ import { EmployeeService } from '@hr-core';
 import { Images } from '../core/constant';
 import { AddEditTaskComponent } from './add-task/add-edit-task.component';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { FinishSprintComponent } from './finish-sprint/finish-sprint.component';
 
 
 @Component({
@@ -18,7 +19,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 export class ProBoardComponent implements OnInit {
   showAllUsers: boolean = false;
   searchText = '';
-  
+
 
   lanes: any;
   isBlue: boolean = false;
@@ -33,19 +34,20 @@ export class ProBoardComponent implements OnInit {
 
   AddTaskModal: BsModalRef;
   modalRef: BsModalRef;
-  department : String;
-  
+  department: String;
+  sprintModalRef: BsModalRef;
+  sprintData: any = {};
 
-  constructor(private proserv:ProtrackService,
-              private hrService:EmployeeService,
-              private progressService:ProgressPathService,
-              private modalService: BsModalService,
-              private spinner: NgxSpinnerService) { }
+  constructor(private proserv: ProtrackService,
+    private hrService: EmployeeService,
+    private progressService: ProgressPathService,
+    private modalService: BsModalService,
+    private spinner: NgxSpinnerService) { }
 
   ngOnInit() {
-    
     this.getDepartment();
     this.getTaskDefinationData();
+    this.getActiveSprint();
   }
 
   toggleColor() {
@@ -58,14 +60,13 @@ export class ProBoardComponent implements OnInit {
 
 
 
-  getTaskDefinationData()
-  {
+  getTaskDefinationData() {
     console.log(" inisid e task");
     const employeeId = sessionStorage.getItem("employeeId");
-    this.proserv.getUsersData(employeeId).subscribe((res)=>{
-     
-      this.lanes = Object.keys(res).map((key,index) => {
-        
+    this.proserv.getUsersData(employeeId).subscribe((res) => {
+
+      this.lanes = Object.keys(res).map((key, index) => {
+
         return {
           status: key,
           value: res[key],
@@ -79,65 +80,61 @@ export class ProBoardComponent implements OnInit {
   switchBoard() {
     this.myTask = !this.myTask;
     const employeeId = sessionStorage.getItem("employeeId");
-    if(!this.myTask)
-    {
-      
-         this.progressService.getTaskDefByDeptName(this.department).subscribe((res) => {
-          this.lanes = Object.keys(res).map(key => {
-            
-            return {
-                status: key,
-                value: res[key]
-            }
-         })
+    if (!this.myTask) {
+
+      this.progressService.getTaskDefByDeptName(this.department).subscribe((res) => {
+        this.lanes = Object.keys(res).map(key => {
+
+          return {
+            status: key,
+            value: res[key]
+          }
+        })
       })
     }
-    else
-    {
+    else {
       const employeeId = sessionStorage.getItem("employeeId");
-      this.proserv.getUsersData(employeeId).subscribe((res)=>{
-        
+      this.proserv.getUsersData(employeeId).subscribe((res) => {
+
         this.lanes = Object.keys(res).map(key => {
           return {
-              status: key,
-              value: res[key]
+            status: key,
+            value: res[key]
           }
+        });
       });
-    });
     }
   }
 
-  getDepartment()
-  {
+  getDepartment() {
     const employeeId = sessionStorage.getItem("employeeId");
-    this.progressService.getEmployeeInfo(employeeId).subscribe((res )=>{
+    this.progressService.getEmployeeInfo(employeeId).subscribe((res) => {
       this.department = res.department;
     });
   }
 
-  addTask()
-  {
+  addTask() {
     const initialState = {};
-    this.AddTaskModal = this.modalService.show(AddEditTaskComponent, {initialState, class:"modal-xl" });
+    this.AddTaskModal = this.modalService.show(AddEditTaskComponent, { initialState, class: "modal-xl" });
   }
 
-/*  searchData(event)
-  {
-    console.log('eve '+event.keyCode)
-    if(event.keyCode === 13)
+  /*  searchData(event)
     {
-      this.progressService.searchTaskWithInputText(this.searchText, this.department).subscribe((res) => {
-        this.lanes = Object.keys(res).map(key => {
-          return {
-              status: key,
-              value: res[key]
-          }
-      })
-    
-      });
+      console.log('eve '+event.keyCode)
+      if(event.keyCode === 13)
+      {
+        this.progressService.searchTaskWithInputText(this.searchText, this.department).subscribe((res) => {
+          this.lanes = Object.keys(res).map(key => {
+            return {
+                status: key,
+                value: res[key]
+            }
+        })
+      
+        });
+      }
     }
-  }
-*/
+  */
 
   getSearchString(event) {
     this.searchString = event;
@@ -188,7 +185,7 @@ export class ProBoardComponent implements OnInit {
     }
   }
 
-   searchData(event, triggerOrigin?: string) {
+  searchData(event, triggerOrigin?: string) {
     this.searchInput = event;
     this.isSearch = true;
     // this.loading = true;
@@ -213,5 +210,32 @@ export class ProBoardComponent implements OnInit {
         });
       }
     });
-  } 
+  }
+
+  getActiveSprint() {
+    this.progressService.getEmployeeInfo(window.sessionStorage.getItem(CommonConstant.employeeId)).subscribe(res => {
+      if (res) {
+        this.progressService.getActiveSprint(res['department']).subscribe(data => {
+          this.sprintData = data;
+        }, err=> {
+          this.sprintData = {};
+        });
+      }
+    });
+  }
+
+  finishSprint() {
+    let initialState = {
+      sprintData: this.sprintData,
+      department: this.department
+    };
+
+    this.sprintModalRef = this.modalService.show(FinishSprintComponent, { initialState, class: "modal-lg" });
+    this.sprintModalRef.content.onClose.subscribe((result) => {
+      if (result) {
+        this.getTaskDefinationData();
+      }
+    });
+  }
+
 }
