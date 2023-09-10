@@ -7,15 +7,19 @@ import { DepartmentWiseStatusFilterComponent } from './setting-sidebar/departmen
 import { AccordionModule } from 'ngx-bootstrap/accordion';
 import { DueFilterComponent } from './report-sidebar/due-filter/due-filter.component';
 import { TaskFilterComponent } from './report-sidebar/task-flter/task-filter.component';
+import { CompletedSprintFilterComponent } from './report-sidebar/completed-sprint-filter/completed-sprint-filter.component';
+import { OverdueFilterComponent } from './report-sidebar/overdue-filter/overdue-filter.component';
 
 
-const shared = [HeaderBarComponent, ReportSidebarComponent, SettingSideBarComponent, DepartmentWiseStatusFilterComponent, TaskFilterComponent];
+const shared = [HeaderBarComponent, ReportSidebarComponent, SettingSideBarComponent, DepartmentWiseStatusFilterComponent, TaskFilterComponent,CompletedSprintFilterComponent];
 
 @NgModule({
     declarations: [
         ...shared,
         DueFilterComponent,
-        TaskFilterComponent
+        TaskFilterComponent,
+        CompletedSprintFilterComponent,
+        OverdueFilterComponent
     ],
     imports: [
         SharedModule,

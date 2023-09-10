@@ -1,0 +1,120 @@
+<section>
+    <div class="container-fluid class1">
+        <div class="app-box filter-panel">
+            <div class="col-sm-7 col-12 d-inline-flex">
+                <div class="search-panel">
+                    <div class="wrapper-input">
+                        <i class="fa fa-search" aria-hidden="true"></i>
+                        <input type="text" placeholder="Search here using responsible person, due date and task tile" 
+                            (keyup)="getSearch($event)" [(ngModel)]="searchStr" />
+                        <a class="filter-icon" (click)="openSearch()" id="button-addon2">
+                            <img class="img-filter" src="assets/images/advance_filter.png">
+                        </a>
+                    </div>
+                </div>
+                <button class="app-btn outline"  (click)="getSearch($event)" ><i
+                        class="fa fa-search"></i>&nbsp;Search</button>
+            </div>
+       </div>
+       <div class="app-box mb-5">
+        <div class="row title-row">
+          <div class="col-m-2">
+            <span class="title">Completed Sprints
+            </span>
+          </div>
+     
+          <div class="col">
+            <div class="row filter-inputs justify-content-end">
+              <div class="mr-3">
+                <app-column-config
+                  [tableName]="'EMPLOYEEWISE_TASK_REPORT'" (setColumnConfig)="setColumnConfig($event)">
+                </app-column-config>
+              </div>
+              <div class="mr-3">
+                <button class=" app-btn float-right" type="button" (click)="download()">
+                  <i class="fa fa-download" aria-hidden="true"></i>&nbsp;Download</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ngx-datatable #aksharTable id="emp_summery" class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+        [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rowClass]="getRowClass" [rows]="reportData"
+        [externalPaging]="true" [count]="total">
+        <ngx-datatable-column [flexGrow]="0.4" name="S.No">
+            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                {{ rowIndex + 1 }}
+            </ng-template>
+        </ngx-datatable-column>
+        <ng-container *ngFor="let column of columnMetaInfo">
+          <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+              <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+              </ngx-datatable-column>
+          </ng-container>
+      </ng-container>
+      <ng-template #elseBlock>
+        <div class="app-box mb-5 empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+            <p class="empty-message">Please enter filter to view the records.</p>
+        </div>
+    </ng-template>
+    </ngx-datatable>
+    <ng-template #elseBlock>
+      <div class="app-box mb-5 empty-punch">
+          <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+          <p class="empty-message">Please enter filter to view the records.</p>
+      </div>
+  </ng-template>
+        </div>
+
+    </div>
+</section>
+
+<ng-template #filterModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="exampleModalLongTitle">Advanced Search</h4>
+        <button type="button" id="modalClose" class="close" (click)="modalRef.hide()" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="form-section">
+            <form [formGroup]="filterForm">
+                <div class="form-rows">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Title</label>
+                                <input type="text" placeholder="Title" class="form-control" formControlName="title">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Assigned To</label>
+                                <input type="text" placeholder="Assigned To" class="form-control" formControlName="assignedTo">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Due Date</label>
+                                <div style="position: relative;">
+                                    <input type="text" class="form-control" formControlName="dueDate" placeholder="Due Date"
+                                        [bsConfig]="bsConfig" bsDatepicker required role="button">
+                                    <div class="icon-box caledar-icon">
+                                        <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="app-btn outline" (click)="modalRef.hide()"><i class="fa fa-times mr-1"></i>Cancel</button>
+        <!-- <button type="button" class="btn btn-info" (click)="resetFilter()"><i class="fa fa-refresh" aria-hidden="true"></i>&nbsp;Reset</button> -->
+        <button type="button" class="app-btn" (click)="searchData()"><i class="fa fa-search"></i>&nbsp;Search</button>
+    </div>
+</ng-template>

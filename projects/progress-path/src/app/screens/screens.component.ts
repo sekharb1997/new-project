@@ -8,9 +8,9 @@ export class ScreensComponent implements OnInit {
     sidebarOpened: boolean = false;
     sidebarReportOpened: boolean = false;
 
+
     constructor() {}
 
     ngOnInit() {
-        console.log("New Hiii")
     }
 }

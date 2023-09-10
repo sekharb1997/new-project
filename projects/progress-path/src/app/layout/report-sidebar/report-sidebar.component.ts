@@ -5,8 +5,11 @@ import { RoleService } from 'projects/common/src/lib';
 enum Reports {
   ProductOrder = 'product-order',
   taskFilter='task-filter',
-  empsummery= 'emp-summery'
-  
+  empsummery= 'emp-summery',
+  compleatedTask='compleated-sprint-summery',
+  overDueSummery="overdue-summery",
+  dueOverDueSummery='due-overdue-summery',
+  compleatedTasksReport='compleated-task-report'
   
 }
 
@@ -31,11 +34,10 @@ export class ReportSidebarComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  reportClick(type: string, data: Record<string, any>) {
 
-    // this.router.navigate(['report/emp-summery'],{ queryParams: data });
+
+  reportClick(type: string, data: Record<string, any>) {
     let route: string[] = ['/report', type];
-    console.log(route)
     this.router.navigate(route, { queryParams: data });
     this.close.emit();
   }
@@ -45,5 +47,11 @@ export class ReportSidebarComponent implements OnInit {
   }
   viewSummaryReport(){
     
+  }
+  passRoute(){
+    this.router.navigate(['report/due-overdue-summery']);
+  }
+  reportRoute(){
+    this.router.navigate(['report/compleated-task-report'])
   }
 }

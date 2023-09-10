@@ -1,0 +1,123 @@
+<section>
+  <div class="container-fluid class1">
+    <form class="app-box filter-panel" [formGroup]="sprintForm">
+      <div class="col-md-2">
+        <!-- <ng-select [items]="allDepts" formControlName="employeeDept" bindLabel="fullName" bindValue="employeeProfileId" placeholder="Department Combo">
+        </ng-select> -->
+        <ng-select [items]="allDepts" formControlName="employeeDept"
+        placeholder="Department Combo"></ng-select>
+      </div>
+      <div class="col-md-2">
+        <ng-select [items]="allSprints" bindLabel="sprintName" bindValue="sprintId" formControlName="sprintId"
+        placeholder="Sprint"></ng-select>
+      </div>
+      <div class="col-md-2" *ngIf="sprintForm?.value.requestType === 'CLASSROOM_WISE'">
+        <app-multiple-classroom [(value)]="classroomIdList" (valueChange)="classroomChangedMultiple($event)">
+        </app-multiple-classroom>
+      </div>
+      <div class="col-md-1">
+        <button class="app-btn outline" (click)="viewSummaryReport()"><i class="fa fa-arrow-right mr-1"
+            aria-hidden="true"></i>Submit</button>
+      </div>
+      <div
+        [ngClass]="{ 'col-md-6': sprintForm?.value.requestType !== 'CLASSROOM_WISE', 'col-md-4': sprintForm?.value.requestType === 'CLASSROOM_WISE' }">
+      </div>
+      <div class="col-md-1">
+
+      </div>
+    </form>
+    <div class="app-box mb-5">
+      <div class="row title-row">
+        <div class="col-m-2">
+          <span class="title">Completed Sprints Report</span>
+        </div>
+   
+        <div class="col">
+          <div class="row filter-inputs justify-content-end">
+            <div class="mr-3">
+              <app-column-config
+                [tableName]="'EMPLOYEEWISE_TASK_REPORT'" (setColumnConfig)="setColumnConfig($event)">
+              </app-column-config>
+            </div>
+            <div class="mr-3">
+              <button class=" app-btn float-right" type="button" (click)="download()">
+                <i class="fa fa-download" aria-hidden="true"></i>&nbsp;Download</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ngx-datatable #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+      [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rowClass]="getRowClass" [rows]="allTasksBySpritns"
+      [externalPaging]="true" [count]="total">
+      <ngx-datatable-column [flexGrow]="0.4" name="S.No">
+          <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+              {{ rowIndex + 1 }}
+          </ng-template>
+      </ngx-datatable-column>
+      <ng-container *ngFor="let column of columnMetaInfo">
+        <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+            <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+            </ngx-datatable-column>
+        </ng-container>
+    </ng-container>
+    <ng-template #elseBlock>
+      <div class="app-box mb-5 empty-punch">
+          <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+          <p class="empty-message">Please enter filter to view the records.</p>
+      </div>
+  </ng-template>
+  
+       <!-- <ng-container *ngFor="let emp of academicYearData">
+        <ngx-datatable-column [flexGrow]="1" name="employeeProfileId">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+              {{ row['academicYear']}}
+          </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column [flexGrow]="1" name="startDate">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+              {{ row.dueDate}}
+          </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column [flexGrow]="1" name="End Date]">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+              {{ row['endDate'] | date : 'dd-MMM-yyyy'}}
+          </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column [flexGrow]="1" name="Record Status">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+              {{ row['recordStatus']}}
+          </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column [flexGrow]="1" name="Action">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+              <button class="app-icon-button outline" (click)="editAcademicYearSetup(row)">
+                  <i class="fa fa-pencil"></i>
+              </button>
+          </ng-template>
+      </ngx-datatable-column>
+       </ng-container> -->
+      <!-- <ngx-datatable-footer *ngIf="academicYearData?.length">
+          <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage"
+              let-offset="offset" let-isVisible="isVisible">
+              <span class="pl-3">Displaying</span>&nbsp;
+              <ng-container *ngIf="rowCount && rowCount > 0;else lessRows">
+                  <ng-select appendTo="ngx-datatable" class="col-1" placeholder="Page Size" [items]="pageSizes" dropdownPosition="top" [(ngModel)]="selectedPageSize"
+                      (ngModelChange)="selectedPageChange($event)">
+                  </ng-select>
+              </ng-container>
+              <ng-template #lessRows>
+                  <span>
+                      {{ rowCount }}
+                  </span>&nbsp;
+              </ng-template>
+              <span>of {{rowCount?.toLocaleString()}} entries</span>
+              <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'" [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                  [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize" [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
+              </datatable-pager>
+          </ng-template>
+      </ngx-datatable-footer> -->
+  </ngx-datatable>
+   
+      </div>
+  </div>
+</section>

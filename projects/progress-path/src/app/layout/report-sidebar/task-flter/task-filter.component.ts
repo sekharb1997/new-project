@@ -9,8 +9,10 @@ import { ProgressPathService } from '../../../core/service/progress-path.service
 })
 export class TaskFilterComponent implements OnInit {
   @Output()reportClick: EventEmitter<Record<string, any>> = new EventEmitter();
+  @Output() close:EventEmitter<Record<string, any>> = new EventEmitter();
   allEmployees=[];
   allSprints:[]
+  empDept: any;
   groupByList = [{
     value: 'CLASSROOM_WISE',
     label: 'Classroom Wise'
@@ -22,17 +24,16 @@ export class TaskFilterComponent implements OnInit {
   filterForm = new FormGroup({
     employeeProfileId: new FormControl(null, [Validators.required]),
     sprintId: new FormControl(null,  [Validators.required]),
-    // classroomIdList: new FormControl(null)
+    department: new FormControl(null)
   });
 
-  constructor(public api: ProgressPathService) { 
+  constructor(public api: ProgressPathService, ) { 
    
   }
 
   ngOnInit(): void {
       this.getALLEmp()
       this.allNewSprints()
-      console.log(this.filterForm.value)
   }
 
 
@@ -41,8 +42,8 @@ export class TaskFilterComponent implements OnInit {
   
   this.api.getAllEmployees().subscribe(
     (result:any) => {
-      console.log(result)
       this.allEmployees=result;
+      
     },
     (error) => {
       this.allEmployees = [];
@@ -52,16 +53,19 @@ export class TaskFilterComponent implements OnInit {
 
   private allNewSprints(){
     this.api.getAllSprints().subscribe((res:any)=>{
-      console.log(res)
       this.allSprints=res
     })
   }
 
   viewSummaryReport() {
-    console.log(this.filterForm)
     if (this.filterForm.invalid) {
       return;
     }
+    const filteredEmployees = this.allEmployees.filter((name: any) => {
+      return name.employeeProfileId === this.filterForm.value.employeeProfileId;
+    });
+    this.filterForm.value['department']= filteredEmployees[0].department
     this.reportClick.emit(this.filterForm.value);
+    this.close.emit()
   }
 }
