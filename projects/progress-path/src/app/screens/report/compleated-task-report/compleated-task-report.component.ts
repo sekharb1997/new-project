@@ -3,7 +3,9 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { ProgressPathService } from '../../../core/service/progress-path.service';
 import * as moment from 'moment';
 import { FormBuilder, FormGroup } from '@angular/forms';
-
+import { BsDatepickerConfig } from 'ngx-bootstrap/datepicker';
+import { DefaultDateOption } from 'projects/common/src/lib';
+import { BsDatepickerModule } from "ngx-bootstrap/datepicker";
 
 
 
@@ -22,7 +24,9 @@ export class CompleatedTaskReportComponent implements OnInit {
   search:any;
   total:number;
   filterForm: FormGroup;
-
+  bsConfig: Partial<BsDatepickerConfig> = {
+    ...DefaultDateOption,
+};
   @ViewChild('filterModal') filterModal: TemplateRef<any>;
   constructor(private modalService: BsModalService,private progressService: ProgressPathService,private formBuilder : FormBuilder) { }
 
@@ -66,7 +70,6 @@ export class CompleatedTaskReportComponent implements OnInit {
     if (this.filterForm.value['dueDate']) {
         this.filterForm.get('dueDate').setValue(moment(this.filterForm.value['dueDate']).format('YYYY-MM-DD'));
     }
-    // this.search.emit(this.filterForm.value);
     this.progressService.searchPopup(this.filterForm.value).subscribe((res:any)=>{
       this.reportData=res;
     })

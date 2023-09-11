@@ -10,16 +10,11 @@ import { ProgressPathService } from '../../../core/service/progress-path.service
 export class TaskFilterComponent implements OnInit {
   @Output()reportClick: EventEmitter<Record<string, any>> = new EventEmitter();
   @Output() close:EventEmitter<Record<string, any>> = new EventEmitter();
+
   allEmployees=[];
   allSprints:[]
   empDept: any;
-  groupByList = [{
-    value: 'CLASSROOM_WISE',
-    label: 'Classroom Wise'
-  }, {
-    value: 'SCHOOL_WISE',
-    label: 'School Wise'
-  }];
+ 
 
   filterForm = new FormGroup({
     employeeProfileId: new FormControl(null, [Validators.required]),
@@ -27,7 +22,7 @@ export class TaskFilterComponent implements OnInit {
     department: new FormControl(null)
   });
 
-  constructor(public api: ProgressPathService, ) { 
+  constructor(public progresspathService: ProgressPathService, ) { 
    
   }
 
@@ -39,11 +34,9 @@ export class TaskFilterComponent implements OnInit {
 
   
   private getALLEmp(){
-  
-  this.api.getAllEmployees().subscribe(
+  this.progresspathService.getAllEmployees().subscribe(
     (result:any) => {
       this.allEmployees=result;
-      
     },
     (error) => {
       this.allEmployees = [];
@@ -52,7 +45,7 @@ export class TaskFilterComponent implements OnInit {
   }
 
   private allNewSprints(){
-    this.api.getAllSprints().subscribe((res:any)=>{
+    this.progresspathService.getAllSprints().subscribe((res:any)=>{
       this.allSprints=res
     })
   }

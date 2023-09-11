@@ -10,7 +10,7 @@ import { ProgressPathService } from '../../../core/service/progress-path.service
 })
 export class OrverdueSummeryComponent implements OnInit {
   
-   newData={}
+  newData={}
   columnMetaInfo: any[]=[];
   getRowClass:any;
   academicYearData:any[]=[];
@@ -29,7 +29,7 @@ export class OrverdueSummeryComponent implements OnInit {
   original_object:any;
   element_wise_objects:any
 
-  sprintForm = new FormGroup({
+  overDueForm = new FormGroup({
     department: new FormControl(null, [Validators.required]),
 
   });
@@ -48,7 +48,7 @@ export class OrverdueSummeryComponent implements OnInit {
   }
   private getQueryData(){
     this.activedRoute.queryParams.subscribe((params:any)=>{
-      this.sprintForm.patchValue({
+      this.overDueForm.patchValue({
         department: params.department
       });
       const reqBody= params.department
@@ -85,9 +85,7 @@ export class OrverdueSummeryComponent implements OnInit {
   viewSummaryReport(){
 
   }
-  feeHeadChange(){
 
-  }
 
   setColumnConfig(data:any){
 

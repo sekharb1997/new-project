@@ -12,17 +12,18 @@ import { ProgressPathService } from '../../../core/service/progress-path.service
 export class CompletedSprintSummeryComponent implements OnInit {
 
   getRowClass:any;
-  allTasksBySpritns:any;
+  sprintReport:any;
   loading:boolean;
   search:any;
   total:number;
+
 
   allDepts:any[]=[];
   allSprints:any[]=[];
    newSprintId:any;
    columnMetaInfo: any[]=[];
 
-  sprintForm = new FormGroup({
+   sprintForm = new FormGroup({
     employeeDept: new FormControl(null, [Validators.required]),
     sprintId: new FormControl(null,  [Validators.required]),
 
@@ -50,7 +51,7 @@ export class CompletedSprintSummeryComponent implements OnInit {
       });
       this.newSprintId=params.sprintId
       this.api.getALlTaskBySprint(this.newSprintId).subscribe((res:any)=>{
-          this.allTasksBySpritns= res;
+          this.sprintReport= res;
       })
     })
   }
@@ -73,5 +74,8 @@ export class CompletedSprintSummeryComponent implements OnInit {
   }
   onSelect(data){
   
+  }
+  sendSummaryReport(){
+    
   }
 }

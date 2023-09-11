@@ -58,12 +58,6 @@
         </div>
     </ng-template>
     </ngx-datatable>
-    <ng-template #elseBlock>
-      <div class="app-box mb-5 empty-punch">
-          <img src="assets/images/empty-punch.png" alt="Empty Punch" />
-          <p class="empty-message">Please enter filter to view the records.</p>
-      </div>
-  </ng-template>
         </div>
 
     </div>
@@ -114,7 +108,6 @@
     </div>
     <div class="modal-footer">
         <button type="button" class="app-btn outline" (click)="modalRef.hide()"><i class="fa fa-times mr-1"></i>Cancel</button>
-        <!-- <button type="button" class="btn btn-info" (click)="resetFilter()"><i class="fa fa-refresh" aria-hidden="true"></i>&nbsp;Reset</button> -->
         <button type="button" class="app-btn" (click)="searchData()"><i class="fa fa-search"></i>&nbsp;Search</button>
     </div>
 </ng-template>
