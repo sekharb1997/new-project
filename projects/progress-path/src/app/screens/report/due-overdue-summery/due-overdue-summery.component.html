@@ -1,0 +1,49 @@
+<section>
+    <div class="container-fluid class1">
+
+        <ng-container>
+            <div class="app-box mb-5">
+                <div class="row title-row">
+                  <div class="col-m-2">
+                    <span class="title">Departmentwise Due and Overdue Report</span>
+                  </div>
+             
+                  <div class="col">
+                    <div class="row filter-inputs justify-content-end">
+                      <div class="mr-3">
+                        <!-- <app-column-config
+                          [tableName]="'EMPLOYEEWISE_TASK_REPORT'" (setColumnConfig)="setColumnConfig($event)">
+                        </app-column-config> -->
+                      </div>
+                      <div class="mr-3">
+                        <button class=" app-btn float-right" type="button" (click)="download()">
+                          <i class="fa fa-download" aria-hidden="true"></i>&nbsp;Download</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <table class="table" id="due_overdue_summary">
+                    <thead>
+                      <tr>
+                        <th scope="col">S.No</th>
+                        <th scope="col">Department</th>
+                        <th scope="col">Due Today</th>
+                        <th scope="col">Due ThisWeek</th>
+                        <th scope="col">Over Due</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let due of allDue; let i=index">
+                        <th scope="row">{{i+1}}</th>
+                        <td>{{due.responsibleTeam}}</td>
+                        <td>{{due.dueToday}}</td>
+                        <td>{{due.dueThisWeek}}</td>
+                        <td>{{due.overDue}}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+        </ng-container>
+    </div>
+
+</section>

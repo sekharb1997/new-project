@@ -4,6 +4,13 @@ import { RoleService } from 'projects/common/src/lib';
 
 enum Reports {
   ProductOrder = 'product-order',
+  taskFilter='task-filter',
+  empsummery= 'emp-summery',
+  compleatedTask='compleated-sprint-summery',
+  overDueSummery="overdue-summery",
+  dueOverDueSummery='due-overdue-summery',
+  compleatedTasksReport='compleated-task-report'
+  
 }
 
 @Component({
@@ -15,6 +22,9 @@ export class ReportSidebarComponent implements OnInit {
 
   @Output()
   close: EventEmitter<void> = new EventEmitter();
+  @Output()
+  closeReport: EventEmitter<void> = new EventEmitter();
+
   reports = Reports;
   constructor(
     private router: Router,
@@ -24,6 +34,8 @@ export class ReportSidebarComponent implements OnInit {
   ngOnInit(): void {
   }
 
+
+
   reportClick(type: string, data: Record<string, any>) {
     let route: string[] = ['/report', type];
     this.router.navigate(route, { queryParams: data });
@@ -32,5 +44,14 @@ export class ReportSidebarComponent implements OnInit {
 
   securityRights(group: string) {
     return this.roleService.securityRights(group);
+  }
+  viewSummaryReport(){
+    
+  }
+  passRoute(){
+    this.router.navigate(['report/due-overdue-summery']);
+  }
+  reportRoute(){
+    this.router.navigate(['report/compleated-task-report'])
   }
 }
