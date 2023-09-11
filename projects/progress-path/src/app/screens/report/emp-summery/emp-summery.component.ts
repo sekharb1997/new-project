@@ -13,20 +13,20 @@ import { ExcelExportService, LookupService } from 'projects/common/src/lib';
 export class EmpSummeryComponent implements OnInit {
 
   getRowClass:any;
-  academicYearData:any;
+  empTaskReport:any;
   loading:boolean;
   search:any;
   total:number;
 
-
   allEmployees:any;
   allSprints:any;
   columnMetaInfo: any[]=[];
-    department: string;
-    sprintId: number;
-    empId:number;
 
-  filterForm = new FormGroup({
+  department: string;
+  sprintId: number;
+  empId:number;
+
+  empForm = new FormGroup({
     fullName: new FormControl(null, [Validators.required]),
     sprintName: new FormControl(null, [Validators.required]),
     department: new FormControl(null)
@@ -44,27 +44,26 @@ export class EmpSummeryComponent implements OnInit {
     this.getQueryData()
     this.getALLEmp();
     this.allNewSprints()
-    this.getAllEmpWithId()
+    // this.getAllEmpWithId()
   }
 
   private getQueryData(){
-        //  this.loading = true;
-        //  this.spinner.show();
+        this.loading = true;
+        this.spinner.show();
         this.activedRoute.queryParams.subscribe((res:any)=>{
-          console.log("Kotta",res)
         this.department=res.department
         this.empId=res.employeeProfileId
         this.sprintId=res.sprintId
-        this.api.getAllEmpData(this.department,this.sprintId,this.empId).subscribe((result:any)=>{
-         this.academicYearData=result
+        this.api.getAllEmpData(this.department,this.sprintId,this.empId).subscribe((result:any)=>{  
+          this.empForm.patchValue({
+            fullName:result[0].assignedTo
+          });
+         this.empTaskReport=result
          this.total=result.length
          this.spinner.hide();
         }, () => {
             this.loading = false;
             this.spinner.hide();
-          this.filterForm.patchValue({
-           
-          });
          })
     })
   }
@@ -82,11 +81,6 @@ export class EmpSummeryComponent implements OnInit {
     );
     }
 
-    private getAllEmpWithId(){
-        this.api.getEmployeeById(this.empId).subscribe((body:any)=>{
-                console.log("Naveen",body)
-        })
-    }
   
     private allNewSprints(){
       this.api.getAllSprints().subscribe((res:any)=>{
@@ -115,24 +109,17 @@ download(){
 }
 
 viewSummaryReport(){
-  if (this.filterForm.invalid) {
+  if (this.empForm.invalid) {
     return;
   }
   const filteredEmployees = this.allEmployees.filter((name: any) => {
-    return name.employeeProfileId === this.filterForm.value.employeeProfileId;
+    return name.employeeProfileId === this.empForm.value.employeeProfileId;
   });
-  this.filterForm.value['department']= filteredEmployees[0].department
+  this.empForm.value['department']= filteredEmployees[0].department
   }
-onGroupChange(){
 
-}
-setPage(data){
 
-}
-onSort(data){
-  
-}
-onSelect(data){
+sendSummaryReport(){
 
 }
 }

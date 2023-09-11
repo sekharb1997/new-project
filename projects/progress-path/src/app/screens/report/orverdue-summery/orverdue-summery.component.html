@@ -1,6 +1,6 @@
 <section>
     <div class="container-fluid class1">
-            <form class="app-box filter-panel" [formGroup]="sprintForm">
+            <form class="app-box filter-panel" [formGroup]="overDueForm">
                 <div class="col-md-2">
                     <ng-select [items]="departmentOptions" formControlName="department" placeholder="Select Department" bindLabel="value" bindValue="value" [multiple]="true"
                     groupBy="selectedAllGroup" [selectableGroup]="true" [selectableGroupAsModel]="false">
@@ -30,16 +30,14 @@
                 </ng-select>
                 </div>
         
-                <div class="col-md-2" *ngIf="sprintForm?.value.requestType === 'CLASSROOM_WISE'">
-                  <app-multiple-classroom [(value)]="classroomIdList" (valueChange)="classroomChangedMultiple($event)">
-                  </app-multiple-classroom>
+                <div class="col-md-2" *ngIf="overDueForm?.value.requestType === 'CLASSROOM_WISE'">
                 </div>
                 <div class="col-md-1">
                   <button class="app-btn outline" (click)="viewSummaryReport()"><i class="fa fa-arrow-right mr-1"
                       aria-hidden="true"></i>Submit</button>
                 </div>
                 <div
-                  [ngClass]="{ 'col-md-6': sprintForm?.value.requestType !== 'CLASSROOM_WISE', 'col-md-4': sprintForm?.value.requestType === 'CLASSROOM_WISE' }">
+                  [ngClass]="{ 'col-md-6': overDueForm?.value.requestType !== 'CLASSROOM_WISE', 'col-md-4': overDueForm?.value.requestType === 'CLASSROOM_WISE' }">
                 </div>
                 <div class="col-md-1">
           
@@ -96,58 +94,7 @@
                     <p class="empty-message">Please enter filter to view the records.</p>
                 </div>
             </ng-template>
-            
-                 <!-- <ng-container *ngFor="let emp of academicYearData">
-                  <ngx-datatable-column [flexGrow]="1" name="employeeProfileId">
-                    <ng-template let-row="row" ngx-datatable-cell-template>
-                        {{ row['academicYear']}}
-                    </ng-template>
-                </ngx-datatable-column>
-                <ngx-datatable-column [flexGrow]="1" name="startDate">
-                    <ng-template let-row="row" ngx-datatable-cell-template>
-                        {{ row.dueDate}}
-                    </ng-template>
-                </ngx-datatable-column>
-                <ngx-datatable-column [flexGrow]="1" name="End Date]">
-                    <ng-template let-row="row" ngx-datatable-cell-template>
-                        {{ row['endDate'] | date : 'dd-MMM-yyyy'}}
-                    </ng-template>
-                </ngx-datatable-column>
-                <ngx-datatable-column [flexGrow]="1" name="Record Status">
-                    <ng-template let-row="row" ngx-datatable-cell-template>
-                        {{ row['recordStatus']}}
-                    </ng-template>
-                </ngx-datatable-column>
-                <ngx-datatable-column [flexGrow]="1" name="Action">
-                    <ng-template let-row="row" ngx-datatable-cell-template>
-                        <button class="app-icon-button outline" (click)="editAcademicYearSetup(row)">
-                            <i class="fa fa-pencil"></i>
-                        </button>
-                    </ng-template>
-                </ngx-datatable-column>
-                 </ng-container> -->
-                <!-- <ngx-datatable-footer *ngIf="academicYearData?.length">
-                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage"
-                        let-offset="offset" let-isVisible="isVisible">
-                        <span class="pl-3">Displaying</span>&nbsp;
-                        <ng-container *ngIf="rowCount && rowCount > 0;else lessRows">
-                            <ng-select appendTo="ngx-datatable" class="col-1" placeholder="Page Size" [items]="pageSizes" dropdownPosition="top" [(ngModel)]="selectedPageSize"
-                                (ngModelChange)="selectedPageChange($event)">
-                            </ng-select>
-                        </ng-container>
-                        <ng-template #lessRows>
-                            <span>
-                                {{ rowCount }}
-                            </span>&nbsp;
-                        </ng-template>
-                        <span>of {{rowCount?.toLocaleString()}} entries</span>
-                        <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'" [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
-                            [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize" [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
-                        </datatable-pager>
-                    </ng-template>
-                </ngx-datatable-footer> -->
             </ngx-datatable>
-             
                 </div>
         </ng-container>
     </div>

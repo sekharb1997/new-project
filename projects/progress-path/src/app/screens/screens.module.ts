@@ -21,6 +21,8 @@ import { FinishSprintComponent } from "../components/finish-sprint/finish-sprint
 import { AngularEditorModule } from "@kolkov/angular-editor";
 
 
+
+
 @NgModule({
     declarations: [...ScreensComponents, ...ScreensEntryComponents, ProBoardComponent, cardInfoComponent, ProListComponent, CardViewComponent, SearchNamePipe, AddEditTaskComponent, ScrumSearchBoxComponent, ViewTaskInfoComponent, FinishSprintComponent],
     imports: [
@@ -35,7 +37,7 @@ import { AngularEditorModule } from "@kolkov/angular-editor";
         BsDropdownModule.forRoot(),
         DragDropModule,
         ReactiveFormsModule,
-        AngularEditorModule
+        AngularEditorModule,
     ],
     entryComponents: [ScreensEntryComponents],
     providers: [],

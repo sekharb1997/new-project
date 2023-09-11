@@ -10,9 +10,10 @@ import { DueOverdueSummeryComponent } from './due-overdue-summery/due-overdue-su
 import { CompleatedTaskReportComponent } from './compleated-task-report/compleated-task-report.component';
 
 
+
 @NgModule({
     declarations: [...ReportsRoutingComponents, ...ReportEntryComponents, CompletedSprintSummeryComponent, OrverdueSummeryComponent, DueOverdueSummeryComponent, CompleatedTaskReportComponent],
-    imports: [ReportRoutingModule, SharedModule, TabsModule.forRoot(), ModalModule.forRoot()],
+    imports: [ReportRoutingModule, SharedModule, TabsModule.forRoot(), ModalModule.forRoot(),BsDatepickerModule.forRoot()],
     providers: [],
     entryComponents: [...ReportEntryComponents],
 })
