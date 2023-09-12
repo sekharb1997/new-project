@@ -6,6 +6,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { BsDatepickerConfig } from 'ngx-bootstrap/datepicker';
 import { DefaultDateOption } from 'projects/common/src/lib';
 import { BsDatepickerModule } from "ngx-bootstrap/datepicker";
+import { ExcelExportService, LookupService } from 'projects/common/src/lib';
 
 
 
@@ -28,7 +29,10 @@ export class CompleatedTaskReportComponent implements OnInit {
     ...DefaultDateOption,
 };
   @ViewChild('filterModal') filterModal: TemplateRef<any>;
-  constructor(private modalService: BsModalService,private progressService: ProgressPathService,private formBuilder : FormBuilder) { }
+  constructor(private modalService: BsModalService,
+    private progressService: ProgressPathService,
+    private exportService: ExcelExportService,
+    private formBuilder : FormBuilder) { }
 
   ngOnInit(): void {
     this.filterForm = this.formBuilder.group({
@@ -77,7 +81,7 @@ export class CompleatedTaskReportComponent implements OnInit {
 }
 
   download(){
-
+    this.exportService.exportAsExcelFileUsingTableDOM('emp_summery', "due_overdue_summary");
   }
  
 
