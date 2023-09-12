@@ -65,8 +65,16 @@ export class cardInfoComponent implements OnInit {
   openCardInfo(issue)
   {
     const initialState = {taskInfo : issue};
+    let statusList = JSON.parse(window.sessionStorage.getItem("Department Status"));
+    console.log(" statusList "+JSON.stringify(statusList))
+    statusList.forEach( status => {
+      if(issue.statusId ==status.statusId)
+      {
+        issue["taskStatus"] = status.statusCd;
+      }
+    })
     console.log(issue);
-    this.AddTaskModal = this.modalService.show(ViewTaskInfoComponent, {initialState, class:"modal-xl" });
+    this.AddTaskModal = this.modalService.show(ViewTaskInfoComponent, {initialState, class:"modal-xl",backdrop:'static', });
   }
 
 }

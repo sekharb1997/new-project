@@ -66,6 +66,7 @@ export class ProBoardComponent implements OnInit {
     console.log("department "+this.department);
     this.progressService.getStatusByDepatment(this.department).subscribe((res) => {
         this.statusList =res;
+        window.sessionStorage.setItem("Department Status",JSON.stringify(res));
         this.getTaskDefinationData();
     })
   }
@@ -145,7 +146,7 @@ export class ProBoardComponent implements OnInit {
 
   addTask() {
     const initialState = {};
-    this.AddTaskModal = this.modalService.show(AddEditTaskComponent, { initialState, class: "modal-xl" });
+    this.AddTaskModal = this.modalService.show(AddEditTaskComponent, { initialState, class: "modal-xl",backdrop:'static' });
   }
 
   /*  searchData(event)
