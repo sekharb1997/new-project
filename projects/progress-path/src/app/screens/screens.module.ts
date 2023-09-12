@@ -1,4 +1,4 @@
-import { NgModule , CUSTOM_ELEMENTS_SCHEMA} from "@angular/core";
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 import { ScreensComponents, ScreensEntryComponents, ScreensRoutingModule } from "./screens-routing.module";
 import { LayoutModule } from "../layout";
 import { SharedModule } from "../shared/shared.module";
@@ -19,9 +19,8 @@ import { ViewTaskInfoComponent } from "../components/view-task-info/view-task-in
 import { TagInputModule } from 'ngx-chips';
 import { FinishSprintComponent } from "../components/finish-sprint/finish-sprint.component";
 import { AngularEditorModule } from "@kolkov/angular-editor";
-
-
-
+import { CalendarModule, DateAdapter } from "angular-calendar";
+import { adapterFactory } from "angular-calendar/date-adapters/date-fns";
 
 @NgModule({
     declarations: [...ScreensComponents, ...ScreensEntryComponents, ProBoardComponent, cardInfoComponent, ProListComponent, CardViewComponent, SearchNamePipe, AddEditTaskComponent, ScrumSearchBoxComponent, ViewTaskInfoComponent, FinishSprintComponent],
@@ -37,9 +36,9 @@ import { AngularEditorModule } from "@kolkov/angular-editor";
         BsDropdownModule.forRoot(),
         DragDropModule,
         ReactiveFormsModule,
-        AngularEditorModule,
+        AngularEditorModule
     ],
     entryComponents: [ScreensEntryComponents],
     providers: [],
 })
-export class ScreensModule {}
+export class ScreensModule { }
