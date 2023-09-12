@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup,FormControl,Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ProgressPathService } from '../../../core/service/progress-path.service';
+import { ExcelExportService, LookupService } from 'projects/common/src/lib';
 
 @Component({
   selector: 'app-orverdue-summery',
@@ -29,23 +30,33 @@ export class OrverdueSummeryComponent implements OnInit {
   original_object:any;
   element_wise_objects:any
 
+
+
+  colors: any[] = []
+
   overDueForm = new FormGroup({
     department: new FormControl(null, [Validators.required]),
 
   });
 
-  colors: any[] = []
-
-
-
   constructor(private activedRoute: ActivatedRoute,
-              private api: ProgressPathService
+              private api: ProgressPathService,
+              private exportService: ExcelExportService
     ) { }
 
   ngOnInit(): void {
     this.getQueryData()
     this.getDepartments();
+    this.getAllDepartments()
   }
+
+  getAllDepartments(){
+    this.api.getAllDepts().subscribe((res:any)=>{
+     this.departmentOptions=res
+    })
+  }
+
+
   private getQueryData(){
     this.activedRoute.queryParams.subscribe((params:any)=>{
       this.overDueForm.patchValue({
@@ -83,6 +94,9 @@ export class OrverdueSummeryComponent implements OnInit {
    }
 
   viewSummaryReport(){
+    this.api.statisticdata(this.overDueForm.value.department).subscribe((res:any)=>{
+      console.log("mahela",res)
+    })
 
   }
 
@@ -90,9 +104,11 @@ export class OrverdueSummeryComponent implements OnInit {
   setColumnConfig(data:any){
 
   }
+ 
   download(){
-
+    this.exportService.exportAsExcelFileUsingTableDOM('overdue_summary', "overdue_summary");
   }
+
   sendTile(data:any,i: number){
     if(i==0){
      this.indexValue=1

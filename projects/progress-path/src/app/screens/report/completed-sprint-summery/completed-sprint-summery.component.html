@@ -2,8 +2,8 @@
   <div class="container-fluid class1">
     <form class="app-box filter-panel" [formGroup]="sprintForm">
       <div class="col-md-2">
-        <ng-select [items]="allDepts" formControlName="employeeDept"
-        placeholder="Department Combo"></ng-select>
+        <ng-select [items]="allEmployees" formControlName="employeeDept"
+        placeholder="Department Combo" (change)="sendData($event)"></ng-select>
       </div>
       <div class="col-md-2">
           <ng-select [items]="allSprints" bindLabel="sprintName" bindValue="sprintId" formControlName="sprintId"
@@ -26,7 +26,7 @@
     <div class="app-box mb-5">
       <div class="row title-row">
         <div class="col-m-2">
-          <span class="title"> Completed Sprints</span>
+          <span class="title">Compleated Sprint Report</span>
         </div>
    
         <div class="col">

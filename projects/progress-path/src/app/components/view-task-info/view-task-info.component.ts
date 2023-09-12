@@ -2,7 +2,8 @@ import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
 import { EmployeeService, Images } from "@hr-core";
 import { Input } from "hammerjs";
-import { BsModalRef } from "ngx-bootstrap/modal";
+import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
+import { AddEditTaskComponent } from "../add-task/add-edit-task.component";
 
 @Component({
     templateUrl: "./view-task-info.component.html",
@@ -11,15 +12,19 @@ import { BsModalRef } from "ngx-bootstrap/modal";
 
 export class ViewTaskInfoComponent implements OnInit{
     
+    AddTaskModal: BsModalRef;
     taskInfo:any;
 
 
     ViewTaskForm: FormGroup;
     employees: any;
 
+
+
     constructor(private bsModalRef: BsModalRef,
         private formBuilder: FormBuilder,
-        private employeeService: EmployeeService)
+        private employeeService: EmployeeService,
+        private modalService: BsModalService)
     {
 
     }
@@ -77,5 +82,14 @@ export class ViewTaskInfoComponent implements OnInit{
             }
         }, error => {
         })
+    }
+
+    editTask()
+    {
+        this.bsModalRef.hide();
+        console.log("b4 "+JSON.stringify(this.taskInfo))
+        const initialState = { taskInfo:this.taskInfo,
+            isEdit: true};
+        this.AddTaskModal = this.modalService.show(AddEditTaskComponent, {initialState, class:"modal-xl",backdrop:'static', });
     }
 }

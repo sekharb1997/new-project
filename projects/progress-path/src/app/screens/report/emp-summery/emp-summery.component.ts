@@ -28,7 +28,7 @@ export class EmpSummeryComponent implements OnInit {
 
   empForm = new FormGroup({
     fullName: new FormControl(null, [Validators.required]),
-    sprintName: new FormControl(null, [Validators.required]),
+    sprintName: new FormControl('', [Validators.required]),
     department: new FormControl(null)
   });
 
@@ -44,6 +44,7 @@ export class EmpSummeryComponent implements OnInit {
     this.getQueryData()
     this.getALLEmp();
     this.allNewSprints()
+    this.getEmployee()
     // this.getAllEmpWithId()
   }
 
@@ -51,6 +52,8 @@ export class EmpSummeryComponent implements OnInit {
         this.loading = true;
         this.spinner.show();
         this.activedRoute.queryParams.subscribe((res:any)=>{
+          console.log("paradata",res)
+          
         this.department=res.department
         this.empId=res.employeeProfileId
         this.sprintId=res.sprintId
@@ -74,6 +77,7 @@ export class EmpSummeryComponent implements OnInit {
     this.api.getAllEmployees().subscribe(
       (result:any) => {
         this.allEmployees=result;
+        console.log("employees",this.allEmployees)
       },
       (error) => {
         this.allEmployees = [];
@@ -85,6 +89,7 @@ export class EmpSummeryComponent implements OnInit {
     private allNewSprints(){
       this.api.getAllSprints().subscribe((res:any)=>{
         this.allSprints=res
+        this.empForm.get('sprintName').setValue(+this.sprintId)
       })
     }
 
@@ -92,6 +97,7 @@ export class EmpSummeryComponent implements OnInit {
     this.api.getAllEmployees().subscribe(
       (result:any) => {
         this.allEmployees=result;
+        this.empForm.get('fullName').setValue(+this.empId)
       },
       (error) => {
         this.allEmployees = [];
@@ -121,5 +127,11 @@ viewSummaryReport(){
 
 sendSummaryReport(){
 
+}
+
+getEmployee(){
+  this.api.getAllEmps(this.empId).subscribe((res:any)=>{
+     console.log("karthik",res)
+  })
 }
 }

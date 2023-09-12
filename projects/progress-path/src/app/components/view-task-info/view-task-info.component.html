@@ -1,6 +1,29 @@
 <form novalidate [formGroup]="ViewTaskForm" (submit)="save(issueSwal)">
     <div class="modal-header">
-        <h4 class="title">Task# {{ this.taskInfo.taskId }}</h4>
+        <div style="display: inline-flex;">
+            <h4 class="title" style="margin-top: 6px;">Task# {{ this.taskInfo.taskId }} 
+                <span class="status">&nbsp;{{ this.taskInfo.taskStatus}}&nbsp;</span>
+                
+                <span>
+                    <ng-container *ngIf="this.taskInfo.showOverDueFlag">
+                        &nbsp;&nbsp;
+                    <img src="/assets/red flag.jpg" class="img icon-img-flag" />
+                    </ng-container></span>
+                <span>
+                    <ng-container *ngIf="this.taskInfo.showDueTodayFlag">
+                        &nbsp;&nbsp;
+                    <img src="/assets/orange flag.jpg" class="img icon-img-flag" />
+                    </ng-container>
+                </span>
+                
+                </h4>
+                <div class="col-sm-1">
+                <button type="button" style="height: 30px;" class="app-btn outline" (click)="editTask()">
+                    <i class="fa fa-pencil"></i>&nbsp;Edit</button>
+                    </div>
+            </div>
+           
+           
         <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
             <span aria-hidden="true">&times;</span>
         </button>
@@ -55,7 +78,12 @@
                 <div class="form-group">
                     
                         <label style="font-weight: 400;font-size: 12px;">Participants</label>
-                        
+                        <ng-container *ngFor="let Participant of this.taskInfo.participants">
+                            <div  style="display:inline-flex;">
+                                
+                                <p style="font-weight: 500;font-size: 13px;"> {{this.Participant.assignedTo}} </p><br/>
+                            </div> 
+                        </ng-container>
                     
                 </div>
             </div>
@@ -64,6 +92,21 @@
                         <label style="font-weight: 400;font-size: 12px;">Responsible Team</label>
                         <p style="font-weight: 500;font-size: 13px;"> {{this.taskInfo.responsibleTeam}} </p>
                 </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label style="font-weight: 400;font-size: 12px;">Created On: <span style="font-weight: 600;">{{this.taskInfo.dueDate}}</span></label>
+            </div>
+            <div class="col-sm-3">
+                <label style="font-weight: 400;font-size: 12px;">Actual Time Spent: <span style="font-weight: 600;">{{this.taskInfo.actualTimeSpentHours}}</span></label>
+            </div>
+            <div class="col-sm-3">
+                <label style="font-weight: 400;font-size: 12px;">Estimate: <span style="font-weight: 600;">{{this.taskInfo.timeEstimateHours}}</span></label>
+
+            </div>
+            <div class="col-sm-3">
+                <label style="font-weight: 400;font-size: 12px;">Due Date: <span style="font-weight: 600;">{{this.taskInfo.dueDate}}</span></label>
             </div>
         </div>
     </div>
