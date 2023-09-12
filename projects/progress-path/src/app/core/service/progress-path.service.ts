@@ -136,9 +136,9 @@ export class ProgressPathService extends CRUDService<any> {
     getAllEmployees(){
         return this.baseService.get('https://schooladminportal.com/spectrum-api/hr/employees/all')
     }
-    // getAllEmps(data:any){
-    //     return this.baseService.get(`https://schooladminportal.com/spectrum-api/hr/employees/all?employeeProfileId=${data}`)
-    // }
+    getAllEmps(data:any){
+        return this.baseService.get(`https://schooladminportal.com/spectrum-api/hr/employees/all?employeeProfileId=${data}`)
+    }
    
 
 
