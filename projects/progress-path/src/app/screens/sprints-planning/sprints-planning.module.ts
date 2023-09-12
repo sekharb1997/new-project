@@ -7,6 +7,8 @@ import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { AccordionModule } from 'ngx-bootstrap/accordion';
 import { AngularEditorModule } from '@kolkov/angular-editor';
+import { CalendarModule, DateAdapter } from 'angular-calendar';
+import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 
 @NgModule({
   declarations: [SprintsPlanningRoutingComponents],
@@ -18,7 +20,11 @@ import { AngularEditorModule } from '@kolkov/angular-editor';
     TooltipModule.forRoot(),
     AccordionModule.forRoot(),
     DragDropModule,
-    AngularEditorModule
+    AngularEditorModule,
+    CalendarModule.forRoot({
+        provide: DateAdapter,
+        useFactory: adapterFactory,
+    }),
   ]
 })
 export class SprintsPlanningModule { }

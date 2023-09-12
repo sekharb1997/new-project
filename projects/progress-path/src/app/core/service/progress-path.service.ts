@@ -17,8 +17,8 @@ export class ProgressPathService extends CRUDService<any> {
         super(baseService, APIConstant.progresspath + "/");
     }
 
-    
-  
+
+
 
 
     getTaskDefByDeptName(departmentName) {
@@ -113,11 +113,11 @@ export class ProgressPathService extends CRUDService<any> {
         return this.baseService.get(`${APIConstant.allSprintTasks}?teamName=${department}`);
     }
 
-    moveFromBacklogToActive(taskId:any, sprintId: any) {
+    moveFromBacklogToActive(taskId: any, sprintId: any) {
         return this.baseService.put(`${APIConstant.moveFromBacklogToActive}?taskId=${taskId}&sprintId=${sprintId}`, null);
     }
 
-    moveFromActiveToBacklog(taskId:any) {
+    moveFromActiveToBacklog(taskId: any) {
         return this.baseService.put(`${APIConstant.moveFromActiveToBacklog}?taskId=${taskId}`, null);
     }
 
@@ -133,57 +133,61 @@ export class ProgressPathService extends CRUDService<any> {
         return this.baseService.get(`${APIConstant.incompletedTasks}?teamName=${department}&sprintId=${sprintId}`);
     }
 
-    getAllEmployees(){
+    getAllEmployees() {
         return this.baseService.get('https://schooladminportal.com/spectrum-api/hr/employees/all')
     }
     getAllEmps(data:any){
         return this.baseService.get(`https://schooladminportal.com/spectrum-api/hr/employees/all?employeeProfileId=${data}`)
     }
-   
 
 
-    getAllSprints(){
+
+    getAllSprints() {
         return this.baseService.get("https://schooladminportal.com/spectrum-api/progresspath/sprintdefinition/all-sprints-bydeptname?departmentName=Developer")
     }
 
-    getAllSprintsbydept(data:any){
+    getAllSprintsbydept(data: any) {
         return this.baseService.get(`https://schooladminportal.com/spectrum-api/progresspath/sprintdefinition/all/completed?departmentName=${data}`)
     }
 
-    getAllEmpData(department:any,sprintId:any,employeeProfileId:any){
+    getAllEmpData(department: any, sprintId: any, employeeProfileId: any) {
         return this.baseService.get(`https://schooladminportal.com/spectrum-api/progresspath/sprintdefinition/all-tasks-bysprintid-byempid?departmentName=${department}&sprintId=${sprintId}&assignedEmpId=${employeeProfileId}`)
     }
 
-    getAllDepts(){
+    getAllDepts() {
         return this.baseService.get("https://schooladminportal.com/spectrum-api/hr/employees/departments?employeeProfileId=3567")
     }
 
-    getALlTaskBySprint(data:number){
+    getALlTaskBySprint(data: number) {
         return this.baseService.get(`https://schooladminportal.com/spectrum-api/progresspath/taskdefinition/all/bySprintId?sprintId=${data}`)
-                                     
+
     }
 
-    statisticdata(data:any){
-      
+    statisticdata(data: any) {
+
         // return this.baseService.get("https://schooladminportal.com/spectrum-api/progresspath/taskdefinition/getalloverdue-reprts/by-departments",{params})
-        return this.baseService.post(`https://schooladminportal.com/spectrum-api/progresspath/taskdefinition/getalloverdue-reprts/by-departments`,data)
+        return this.baseService.post(`https://schooladminportal.com/spectrum-api/progresspath/taskdefinition/getalloverdue-reprts/by-departments`, data)
     }
-    allDueandOverDue(){
+    allDueandOverDue() {
         return this.baseService.get("https://schooladminportal.com/spectrum-api/progresspath/taskdefinition/tasksDueAndOverduereport")
-    }   
+    }
 
-    getOverDue(data:any){
+    getOverDue(data: any) {
         // const encodedGreaterThan = encodeURIComponent(data);
-        let params = new HttpParams().set('overDueDays',`%3E${data}`)
-        return this.http.get('https://schooladminportal.com/spectrum-api/progresspath/taskdefinition/getalloverduerange/by-departments' ,{params})
+        let params = new HttpParams().set('overDueDays', `%3E${data}`)
+        return this.http.get('https://schooladminportal.com/spectrum-api/progresspath/taskdefinition/getalloverduerange/by-departments', { params })
     }
 
     searchData(data: any) {
         return this.baseService.get(`https://schooladminportal.com/spectrum-api/progresspath/taskdefinition/search-by/completed-tasks?searchBy=${data}`)
     }
 
-    searchPopup(data:any){
+    searchPopup(data: any) {
         return this.baseService.get(`https://schooladminportal.com/spectrum-api/progresspath/taskdefinition/search-by/completed-tasks${data}`)
+    }
+
+    addHolidays(data: any) {
+        return this.baseService.post(`${APIConstant.addHolidays}`, data);
     }
 }
 

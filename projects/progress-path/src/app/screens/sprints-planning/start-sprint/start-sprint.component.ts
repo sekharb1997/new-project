@@ -1,6 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { BsModalRef } from "ngx-bootstrap/modal";
-import { Subject } from "rxjs";
+import { Observable, Subject } from "rxjs";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { NgxSpinnerService } from 'ngx-spinner';
 import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
@@ -9,6 +9,7 @@ import * as moment from 'moment';
 import { ProgressPathService } from "../../../core/service/progress-path.service";
 import { ToastrService } from "ngx-toastr";
 import { AngularEditorConfig } from "@kolkov/angular-editor";
+import { CalendarEvent, CalendarMonthViewDay, CalendarView } from "angular-calendar";
 
 @Component({
     selector: 'app-start-sprint',
@@ -29,6 +30,18 @@ export class StartSprintComponent implements OnInit {
     sprintForm: FormGroup;
     isFormSubmitted: boolean;
     error: string;
+
+    selectedDates: any = [];
+    indicators: CalendarEvent[] = [];
+    events$: Observable<CalendarEvent<any>[]>;
+    selectedEvent: any = {};
+    sDate: any;
+
+    view: CalendarView = CalendarView.Month;
+    viewDate: Date = new Date();
+    activeDayIsOpen: boolean = false;
+    selectedDays: any = [];
+    selectedMonthViewDay: CalendarMonthViewDay;
 
     config: AngularEditorConfig = {
         editable: true,
@@ -62,9 +75,33 @@ export class StartSprintComponent implements OnInit {
     }
 
     ngOnInit() {
-        console.log(this.sprintData);
         if (this.sprintData) {
             this.setFormData();
+        }
+    }
+
+    dayClicked(day: CalendarMonthViewDay): void {
+        const startDate = moment(this.sprintForm.value['startDate']).format('YYYY-MM-DD');
+        const endDate = moment(this.sprintForm.value['endDate']).format('YYYY-MM-DD');
+        const sDate =  moment(day.date).format('YYYY-MM-DD')
+        if(day && sDate >= startDate && sDate <= endDate) {
+            this.selectedMonthViewDay = day;
+            const selectedDateTime = this.selectedMonthViewDay.date.getTime();
+            const dateIndex = this.selectedDays.findIndex(
+                (selectedDay) => selectedDay.date.getTime() === selectedDateTime
+            );
+            if (dateIndex > -1) {
+                delete this.selectedMonthViewDay.cssClass;
+                this.selectedDays.splice(dateIndex, 1);
+            } else {
+                //   if (this.selectedDays.length > 0) {
+                //     delete this.selectedDays[0].cssClass;
+                //     this.selectedDays.splice(dateIndex, 1);
+                //   }
+                this.selectedDays.push(this.selectedMonthViewDay);
+                day.cssClass = 'cal-day-selected';
+                this.selectedMonthViewDay = day;
+            }
         }
     }
 
@@ -95,7 +132,25 @@ export class StartSprintComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
+    addHolidays() {
+        if (this.selectedDays && this.selectedDays.length > 0) {
+            this.selectedDays.forEach(ele => {
+                this.selectedDates.push({
+                    sprintId: this.sprintData?.sprintId,
+                    holidayDate: moment(ele.date).format('YYYY-MM-DD')
+                });
+            });
+
+            this.progressPathService.addHolidays(this.selectedDates).subscribe(data=> {
+
+            }, err=> {
+                this.toastr.error('Error while adding holidays', 'Error');
+            })
+        }
+    }
+
     save(modal: any) {
+        this.addHolidays(); 
         this.isFormSubmitted = true;
         if (this.sprintForm.invalid) {
             return;
