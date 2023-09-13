@@ -82,15 +82,20 @@
     </div>
     <div>
         <ngx-datatable 
-[rows]="rows" 
+[rows]="HistoryComm" 
 class="material" 
 [loadingIndicator]="loadingIndicator"
 [columnMode]="'force'" 
 [headerHeight]="50" 
 [footerHeight]="50" 
 [rowHeight]="'auto'"
-[columns]="columns" 
+
 [reorderable]="reorderable">
+<ngx-datatable-column name="historyId" prop="historyId"></ngx-datatable-column>
+  <ngx-datatable-column name="action" prop="action"></ngx-datatable-column>
+  <ngx-datatable-column name="taskId" prop="taskId"></ngx-datatable-column>
+  <ngx-datatable-column name="school Code" prop="schoolCd"></ngx-datatable-column>
+  <ngx-datatable-column name="recordStatus" prop="recordStatus"></ngx-datatable-column>
 </ngx-datatable>
     </div>
     <div class="modal-footer">

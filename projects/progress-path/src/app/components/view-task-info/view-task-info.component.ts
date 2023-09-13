@@ -21,16 +21,18 @@ export class ViewTaskInfoComponent implements OnInit{
     
     
  
-   rows = [
-     { name: 'Austin', gender: 'Male', company: 'Swimlane' },
-     { name: 'Dany', gender: 'Male', company: 'KFC' },
-     { name: 'Molly', gender: 'Female', company: 'Burger King' },
-   ];
-   columns = [
-     { prop: 'name' },
-     { name: 'Gender' },
-     { name: 'Company' }
-   ];
+//    rows = [
+//      { name: 'Austin', gender: 'Male', company: 'Swimlane',ompany: 'Swimlane' },
+//      { name: 'Dany', gender: 'Male', company: 'KFC', ompany: 'fc' },
+//      { name: 'Molly', gender: 'Female', company: 'Burger King', ompany: 'Swimlane' },
+//    ];
+//    columns = [
+//      { prop: 'Date' },
+//      { name: 'Created By' },
+//      { name: 'Update Disposition' },
+//      { name: 'Update'}
+
+//    ];  [columns]="columns" 
 
     constructor(private bsModalRef: BsModalRef,
         private formBuilder: FormBuilder, private proSrvc:ProtrackService)
@@ -52,7 +54,7 @@ export class ViewTaskInfoComponent implements OnInit{
 
     showHistory(){
         this.proSrvc.getHistoryComment().subscribe(res =>{
-console.log(res,'His');
+
 this.HistoryComm = res;
 console.log(this.HistoryComm,'Hiscomm');
 
