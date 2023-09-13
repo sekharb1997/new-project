@@ -9,46 +9,46 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="form-group">
-                    <span class="has-float-label">
-                        <label class="required">Title</label>
+                    <label class="required">Title</label>
                         <input type="text" class="form-control" formControlName="title" placeholder="Title"/>
-                    </span>
+                        
+                    
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-12">
                 <div class="form-group">
-                    <span class="has-float-label">
+                    
                         <label class="required">Description</label>
                         <textarea rows="5" class="form-control" formControlName="description" placeholder="Description"></textarea>
-                    </span>
+                    
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-4">
                 <div class="form-group">
-                    <span class="has-float-label">
+                    
                         <label class="required">Assigned To</label>                          
                             <ng-select [items]="employees" formControlName="assignedTo" placeholder=""
                             bindLabel="fullName" bindValue="employeeProfileId">
                             </ng-select>
                             <validation-message [control]="taskForm.controls.assignedTo" message="Assignee"
                                 [isFormSubmitted]="isFormSubmitted"></validation-message>
-                    </span>
+                    
                 </div>
             </div>
             <div class="col-sm-4">
                 <div class="form-group">
-                    <span class="has-float-label">
+                    
                         <label class="required">Responsible Team</label>                   
                         <ng-select [items]="departments" formControlName="responsibleTeam" placeholder=""
                             bindLabel="name" bindValue="name">
                             </ng-select>
                             <validation-message [control]="taskForm.controls.responsibleTeam" message="Responsible Team"
                                 [isFormSubmitted]="isFormSubmitted"></validation-message>
-                    </span>
+                    
                 </div>
             </div>
         </div>
