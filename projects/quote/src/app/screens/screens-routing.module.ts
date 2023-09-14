@@ -33,6 +33,8 @@ import { AddEditGradeSetupComponent } from "./grade-sku-setup/add-grade-sku-setu
 import { SystemAdminOrderSummaryReport } from "./sa-order-summary-report/sa-order-summary-report.component";
 import { SystemAdminCustomerSummaryReport } from "./sa-customer-summary-report/sa-customer-summary-report.component";
 import { SystemAdminCustomerDetailedReport } from "./sa-customer-detailed-report/sa-customer-detailed-report.component";
+import { OnBoardingComponent } from "./onboarding/onboarding.component";
+import { AddEditOnBoardingComponent } from "./onboarding/add-edit/add-edit.component";
 
 const routes: Routes = [
     {
@@ -40,7 +42,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
         component: ScreensComponent,
         children: [
-            { path: '', redirectTo: 'publisher-preferences', pathMatch: 'full', },
+            { path: '', redirectTo: 'onboarding', pathMatch: 'full', },
+            { path: "onboarding", component: OnBoardingComponent },
             { path: "publisher-preferences", component: PublisherPreferenceComponent ,canActivate:[QuotationGuard]},
             { path: "notebook-preferences", component: NoteBookPreferenceComponent },
             { path: "stationery-preferences", component: StationeryPreferenceComponent },
@@ -103,6 +106,8 @@ export const ScreensComponents = [
     SystemAdminOrderSummaryReport,
     SystemAdminCustomerSummaryReport,
     SystemAdminCustomerDetailedReport,
+    OnBoardingComponent,
+    AddEditOnBoardingComponent
 ];
 
 export const ScreensEntryComponents = [];
