@@ -75,6 +75,8 @@ export const APIConstant = {
     systemAdminOrderedSchoolWiseDetails:`${apiPath}/quoteapp/systemadmin/ordered-school-details`,
     systemAdminCustomerSummary:`${apiPath}/quoteapp/systemadmin/customer-summary`,
     systemAdminCustomerwiseDetailedReport:`${apiPath}/quoteapp/systemadmin/customer-details`,
+    allSchool: `${apiPath}/quoteapp/sysadmin/schoolInfo/all`,
+    createSchool: `${apiPath}/quoteapp/sysadmin/schoolInfo/create-schoolInfo`
 };
 
 export const PublicAPI = [];

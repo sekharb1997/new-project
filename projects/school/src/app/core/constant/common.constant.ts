@@ -4,6 +4,8 @@ export const CommonConstant = {
     orgCode: "orgCode",
     user: "user",
     studentId: "studentId",
+    employeeId: "employeeId",
+    appName: "appName",
     defaultPageSize: 10,
     reportDownloadPageSize: 1000,
 };
