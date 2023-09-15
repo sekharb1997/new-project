@@ -18,6 +18,7 @@ export class ViewTaskInfoComponent implements OnInit{
     ViewTaskForm: FormGroup;
     reorderable: boolean = true;
     loadingIndicator: boolean = true;
+    view = 'comment';
     
     
  
@@ -45,6 +46,10 @@ export class ViewTaskInfoComponent implements OnInit{
     console.log(this.taskInfo,'tf');
 
     }
+
+    showView(view: string) {
+        this.view = view;
+      }
     createForm()
     {
         this.ViewTaskForm = this.formBuilder.group({

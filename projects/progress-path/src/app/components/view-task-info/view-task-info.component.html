@@ -11,7 +11,7 @@
                 <div class="form-group">
                     <span class="has-float-label">
                         <label>Title</label>
-                        <input class="form-control" value={{this.taskInfo?.title}}/>
+                        <input class="form-control" value={{this.taskInfo?.title}} />
                     </span>
                 </div>
             </div>
@@ -38,8 +38,8 @@
                         <div class="user">
                             <img [src]="taskInfo.imageUrl" class="img img-thumbnail icon-img " />&nbsp;
                             <h6 class="issue-text" style="color: #084;">{{taskInfo.assignedTo}}</h6>
-                          </div> 
-                          <p class="sub-title">Created on:</p>
+                        </div>
+                        <p class="sub-title">Created on:</p>
                     </span>
                 </div>
             </div>
@@ -49,7 +49,7 @@
                         <label>Created By</label>
                         <p class="user"> {{this.taskInfo.assignedTo}} </p>
                         <p class="sub-title">Actual Time Spent:</p>
-                        
+
                     </span>
                 </div>
             </div>
@@ -59,7 +59,7 @@
                         <label>Participants</label>
                         <p class="user"> {{this.taskInfo.assignedTo}} </p>
                         <p class="sub-title">Estimate:</p>
-                        
+
                     </span>
                 </div>
             </div>
@@ -70,33 +70,31 @@
                         <span> {{this.taskInfo.responsibleTeam}} </span>
                         <p class="user"> {{this.taskInfo.assignedTo}} </p>
                         <p class="sub-title">Due Date:</p>
-                        
+
                     </span>
                 </div>
             </div>
         </div>
     </div>
     <div class="task-comments">
-        <button type="button"  class="app-btn outline"><i ></i>&nbsp;Comments</button>
-        <button type="submit" class="app-btn"><i  aria-hidden="true"></i>&nbsp;History</button>
+        <button type="button" class="app-btn outline"(click)="showView('comment')"><i></i>&nbsp;Comments</button>
+        <button type="submit" class="app-btn" (click)="showView('B')"><i aria-hidden="true"></i>&nbsp;History</button>
     </div>
-    <div>
-        <ngx-datatable 
-[rows]="HistoryComm" 
-class="material" 
-[loadingIndicator]="loadingIndicator"
-[columnMode]="'force'" 
-[headerHeight]="50" 
-[footerHeight]="50" 
-[rowHeight]="'auto'"
-
-[reorderable]="reorderable">
-<ngx-datatable-column name="historyId" prop="historyId"></ngx-datatable-column>
-  <ngx-datatable-column name="action" prop="action"></ngx-datatable-column>
-  <ngx-datatable-column name="taskId" prop="taskId"></ngx-datatable-column>
-  <ngx-datatable-column name="school Code" prop="schoolCd"></ngx-datatable-column>
-  <ngx-datatable-column name="recordStatus" prop="recordStatus"></ngx-datatable-column>
-</ngx-datatable>
+    <div *ngIf="view === 'comment'">
+        <div class="comment">
+            <h4>Sample comment</h4>
+            <p>This is a sample comment. You can add your own comment below.</p>
+          </div>
+    </div>
+    <div *ngIf="view === 'B'">
+        <ngx-datatable [rows]="HistoryComm" class="material" [loadingIndicator]="loadingIndicator" [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50"
+            [rowHeight]="'auto'" [reorderable]="reorderable">
+            <ngx-datatable-column name="historyId" prop="historyId"></ngx-datatable-column>
+            <ngx-datatable-column name="action" prop="action"></ngx-datatable-column>
+            <ngx-datatable-column name="taskId" prop="taskId"></ngx-datatable-column>
+            <ngx-datatable-column name="school Code" prop="schoolCd"></ngx-datatable-column>
+            <ngx-datatable-column name="recordStatus" prop="recordStatus"></ngx-datatable-column>
+        </ngx-datatable>
     </div>
     <div class="modal-footer">
         <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
@@ -104,6 +102,5 @@ class="material"
     </div>
 </form>
 
-<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been successfully." icon="success"
-    (close)="saveClose()">
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been successfully." icon="success" (close)="saveClose()">
 </swal>
