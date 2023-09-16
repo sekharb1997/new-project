@@ -4,6 +4,8 @@ import { EmployeeService, Images } from "@hr-core";
 import { Input } from "hammerjs";
 import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
 import { AddEditTaskComponent } from "../add-task/add-edit-task.component";
+import { ProtrackService } from "../../core/service/protrack.service";
+import { Comment } from  "../../core/constant/common.constant";
 
 @Component({
     templateUrl: "./view-task-info.component.html",
@@ -13,18 +15,25 @@ import { AddEditTaskComponent } from "../add-task/add-edit-task.component";
 export class ViewTaskInfoComponent implements OnInit{
     
     AddTaskModal: BsModalRef;
-    taskInfo:any;
-
+    taskInfo:any = {};
+    HistoryComm:any = [];
+    comments=[];
 
     ViewTaskForm: FormGroup;
     employees: any;
+    showHistoryTable: boolean = false;
+    showCommentsSection: boolean = false;
 
-
+    newComment: Comment = {
+        taskId : this.taskInfo.taskId,
+        comment : ''
+    };
 
     constructor(private bsModalRef: BsModalRef,
         private formBuilder: FormBuilder,
         private employeeService: EmployeeService,
-        private modalService: BsModalService)
+        private modalService: BsModalService,
+        private proSrvc:ProtrackService)
     {
 
     }
@@ -40,6 +49,16 @@ export class ViewTaskInfoComponent implements OnInit{
 
         })
     }
+
+    showHistory(){
+        this.proSrvc.getHistoryComment().subscribe(res =>{
+        console.log(res,'His');
+        this.HistoryComm = res;
+        console.log(this.HistoryComm,'Hiscomm');
+
+        })
+    }
+
 
     close() {
         this.bsModalRef.hide();
@@ -92,4 +111,37 @@ export class ViewTaskInfoComponent implements OnInit{
             isEdit: true};
         this.AddTaskModal = this.modalService.show(AddEditTaskComponent, {initialState, class:"modal-xl",backdrop:'static', });
     }
+
+    historySelected()
+    {
+        this.showHistoryTable = true;
+        this.showCommentsSection = false;
+    }
+
+    commentsSelected()
+    {
+        this.showHistoryTable = false;
+        this.showCommentsSection = true;
+    }
+
+    getcomments(){
+
+        this.proSrvc.getCommentS().subscribe(res =>{
+            this.comments = res;
+            console.log(this.comments,'getcomments');
+        })
+    }
+
+    postcomments(){
+        this.newComment.taskId =  this.taskInfo.taskId;
+        if (this.newComment.comment.trim() !== '') {
+        this.proSrvc.PostCommentS(this.newComment).subscribe(res =>{
+        console.log(this.comments,'postcomments');
+        this.getcomments();
+        this.newComment.comment = "";
+
+        })
+    }
+    }
+
 }

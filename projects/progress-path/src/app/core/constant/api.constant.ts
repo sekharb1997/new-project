@@ -32,7 +32,10 @@ export const APIConstant = {
     startSprint: `${apiPath}/progresspath/sprintdefinition/start-sprint`,
     activeSprint: `${apiPath}/progresspath/sprintdefinition/activeSprint`,
     incompletedTasks: `${apiPath}/progresspath/taskdefinition/incomplete-tasks`,
-    addHolidays: `${apiPath}/progresspath/sprintholiday/list`
+    addHolidays: `${apiPath}/progresspath/sprintholiday/list`,
+    getCardHistory:`${apiPath}/progresspath/history/by-taskid`,
+    getComments:`${apiPath}/progresspath/comments/`,
+    postComments:`${apiPath}/progresspath/comments`
 };
 
 export const PublicAPI = [];

@@ -109,11 +109,73 @@
                 <label style="font-weight: 400;font-size: 12px;">Due Date: <span style="font-weight: 600;">{{this.taskInfo.dueDate}}</span></label>
             </div>
         </div>
+        <br/>
+        <div class="task-comments">
+            <button type="button" [ngClass]="{ 'outline' : !showCommentsSection}" class="app-btn" (click)="commentsSelected()"><i ></i>&nbsp;Comments</button>&nbsp;
+            <button type="submit" [ngClass]="{ 'outline' : !showHistoryTable}" class="app-btn" (click)="historySelected()"><i  aria-hidden="true"></i>&nbsp;History</button>
+        </div>
     </div>
-    <div class="modal-footer">
-        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
-        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+
+    <div class="comment" *ngIf="showCommentsSection">
+        <div class="t-comments-box">
+            <div class="comment-title">
+                Comments
+            </div>
+            <div *ngFor=" let elements of comments">
+                <div>
+                    <div class="comment comment-level-1">
+                        <div>
+                            <div class="comment-label">
+                                <span class="comment-name">Murali</span>
+                            </div>
+                            <div class="comment-content">
+                                {{elements.comment}}
+                            </div>
+                            <div class="comment-action">
+                                <span> <i class="far fa-heart"></i> Like (0)</span>
+                                <span> <i class="far fa-comment-alt"></i> Comment (0)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="add-comment">
+
+                <div class="comment-input">
+                    <form (ngSubmit)="postcomments()" #commentForm="ngForm">
+                    <textarea [(ngModel)]="newComment.comment" name="text" required></textarea>
+                    <div class="comment-send"><i class="fab fa-telegram-plane"></i></div>
+                    <button type="submit" [disabled]="!commentForm.valid">Post Comment</button> 
+                    </form> 
+                </div>
+
+                <!-- <form (ngSubmit)="postComment()" #commentForm="ngForm">
+                    <textarea [(ngModel)]="newComment.text" name="text" required></textarea>
+                    
+                  </form> -->
+            </div>
+
+        </div>
     </div>
+    
+    <ng-container *ngIf="showHistoryTable">
+        <ngx-datatable  
+            [rows]="HistoryComm" 
+            class="material" 
+            [columnMode]="'force'" 
+            [headerHeight]="50" 
+            [footerHeight]="50" 
+            [rowHeight]="'auto'">
+            
+            <ngx-datatable-column name="S.No">
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ rowIndex + 1 }}
+                </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column name="Action" prop="action"></ngx-datatable-column>
+    </ngx-datatable>
+</ng-container>
 </form>
 
 <swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been successfully." icon="success"
