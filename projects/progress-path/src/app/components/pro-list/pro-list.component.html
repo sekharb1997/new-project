@@ -1,14 +1,14 @@
 <div class="status-list">
     <div class="status-box">
       
-       <p class="status-text">{{ lane.status }}</p>
+       <p class="status-text">{{ lane.status }} ({{ lane.count }})</p>
     </div>
     <br/>
     <div
       class="issue-card-container pl-2"
       cdkDropList
       [cdkDropListData]="lane.value"
-      (cdkDropListDropped)="drop($event)"
+      (cdkDropListDropped)="drop($event,lane.status,lane.statusId)"
       [id]="lane.status"
     >
       <cardInfo

@@ -8,6 +8,7 @@ import { EmployeeService } from '@hr-core';
 import { Images } from '../core/constant';
 import { AddEditTaskComponent } from './add-task/add-edit-task.component';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { FinishSprintComponent } from './finish-sprint/finish-sprint.component';
 
 
 @Component({
@@ -18,6 +19,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 export class ProBoardComponent implements OnInit {
   showAllUsers: boolean = false;
   searchText = '';
+
 
   lanes: any;
   isBlue: boolean = false;
@@ -32,19 +34,22 @@ export class ProBoardComponent implements OnInit {
 
   AddTaskModal: BsModalRef;
   modalRef: BsModalRef;
-  department : String;
-  
+  department: String;
+  sprintModalRef: BsModalRef;
+  sprintData: any = {};
+  statusList : any =[];
 
-  constructor(private proserv:ProtrackService,
-              private hrService:EmployeeService,
-              private progressService:ProgressPathService,
-              private modalService: BsModalService,
-              private spinner: NgxSpinnerService) { }
+  constructor(private proserv: ProtrackService,
+    private hrService: EmployeeService,
+    private progressService: ProgressPathService,
+    private modalService: BsModalService,
+    private spinner: NgxSpinnerService) { }
 
   ngOnInit() {
+    this.getDepartment();    
+    this.getStatusByDepatment();
     
-    this.getDepartment();
-    this.getTaskDefinationData();
+    this.getActiveSprint();
   }
 
   toggleColor() {
@@ -56,92 +61,130 @@ export class ProBoardComponent implements OnInit {
   }
 
 
-
-  getTaskDefinationData()
+  getStatusByDepatment()
   {
-    // console.log(" inisid e task");
+    console.log("department "+this.department);
+    this.progressService.getStatusByDepatment(this.department).subscribe((res) => {
+        this.statusList =res;
+        window.sessionStorage.setItem("Department Status",JSON.stringify(res));
+        this.getTaskDefinationData();
+    })
+  }
+  getTaskDefinationData() {
+    console.log(" inisid e task");
     const employeeId = sessionStorage.getItem("employeeId");
-    this.proserv.getUsersData(employeeId).subscribe((res)=>{
-     
-      this.lanes = Object.keys(res).map(key => {
+    
+    this.proserv.getUsersData(employeeId).subscribe((res) => {
+
+      this.lanes = Object.keys(res).map((key, index) => {
+        let statusId;
+        console.log("ss "+JSON.stringify(this.statusList))
+        this.statusList.forEach( st => {
+          console.log(" st.statusCd "+st.statusCd+" key "+key)
+          if(st.statusCd == key)
+          {
+            statusId = st.statusId;
+          }
+        });
+        console.log(" statusId "+statusId)
         return {
+          statusId :statusId,
           status: key,
-          value: res[key]
+          value: res[key],
+          count: res[key].length,
         }
       })
-      // console.log(" this lanes " + JSON.stringify(this.lanes))
+      console.log(" this lanes " + JSON.stringify(this.lanes))
     });
   }
 
   switchBoard() {
     this.myTask = !this.myTask;
     const employeeId = sessionStorage.getItem("employeeId");
-    if(!this.myTask)
+    if (!this.myTask) {
+
+      this.progressService.getTaskDefByDeptName(this.department).subscribe((res) => {
+        let statusId;
+        this.lanes = Object.keys(res).map(key => {
+          this.statusList.forEach( st => {
+            if(st.statusCd == key)
+            {
+              statusId = st.statusId;
+            }
+          });
+          console.log("status id "+statusId)
+          return {
+            statusId :statusId,
+            status: key,
+            value: res[key],
+            count: res[key].length,
+          }
+        })
+      })
+    }
+    else {
+      const employeeId = sessionStorage.getItem("employeeId");
+      this.proserv.getUsersData(employeeId).subscribe((res) => {
+
+        this.lanes = Object.keys(res).map(key => {
+          return {
+            status: key,
+            value: res[key]
+          }
+        });
+      });
+    }
+  }
+
+  getDepartment() {
+    const employeeId = sessionStorage.getItem("employeeId");
+    this.progressService.getEmployeeInfo(employeeId).subscribe((res) => {
+      this.department = res.department;
+      this.getStatusByDepatment();
+    });
+  }
+
+  addTask() {
+    const initialState = {};
+    this.AddTaskModal = this.modalService.show(AddEditTaskComponent, { initialState, class: "modal-xl",backdrop:'static' });
+  }
+
+  /*  searchData(event)
     {
-      
-         this.progressService.getTaskDefByDeptName(this.department).subscribe((res) => {
+      console.log('eve '+event.keyCode)
+      if(event.keyCode === 13)
+      {
+        this.progressService.searchTaskWithInputText(this.searchText, this.department).subscribe((res) => {
           this.lanes = Object.keys(res).map(key => {
             return {
                 status: key,
                 value: res[key]
             }
-         })
-      })
+        })
+      
+        });
+      }
     }
-    else
-    {
-      const employeeId = sessionStorage.getItem("employeeId");
-      this.proserv.getUsersData(employeeId).subscribe((res)=>{
-        
-        this.lanes = Object.keys(res).map(key => {
-          return {
-              status: key,
-              value: res[key]
-          }
-      });
-    });
-    }
-  }
-
-  getDepartment()
-  {
-    const employeeId = sessionStorage.getItem("employeeId");
-    this.progressService.getEmployeeInfo(employeeId).subscribe((res )=>{
-      this.department = res.department;
-    });
-  }
-
-  addTask()
-  {
-    const initialState = {};
-    this.AddTaskModal = this.modalService.show(AddEditTaskComponent, {initialState, class:"modal-xl" });
-  }
-
-/*  searchData(event)
-  {
-    console.log('eve '+event.keyCode)
-    if(event.keyCode === 13)
-    {
-      this.progressService.searchTaskWithInputText(this.searchText, this.department).subscribe((res) => {
-        this.lanes = Object.keys(res).map(key => {
-          return {
-              status: key,
-              value: res[key]
-          }
-      })
-    
-      });
-    }
-  }
-*/
+  */
 
   getSearchString(event) {
     this.searchString = event;
+    console.log(" 171 "+JSON.stringify(this.searchString))
     if (this.searchString) {
+      let statusId;
       this.lanes = Object.keys(this.searchString).map(key => {
+        let statusId;
+            this.statusList.forEach( st => {
+              if(st.statusCd == key)
+              {
+                statusId = st.statusId;
+              }
+            });
         return {
+          statusId: statusId,
           status: key,
-          value: this.searchString[key]
+          value: this.searchString[key],
+          count: this.searchString[key].length,
         }
       })
       this.spinner.hide();
@@ -164,9 +207,18 @@ export class ProBoardComponent implements OnInit {
           this.proserv.search(this.searchString, res['department']).subscribe(result => {
             if (result) {
               this.lanes = Object.keys(result).map(key => {
+                let statusId;
+            this.statusList.forEach( st => {
+              if(st.statusCd == key)
+              {
+                statusId = st.statusId;
+              }
+            });
                 return {
+                  statusId: statusId,
                   status: key,
-                  value: result[key]
+                  value: result[key],
+                  count:result[key].length,
                 }
               })
               this.spinner.hide();
@@ -184,7 +236,7 @@ export class ProBoardComponent implements OnInit {
     }
   }
 
-   searchData(event, triggerOrigin?: string) {
+  searchData(event, triggerOrigin?: string) {
     this.searchInput = event;
     this.isSearch = true;
     // this.loading = true;
@@ -193,9 +245,18 @@ export class ProBoardComponent implements OnInit {
       if (res) {
         this.proserv.advanceSearchFilter(res['department'], this.searchInput).subscribe((result) => {
           this.lanes = Object.keys(result).map(key => {
+            let statusId;
+            this.statusList.forEach( st => {
+              if(st.statusCd == key)
+              {
+                statusId = st.statusId;
+              }
+            });
             return {
+              statusId: statusId,
               status: key,
-              value: result[key]
+              value: result[key],
+              count:result[key].length,
             }
           })
           this.spinner.hide();
@@ -209,5 +270,32 @@ export class ProBoardComponent implements OnInit {
         });
       }
     });
-  } 
+  }
+
+  getActiveSprint() {
+    this.progressService.getEmployeeInfo(window.sessionStorage.getItem(CommonConstant.employeeId)).subscribe(res => {
+      if (res) {
+        this.progressService.getActiveSprint(res['department']).subscribe(data => {
+          this.sprintData = data;
+        }, err=> {
+          this.sprintData = {};
+        });
+      }
+    });
+  }
+
+  finishSprint() {
+    let initialState = {
+      sprintData: this.sprintData,
+      department: this.department
+    };
+
+    this.sprintModalRef = this.modalService.show(FinishSprintComponent, { initialState, class: "modal-lg" });
+    this.sprintModalRef.content.onClose.subscribe((result) => {
+      if (result) {
+        this.getTaskDefinationData();
+      }
+    });
+  }
+
 }

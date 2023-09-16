@@ -1,0 +1,73 @@
+<section>
+    <div class="container-fluid class1">
+      <form class="app-box filter-panel" [formGroup]="empForm">
+        <div class="col-md-2">
+          <ng-select [items]="allEmployees" formControlName="fullName" bindLabel="fullName" bindValue="employeeProfileId" placeholder="Select Employee Name"
+            [multiple]="false">
+          </ng-select>
+        </div>
+        <div class="col-md-2">
+          <ng-select [items]="allSprints" bindLabel="sprintName" bindValue="sprintId" formControlName="sprintName"
+            placeholder="Select Sprint"></ng-select>
+        </div>
+        <div class="col-md-2" *ngIf="empForm?.value.requestType === 'CLASSROOM_WISE'">
+        </div>
+        <div class="col-md-1">
+          <button class="app-btn outline" (click)="sendSummaryReport()"><i class="fa fa-arrow-right mr-1"
+              aria-hidden="true"></i>Submit</button>
+        </div>
+        <div
+          [ngClass]="{ 'col-md-6': empForm?.value.requestType !== 'CLASSROOM_WISE', 'col-md-4': empForm?.value.requestType === 'CLASSROOM_WISE' }">
+        </div>
+        <div class="col-md-1">
+  
+        </div>
+      </form>
+
+      <div class="app-box mb-5">
+        <div class="row title-row">
+          <div class="col-m-2">
+            <span class="title">EmployeeWise Task Report</span>
+          </div>
+     
+          <div class="col">
+            <div class="row filter-inputs justify-content-end">
+              <div class="mr-3">
+                <app-column-config
+                  [tableName]="'EMPLOYEEWISE_TASK_REPORT'" (setColumnConfig)="setColumnConfig($event)">
+                </app-column-config>
+              </div>
+              <div class="mr-3">
+                <button class=" app-btn float-right" type="button" (click)="download()">
+                  <i class="fa fa-download" aria-hidden="true"></i>&nbsp;Download</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ngx-datatable id="emp_summery" #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+        [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rowClass]="getRowClass" [rows]="empTaskReport"
+        [externalPaging]="true" [count]="total">
+        <ngx-datatable-column [flexGrow]="0.4" name="S.No">
+            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                {{ rowIndex + 1 }}
+            </ng-template>
+        </ngx-datatable-column>
+        <ng-container *ngFor="let column of columnMetaInfo">
+          <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+              <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+              </ngx-datatable-column>
+          </ng-container>
+      </ng-container>
+      <ng-template #elseBlock>
+        <div class="app-box mb-5 empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+            <p class="empty-message">Please enter filter to view the records.</p>
+        </div>
+    </ng-template>
+    </ngx-datatable>
+        </div>
+     </div>
+     
+      </section>
+
+     

@@ -10,12 +10,15 @@ import { DragDropModule } from "@angular/cdk/drag-drop";
 import { SidebarModule } from "ng-sidebar";
 import { TabsModule } from "ngx-bootstrap/tabs";
 import { AccordionModule } from "ngx-bootstrap/accordion";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 
 @NgModule({
     declarations: [...ScreensComponents, ...ScreensEntryComponents],
     imports: [
         LayoutModule,
         ScreensRoutingModule,
+        LayoutModule,
+        FormsModule,
         SharedModule,
         TabsModule.forRoot(),
         BsDatepickerModule.forRoot(),
@@ -23,6 +26,7 @@ import { AccordionModule } from "ngx-bootstrap/accordion";
         ModalModule.forRoot(),
         BsDropdownModule.forRoot(),
         DragDropModule,
+        ReactiveFormsModule,
         AccordionModule.forRoot(),
     ],
     entryComponents: [ScreensEntryComponents],

@@ -6,7 +6,7 @@ import { NgxSpinnerService } from "ngx-spinner";
 import { EmployeeService } from "@hr-core";
 import { ProgressPathService } from "../../core/service/progress-path.service";
 import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
-import { DefaultDateOption, UploadService } from "projects/common/src/public-api";
+import { DateUtility, DefaultDateOption, UploadService } from "projects/common/src/public-api";
 
 @Component({
     templateUrl: "./add-edit-task.component.html",
@@ -19,6 +19,7 @@ export class AddEditTaskComponent implements OnInit {
     taskForm: FormGroup;
     imageUrl: any;
     uploadedFile: File;
+    taskInfo:any;
     uploadeFiles: File[] = [];
     onClose: Subject<boolean> = new Subject();
     isFormSubmitted: boolean;
@@ -40,11 +41,16 @@ export class AddEditTaskComponent implements OnInit {
         private progressService : ProgressPathService,
         private uploadService : UploadService) {
         this.createForm();
+        
     }
 
     ngOnInit() {
         this.allEmployees();
         this.getDepartments();
+        if(this.isEdit)
+        {
+            this.setFormData();
+        }
     }
 
     private createForm() {
@@ -54,13 +60,27 @@ export class AddEditTaskComponent implements OnInit {
             assignedTo:[null, Validators.required],
             participants:[[]],
             responsibleTeam:["", Validators.required],
-            dueDate:[""],
+            dueDate:[new Date()],
+            startDate:[new Date()],
+            timeEstimateHours:[1, Validators.required],
         });
     }
-
     private setFormData() {
-     
+        console.log(' taskInfo '+JSON.stringify(this.taskInfo))
+        const taskInfo: any = { ...this.taskInfo };
+        const data = {
+            dueDate: taskInfo?.dueDate ? DateUtility.stringToDate(taskInfo?.dueDate) : new Date(),
+            startDate: taskInfo?.dueDate ? DateUtility.stringToDate(taskInfo?.startDate) : new Date(),
+            title:taskInfo?.title,
+            description: taskInfo?.description,
+            assignedTo: taskInfo?.assignedEmpId,
+            participants: taskInfo?.participants,
+            responsibleTeam: taskInfo?.responsibleTeam,
+            timeEstimateHours:taskInfo?.timeEstimateHours,
+        };
+        this.taskForm.patchValue(data);
     }
+
 
     close() {
         this.bsModalRef.hide();
@@ -128,7 +148,7 @@ export class AddEditTaskComponent implements OnInit {
         this.error = '';
         if (uploadfile && taskId) {
             let fileName = taskId ;
-            this.uploadService.uploadDocument('ProgressPath', fileName, '', uploadfile).subscribe(() => {
+            this.uploadService.uploadDocument('ProgressPath', taskId+"/"+uploadfile.name, '', uploadfile).subscribe(() => {
                 this.spinner.hide();
             }, (error) => {
                 this.spinner.hide();

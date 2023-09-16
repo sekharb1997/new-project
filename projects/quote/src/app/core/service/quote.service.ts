@@ -3,15 +3,17 @@ import { Observable, of } from "rxjs";
 import { CRUDService, BaseService, CommonUtility } from "projects/common/src/public-api";
 import { APIConstant, Catergory } from "../constant";
 import { catchError, mergeMap } from "rxjs/operators";
+import { CommonConstant } from "@school-core";
+import { HttpClient } from "@angular/common/http";
 
 @Injectable({
     providedIn: "root",
 })
 export class QuoteService extends CRUDService<any> {
-    constructor(protected baseService: BaseService) {
+    constructor(protected baseService: BaseService,  private http: HttpClient) {
         super(baseService, APIConstant.quote + "/");
     }
-    
+
     getPublishers(): Observable<any[]> {
         return this.baseService.get(`${APIConstant.publisherpreferences}`);
     }
@@ -26,453 +28,407 @@ export class QuoteService extends CRUDService<any> {
 
     addPreferences(preferences, category): Observable<any> {
         const request = {
-            preferences : preferences,
+            preferences: preferences,
         }
-        return this.baseService.post(`${APIConstant.preferences}?category=`+category, preferences);
+        return this.baseService.post(`${APIConstant.preferences}?category=` + category, preferences);
     }
 
     getCourses() {
         return this.baseService.get(`${APIConstant.courses}`);
     }
 
-    getSubjects(classroomId){
-        return this.baseService.get(`${APIConstant.subjects}`+"?classroomId="+classroomId);
+    getSubjects(classroomId) {
+        return this.baseService.get(`${APIConstant.subjects}` + "?classroomId=" + classroomId);
     }
 
-    getPreferedPublishers(catergory){
-        return this.baseService.get(`${APIConstant.allPreferences}`+"?category="+catergory);
+    getPreferedPublishers(catergory) {
+        return this.baseService.get(`${APIConstant.allPreferences}` + "?category=" + catergory);
     }
 
-    getTextbookDetails(courseName,subjectName,selectedPublisher)
-    {
+    getTextbookDetails(courseName, subjectName, selectedPublisher) {
         const request = {
-            className:courseName,
-            subjectName:subjectName,
-            publisherName:selectedPublisher,
+            className: courseName,
+            subjectName: subjectName,
+            publisherName: selectedPublisher,
         }
-        const queryParams =  CommonUtility.convertObjectToParams(request);
+        const queryParams = CommonUtility.convertObjectToParams(request);
         return this.baseService.get(`${APIConstant.textbookDetails}?${queryParams}`);
     }
 
-    getAllTextbookDetails(subjectName,selectedPublisher)
-    {
+    getAllTextbookDetails(subjectName, selectedPublisher) {
         const request = {
-            subjectName:subjectName,
-            publisherName:selectedPublisher,
+            subjectName: subjectName,
+            publisherName: selectedPublisher,
         }
-        const queryParams =  CommonUtility.convertObjectToParams(request);
-        
+        const queryParams = CommonUtility.convertObjectToParams(request);
+
         return this.baseService.get(`${APIConstant.allTextbookDetails}?${queryParams}`);
     }
 
 
-    addTextBookQuotation(textbookQuotation)
-    {
-        return this.baseService.post(`${APIConstant.textQuotation}`,textbookQuotation);
+    addTextBookQuotation(textbookQuotation) {
+        return this.baseService.post(`${APIConstant.textQuotation}`, textbookQuotation);
     }
 
-    addTextBookQuotations(textbookQuotations)
-    {
-        return this.baseService.post(`${APIConstant.listTextbookQuotations}`,textbookQuotations);
+    addTextBookQuotations(textbookQuotations) {
+        return this.baseService.post(`${APIConstant.listTextbookQuotations}`, textbookQuotations);
     }
 
-    updateTextBookQuotation(textbookQuotation)
-    {
-        return this.baseService.put(`${APIConstant.textQuotation}`,textbookQuotation);
+    updateTextBookQuotation(textbookQuotation) {
+        return this.baseService.put(`${APIConstant.textQuotation}`, textbookQuotation);
     }
 
-    addNoteBookQuotation(notebookQuotation)
-    {
-        return this.baseService.post(`${APIConstant.notebookQuotation}`,notebookQuotation);
+    addNoteBookQuotation(notebookQuotation) {
+        return this.baseService.post(`${APIConstant.notebookQuotation}`, notebookQuotation);
     }
 
-    addNoteBookQuotations(notebookQuotations)
-    {
-        return this.baseService.post(`${APIConstant.listNotebookQuotation}`,notebookQuotations);
+    addNoteBookQuotations(notebookQuotations) {
+        return this.baseService.post(`${APIConstant.listNotebookQuotation}`, notebookQuotations);
     }
 
 
-    updateNoteBookQuotation(notebookQuotation)
-    {
-        return this.baseService.put(`${APIConstant.notebookQuotation}`,notebookQuotation);
+    updateNoteBookQuotation(notebookQuotation) {
+        return this.baseService.put(`${APIConstant.notebookQuotation}`, notebookQuotation);
     }
 
-    addStationeryQuotation(staioneryQuotation)
-    {
-        return this.baseService.post(`${APIConstant.stationeryQuotation}`,staioneryQuotation);
+    addStationeryQuotation(staioneryQuotation) {
+        return this.baseService.post(`${APIConstant.stationeryQuotation}`, staioneryQuotation);
     }
 
-    addStationeryQuotations(staioneryQuotations)
-    {
-        return this.baseService.post(`${APIConstant.listStationeryQuotation}`,staioneryQuotations);
+    addStationeryQuotations(staioneryQuotations) {
+        return this.baseService.post(`${APIConstant.listStationeryQuotation}`, staioneryQuotations);
     }
 
-    updateStationeryQuotation(staioneryQuotation)
-    {
-        return this.baseService.put(`${APIConstant.stationeryQuotation}`,staioneryQuotation);
+    updateStationeryQuotation(staioneryQuotation) {
+        return this.baseService.put(`${APIConstant.stationeryQuotation}`, staioneryQuotation);
     }
 
-    getAllTextbookQuotations(courseId)
-    {
+    getAllTextbookQuotations(courseId) {
         const request = {
-            courseId:courseId,
+            courseId: courseId,
         }
         const queryParams = CommonUtility.convertObjectToParams(request);
         return this.baseService.get(`${APIConstant.allTextbookQuotations}?${queryParams}`);
     }
 
-    getAllNotebookQuotations(courseId)
-    {
+    getAllNotebookQuotations(courseId) {
         const request = {
-            courseId:courseId,
+            courseId: courseId,
         }
         const queryParams = CommonUtility.convertObjectToParams(request);
         return this.baseService.get(`${APIConstant.allNotebookQuotations}?${queryParams}`);
     }
 
-    getAllStationeryQuotations(courseId)
-    {
+    getAllStationeryQuotations(courseId) {
         const request = {
-            courseId:courseId,
+            courseId: courseId,
         }
         const queryParams = CommonUtility.convertObjectToParams(request);
         return this.baseService.get(`${APIConstant.allStationeryQuotaions}?${queryParams}`);
     }
 
-    getMoreSubjects()
-    {
+    getMoreSubjects() {
         return this.baseService.get(`${APIConstant.getMoreSubjects}`);
     }
 
-    getPreferencesByCategory(category)
-    {
-        return this.baseService.get(`${APIConstant.preferences}`+"?category="+category);
+    getPreferencesByCategory(category) {
+        return this.baseService.get(`${APIConstant.preferences}` + "?category=" + category);
     }
 
-    getAllPreferencesByCategory(category)
-    {
-        return this.baseService.get(`${APIConstant.allPreferences}`+"?category="+category);
+    getAllPreferencesByCategory(category) {
+        return this.baseService.get(`${APIConstant.allPreferences}` + "?category=" + category);
     }
 
-    getNotebookBrands()
-    {
+    getNotebookBrands() {
         return this.baseService.get(`${APIConstant.noteBookBrands}`);
     }
 
-    getNotebookSizes()
-    {
+    getNotebookSizes() {
         return this.baseService.get(`${APIConstant.noteBookSizes}`);
     }
 
-    getNotebooksPageCount()
-    {
+    getNotebooksPageCount() {
         return this.baseService.get(`${APIConstant.noteBookPages}`);
     }
 
-    getAllNoteBookDetails(selectedPageCount,selectedRuling, selectedSize, selectedBrand)
-    {
+    getAllNoteBookDetails(selectedPageCount, selectedRuling, selectedSize, selectedBrand) {
         const request = {
-            brandName:selectedBrand,
-            rulingType:selectedRuling,
-            size:selectedSize,
-            pages:selectedPageCount
+            brandName: selectedBrand,
+            rulingType: selectedRuling,
+            size: selectedSize,
+            pages: selectedPageCount
         }
         const queryParams = CommonUtility.convertObjectToParams(request);
         return this.baseService.get(`${APIConstant.notebookDetails}?${queryParams}`);
     }
 
-    getAllStationeryDetails(selectedItemType, brand)
-    {
+    getAllStationeryDetails(selectedItemType, brand) {
         const request = {
-            itemType:selectedItemType,
-            brandName:brand,
+            itemType: selectedItemType,
+            brandName: brand,
         }
         const queryParams = CommonUtility.convertObjectToParams(request);
         return this.baseService.get(`${APIConstant.stationeryDetails}?${queryParams}`);
     }
 
-    getStationeryBrands()
-    {
+    getStationeryBrands() {
         return this.baseService.get(`${APIConstant.stationeryBrands}`);
     }
 
-    savingsPerStudent(courseId)
-    {
-        return this.baseService.get(`${APIConstant.savingsPerStudent}`+"?courseId="+courseId);
+    savingsPerStudent(courseId) {
+        return this.baseService.get(`${APIConstant.savingsPerStudent}` + "?courseId=" + courseId);
     }
 
-    kitPrice(courseId)
-    {
-        return this.baseService.get(`${APIConstant.kitPrice}`+"?courseId="+courseId);
+    kitPrice(courseId) {
+        return this.baseService.get(`${APIConstant.kitPrice}` + "?courseId=" + courseId);
     }
 
-    deleteTextbookQuotation(textQuotation)
-    {
-        return this.baseService.delete(`${APIConstant.textQuotation}`+"?quotationId="+textQuotation.id);
+    deleteTextbookQuotation(textQuotation) {
+        return this.baseService.delete(`${APIConstant.textQuotation}` + "?quotationId=" + textQuotation.id);
     }
 
-    deleteNotebookQuotation(noteBookQuotation)
-    {
-        return this.baseService.delete(`${APIConstant.notebookQuotation}`+"?quotationId="+noteBookQuotation.id);
+    deleteNotebookQuotation(noteBookQuotation) {
+        return this.baseService.delete(`${APIConstant.notebookQuotation}` + "?quotationId=" + noteBookQuotation.id);
     }
 
-    deleteStationeryQuotation(stationeryQuotation)
-    {
-        return this.baseService.delete(`${APIConstant.stationeryQuotation}`+"?quotationId="+stationeryQuotation.id);
+    deleteStationeryQuotation(stationeryQuotation) {
+        return this.baseService.delete(`${APIConstant.stationeryQuotation}` + "?quotationId=" + stationeryQuotation.id);
     }
 
-    getPendingSuppliers(productType)
-    {
-        return this.baseService.get(`${APIConstant.pendingSuppliers}`+"?category="+productType);
+    getPendingSuppliers(productType) {
+        return this.baseService.get(`${APIConstant.pendingSuppliers}` + "?category=" + productType);
     }
 
-    getProcessedDetails(productType)
-    {
-        return this.baseService.get(`${APIConstant.processedSuppliers}`+"?category="+productType);
+    getProcessedDetails(productType) {
+        return this.baseService.get(`${APIConstant.processedSuppliers}` + "?category=" + productType);
     }
 
-    getQuotationsbySupplier(productType,supplier)
-    {   
+    getQuotationsbySupplier(productType, supplier) {
         const request = {
-            category : productType,
-            supplierName : supplier.supplierName,
+            category: productType,
+            supplierName: supplier.supplierName,
             publisherName: supplier.publisherName,
         }
-       const query =  CommonUtility.convertObjectToParams(request);
+        const query = CommonUtility.convertObjectToParams(request);
         return this.baseService.get(`${APIConstant.supplierDetails}?${query}`);
     }
 
-    getOrderedQuotationsbySupplier(productType,orderId)
-    {
-        return this.baseService.get(`${APIConstant.orderDetails}`+"?category="+productType+"&orderId="+orderId);
+    getOrderedQuotationsbySupplier(productType, orderId) {
+        return this.baseService.get(`${APIConstant.orderDetails}` + "?category=" + productType + "&orderId=" + orderId);
     }
 
-    getCourseStrength()
-    {
+    getCourseStrength() {
         return this.baseService.get(`${APIConstant.courseStrength}`);
     }
 
-    getCourseStrengthByCourseId(courseId)
-    {
-        return this.baseService.get(`${APIConstant.courseStrength}`+"/id?courseId="+courseId);
+    getCourseStrengthByCourseId(courseId) {
+        return this.baseService.get(`${APIConstant.courseStrength}` + "/id?courseId=" + courseId);
     }
 
-    addCourseStrength(request)
-    {
-        return this.baseService.post(`${APIConstant.courseStrengthList}`,request);
+    addCourseStrength(request) {
+        return this.baseService.post(`${APIConstant.courseStrengthList}`, request);
     }
 
-    placeOrder(request,productType)
-    {
-        return this.baseService.post(`${APIConstant.placeOrder}`+"?category="+productType,request);
+    placeOrder(request, productType) {
+        return this.baseService.post(`${APIConstant.placeOrder}` + "?category=" + productType, request);
     }
 
-    resync()
-    {
-        return this.baseService.put(`${APIConstant.resync}`,{});
+    resync() {
+        return this.baseService.put(`${APIConstant.resync}`, {});
     }
 
-    getAcademicKitData()
-    {
+    getAcademicKitData() {
         return this.baseService.get(`${APIConstant.academicKitData}`);
     }
 
-    getStrengthVersions()
-    {
+    getStrengthVersions() {
         return this.baseService.get(`${APIConstant.strengthVersions}`);
     }
 
-    
-    getStrengthVersionsDetails(date)
-    {
+
+    getStrengthVersionsDetails(date) {
         const request = {
-            date:date
+            date: date
         }
         const queryParams = CommonUtility.convertObjectToParams(request);
         return this.baseService.get(`${APIConstant.versionDetails}?${queryParams}`);
     }
 
-    getStudentsByClassroom(classroomId)
-    {
-        return this.baseService.get(`${APIConstant.studentsByClassroomId}`+"?classroomId="+classroomId);
+    getStudentsByClassroom(classroomId) {
+        return this.baseService.get(`${APIConstant.studentsByClassroomId}` + "?classroomId=" + classroomId);
     }
 
-    getStudentStrengthFromStudentModule()
-    {
+    getStudentStrengthFromStudentModule() {
         return this.baseService.get(`${APIConstant.strengthFromStudentModule}`);
     }
 
-    getRestrictedProductList()
-    {
+    getRestrictedProductList() {
         return this.baseService.get(`${APIConstant.restrictedProductList}`);
     }
 
-    generateRestrictionCode(studentProfileId, useAdmissionNumber)
-    {
-        return this.baseService.post(`${APIConstant.generateRestrictionCode}`+"?studentId="+studentProfileId+"&useAdmissionNumber="+useAdmissionNumber,"");
+    generateRestrictionCode(studentProfileId, useAdmissionNumber) {
+        return this.baseService.post(`${APIConstant.generateRestrictionCode}` + "?studentId=" + studentProfileId + "&useAdmissionNumber=" + useAdmissionNumber, "");
     }
 
-    addRestrictionCode(request)
-    {
-        return this.baseService.post(`${APIConstant.addRestrictionCode}`,request);
+    addRestrictionCode(request) {
+        return this.baseService.post(`${APIConstant.addRestrictionCode}`, request);
     }
 
-    editRestrictionCode(request)
-    {
-        return this.baseService.put(`${APIConstant.editRestrictionCode}`,request);
+    editRestrictionCode(request) {
+        return this.baseService.put(`${APIConstant.editRestrictionCode}`, request);
     }
 
-    deleteRestrictionCode(restrictionCodeId)
-    {
-        return this.baseService.delete(`${APIConstant.deleteRestrictionCode}`+"?codeId="+restrictionCodeId);
+    deleteRestrictionCode(restrictionCodeId) {
+        return this.baseService.delete(`${APIConstant.deleteRestrictionCode}` + "?codeId=" + restrictionCodeId);
     }
 
-    addRestrictionCodeByClass(request, useAdmissionNumber)
-    {
-        return this.baseService.post(`${APIConstant.addRestrictionCodeByClass}`+"?useAdmissionNumber="+useAdmissionNumber,request);
+    addRestrictionCodeByClass(request, useAdmissionNumber) {
+        return this.baseService.post(`${APIConstant.addRestrictionCodeByClass}` + "?useAdmissionNumber=" + useAdmissionNumber, request);
     }
 
-    getRestrictionCodeDetails(classroomId)
-    {
-        return this.baseService.get(`${APIConstant.getRestrictionCodeDetails}`+"?classroomId="+classroomId);
+    getRestrictionCodeDetails(classroomId) {
+        return this.baseService.get(`${APIConstant.getRestrictionCodeDetails}` + "?classroomId=" + classroomId);
     }
 
-    getSystemAdminPendingSuppliers(productType,request)
-    {
-        return this.baseService.post(`${APIConstant.systemAdminPendingSuppliers}`+"?category="+productType,request);
+    getSystemAdminPendingSuppliers(productType, request) {
+        return this.baseService.post(`${APIConstant.systemAdminPendingSuppliers}` + "?category=" + productType, request);
     }
 
-    getSystemAdminProcessedDetails(productType,request)
-    {
-        return this.baseService.post(`${APIConstant.systemAdminProcessedOrders}`+"?category="+productType,request);
+    getSystemAdminProcessedDetails(productType, request) {
+        return this.baseService.post(`${APIConstant.systemAdminProcessedOrders}` + "?category=" + productType, request);
     }
 
-    getSystemAdminQuotationsbySupplier(productType,supplier,request)
-    {
-        return this.baseService.post(`${APIConstant.systemAdminSupplierDetails}`+"?category="+productType+"&supplierName="+supplier,request);
+    getSystemAdminQuotationsbySupplier(productType, supplier, request) {
+        return this.baseService.post(`${APIConstant.systemAdminSupplierDetails}` + "?category=" + productType + "&supplierName=" + supplier, request);
     }
 
-    getAllSchoolsInfoPendingOrder(productType)
-    {
-        return this.baseService.post(`${APIConstant.allSchoolInfoPendingOrder}`+"?category="+productType,{});
+    getAllSchoolsInfoPendingOrder(productType) {
+        return this.baseService.post(`${APIConstant.allSchoolInfoPendingOrder}` + "?category=" + productType, {});
     }
 
-    getAllSchoolsInfoProcessedOrder(productType)
-    {
-        return this.baseService.post(`${APIConstant.allSchoolInfoProcessedOrder}`+"?category="+productType,{});
+    getAllSchoolsInfoProcessedOrder(productType) {
+        return this.baseService.post(`${APIConstant.allSchoolInfoProcessedOrder}` + "?category=" + productType, {});
     }
 
 
-    getSystemAdminOrderDetails(productType,orderId,request)
-    {
-        return this.baseService.post(`${APIConstant.systemAdminOrderDetails}`+"?category="+productType+"&orderId="+orderId, request);
+    getSystemAdminOrderDetails(productType, orderId, request) {
+        return this.baseService.post(`${APIConstant.systemAdminOrderDetails}` + "?category=" + productType + "&orderId=" + orderId, request);
     }
 
-    systemAdminPlaceOrder(request,productType)
-    {
-        return this.baseService.post(`${APIConstant.systemAdminPlaceOrder}`+"?category="+productType,request);
+    systemAdminPlaceOrder(request, productType) {
+        return this.baseService.post(`${APIConstant.systemAdminPlaceOrder}` + "?category=" + productType, request);
     }
 
-    getDistinctSchoolsForAcademicReport()
-    {
+    getDistinctSchoolsForAcademicReport() {
         return this.baseService.get(`${APIConstant.distinctSchoolsForAcademicReport}`);
     }
 
-    getAcademicReportForSysAdmin(request)
-    {
-        return this.baseService.post(`${APIConstant.sysAdminAcademicReport}`,request);
+    getAcademicReportForSysAdmin(request) {
+        return this.baseService.post(`${APIConstant.sysAdminAcademicReport}`, request);
     }
 
-    sendSMS(request)
-    {
-        return this.baseService.post(`${APIConstant.sendSMS}`,request);
+    sendSMS(request) {
+        return this.baseService.post(`${APIConstant.sendSMS}`, request);
     }
 
-    sendWhatsappNotification(request)
-    {
-        return this.baseService.post(`${APIConstant.sendWhatsapp}`,request);
+    sendWhatsappNotification(request) {
+        return this.baseService.post(`${APIConstant.sendWhatsapp}`, request);
     }
 
-    getOrderSummary(showSkuWise)
-    {
-        if(showSkuWise)
-        {
-            return this.baseService.get(`${APIConstant.orderSummary}`+"?showBySku=true");
+    getOrderSummary(showSkuWise) {
+        if (showSkuWise) {
+            return this.baseService.get(`${APIConstant.orderSummary}` + "?showBySku=true");
         }
         return this.baseService.get(`${APIConstant.orderSummary}`);
     }
 
-    getOrderSummaryV2()
-    {
+    getOrderSummaryV2() {
         return this.baseService.get(`${APIConstant.orderSummaryV2}`);
     }
 
-    getDetailedSummary()
-    {
+    getDetailedSummary() {
         return this.baseService.get(`${APIConstant.detailedSummary}`);
     }
 
-    getSchoolStatus()
-    {
+    getSchoolStatus() {
         return this.baseService.get(`${APIConstant.schoolStatus}`);
     }
 
-    addSchoolStatus(request)
-    {
+    addSchoolStatus(request) {
         return this.baseService.post(`${APIConstant.schoolStatus}`, request);
     }
 
-    getAllGradeSKUDetails()
-    {
+    getAllGradeSKUDetails() {
         return this.baseService.get(`${APIConstant.allGradeSKUDetails}`);
     }
 
-    getGradeSKUDetails(bundleId)
-    {
-        const queryParams =  CommonUtility.convertObjectToParams(bundleId);
+    getGradeSKUDetails(bundleId) {
+        const queryParams = CommonUtility.convertObjectToParams(bundleId);
         return this.baseService.get(`${APIConstant.gradeSKUDetails}?${queryParams}`);
     }
 
-    updateGradeSKUDetails(request)
-    {
-        const queryParams =  CommonUtility.convertObjectToParams(request);
+    updateGradeSKUDetails(request) {
+        const queryParams = CommonUtility.convertObjectToParams(request);
         return this.baseService.put(`${APIConstant.allGradeSKUDetails}`, queryParams);
     }
 
-    addGradeSKUDetails(request)
-    {
-        const queryParams =  CommonUtility.convertObjectToParams(request);
+    addGradeSKUDetails(request) {
+        const queryParams = CommonUtility.convertObjectToParams(request);
         return this.baseService.post(`${APIConstant.allGradeSKUDetails}`, request);
     }
 
-    deleteGradeSKUDetails(id)
-    {
-        console.log('id'+id)
-        const queryParams =  CommonUtility.convertObjectToParams({bundleId : id});
+    deleteGradeSKUDetails(id) {
+        console.log('id' + id)
+        const queryParams = CommonUtility.convertObjectToParams({ bundleId: id });
         return this.baseService.delete(`${APIConstant.allGradeSKUDetails}?${queryParams}`);
     }
 
-    getOrderedSchoolDetailsInfo()
-    {
+    getOrderedSchoolDetailsInfo() {
         return this.baseService.get(`${APIConstant.systemAdminOrderedSchoolDetails}`);
     }
 
-    getOrderedSchoolWiseDetails(optionId)
-    {
-        const queryParams =  CommonUtility.convertObjectToParams({optionId : optionId});
+    getOrderedSchoolWiseDetails(optionId) {
+        const queryParams = CommonUtility.convertObjectToParams({ optionId: optionId });
         return this.baseService.get(`${APIConstant.systemAdminOrderedSchoolWiseDetails}?${queryParams}`);
     }
 
-    getCustomerwiseSummaryReport(optionId)
-    {
-        const queryParams =  CommonUtility.convertObjectToParams({optionId : optionId});
+    getCustomerwiseSummaryReport(optionId) {
+        const queryParams = CommonUtility.convertObjectToParams({ optionId: optionId });
         return this.baseService.get(`${APIConstant.systemAdminCustomerSummary}?${queryParams}`);
     }
 
-    getCustomerwiseDetailedReport(optionId)
-    {
-        const queryParams =  CommonUtility.convertObjectToParams({optionId : optionId});
+    getCustomerwiseDetailedReport(optionId) {
+        const queryParams = CommonUtility.convertObjectToParams({ optionId: optionId });
         return this.baseService.get(`${APIConstant.systemAdminCustomerwiseDetailedReport}?${queryParams}`);
     }
 
-  }
+    getAllSchoolInfo() {
+        const headers = {};
+        headers["Authorization"] = `${window.sessionStorage.getItem(CommonConstant.token)}`;
+        headers['SCHOOL_CODE'] = `${window.sessionStorage.getItem(CommonConstant.orgCode)}`;
+        headers['EMPLOYEE_PROFILE_ID'] = `${window.sessionStorage.getItem(CommonConstant.employeeId)}`;
+        headers['Accept'] = '*/*';
+        if ((`${window.sessionStorage.getItem(CommonConstant.appName)}` === 'SmartParent')) {
+            headers['APP_NAME'] = 'SmartParent';
+        } else {
+            headers['APP_NAME'] = 'Spectrum';
+        }
+
+        return this.http.get(`${APIConstant.allSchool}`, { headers: headers });
+    }
+
+    addSchool(data: any) {
+        const headers = {};
+        headers["Authorization"] = `${window.sessionStorage.getItem(CommonConstant.token)}`;
+        headers['SCHOOL_CODE'] = `${window.sessionStorage.getItem(CommonConstant.orgCode)}`;
+        headers['EMPLOYEE_PROFILE_ID'] = `${window.sessionStorage.getItem(CommonConstant.employeeId)}`;
+        headers['Accept'] = '*/*';
+        if ((`${window.sessionStorage.getItem(CommonConstant.appName)}` === 'SmartParent')) {
+            headers['APP_NAME'] = 'SmartParent';
+        } else {
+            headers['APP_NAME'] = 'Spectrum';
+        }
+
+        return this.http.post<any>(`${APIConstant.createSchool}`, data, { headers: headers });
+    }
+}

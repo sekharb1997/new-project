@@ -1,12 +1,23 @@
 <div class="issue-wrap" (click)="openCardInfo(issue)">
-  <div class="issue">
-    <p class="pb-3 text-15 text-textDarkest issue-text">    
-      {{ issue.title }}
+  <div class="issue" [ngStyle] = "{'border-left-color' : issue.color }">
+    <p class="text-15 text-textDarkest issue-text">    
+      <span style="color: #28236D; font-weight:550;font-size: 14px; font-family: Poppins,sans-serif">{{ issue.title }}</span><br/>
+      <span style="color: #000;font-weight:400;position: relative;">{{ issue.description | slice:0:35 }}</span>
     </p>
-   
+    <p class="text-15 issue-text" style="display:inline-flex;color: #797979;">
+      <span>#{{ issue.dueDate }}</span>
+      <span class="col-sm-2"></span>
+      <span><ng-container *ngIf="this.issue.showOverDueFlag">
+        <img src="/assets/red flag.jpg" class="img icon-img" />&nbsp;&nbsp;
+      </ng-container></span>
+      <span><ng-container *ngIf="this.issue.showDueTodayFlag">
+        <img src="/assets/orange flag.jpg" class="img icon-img" />&nbsp;&nbsp;
+      </ng-container></span>
+    </p><br/>
+    
     <div style="display:inline-flex;">
       <img [src]="issue.imageUrl" class="img img-thumbnail icon-img" />&nbsp;
-      <h6 class="issue-text" style="color: #084;">{{issue.assignedTo}}</h6>
+      <h6 class="issue-text" style="color: #084;font-family: Poppins,sans-serif;">{{issue.assignedTo}}</h6>
     </div>
   </div>
 </div>

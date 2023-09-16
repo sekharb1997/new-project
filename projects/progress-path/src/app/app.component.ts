@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { RoleService, UserAuthService } from 'projects/common/src/public-api';
+import { AppService, RoleService, UserAuthService } from 'projects/common/src/public-api';
 
 @Component({
   selector: 'app-root',
@@ -10,12 +10,15 @@ export class AppComponent implements OnInit {
 
   constructor(
     private authService: UserAuthService,
-    private roleService: RoleService) {
+    private roleService: RoleService,
+    private appService: AppService
+    ) {
   }
 
   ngOnInit() {
     // this.getToken();
     this.getSecurityGroups();
+    this.getColumnConfig();
   }
 
   private getToken() {
@@ -41,6 +44,12 @@ export class AppComponent implements OnInit {
   }
 
   private getSecurityGroups() {
-    this.roleService.getSecurityGroups('School');
+    this.roleService.getSecurityGroups('ProgressPath');
   }
+  private getColumnConfig() {
+    this.appService.datatableSetup('PROGRESSPATH');
+}
+  // private getSecurityGroups() {
+  //   this.roleService.getSecurityGroups('Academics');
+  // }
 }

@@ -76,7 +76,8 @@ export class DashboardComponent implements OnInit {
     }
 
     redirect(item: Apps) {
-        window.location.href = `http://localhost:5021/validate?token=${this.authService.getToken()}&code=${this.authService.getOrgCodes()}&appName=${this.authService.getAppName()}&employeeId=${this.authService.getEmployeeId()}&employeeName=${this.authService.getEmployeeName()}&schoolName=${this.authService.getSchoolName()}&userName=${window.sessionStorage.getItem('userName')}`;
+
+        window.location.href = `${item.route}/validate?token=${this.authService.getToken()}&code=${this.authService.getOrgCodes()}&appName=${this.authService.getAppName()}&employeeId=${this.authService.getEmployeeId()}&employeeName=${this.authService.getEmployeeName()}&schoolName=${this.authService.getSchoolName()}&userName=${window.sessionStorage.getItem('userName')}`;
         // window.location.href = `http://localhost:5006/validate?token=${this.authService.getToken()}&code=${this.authService.getOrgCodes()}`;
     }
 

@@ -1,0 +1,83 @@
+<section>
+    <div class="container-fluid class1">
+        <div class="app-box filter-panel">
+            <!-- <div class="row"> -->
+            <div class="col-sm-5">
+                <div class="search-panel">
+                    <div class="wrapper-input">
+                        <i class="fa fa-search" aria-hidden="true"></i>
+                        <input type="text" placeholder="Search here using school name" 
+                             [(ngModel)]="searchStr" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <button class="app-btn outline" (click)="submit()">Submit</button>
+            </div>
+            <div class="col-sm-5"></div>
+            <!-- </div> -->
+        </div>
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="title">
+                    On Boarding
+                </span>
+                <div class="col-3 d-flex">
+                    <a href="javascript:void(0);" class="btn app-btn" (click)="addEditOnBoarding(null)">
+                        <i class="fa fa-plus" aria-hidden="true"></i>
+                        <span>Onboard New Institute</span>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+                    [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="onBoardingData" [count]="total">
+                    <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="schoolId">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ rowIndex + 1 }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="2.5" name="Name" prop="schoolName">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1.5" name="School Code" prop="schoolCd">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1.5" name="Representative Name" prop="representativeFirstName">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Role" prop="representativeRoleName">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Mobile" prop="representativeMobile">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Email" prop="representativeEmail">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Board Of Education" prop="educationBoard">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Registration Number" prop="schoolRegistrationNumber">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Representative Address" prop="streetAddress">
+                    </ngx-datatable-column>
+                    <!-- <ngx-datatable-column [flexGrow]="1.2" name="Actions" prop="schoolId" [sortable]="false">
+                        <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                            <button class="app-icon-button outline" (click)="addEditOnBoarding(rowIndex)">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                            <button type="button" [swal]="deleteSwal"
+                                (confirm)="deleteOnBoarding(deleteConfirmSwal, rowIndex, row.schoolId)"
+                                class="app-icon-button danger">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </ng-template>
+                    </ngx-datatable-column> -->
+                </ngx-datatable>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="On Boarding Institute has been deleted." icon="success">
+</swal>

@@ -1,5 +1,5 @@
 <section *ngIf="securityRights('ENQUIRY_VIEW') && securityRights('ENQUIRIES_SEARCH')">
-    <div class="container-fluid">
+    <div class="container-fluid class1">
         <!-- <div class="app-box filter-panel form-body text-danger text-center">
             Admitted Date and Admitted Class are required only when enquiry is converted to admission.
         </div> -->
@@ -25,7 +25,7 @@
                         aria-hidden="true"></i>&nbsp;Submit</button>
             </div>
             <div>
-                <a href="javascript:void(0);" *ngIf="securityRights('ENQUIRY_ADD')" class="btn app-btn"
+                <a href="javascript:void(0);" *ngIf="securityRights('ENQUIRY_ADD')" class="btn app-btn class2"
                     (click)="goToEnquiry()">
                     <i class="fa fa-plus" aria-hidden="true"></i>
                     <span>Add Enquiry</span>
@@ -46,7 +46,7 @@
                             </app-column-config>
                         </div>
                         <div class="col-sm-2">
-                            <button class="btn app-btn" type="button" (click)="download()">
+                            <button class="btn app-btn class2" type="button" (click)="download()">
                                 <i class="fa fa-download mr-1" aria-hidden="true"></i> Download
                             </button>
                         </div>

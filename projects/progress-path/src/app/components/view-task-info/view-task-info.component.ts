@@ -1,10 +1,11 @@
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
+import { EmployeeService, Images } from "@hr-core";
 import { Input } from "hammerjs";
-import { BsModalRef } from "ngx-bootstrap/modal";
+import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
+import { AddEditTaskComponent } from "../add-task/add-edit-task.component";
 import { ProtrackService } from "../../core/service/protrack.service";
-import { th } from "date-fns/locale";
-import { Comment } from "./commentModel";
+import { Comment } from  "../../core/constant/common.constant";
 
 @Component({
     templateUrl: "./view-task-info.component.html",
@@ -12,51 +13,36 @@ import { Comment } from "./commentModel";
 })
 
 export class ViewTaskInfoComponent implements OnInit{
-    HistoryComm = [];
+    
+    AddTaskModal: BsModalRef;
+    taskInfo:any = {};
+    HistoryComm:any = [];
     comments=[];
-    taskInfo:any;
-    newComment: Comment = {
-        taskId: 1, // You can generate IDs on the server
-        comment: '',
-      };
-
 
     ViewTaskForm: FormGroup;
-    reorderable: boolean = true;
-    loadingIndicator: boolean = true;
-    view = 'comment';
-    
-    
- 
-//    rows = [
-//      { name: 'Austin', gender: 'Male', company: 'Swimlane',ompany: 'Swimlane' },
-//      { name: 'Dany', gender: 'Male', company: 'KFC', ompany: 'fc' },
-//      { name: 'Molly', gender: 'Female', company: 'Burger King', ompany: 'Swimlane' },
-//    ];
-//    columns = [
-//      { prop: 'Date' },
-//      { name: 'Created By' },
-//      { name: 'Update Disposition' },
-//      { name: 'Update'}
+    employees: any;
+    showHistoryTable: boolean = false;
+    showCommentsSection: boolean = false;
 
-//    ];  [columns]="columns" 
+    newComment: Comment = {
+        taskId : this.taskInfo.taskId,
+        comment : ''
+    };
 
     constructor(private bsModalRef: BsModalRef,
-        private formBuilder: FormBuilder, private proSrvc:ProtrackService)
+        private formBuilder: FormBuilder,
+        private employeeService: EmployeeService,
+        private modalService: BsModalService,
+        private proSrvc:ProtrackService)
     {
 
     }
     ngOnInit(): void {
        this.createForm();
-       this.showHistory();
-       this.getcomments();
-    console.log(this.taskInfo,'tf');
+       this.getAllEmployees();
 
     }
-
-    showView(view: string) {
-        this.view = view;
-      }
+    
     createForm()
     {
         this.ViewTaskForm = this.formBuilder.group({
@@ -66,32 +52,13 @@ export class ViewTaskInfoComponent implements OnInit{
 
     showHistory(){
         this.proSrvc.getHistoryComment().subscribe(res =>{
-
-this.HistoryComm = res;
-console.log(this.HistoryComm,'Hiscomm');
-
-        })
-    }
-
-    getcomments(){
-        this.proSrvc.getCommentS().subscribe(res =>{
-
-this.comments = res;
-console.log(this.comments,'getcomments');
+        console.log(res,'His');
+        this.HistoryComm = res;
+        console.log(this.HistoryComm,'Hiscomm');
 
         })
     }
 
-    postcomments(){
-        if (this.newComment.comment.trim() !== '') {
-        this.proSrvc.PostCommentS(this.newComment).subscribe(res =>{
-console.log(this.comments,'postcomments');
-this.getcomments();
-this.newComment.comment = "";
-
-        })
-    }
-    }
 
     close() {
         this.bsModalRef.hide();
@@ -107,18 +74,74 @@ this.newComment.comment = "";
 
     }
 
-    
+    getAllEmployees()
+    {
+        this.employeeService.getAllEmployees().subscribe(res => {
+            if (res) {
+                this.employees = res;
+                this.employees.forEach(emp => {
+                    if(emp.employeeProfileId == this.taskInfo.createdById)
+                    {
+                        console.log("matched")
+                        this.taskInfo.createdBy = emp.fullName;
+                        const employeeImages: any[] = JSON.parse(sessionStorage.getItem('employeeImages'));
+                        if(employeeImages) {
+                          const filter = employeeImages.filter(image => image['name'].startsWith(emp.employeeProfileId));
+                          console.log('filtered list ' + JSON.stringify(filter))
+                          if (filter && filter.length > 0) {
+                            this.taskInfo['createdByImageUrl'] = filter[0].url;
+                          }
+                          else {
+                            this.taskInfo['createdByImageUrl'] = Images.user;
+                          }
+                        }
+                    
+                    }
+                })
+            }
+        }, error => {
+        })
+    }
 
+    editTask()
+    {
+        this.bsModalRef.hide();
+        console.log("b4 "+JSON.stringify(this.taskInfo))
+        const initialState = { taskInfo:this.taskInfo,
+            isEdit: true};
+        this.AddTaskModal = this.modalService.show(AddEditTaskComponent, {initialState, class:"modal-xl",backdrop:'static', });
+    }
 
+    historySelected()
+    {
+        this.showHistoryTable = true;
+        this.showCommentsSection = false;
+    }
 
+    commentsSelected()
+    {
+        this.showHistoryTable = false;
+        this.showCommentsSection = true;
+    }
 
+    getcomments(){
 
+        this.proSrvc.getCommentS().subscribe(res =>{
+            this.comments = res;
+            console.log(this.comments,'getcomments');
+        })
+    }
 
-   
-  
+    postcomments(){
+        this.newComment.taskId =  this.taskInfo.taskId;
+        if (this.newComment.comment.trim() !== '') {
+        this.proSrvc.PostCommentS(this.newComment).subscribe(res =>{
+        console.log(this.comments,'postcomments');
+        this.getcomments();
+        this.newComment.comment = "";
 
-
-
-
+        })
+    }
+    }
 
 }

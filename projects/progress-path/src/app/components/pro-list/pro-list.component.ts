@@ -5,6 +5,7 @@ import {
   moveItemInArray,
   transferArrayItem
 } from '@angular/cdk/drag-drop';
+import { ProgressPathService } from '../../core/service/progress-path.service';
 
 @Component({
   selector: '[proboardlist]',
@@ -17,11 +18,12 @@ export class ProListComponent implements OnInit {
 
   @Input() lane: any;
 
-  constructor() {}
+  constructor(private progressService: ProgressPathService) {}
 
   ngOnInit() {}
 
-  drop(event: CdkDragDrop<JIssue[]>) {
+  drop(event: any,status:string, statusId) {
+    console.log(" drop "+JSON.stringify(statusId));
     let isMovingInsideTheSameList = event.previousContainer === event.container;
     if (isMovingInsideTheSameList) {
       moveItemInArray(
@@ -30,6 +32,11 @@ export class ProListComponent implements OnInit {
         event.currentIndex
       );
     } else {
+      const task = event.previousContainer.data[event.previousIndex];
+      task['statusId'] = statusId;
+      this.progressService.updateTask(task).subscribe((res) => {
+
+      });
       transferArrayItem(
         event.previousContainer.data,
         event.container.data,

@@ -1,0 +1,106 @@
+import { Component, OnInit } from '@angular/core';
+import { FormGroup, FormControl,Validators } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { ProgressPathService } from '../../../core/service/progress-path.service';
+import { ExcelExportService, LookupService } from 'projects/common/src/lib';
+
+
+
+@Component({
+  selector: 'app-completed-sprint-summery',
+  templateUrl: './completed-sprint-summery.component.html',
+  styleUrls: ['./completed-sprint-summery.component.scss']
+})
+export class CompletedSprintSummeryComponent implements OnInit {
+
+  getRowClass:any;
+  sprintReport:any;
+  loading:boolean;
+  search:any;
+  total:number;
+  empDeptName:any
+  empSprintId:any;
+  allEmployees:any;
+  allDepts:any[]=[];
+  allSprints:any[]=[];
+   newSprintId:any;
+   columnMetaInfo: any[]=[];
+
+   sprintForm = new FormGroup({
+    employeeDept: new FormControl(null, [Validators.required]),
+    sprintId: new FormControl(null,  [Validators.required]),
+
+  });
+
+  constructor( private activedRoute: ActivatedRoute,
+    private api: ProgressPathService,
+    private exportService: ExcelExportService
+    ) { 
+
+  }
+
+  ngOnInit(): void {
+    this.getQueryData()
+    this.getAllDepartments()
+  
+  }
+  getAllDepartments(){
+    this.api.getAllDepts().subscribe((res:any)=>{
+      this.allEmployees=res;
+    })
+  }
+
+  sendData(data:any){
+    this.api.getAllSprintsbydept(data).subscribe((res:any)=>{
+      this.allSprints = res
+      this.sprintForm.get('sprintName').patchValue(+this.empSprintId)
+    })
+  }
+
+  sendSummaryReport(){
+    this.api.getALlTaskBySprint(this.newSprintId).subscribe((res:any)=>{
+      this.sprintReport= res;
+
+  })
+  }
+
+  download(){
+    this.exportService.exportAsExcelFileUsingTableDOM('sprint_summary', "sprint_summary");
+  }
+
+  private getQueryData(){
+    this.activedRoute.queryParams.subscribe((params:any)=>{
+      this.empDeptName=params.employeeDept
+      this.empSprintId=params.sprintId
+      this.sprintForm.patchValue({
+        employeeDept: params.employeeDept,
+        sprintId: +params.sprintId,
+      });
+      this.newSprintId=params.sprintId;
+     
+
+      this.api.getALlTaskBySprint(this.newSprintId).subscribe((res:any)=>{
+          this.sprintReport= res;
+      })
+    })
+    
+  }
+
+  setColumnConfig(column) {
+    this.columnMetaInfo = column;
+  }
+
+  onGroupChange(){
+  
+  }
+  setPage(data){
+  
+  }
+  onSort(data){
+    
+  }
+  onSelect(data){
+  
+  }
+
+}

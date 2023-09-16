@@ -1,0 +1,19 @@
+
+.required:before {
+    content:" *";
+    color: red;
+}
+
+.save-btn {
+  padding: 10px 30px;
+}
+
+::ng-deep.cal-day-selected,
+    .cal-day-selected:hover {
+    color: #ffffff !important;
+    // border-radius: 50%;
+    position: relative !important;
+    background-color: #5B50FF !important;
+    // padding: 1px 12px 1px 12px !important;
+    opacity: 1 !important;
+}

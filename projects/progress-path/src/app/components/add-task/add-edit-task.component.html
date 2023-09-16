@@ -9,46 +9,46 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="form-group">
-                    <span class="has-float-label">
-                        <label class="required">Title</label>
+                    <label class="required">Title</label>
                         <input type="text" class="form-control" formControlName="title" placeholder="Title"/>
-                    </span>
+                        
+                    
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-12">
                 <div class="form-group">
-                    <span class="has-float-label">
+                    
                         <label class="required">Description</label>
                         <textarea rows="5" class="form-control" formControlName="description" placeholder="Description"></textarea>
-                    </span>
+                    
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-4">
                 <div class="form-group">
-                    <span class="has-float-label">
+                    
                         <label class="required">Assigned To</label>                          
                             <ng-select [items]="employees" formControlName="assignedTo" placeholder=""
                             bindLabel="fullName" bindValue="employeeProfileId">
                             </ng-select>
                             <validation-message [control]="taskForm.controls.assignedTo" message="Assignee"
                                 [isFormSubmitted]="isFormSubmitted"></validation-message>
-                    </span>
+                    
                 </div>
             </div>
             <div class="col-sm-4">
                 <div class="form-group">
-                    <span class="has-float-label">
+                    
                         <label class="required">Responsible Team</label>                   
                         <ng-select [items]="departments" formControlName="responsibleTeam" placeholder=""
                             bindLabel="name" bindValue="name">
                             </ng-select>
                             <validation-message [control]="taskForm.controls.responsibleTeam" message="Responsible Team"
                                 [isFormSubmitted]="isFormSubmitted"></validation-message>
-                    </span>
+                    
                 </div>
             </div>
         </div>
@@ -65,23 +65,48 @@
                 </tag-input>
             </div>
         </div>
-
+        <br/>
         <div class="row">
             <div class="col-sm-4 form-group">
                 <div class="form-group">                    
-                        <label class="required">Set Project Duration & Time</label>    
+                        <label class="required">Start Date</label>    
+                        <div style="position: relative;">
+                            <input type="text" class="form-control" formControlName="startDate" placeholder="Start Date"
+                                [bsConfig]="bsConfig" bsDatepicker required role="button">
+                            <div class="icon-box caledar-icon">
+                                <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                            </div>
+                        </div>       
+                        <!-- <app-date-time-picker formControlName="dueDate" name="dueDate"></app-date-time-picker>   -->
+                </div>
+            </div>
+            
+            <div class="col-sm-4 form-group">
+                <div class="form-group">                    
+                        <label class="required">Due Date</label>    
                         <div style="position: relative;">
                             <input type="text" class="form-control" formControlName="dueDate" placeholder="Due Date"
                                 [bsConfig]="bsConfig" bsDatepicker required role="button">
                             <div class="icon-box caledar-icon">
                                 <i class="fa fa-calendar-o" aria-hidden="true"></i>
                             </div>
-                        </div>               
-                        
+                        </div>       
+                        <!-- <app-date-time-picker formControlName="dueDate" name="dueDate"></app-date-time-picker>   -->
                 </div>
             </div>
+
+            <div class="col-sm-4 form-group">
+                <div class="form-group">                    
+                        <label class="required">Estimated Hours</label>    
+                        <div style="position: relative;">
+                            <input type="number" class="form-control" formControlName="timeEstimateHours" placeholder="Estimated Hours"/>
+                        </div>       
+                        <!-- <app-date-time-picker formControlName="dueDate" name="dueDate"></app-date-time-picker>   -->
+                </div>
+            </div>
+           
         </div>
-   
+
         <div class="row">
             <div style="display:block;padding-left:5px;">
                 <button  style="border:none;"type="button" (click)="file.click()" class="app-btn outline"><i class="fa fa-paperclip" aria-hidden="true"></i>&nbsp;Files</button>
@@ -91,7 +116,7 @@
             <div style="display:block;padding-left:15px;">    
                 <ng-container *ngIf="uploadeFiles && uploadeFiles.length >0">
                     <ng-container *ngFor = "let file of uploadeFiles">
-                        {{file.name}}
+                        <img [src]="file.content" class="img app-image rounded" />
                         </ng-container>
                 </ng-container>
                 <input  type="file" #file (change)="handleFileInput($event.target.files)">
