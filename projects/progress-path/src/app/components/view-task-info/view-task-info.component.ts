@@ -4,6 +4,7 @@ import { Input } from "hammerjs";
 import { BsModalRef } from "ngx-bootstrap/modal";
 import { ProtrackService } from "../../core/service/protrack.service";
 import { th } from "date-fns/locale";
+import { Comment } from "./commentModel";
 
 @Component({
     templateUrl: "./view-task-info.component.html",
@@ -12,7 +13,12 @@ import { th } from "date-fns/locale";
 
 export class ViewTaskInfoComponent implements OnInit{
     HistoryComm = [];
+    comments=[];
     taskInfo:any;
+    newComment: Comment = {
+        taskId: 1, // You can generate IDs on the server
+        comment: '',
+      };
 
 
     ViewTaskForm: FormGroup;
@@ -43,6 +49,7 @@ export class ViewTaskInfoComponent implements OnInit{
     ngOnInit(): void {
        this.createForm();
        this.showHistory();
+       this.getcomments();
     console.log(this.taskInfo,'tf');
 
     }
@@ -66,6 +73,26 @@ console.log(this.HistoryComm,'Hiscomm');
         })
     }
 
+    getcomments(){
+        this.proSrvc.getCommentS().subscribe(res =>{
+
+this.comments = res;
+console.log(this.comments,'getcomments');
+
+        })
+    }
+
+    postcomments(){
+        if (this.newComment.comment.trim() !== '') {
+        this.proSrvc.PostCommentS(this.newComment).subscribe(res =>{
+console.log(this.comments,'postcomments');
+this.getcomments();
+this.newComment.comment = "";
+
+        })
+    }
+    }
+
     close() {
         this.bsModalRef.hide();
     }
@@ -79,4 +106,19 @@ console.log(this.HistoryComm,'Hiscomm');
     {
 
     }
+
+    
+
+
+
+
+
+
+   
+  
+
+
+
+
+
 }

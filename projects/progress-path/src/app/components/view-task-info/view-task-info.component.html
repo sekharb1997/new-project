@@ -77,15 +77,54 @@
         </div>
     </div>
     <div class="task-comments">
-        <button type="button" class="app-btn outline"(click)="showView('comment')"><i></i>&nbsp;Comments</button>
+        <button type="button" class="app-btn outline" (click)="showView('comment')"><i></i>&nbsp;Comments</button>
         <button type="submit" class="app-btn" (click)="showView('B')"><i aria-hidden="true"></i>&nbsp;History</button>
     </div>
-    <div *ngIf="view === 'comment'">
-        <div class="comment">
-            <h4>Sample comment</h4>
-            <p>This is a sample comment. You can add your own comment below.</p>
-          </div>
+
+    <div class="comment" *ngIf="view === 'comment'">
+        <div class="t-comments-box">
+            <div class="comment-title">
+                Comments
+            </div>
+            <div *ngFor=" let elements of comments">
+                <div>
+                    <div class="comment comment-level-1">
+                        <div>
+                            <div class="comment-label">
+                                <span class="comment-name">Murali</span>
+                            </div>
+                            <div class="comment-content">
+                                {{elements.comment}}
+                            </div>
+                            <div class="comment-action">
+                                <span> <i class="far fa-heart"></i> Like (0)</span>
+                                <span> <i class="far fa-comment-alt"></i> Comment (0)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="add-comment">
+
+                <div class="comment-input">
+                    <form (ngSubmit)="postcomments()" #commentForm="ngForm">
+                    <textarea [(ngModel)]="newComment.comment" name="text" required></textarea>
+                    <div class="comment-send" onclick="postcomments()"><i class="fab fa-telegram-plane"></i></div>
+                    <button type="submit" [disabled]="!commentForm.valid">Post Comment</button> 
+                    </form> 
+                </div>
+
+                <!-- <form (ngSubmit)="postComment()" #commentForm="ngForm">
+                    <textarea [(ngModel)]="newComment.text" name="text" required></textarea>
+                    
+                  </form> -->
+            </div>
+
+        </div>
+
     </div>
+
     <div *ngIf="view === 'B'">
         <ngx-datatable [rows]="HistoryComm" class="material" [loadingIndicator]="loadingIndicator" [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50"
             [rowHeight]="'auto'" [reorderable]="reorderable">

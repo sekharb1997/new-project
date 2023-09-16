@@ -48,5 +48,13 @@ export class ProtrackService extends CRUDService<any> {
     return this.baseService.get<any>(`${APIConstant.getCardHistory}` + "?taskId=10");
   }
 
+  getCommentS(): Observable<any>{
+    return this.baseService.get<any>(`${APIConstant.getComments}`+ "by-taskid?taskId=1");
+  }
+
+  PostCommentS(data:any): Observable<any>{
+    return this.baseService.post<any>(APIConstant.postComments,data);
+  }
+
 
 }

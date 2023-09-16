@@ -25,7 +25,10 @@ export const APIConstant = {
     advanceSearch: `${apiPath}/progresspath/taskdefinition/search`,
     addTask:`${apiPath}/progresspath/taskdefinition`,
     allSprints: `${apiPath}/progresspath/sprintdefinition/all-sprints`,
-    sprint: `${apiPath}/progresspath/sprintdefinition`
+    sprint: `${apiPath}/progresspath/sprintdefinition`,
+    getComments:`${apiPath}/progresspath/comments/`,
+    postComments:`${apiPath}/progresspath/comments`
+    
 };
 
 export const PublicAPI = [];
