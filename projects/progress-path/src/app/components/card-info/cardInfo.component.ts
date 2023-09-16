@@ -29,13 +29,13 @@ export class cardInfoComponent implements OnInit {
     const employeeId = sessionStorage.getItem("employeeId");
     this.proserv.getUsersData(employeeId).subscribe((res)=>{
      this.data = res;
-   console.log(this.data, 'check data')
+  //  console.log(this.data, 'check data')
       })
   const empid = this.issue.assignedEmpId;
   const employeeImages: any[] = JSON.parse(sessionStorage.getItem('employeeImages'));
   if(employeeImages) {
     const filter = employeeImages.filter(image => image['name'].startsWith(empid));
-    console.log('filtered list ' + JSON.stringify(filter))
+    // console.log('filtered list ' + JSON.stringify(filter))
     if (filter && filter.length > 0) {
       this.issue['imageUrl'] = filter[0].url;
     }
@@ -65,6 +65,7 @@ export class cardInfoComponent implements OnInit {
   openCardInfo(issue)
   {
     const initialState = {taskInfo : issue};
+
     let statusList = JSON.parse(window.sessionStorage.getItem("Department Status"));
     console.log(" statusList "+JSON.stringify(statusList))
     statusList.forEach( status => {
@@ -75,6 +76,7 @@ export class cardInfoComponent implements OnInit {
     })
     console.log(issue);
     this.AddTaskModal = this.modalService.show(ViewTaskInfoComponent, {initialState, class:"modal-xl",backdrop:'static', });
+
   }
 
 }
