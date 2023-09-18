@@ -1,6 +1,9 @@
 <form novalidate [formGroup]="onBoardingForm" (submit)="save(issueSwal)">
     <div class="modal-header">
-        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} OnBoard Institute</h4>
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Institute</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
     </div>
     <div class="modal-body form-body">
         <div class="row">
@@ -9,101 +12,69 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-6">
-                <div class="form-group">
-                    <span class="has-float-label">
-                        <input type="text" class="form-control" formControlName="schoolName"
-                            placeholder="Institute Name" required="required" (click)="focusOnLabel('schoolName')"
-                            id="schoolName">
-                        <label for="schoolName">Institute Name <span class="required">*</span></label>
-                    </span>
-                    <validation-message [control]="onBoardingForm.controls.schoolName" message="Institute Name"
-                        [isFormSubmitted]="isFormSubmitted">
-                    </validation-message>
-                </div>
+            <div class="col-6 form-group">
+                <label class="required">Institute Name</label>
+                <input type="text" class="form-control" formControlName="schoolName" placeholder="Institute Name"
+                    required="required" (click)="focusOnLabel('schoolName')" id="schoolName">
+                <validation-message [control]="onBoardingForm.controls.schoolName" message="Institute Name"
+                    [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
             </div>
-            <div class="col-6">
-                <div class="form-group">
-                    <span class="has-float-label">
-                        <select class="form-control" formControlName="instituteType" placeholder="Institute Type"
-                            required="required">
-                            <option value="">Select Institute Type</option>
-                            <option *ngFor="let inst of instituteData" [value]="inst.value">
-                                {{inst.value}}</option>
-                        </select>
-                        <label for="instituteType">Institute Type <span class="required">*</span></label>
-                    </span>
-                    <validation-message [control]="onBoardingForm.controls.instituteType" message="Institute Type"
-                        [isFormSubmitted]="isFormSubmitted">
-                    </validation-message>
-                </div>
+            <div class="col-6 form-group">
+                <label class="required">Institute Type</label>
+                <select class="form-control" formControlName="instituteType" placeholder="Institute Type"
+                    required="required">
+                    <option value="">Select Institute Type</option>
+                    <option *ngFor="let inst of instituteData" [value]="inst.value">
+                        {{inst.value}}</option>
+                </select>
+                <validation-message [control]="onBoardingForm.controls.instituteType" message="Institute Type"
+                    [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
             </div>
         </div>
         <div class="row">
-            <div class="col-6">
-                <div class="form-group">
-                    <span class="has-float-label">
-                        <select class="form-control" formControlName="educationBoard" placeholder="Board of Education"
-                            required="required">
-                            <option value="">Select Board of Education</option>
-                            <option *ngFor="let edu of educationBoardData" [value]="edu.value">{{edu.value}}</option>
-                        </select>
-                        <label for="educationBoard">Board of Education <span class="required">*</span></label>
-                    </span>
-                    <validation-message [control]="onBoardingForm.controls.educationBoard" message="Board of Education"
-                        [isFormSubmitted]="isFormSubmitted">
-                    </validation-message>
-                </div>
+            <div class="col-6 form-group">
+                <label class="required">Board of Education</label>
+                <select class="form-control" formControlName="educationBoard" placeholder="Board of Education"
+                    required="required">
+                    <option value="">Select Board of Education</option>
+                    <option *ngFor="let edu of educationBoardData" [value]="edu.value">{{edu.value}}</option>
+                </select>
+                <validation-message [control]="onBoardingForm.controls.educationBoard" message="Board of Education"
+                    [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
             </div>
-            <div class="col-6">
-                <div class="form-group">
-                    <span class="has-float-label">
-                        <select class="form-control" formControlName="currentAcademicYear"
-                            placeholder="Current Academic Year" required="required">
-                            <option value="">Select Current Academic Year</option>
-                            <option *ngFor="let yrs of academicYearData" [value]="yrs.value">
-                                {{yrs.value}}</option>
-                        </select>
-                        <!-- <input type="text" class="form-control"
-                            formControlName="username"
-                            placeholder="Current Academic Year" required="required"> -->
-                        <label for="currentAcademicYear">Current Academic Year<span class="required">*</span></label>
-
-                    </span>
-                    <validation-message [control]="onBoardingForm.controls.currentAcademicYear"
-                        message="Current Academic Year" [isFormSubmitted]="isFormSubmitted">
-                    </validation-message>
-                </div>
+            <div class="col-6 form-group">
+                <label class="required">Current Academic Year</label>
+                <select class="form-control" formControlName="currentAcademicYear" placeholder="Current Academic Year"
+                    required="required">
+                    <option value="">Select Current Academic Year</option>
+                    <option *ngFor="let yrs of academicYearData" [value]="yrs.value">
+                        {{yrs.value}}</option>
+                </select>
+                <validation-message [control]="onBoardingForm.controls.currentAcademicYear"
+                    message="Current Academic Year" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
             </div>
         </div>
         <div class="row">
-            <div class="col-6">
-                <div class="form-group">
-                    <span class="has-float-label">
-                        <input type="text" class="form-control" formControlName="schoolRegistrationNumber"
-                            placeholder="Registration Number" required="required"
-                            (click)="focusOnLabel('schoolRegistrationNumber')" id="schoolRegistrationNumber">
-                        <label for="schoolRegistrationNumber">Registration Number <span
-                                class="required">*</span></label>
-                    </span>
-                    <validation-message [control]="onBoardingForm.controls.schoolRegistrationNumber"
-                        message="Registration Number" [isFormSubmitted]="isFormSubmitted">
-                    </validation-message>
-                </div>
+            <div class="col-6 form-group">
+                <label class="required">Registration Number </label>
+                <input type="text" class="form-control" formControlName="schoolRegistrationNumber"
+                    placeholder="Registration Number" required="required"
+                    (click)="focusOnLabel('schoolRegistrationNumber')" id="schoolRegistrationNumber">
+                <validation-message [control]="onBoardingForm.controls.schoolRegistrationNumber"
+                    message="Registration Number" [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
             </div>
-            <div class="col-6">
-                <div class="form-group">
-                    <span class="has-float-label">
-                        <input type="text" class="form-control" formControlName="establishedYear"
-                            placeholder="Established Year" required="required"
-                            (click)="focusOnLabel('establishedYear')" id="establishedYear">
-                        <label for="establishedYear">Established Year <span
-                                class="required">*</span></label>
-                    </span>
-                    <validation-message [control]="onBoardingForm.controls.establishedYear"
-                        message="Established Year" [isFormSubmitted]="isFormSubmitted">
-                    </validation-message>
-                </div>
+            <div class="col-6 form-group">
+                <label class="required">Established Year</label>
+                <input type="text" class="form-control" formControlName="establishedYear" placeholder="Established Year"
+                    required="required" (click)="focusOnLabel('establishedYear')" id="establishedYear">
+                <validation-message [control]="onBoardingForm.controls.establishedYear" message="Established Year"
+                    [isFormSubmitted]="isFormSubmitted">
+                </validation-message>
             </div>
         </div>
         <hr />
@@ -115,68 +86,59 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="row">
-                    <div class="col-6">
-                        <div class="form-group">
-                            <span class="has-float-label">
-                                <input type="text" class="form-control" formControlName="streetAddress"
-                                    placeholder="Address (Building Street, Area)" required="required"
-                                    id="streetAddress">
-                                <label for="streetAddress" (click)="focusOnLabel('streetAddress')">Address (Building
-                                    Street, Area)
-                                    <span class="required">*</span></label>
-                            </span>
-                            <!-- <div class="app-text-danger" *ngIf="isAddress">Address is
-                                required</div> -->
-                            <validation-message [control]="onBoardingForm.controls.streetAddress" message="Address"
-                                [isFormSubmitted]="isFormSubmitted">
-                            </validation-message>
-                        </div>
+                    <div class="col-6 form-group">
+                        <label class="required">Email</label>
+                        <input type="text" class="form-control" formControlName="email" placeholder="Email"
+                            required="required" id="email">
+                        <validation-message [control]="onBoardingForm.controls.email" message="Email"
+                            [isFormSubmitted]="isFormSubmitted">
+                        </validation-message>
                     </div>
-                    <div class="col-6">
-                        <div class="form-group">
-                            <span class="has-float-label">
-                                <input type="text" class="form-control" formControlName="postalCd"
-                                    placeholder="Postal Code" required="required" (click)="focusOnLabel('postalCd')"
-                                    id="postalCd">
-                                <label for="postalCd">Postal Code <span class="required">*</span></label>
-                            </span>
-                            <!-- <div class="app-text-danger" *ngIf="isPostalCode">Postal Code is
-                                required</div> -->
-                            <validation-message [control]="onBoardingForm.controls.postalCd" message="Postal Code"
-                                [isFormSubmitted]="isFormSubmitted">
-                            </validation-message>
-                        </div>
+                    <div class="col-6 form-group">
+                        <label class="required">Phone</label>
+                        <input type="text" class="form-control" formControlName="phone" placeholder="Phone"
+                            required="required" id="phone" maxlength="10">
+                        <validation-message [control]="onBoardingForm.controls.phone" message="Phone"
+                            [isFormSubmitted]="isFormSubmitted">
+                        </validation-message>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-6">
-                        <div class="form-group">
-                            <span class="has-float-label">
-                                <input type="text" class="form-control" formControlName="cityNm" placeholder="City"
-                                    (click)="focusOnLabel('cityNm')" id="cityNm">
-                                <label for="cityNm">City</label>
-                            </span>
-                        </div>
+                    <div class="col-6 form-group">
+                        <label class="required">Address (Building
+                            Street, Area)</label>
+                        <input type="text" class="form-control" formControlName="streetAddress"
+                            placeholder="Address (Building Street, Area)" required="required" id="streetAddress">
+                        <validation-message [control]="onBoardingForm.controls.streetAddress" message="Address"
+                            [isFormSubmitted]="isFormSubmitted">
+                        </validation-message>
                     </div>
-                    <div class="col-6">
-                        <div class="form-group">
-                            <span class="has-float-label">
-                                <input type="text" class="form-control" formControlName="district"
-                                    placeholder="District" (click)="focusOnLabel('district')" id="district">
-                                <label for="district">District </label>
-                            </span>
-                        </div>
+                    <div class="col-6 form-group">
+                        <label class="required">Postal Code</label>
+                        <input type="text" class="form-control" formControlName="postalCd" placeholder="Postal Code"
+                            required="required" (click)="focusOnLabel('postalCd')" id="postalCd">
+                        <validation-message [control]="onBoardingForm.controls.postalCd" message="Postal Code"
+                            [isFormSubmitted]="isFormSubmitted">
+                        </validation-message>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-6">
-                        <div class="form-group">
-                            <span class="has-float-label">
-                                <input type="text" class="form-control" formControlName="state" placeholder="State"
-                                    (click)="focusOnLabel('state')" id="state">
-                                <label for="state">State</label>
-                            </span>
-                        </div>
+                    <div class="col-6 form-group">
+                        <label for="cityNm">City</label>
+                        <input type="text" class="form-control" formControlName="cityNm" placeholder="City"
+                            (click)="focusOnLabel('cityNm')" id="cityNm">
+                    </div>
+                    <div class="col-6 form-group">
+                        <label for="district">District </label>
+                        <input type="text" class="form-control" formControlName="district" placeholder="District"
+                            (click)="focusOnLabel('district')" id="district">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6 form-group">
+                        <label for="state">State</label>
+                        <input type="text" class="form-control" formControlName="state" placeholder="State"
+                            (click)="focusOnLabel('state')" id="state">
                     </div>
                 </div>
             </div>
@@ -190,75 +152,55 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="row">
-                    <div class="col-6">
-                        <div class="form-group">
-                            <span class="has-float-label">
-                                <input type="text" class="form-control" formControlName="representativeFirstName"
-                                    placeholder="Name" required="required"
-                                    (click)="focusOnLabel('representativeFirstName')" id="representativeFirstName">
-                                <label for="representativeFirstName">First Name <span class="required">*</span></label>
-                            </span>
-                            <validation-message [control]="onBoardingForm.controls.representativeFirstName"
-                                message="First Name" [isFormSubmitted]="isFormSubmitted">
-                            </validation-message>
-                        </div>
+                    <div class="col-6 form-group">
+                        <label class="required">First Name</label>
+                        <input type="text" class="form-control" formControlName="representativeFirstName"
+                            placeholder="Name" required="required" (click)="focusOnLabel('representativeFirstName')"
+                            id="representativeFirstName">
+                        <validation-message [control]="onBoardingForm.controls.representativeFirstName"
+                            message="First Name" [isFormSubmitted]="isFormSubmitted">
+                        </validation-message>
                     </div>
-                    <div class="col-6">
-                        <div class="form-group">
-                            <span class="has-float-label">
-                                <input type="text" class="form-control" formControlName="representativeLastName"
-                                    placeholder="Name" required="required"
-                                    (click)="focusOnLabel('representativeLastName')" id="representativeLastName">
-                                <label for="representativeLastName">Last Name <span class="required">*</span></label>
-                            </span>
-                            <validation-message [control]="onBoardingForm.controls.representativeLastName"
-                                message="Last Name" [isFormSubmitted]="isFormSubmitted">
-                            </validation-message>
-                        </div>
+                    <div class="col-6 form-group">
+                        <label class="required">Last Name</label>
+                        <input type="text" class="form-control" formControlName="representativeLastName"
+                            placeholder="Name" required="required" (click)="focusOnLabel('representativeLastName')"
+                            id="representativeLastName">
+                        <validation-message [control]="onBoardingForm.controls.representativeLastName"
+                            message="Last Name" [isFormSubmitted]="isFormSubmitted">
+                        </validation-message>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-12">
-                        <div class="form-group">
-                            <span class="has-float-label">
-                                <input type="text" class="form-control" formControlName="representativeRoleName"
-                                    placeholder="Role" required="required"
-                                    (click)="focusOnLabel('representativeRoleName')" id="representativeRoleName">
-                                <label for="representativeRoleName">Role <span class="required">*</span></label>
-                            </span>
-                            <validation-message [control]="onBoardingForm.controls.representativeRoleName"
-                                message="Role" [isFormSubmitted]="isFormSubmitted">
-                            </validation-message>
-                        </div>
+                    <div class="col-12 form-group">
+                        <label class="required">Role </label>
+                        <input type="text" class="form-control" formControlName="representativeRoleName"
+                            placeholder="Role" required="required" (click)="focusOnLabel('representativeRoleName')"
+                            id="representativeRoleName">
+                        <validation-message [control]="onBoardingForm.controls.representativeRoleName" message="Role"
+                            [isFormSubmitted]="isFormSubmitted">
+                        </validation-message>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-6">
-                        <div class="form-group">
-                            <span class="has-float-label">
-                                <input type="text" class="form-control" formControlName="representativeEmail"
-                                    placeholder="Email" required="required"
-                                    (click)="focusOnLabel('representativeEmail')" id="representativeEmail">
-                                <label for="representativeEmail">Email <span class="required">*</span></label>
-                            </span>
-                            <validation-message [control]="onBoardingForm.controls.representativeEmail" message="Email"
-                                [isFormSubmitted]="isFormSubmitted">
-                            </validation-message>
-                        </div>
+                    <div class="col-6 form-group">
+                        <label class="required">Email</label>
+                        <input type="text" class="form-control" formControlName="representativeEmail"
+                            placeholder="Email" required="required" (click)="focusOnLabel('representativeEmail')"
+                            id="representativeEmail">
+                        <validation-message [control]="onBoardingForm.controls.representativeEmail" message="Email"
+                            [isFormSubmitted]="isFormSubmitted">
+                        </validation-message>
                     </div>
-                    <div class="col-6">
-                        <div class="form-group">
-                            <span class="has-float-label">
-                                <input type="text" class="form-control" formControlName="representativeMobile"
-                                    placeholder="Mobile Number" required="required"
-                                    (click)="focusOnLabel('representativeMobile')" id="representativeMobile"
-                                    maxlength="10" required="required">
-                                <label for="representativeMobile">Mobile Number <span class="required">*</span></label>
-                            </span>
-                            <validation-message [control]="onBoardingForm.controls.representativeMobile"
-                                message="Mobile Number" [isFormSubmitted]="isFormSubmitted">
-                            </validation-message>
-                        </div>
+                    <div class="col-6 form-group">
+                        <label class="required">Mobile Number </label>
+                        <input type="text" class="form-control" formControlName="representativeMobile"
+                            placeholder="Mobile Number" required="required"
+                            (click)="focusOnLabel('representativeMobile')" id="representativeMobile" maxlength="10"
+                            required="required">
+                        <validation-message [control]="onBoardingForm.controls.representativeMobile"
+                            message="Mobile Number" [isFormSubmitted]="isFormSubmitted">
+                        </validation-message>
                     </div>
                 </div>
             </div>

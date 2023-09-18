@@ -14,7 +14,13 @@
             <div class="col-sm-2">
                 <button class="app-btn outline" (click)="submit()">Submit</button>
             </div>
-            <div class="col-sm-5"></div>
+            <div class="col-sm-2"></div>
+            <div class="col-sm-3">
+                <button class="btn app-btn" (click)="addEditOnBoarding(null)">
+                    <i class="fa fa-plus" aria-hidden="true"></i>
+                    <span>Onboard New Institute</span>
+                </button>
+            </div>
             <!-- </div> -->
         </div>
         <div class="app-box mb-5">
@@ -23,10 +29,6 @@
                     On Boarding
                 </span>
                 <div class="col-3 d-flex">
-                    <a href="javascript:void(0);" class="btn app-btn" (click)="addEditOnBoarding(null)">
-                        <i class="fa fa-plus" aria-hidden="true"></i>
-                        <span>Onboard New Institute</span>
-                    </a>
                 </div>
             </div>
             <div>
@@ -37,7 +39,7 @@
                             {{ rowIndex + 1 }}
                         </ng-template>
                     </ngx-datatable-column>
-                    <ngx-datatable-column [flexGrow]="2.5" name="Name" prop="schoolName">
+                    <ngx-datatable-column [flexGrow]="2" name="Name" prop="schoolName">
                     </ngx-datatable-column>
                     <ngx-datatable-column [flexGrow]="1.5" name="School Code" prop="schoolCd">
                     </ngx-datatable-column>
@@ -49,11 +51,11 @@
                     </ngx-datatable-column>
                     <ngx-datatable-column [flexGrow]="1" name="Email" prop="representativeEmail">
                     </ngx-datatable-column>
-                    <ngx-datatable-column [flexGrow]="1" name="Board Of Education" prop="educationBoard">
+                    <ngx-datatable-column [flexGrow]="1" name="Board Of <br/> Education" prop="educationBoard">
                     </ngx-datatable-column>
-                    <ngx-datatable-column [flexGrow]="1" name="Registration Number" prop="schoolRegistrationNumber">
+                    <ngx-datatable-column [flexGrow]="1" name="Registration <br/> Number" prop="schoolRegistrationNumber">
                     </ngx-datatable-column>
-                    <ngx-datatable-column [flexGrow]="1" name="Representative Address" prop="streetAddress">
+                    <ngx-datatable-column [flexGrow]="1" name="School <br/> Address" prop="streetAddress">
                     </ngx-datatable-column>
                     <!-- <ngx-datatable-column [flexGrow]="1.2" name="Actions" prop="schoolId" [sortable]="false">
                         <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>

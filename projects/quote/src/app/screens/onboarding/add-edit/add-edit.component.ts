@@ -83,6 +83,8 @@ export class AddEditOnBoardingComponent implements OnInit {
             educationBoard: ["", Validators.required],
             schoolRegistrationNumber: ["", [Validators.required]],
             establishedYear: ["", [Validators.required]],
+            email: ["", [Validators.required]],
+            phone: ["", [Validators.required, ValidationService.phoneNoValidator]],
             representativeFirstName: ["", Validators.required],
             representativeLastName: ["", Validators.required],
             representativeRoleName: ["", Validators.required],
