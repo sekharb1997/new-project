@@ -20,15 +20,15 @@ export class DashboardComponent implements OnInit {
   teamTaskStatusList: any[];
   allTaskReport: any[];
   agingReport: any[];
-  colorScheme = {
-    domain: ['#5AA454', '#A10A28', '#C7B42C', '#AAAAAA']
-  };
   colorScheme1 = {
     domain: ['#9D96FF']
   };
   colorScheme2 = {
     domain: ['#e46e6a']
   };
+  colorSchemes = {
+    domain: ['#ff7f56', '#94abff', '#ffbf44', '#65e35a']
+  }
   randomColourScheme = { domain: [] };
   randomColourSchemeForAll = { domain: [] };
   colour: any;
