@@ -10,6 +10,7 @@ import { ProgressPathService } from "../../../core/service/progress-path.service
 import { ToastrService } from "ngx-toastr";
 import { AngularEditorConfig } from "@kolkov/angular-editor";
 import { CalendarEvent, CalendarMonthViewDay, CalendarView } from "angular-calendar";
+import { startOfDay } from "date-fns";
 
 @Component({
     selector: 'app-start-sprint',
@@ -42,6 +43,7 @@ export class StartSprintComponent implements OnInit {
     activeDayIsOpen: boolean = false;
     selectedDays: any = [];
     selectedMonthViewDay: CalendarMonthViewDay;
+    isLoadCal = false;
 
     config: AngularEditorConfig = {
         editable: true,
@@ -105,6 +107,23 @@ export class StartSprintComponent implements OnInit {
         }
     }
 
+    next(event) {
+        this.isLoadCal = false;
+        this.getCalendarEventIndicators(this.viewDate);
+      }
+    
+      previous(event) {
+        this.isLoadCal = false;
+        this.getCalendarEventIndicators(this.viewDate);
+      }
+    
+      getCalendarEventIndicators(date) {
+        this.indicators = [];
+        const firstDay = moment(new Date(date.getFullYear(), date.getMonth(), 1)).format('YYYY-MM-DD');
+        const lastDay = moment(new Date(date.getFullYear(), date.getMonth() + 1, 0)).format('YYYY-MM-DD');
+      }
+    
+
     private createForm() {
         this.sprintForm = this.formBuilder.group({
             startDate: [new Date(), [Validators.required]],
@@ -144,7 +163,7 @@ export class StartSprintComponent implements OnInit {
             this.progressPathService.addHolidays(this.selectedDates).subscribe(data=> {
 
             }, err=> {
-                this.toastr.error('Error while adding holidays', 'Error');
+                this.error = 'Error while starting sprint';
             })
         }
     }
