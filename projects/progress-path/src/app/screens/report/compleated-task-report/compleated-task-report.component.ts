@@ -54,14 +54,12 @@ export class CompleatedTaskReportComponent implements OnInit {
 
     }
     getSearch(event) {
-      console.log('ji')
       if (true) {
           if (this.searchStr) {
               this.progressService.searchData(this.searchStr).subscribe((result:any) => {
                  this.reportData = result;
                  console.log(this.reportData)
               }, err => {
-                 
               });
           } else {
           }

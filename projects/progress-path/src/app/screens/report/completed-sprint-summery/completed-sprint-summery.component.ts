@@ -42,6 +42,7 @@ export class CompletedSprintSummeryComponent implements OnInit {
   ngOnInit(): void {
     this.getQueryData()
     this.getAllDepartments()
+    this.sendSummaryReport()
   
   }
   getAllDepartments(){

@@ -23,22 +23,22 @@
                   </div>
                 </div>
                 <table class="table" id="due_overdue_summary">
-                    <thead>
+                    <thead style="background: #F2F2F2; padding: 14.4px 19.2px; font-weight: 500;">
                       <tr>
-                        <th scope="col">S.No</th>
-                        <th scope="col">Department</th>
-                        <th scope="col">Due Today</th>
-                        <th scope="col">Due ThisWeek</th>
-                        <th scope="col">Over Due</th>
+                        <th class="header">S.No</th>
+                        <th class="header">Department</th>
+                        <th class="header">Due Today</th>
+                        <th class="header">Due ThisWeek</th>
+                        <th class="header">Over Due</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr *ngFor="let due of allDue; let i=index">
-                        <th scope="row">{{i+1}}</th>
-                        <td>{{due.responsibleTeam}}</td>
-                        <td>{{due.dueToday}}</td>
-                        <td>{{due.dueThisWeek}}</td>
-                        <td>{{due.overDue}}</td>
+                        <th class="row-class">{{i+1}}</th>
+                        <td class="row-class">{{due.responsibleTeam}}</td>
+                        <td class="row-class">{{due.dueToday}}</td>
+                        <td class="row-class">{{due.dueThisWeek}}</td>
+                        <td class="row-class">{{due.overDue}}</td>
                       </tr>
                     </tbody>
                   </table>

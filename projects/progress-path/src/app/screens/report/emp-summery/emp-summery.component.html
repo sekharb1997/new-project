@@ -7,8 +7,8 @@
           </ng-select>
         </div>
         <div class="col-md-2">
-          <ng-select [items]="allSprints" bindLabel="sprintName" bindValue="sprintId" formControlName="sprintName"
-            placeholder="Select Sprint"></ng-select>
+          <ng-select [items]="allSprints" bindLabel="sprintName" bindValue="sprintId" formControlName="sprintId"
+                    placeholder="Select Sprints" ></ng-select>
         </div>
         <div class="col-md-2" *ngIf="empForm?.value.requestType === 'CLASSROOM_WISE'">
         </div>
@@ -24,7 +24,7 @@
         </div>
       </form>
 
-      <div class="app-box mb-5">
+      <div class="app-box mb-5"  *ngIf="empTaskReport && empTaskReport.length > 0; else elseBlock">
         <div class="row title-row">
           <div class="col-m-2">
             <span class="title">EmployeeWise Task Report</span>
@@ -58,14 +58,14 @@
               </ngx-datatable-column>
           </ng-container>
       </ng-container>
-      <ng-template #elseBlock>
-        <div class="app-box mb-5 empty-punch">
-            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
-            <p class="empty-message">Please enter filter to view the records.</p>
-        </div>
-    </ng-template>
     </ngx-datatable>
         </div>
+        <ng-template #elseBlock>
+          <div class="app-box mb-5 empty-punch">
+              <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+              <p class="empty-message">Please enter filter to view the records.</p>
+          </div>
+      </ng-template>
      </div>
      
       </section>

@@ -11,12 +11,13 @@ import { ExcelExportService, LookupService } from 'projects/common/src/lib';
   styleUrls: ['./emp-summery.component.scss']
 })
 export class EmpSummeryComponent implements OnInit {
-
+  empForm: FormGroup
   getRowClass:any;
   empTaskReport:any;
   loading:boolean;
   search:any;
   total:number;
+  newSprints:any[]=[]
 
   allEmployees:any;
   allSprints:any;
@@ -26,27 +27,35 @@ export class EmpSummeryComponent implements OnInit {
   sprintId: number;
   empId:number;
 
-  empForm = new FormGroup({
-    fullName: new FormControl(null, [Validators.required]),
-    sprintName: new FormControl('', [Validators.required]),
-    department: new FormControl(null)
-  });
+
 
   constructor(
     public api: ProgressPathService,
     private activedRoute: ActivatedRoute,
     private exportService: ExcelExportService,
     private spinner: NgxSpinnerService, 
-    ) { }
+    private fb: FormBuilder
+    ) {
+      this.createForm()
+     }
 
   ngOnInit(): void {
     this.getEmpData()
     this.getQueryData()
     this.getALLEmp();
-    this.allNewSprints()
     this.getEmployee()
     // this.getAllEmpWithId()
   }
+
+
+   private createForm(){
+    this.empForm = this.fb.group({
+      fullName:[null, Validators.required],
+      sprintId: [null, Validators.required],
+      department: [null, Validators.required],
+    });
+   }
+
 
   private getQueryData(){
         this.loading = true;
@@ -57,6 +66,7 @@ export class EmpSummeryComponent implements OnInit {
         this.department=res.department
         this.empId=res.employeeProfileId
         this.sprintId=res.sprintId
+        this.allNewSprints()
         this.api.getAllEmpData(this.department,this.sprintId,this.empId).subscribe((result:any)=>{  
           this.empForm.patchValue({
             fullName:result[0].assignedTo
@@ -77,7 +87,6 @@ export class EmpSummeryComponent implements OnInit {
     this.api.getAllEmployees().subscribe(
       (result:any) => {
         this.allEmployees=result;
-        console.log("employees",this.allEmployees)
       },
       (error) => {
         this.allEmployees = [];
@@ -88,8 +97,10 @@ export class EmpSummeryComponent implements OnInit {
   
     private allNewSprints(){
       this.api.getAllSprints().subscribe((res:any)=>{
-        this.allSprints=res
-        this.empForm.get('sprintName').setValue(+this.sprintId)
+        this.allSprints=res;
+     this.newSprints =this.allSprints.find((val:any)=>val.sprintId==this.sprintId)
+       this.empForm['sprintId'].setValue(+this.newSprints[0].sprintId)
+      //  const newSprintId= this.newSprints[0].sprintName
       })
     }
 
@@ -97,7 +108,7 @@ export class EmpSummeryComponent implements OnInit {
     this.api.getAllEmployees().subscribe(
       (result:any) => {
         this.allEmployees=result;
-        this.empForm.get('fullName').setValue(+this.empId)
+        // this.empForm.get('fullName').setValue(+this.empId)
       },
       (error) => {
         this.allEmployees = [];
@@ -126,7 +137,7 @@ viewSummaryReport(){
 
 
 sendSummaryReport(){
-
+  //  console.log(this.empForm.value)
 }
 
 getEmployee(){

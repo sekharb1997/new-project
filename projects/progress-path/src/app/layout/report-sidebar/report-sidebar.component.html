@@ -1,3 +1,4 @@
+
 <div class="title-row">
     <div class="title">
         <i class="fa fa-times mr-3" (click)="closeReport.emit()"></i>
@@ -7,9 +8,6 @@
 <div class="row m-0">
     <div class="col-12 px-0">
         <accordion [isAnimated]="true" [closeOthers]="true">
-            <!-- <div class="report-title">
-                <span> Student Reports</span>
-            </div> -->
 
             <accordion-group>
                 <button class="btn-block report-header  clearfix" accordion-heading (click)="passRoute()">
@@ -37,13 +35,6 @@
                 </button>
                 <app-overdue-filter (reportClick)="reportClick(reports.overDueSummery, $event)"></app-overdue-filter>
             </accordion-group>
-            <!-- <accordion-group>
-                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
-                    <div class="pull-left float-left">Completed Task Report.</div>
-                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
-                </button>
-                <app-overdue-filter (reportClick)="reportClick(reports.overDueSummery, $event)"></app-overdue-filter>
-            </accordion-group> -->
             <accordion-group>
                 <button class="btn-block report-header  clearfix" accordion-heading (click)="reportRoute()">
                     <div class="pull-left float-left">Completed Task Report</div>
