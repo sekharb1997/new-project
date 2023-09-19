@@ -54,7 +54,7 @@
                 </div>
             </div>
             </div>
-            <div class="app-box mb-5">
+            <div class="app-box mb-5" *ngIf="academicYearData && academicYearData.length > 0; else elseBlock">
                 <div class="row title-row">
                   <div class="col-m-2">
                     <span class="title">Overdue Report</span>
@@ -88,14 +88,14 @@
                       </ngx-datatable-column>
                   </ng-container>
               </ng-container>
-              <ng-template #elseBlock>
-                <div class="app-box mb-5 empty-punch">
-                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
-                    <p class="empty-message">Please enter filter to view the records.</p>
-                </div>
-            </ng-template>
             </ngx-datatable>
                 </div>
+                <ng-template #elseBlock>
+                    <div class="app-box mb-5 empty-punch">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                        <p class="empty-message">Please enter filter to view the records.</p>
+                    </div>
+                </ng-template>
         </ng-container>
     </div>
 

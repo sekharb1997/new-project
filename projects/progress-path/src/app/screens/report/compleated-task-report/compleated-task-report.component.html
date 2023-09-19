@@ -16,7 +16,7 @@
                         class="fa fa-search"></i>&nbsp;Search</button>
             </div>
        </div>
-       <div class="app-box mb-5">
+       <div class="app-box mb-5" *ngIf="reportData && reportData.length > 0; else elseBlock">
         <div class="row title-row">
           <div class="col-m-2">
             <span class="title">Completed Sprints
@@ -51,15 +51,14 @@
               </ngx-datatable-column>
           </ng-container>
       </ng-container>
-      <ng-template #elseBlock>
-        <div class="app-box mb-5 empty-punch">
-            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
-            <p class="empty-message">Please enter filter to view the records.</p>
-        </div>
-    </ng-template>
     </ngx-datatable>
         </div>
-
+        <ng-template #elseBlock>
+            <div class="app-box mb-5 empty-punch">
+                <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                <p class="empty-message">Please enter filter to view the records.</p>
+            </div>
+        </ng-template>
     </div>
 </section>
 

@@ -39,7 +39,7 @@ export class ReportSidebarComponent implements OnInit {
   reportClick(type: string, data: Record<string, any>) {
     let route: string[] = ['/report', type];
     this.router.navigate(route, { queryParams: data });
-    this.close.emit();
+    this.closeReport.emit();
   }
 
   securityRights(group: string) {
@@ -50,8 +50,11 @@ export class ReportSidebarComponent implements OnInit {
   }
   passRoute(){
     this.router.navigate(['report/due-overdue-summery']);
+    this.closeReport.emit();
+    
   }
   reportRoute(){
     this.router.navigate(['report/compleated-task-report'])
+    this.closeReport.emit();
   }
 }
