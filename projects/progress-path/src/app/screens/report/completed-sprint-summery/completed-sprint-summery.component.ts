@@ -40,9 +40,10 @@ export class CompletedSprintSummeryComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.getQueryData()
-    this.getAllDepartments()
-    this.sendSummaryReport()
+    this.getQueryData();
+    this.getAllDepartments();
+    
+    this.sendSummaryReport();
   
   }
   getAllDepartments(){
@@ -51,10 +52,17 @@ export class CompletedSprintSummeryComponent implements OnInit {
     })
   }
 
-  sendData(data:any){
+  sendData(data){
     this.api.getAllSprintsbydept(data).subscribe((res:any)=>{
       this.allSprints = res
-      this.sprintForm.get('sprintName').patchValue(+this.empSprintId)
+      this.sprintForm.get('sprintId').patchValue(parseInt(this.empSprintId.toString()))
+    },
+    (error) => {
+    
+        if (error.status === 406) {
+            this.allSprints = [];
+            this.sprintForm.get('sprintId').patchValue( { empSprintId : null});
+        } 
     })
   }
 
@@ -66,12 +74,13 @@ export class CompletedSprintSummeryComponent implements OnInit {
   }
 
   download(){
-    this.exportService.exportAsExcelFileUsingTableDOM('sprint_summary', "sprint_summary");
+    this.exportService.exportAsExcelFileUsingTableDOM('sprint_summary', "Completed Sprint Summary");
   }
 
   private getQueryData(){
     this.activedRoute.queryParams.subscribe((params:any)=>{
       this.empDeptName=params.employeeDept
+      this.sendData(this.empDeptName);
       this.empSprintId=params.sprintId
       this.sprintForm.patchValue({
         employeeDept: params.employeeDept,

@@ -33,7 +33,7 @@
                                 [cdkDropListData]="backlogSprintData"
                                 (cdkDropListDropped)="sprintTaskDrop($event, 'backlog')">
                                 <li cdkDrag class="list-group-item"
-                                    *ngFor="let item of backlogSprintData; let i = index">
+                                    *ngFor="let item of backlogSprintData; let i = index" (click)="viewTask(i,'backlog')">
                                     <div>
                                         <div>{{ item.title }}
                                             <!-- <i class="fa fa-info-circle" [tooltip]="item.description"
@@ -48,8 +48,7 @@
                                         <div class="user-image"><img src="{{ item.assignedToImage }}" alt="UserImage" />
                                         </div>
                                         <div style="margin-top: 5px;">{{ item.assignedTo }}</div>
-                                    </div>
-                                </li>
+                                    </div>                                </li>
                             </ul>
                         </div>
                     </div>
@@ -86,7 +85,7 @@
                                     [cdkDropListData]="maps.tasksBySprint"
                                     (cdkDropListDropped)="sprintTaskDrop($event, 'active')">
                                     <li cdkDrag class="list-group-item"
-                                        *ngFor="let item of maps.tasksBySprint; let i = index">
+                                        *ngFor="let item of maps.tasksBySprint; let i = index" (click)="viewSprintTask(i,maps.tasksBySprint)">
                                         <div>
                                             <div>{{ item.title }}
                                             </div>

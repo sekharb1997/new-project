@@ -20,7 +20,7 @@ export class CompleatedTaskReportComponent implements OnInit {
   modalRef: BsModalRef;
   columnMetaInfo: any[]=[];
   getRowClass:any;
-  reportData:any;
+  reportData:any = [];
   loading:boolean;
   search:any;
   total:number;
@@ -54,15 +54,16 @@ export class CompleatedTaskReportComponent implements OnInit {
 
     }
     getSearch(event) {
-      if (true) {
+      if(event.keyCode === 13)
+
+      {
           if (this.searchStr) {
               this.progressService.searchData(this.searchStr).subscribe((result:any) => {
                  this.reportData = result;
-                 console.log(this.reportData)
+                 console.log('reportData'+JSON.stringify(this.reportData))
               }, err => {
               });
-          } else {
-          }
+          } 
       }
   }
 
@@ -79,7 +80,7 @@ export class CompleatedTaskReportComponent implements OnInit {
 }
 
   download(){
-    this.exportService.exportAsExcelFileUsingTableDOM('emp_summery', "due_overdue_summary");
+    this.exportService.exportAsExcelFileUsingTableDOM('emp_summery', "Completed Task Report");
   }
  
 

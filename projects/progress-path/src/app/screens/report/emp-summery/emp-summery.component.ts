@@ -40,19 +40,17 @@ export class EmpSummeryComponent implements OnInit {
      }
 
   ngOnInit(): void {
-    this.getEmpData()
-    this.getQueryData()
-    this.getALLEmp();
-    this.getEmployee()
-    // this.getAllEmpWithId()
+    this.getEmpData();
+    this.getQueryData();
+    this.allNewSprints();
+    
   }
 
 
    private createForm(){
     this.empForm = this.fb.group({
-      fullName:[null, Validators.required],
+      employeeProfileId:[null, Validators.required],
       sprintId: [null, Validators.required],
-      department: [null, Validators.required],
     });
    }
 
@@ -63,43 +61,28 @@ export class EmpSummeryComponent implements OnInit {
         this.activedRoute.queryParams.subscribe((res:any)=>{
           console.log("paradata",res)
           
-        this.department=res.department
-        this.empId=res.employeeProfileId
-        this.sprintId=res.sprintId
-        this.allNewSprints()
-        this.api.getAllEmpData(this.department,this.sprintId,this.empId).subscribe((result:any)=>{  
-          this.empForm.patchValue({
-            fullName:result[0].assignedTo
-          });
-         this.empTaskReport=result
-         this.total=result.length
-         this.spinner.hide();
-        }, () => {
-            this.loading = false;
-            this.spinner.hide();
-         })
+        this.department=res.department;
+        this.empId=res.employeeProfileId;
+        this.sprintId=res.sprintId;
+        this.setFormData();
+        this.sendSummaryReport();
     })
   }
- 
-   
-  private getALLEmp(){
-  
-    this.api.getAllEmployees().subscribe(
-      (result:any) => {
-        this.allEmployees=result;
-      },
-      (error) => {
-        this.allEmployees = [];
+
+  private setFormData(){
+      const data = {
+        
       }
-    );
-    }
+      this.empForm.patchValue( {sprintId :parseInt(this.sprintId.toString(),10),
+        employeeProfileId : parseInt(this.empId.toString(),10)});
+        console.log("form value"+JSON.stringify(this.empForm.value))
+  }
+ 
 
   
     private allNewSprints(){
       this.api.getAllSprints().subscribe((res:any)=>{
         this.allSprints=res;
-     this.newSprints =this.allSprints.find((val:any)=>val.sprintId==this.sprintId)
-       this.empForm['sprintId'].setValue(+this.newSprints[0].sprintId)
       //  const newSprintId= this.newSprints[0].sprintName
       })
     }
@@ -121,7 +104,7 @@ setColumnConfig(column) {
 }
 
 download(){
-    this.exportService.exportAsExcelFileUsingTableDOM('emp_summery', "Student Fee Summary Report");
+    this.exportService.exportAsExcelFileUsingTableDOM('emp_summery', "Employeewise Task Summary Report");
 
 }
 
@@ -137,12 +120,15 @@ viewSummaryReport(){
 
 
 sendSummaryReport(){
-  //  console.log(this.empForm.value)
+  this.api.getAllEmpData(this.department,this.sprintId,this.empId).subscribe((result:any)=>{  
+          
+    this.empTaskReport=result
+    this.total=result.length
+    this.spinner.hide();
+   }, () => {
+       this.loading = false;
+       this.spinner.hide();
+    })
 }
 
-getEmployee(){
-  this.api.getAllEmps(this.empId).subscribe((res:any)=>{
-     console.log("karthik",res)
-  })
-}
 }
