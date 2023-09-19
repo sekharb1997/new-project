@@ -34,8 +34,9 @@ export class HeaderBarComponent {
         private themeHelper: ThemeHelpersService) { }
 
     ngOnInit() {
-        this.sidenav()
         this.getAppData();
+        this.sidenav();
+        
     }
 
     private getAppData() {

@@ -12,8 +12,6 @@ export class ProtrackService extends CRUDService<any> {
 
   constructor(private http: HttpClient, protected baseService: BaseService) {
     super(baseService, APIConstant.progressPath + "/");
-
-
   }
 
 

@@ -68,6 +68,9 @@ export class ProgressPathService extends CRUDService<any> {
         return this.baseService.get(`${APIConstant.getAllTasks}?assignedEmpId=${employeeProfileId}`);
     }
 
+    getAllTasksByEmployeeProfileIdForDashboard(employeeProfileId) {
+        return this.baseService.get(`${APIConstant.getAllTasks}?assignedEmpId=${employeeProfileId}`+'&isDashboard=true');
+    }
     getAgingReport(employeeProfileId) {
         return this.baseService.get(`${APIConstant.getAgingReport}?assignedEmpId=${employeeProfileId}`);
     }

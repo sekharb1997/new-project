@@ -109,7 +109,7 @@ export class DashboardComponent implements OnInit {
   getAllTasks() {
     this.spinner.show();
     this.allTaskReport = [];
-    this.progressPathService.getAllTasksByEmployeeProfileId(window.sessionStorage.getItem(CommonConstant.employeeId)).subscribe(
+    this.progressPathService.getAllTasksByEmployeeProfileIdForDashboard(window.sessionStorage.getItem(CommonConstant.employeeId)).subscribe(
       (result: any) => {
         if (result && result.length > 0) {
           this.allTaskReport = result;

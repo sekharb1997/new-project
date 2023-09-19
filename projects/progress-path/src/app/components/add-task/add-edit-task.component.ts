@@ -77,6 +77,7 @@ export class AddEditTaskComponent implements OnInit {
             participants: taskInfo?.participants,
             responsibleTeam: taskInfo?.responsibleTeam,
             timeEstimateHours:taskInfo?.timeEstimateHours,
+            taskId:taskInfo?.taskId,
         };
         this.taskForm.patchValue(data);
     }
@@ -109,12 +110,27 @@ export class AddEditTaskComponent implements OnInit {
         
         this.taskForm.get('participants').setValue(participant1)
         console.log(this.taskForm.value);
-        this.progressService.addTask(this.taskForm.value).subscribe((response:any) => {
-            console.log(response);
-            this.uploadeFiles.forEach(file => {
-                this.UploadFilesForAssignment(response.taskId,file);
+        if(this.isEdit)
+        {
+            
+            const request = this.taskForm.value;
+            request['taskId'] = this.taskInfo.taskId;
+            this.progressService.updateTask(request).subscribe((response:any) => {
+                console.log(response);
+                this.uploadeFiles.forEach(file => {
+                    this.UploadFilesForAssignment(response.taskId,file);
+                })
             })
-        })
+        }
+        else
+        {
+            this.progressService.addTask(this.taskForm.value).subscribe((response:any) => {
+                console.log(response);
+                this.uploadeFiles.forEach(file => {
+                    this.UploadFilesForAssignment(response.taskId,file);
+                })
+            })
+        }
         this.onClose.next(true);
         this.bsModalRef.hide();
     }  

@@ -1,5 +1,5 @@
 <section *ngIf="securityRights('STUDENT_SEARCH')">
-    <div class="container-fluid class1">
+    <div class="container-fluid  ">
         <div class="app-box filter-panel">
             <div class="col-auto col-sm-7 col-12 d-inline-flex" *ngIf="securityRights('STUDENT_SEARCH')">
                 <student-search-box (search)="searchData($event, 'html')" (searchString)="getSearchString($event)"

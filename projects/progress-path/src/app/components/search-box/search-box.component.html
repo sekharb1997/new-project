@@ -2,7 +2,7 @@
     <div class="wrapper-input">
         <i class="fa fa-search" aria-hidden="true"></i>
 
-        <input type="text" placeholder="Search here using responsible person, due date and task title" 
+        <input type="text" placeholder="Search using person, due date and title" 
             (keyup)="getSearch($event)" [(ngModel)]="searchStr" />
         <!-- <a [ngClass]="{'d-none' : !isToggleItems}" href="#">Clear Search</a> -->
         <a class="filter-icon" (click)="openSearch()" id="button-addon2">

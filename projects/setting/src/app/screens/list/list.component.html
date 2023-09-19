@@ -1,5 +1,5 @@
 <section *ngIf="securityRights('DATA_TABLE_SETUP_VIEW')">
-    <div class="container-fluid class1">
+    <div class="container-fluid  ">
         <div class="app-box filter-panel" [formGroup]="group">
             <div class="col-sm-3">
                 <ng-select [items]="modulesOptions" formControlName="moduleType" placeholder="Select Module" (change)="moduleChanged()" [multiple]="false">
