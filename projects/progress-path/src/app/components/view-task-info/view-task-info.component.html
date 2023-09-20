@@ -1,29 +1,29 @@
 <form novalidate [formGroup]="ViewTaskForm" (submit)="save(issueSwal)">
     <div class="modal-header">
         <div style="display: inline-flex;">
-            <h4 class="title" style="margin-top: 6px;">Task# {{ this.taskInfo.taskId }} 
+            <h4 class="title" style="margin-top: 6px;">Task# {{ this.taskInfo.taskId }}
                 <span class="status">&nbsp;{{ this.taskInfo.taskStatus}}&nbsp;</span>
-                
+
                 <span>
                     <ng-container *ngIf="this.taskInfo.showOverDueFlag">
                         &nbsp;&nbsp;
-                    <img src="/assets/red flag.jpg" class="img icon-img-flag" />
+                        <img src="/assets/red flag.jpg" class="img icon-img-flag" />
                     </ng-container></span>
                 <span>
                     <ng-container *ngIf="this.taskInfo.showDueTodayFlag">
                         &nbsp;&nbsp;
-                    <img src="/assets/orange flag.jpg" class="img icon-img-flag" />
+                        <img src="/assets/orange flag.jpg" class="img icon-img-flag" />
                     </ng-container>
                 </span>
-                
-                </h4>
-                <div class="col-sm-1">
+
+            </h4>
+            <div class="col-sm-1">
                 <button type="button" style="height: 30px;" class="app-btn outline" (click)="editTask()">
                     <i class="fa fa-pencil"></i>&nbsp;Edit</button>
-                    </div>
             </div>
-           
-           
+        </div>
+
+
         <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
             <span aria-hidden="true">&times;</span>
         </button>
@@ -34,7 +34,7 @@
                 <div class="form-group">
                     <span class="has-float-label">
                         <label style="font-weight: 400;font-size: 12px;">Title</label>
-                        <input class="form-control" value={{this.taskInfo?.title}}/>
+                        <input class="form-control" value={{this.taskInfo?.title}} />
                     </span>
                 </div>
             </div>
@@ -52,45 +52,45 @@
         <div class="row">
             <div class="col-sm-3">
                 <div class="form-group">
-                    
-                        <label style="font-weight: 400;font-size: 12px;">Assigned To</label>
-                        
-                        <div  style="display:inline-flex;">
-                            <img [src]="taskInfo.imageUrl" class="img img-thumbnail icon-img" />&nbsp;
-                            <p style="font-weight: 500;font-size: 13px;"> {{this.taskInfo.assignedTo}} </p>
-                        </div> 
-                    
+
+                    <label style="font-weight: 400;font-size: 12px;">Assigned To</label>
+
+                    <div style="display:inline-flex;">
+                        <img [src]="taskInfo.imageUrl" class="img img-thumbnail icon-img" />&nbsp;
+                        <p style="font-weight: 500;font-size: 13px;"> {{this.taskInfo.assignedTo}} </p>
+                    </div>
+
                 </div>
             </div>
             <div class="col-sm-3">
                 <div class="form-group">
-                    
-                        <label style="font-weight: 400;font-size: 12px;">Created By</label>
-                       
-                        <div  style="display:inline-flex;">
-                            <img [src]="taskInfo.createdByImageUrl" class="img img-thumbnail icon-img" />&nbsp;
-                            <p style="font-weight: 500;font-size: 13px;"> {{this.taskInfo.createdBy}} </p>
-                        </div> 
-                       
+
+                    <label style="font-weight: 400;font-size: 12px;">Created By</label>
+
+                    <div style="display:inline-flex;">
+                        <img [src]="taskInfo.createdByImageUrl" class="img img-thumbnail icon-img" />&nbsp;
+                        <p style="font-weight: 500;font-size: 13px;"> {{this.taskInfo.createdBy}} </p>
+                    </div>
+
                 </div>
             </div>
             <div class="col-sm-3">
                 <div class="form-group">
-                    
-                        <label style="font-weight: 400;font-size: 12px;">Participants</label>
-                        <ng-container *ngFor="let Participant of this.taskInfo.participants">
-                            <div  style="display:inline-flex;">
-                                
-                                <p style="font-weight: 500;font-size: 13px;"> {{this.Participant.assignedTo}} </p><br/>
-                            </div> 
-                        </ng-container>
-                    
+
+                    <label style="font-weight: 400;font-size: 12px;">Participants</label>
+                    <ng-container *ngFor="let Participant of this.taskInfo.participants">
+                        <div style="display:inline-flex;">
+
+                            <p style="font-weight: 500;font-size: 13px;"> {{this.Participant.assignedTo}} </p><br />
+                        </div>
+                    </ng-container>
+
                 </div>
             </div>
             <div class="col-sm-3">
                 <div class="form-group">
-                        <label style="font-weight: 400;font-size: 12px;">Responsible Team</label>
-                        <p style="font-weight: 500;font-size: 13px;"> {{this.taskInfo.responsibleTeam}} </p>
+                    <label style="font-weight: 400;font-size: 12px;">Responsible Team</label>
+                    <p style="font-weight: 500;font-size: 13px;"> {{this.taskInfo.responsibleTeam}} </p>
                 </div>
             </div>
         </div>
@@ -109,75 +109,100 @@
                 <label style="font-weight: 400;font-size: 12px;">Due Date: <span style="font-weight: 600;">{{this.taskInfo.dueDate}}</span></label>
             </div>
         </div>
-        <br/>
+        <br />
         <div class="task-comments">
-            <button type="button" [ngClass]="{ 'outline' : !showCommentsSection}" class="app-btn" (click)="commentsSelected()"><i ></i>&nbsp;Comments</button>&nbsp;
-            <button type="submit" [ngClass]="{ 'outline' : !showHistoryTable}" class="app-btn" (click)="historySelected()"><i  aria-hidden="true"></i>&nbsp;History</button>
+            <button type="button" [ngClass]="{ 'outline' : !showCommentsSection}" class="app-btn" (click)="commentsSelected()"><i></i>&nbsp;Comments</button>&nbsp;
+            <button type="submit" [ngClass]="{ 'outline' : !showHistoryTable}" class="app-btn" (click)="historySelected()"><i aria-hidden="true"></i>&nbsp;History</button>
         </div>
     </div>
 
     <div class="comment" *ngIf="showCommentsSection">
-        <div class="t-comments-box">
-            <div class="comment-title">
-                Comments
-            </div>
-            <div *ngFor=" let elements of comments">
-                <div>
-                    <div class="comment comment-level-1">
-                        <div>
-                            <div class="comment-label">
-                                <span class="comment-name">Murali</span>
-                            </div>
-                            <div class="comment-content">
-                                {{elements.comment}}
-                            </div>
-                            <div class="comment-action">
-                                <span> <i class="far fa-heart"></i> Like (0)</span>
-                                <span> <i class="far fa-comment-alt"></i> Comment (0)</span>
+        <div class="t-comments-box ">
+            
+            <span (click)="toggleComments()">{{ showComments ? 'Hide pings' : 'Show previous pings'}} ({{comments.length}})</span>
+            <ul *ngIf="showComments">
+
+                <div *ngFor=" let elements of comments">
+                    <div>
+                        <div class="comment comment-level-1">
+                            <div class="d-flex flex-row align-items-start">
+                                <img class="rounded-circle" src="https://i.imgur.com/RpzrMR2.jpg" width="40">
+                                <div >
+                                    <div class="comment-flow">
+                                    <div class="comment-label">
+                                        <span class="comment-name">Murali</span>
+                                    </div>
+                                    <div class="comment-content">
+                                        {{elements.comment}}
+                                    </div>
+                                </div >
+                                    <div class="comment-action">
+                                        <span> <i class="far fa-heart"></i> Like </span>
+                                        <span> <i class="far fa-comment-alt"></i> Reply</span>
+                                        <span> <i class="far fa-comment-alt"></i> More</span>
+    
+                                    </div>
+                                </div>
+                                
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </ul> 
+            <div *ngIf="comments.length > 0">
+                <div>
+                    <div class="comment comment-level-1">
+                        <div class="d-flex flex-row align-items-start">
+                            <img class="rounded-circle" src="https://i.imgur.com/RpzrMR2.jpg" width="40">
+                            <div >
+                                <div class="comment-flow">
+                                <div class="comment-label">
+                                    <span class="comment-name">Murali</span>
+                                </div>
+                                <div class="comment-content">
+                                    {{ comments[comments.length - 1].comment }}
+                                </div>
+                            </div >
+                                <div class="comment-action">
+                                    <span> <i class="far fa-heart"></i> Like </span>
+                                    <span> <i class="far fa-comment-alt"></i> Reply</span>
+                                    <span> <i class="far fa-comment-alt"></i> More</span>
 
+                                </div>
+                            </div>
+                            
+                        </div>  
+                    </div>
+                </div>
+            </div>
             <div class="add-comment">
 
                 <div class="comment-input">
                     <form (ngSubmit)="postcomments()" #commentForm="ngForm">
-                    <textarea [(ngModel)]="newComment.comment" name="text" required></textarea>
-                    <div class="comment-send"><i class="fab fa-telegram-plane"></i></div>
-                    <button type="submit" [disabled]="!commentForm.valid">Post Comment</button> 
-                    </form> 
+                        <input class="message-text" [(ngModel)]="newComment.comment" name="text" required/>
+                        <button type="submit" class="send" [disabled]="!commentForm.valid">Send</button>
+                        <button class="cancel" (click)="cancelComment()">Cancel</button>
+                    </form>
                 </div>
-
-                <!-- <form (ngSubmit)="postComment()" #commentForm="ngForm">
-                    <textarea [(ngModel)]="newComment.text" name="text" required></textarea>
-                    
-                  </form> -->
+    
             </div>
 
         </div>
+        
     </div>
-    
+
     <ng-container *ngIf="showHistoryTable">
-        <ngx-datatable  
-            [rows]="HistoryComm" 
-            class="material" 
-            [columnMode]="'force'" 
-            [headerHeight]="50" 
-            [footerHeight]="50" 
-            [rowHeight]="'auto'">
-            
+        <ngx-datatable [rows]="HistoryComm" class="material" [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'">
+
             <ngx-datatable-column name="S.No">
                 <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
                     {{ rowIndex + 1 }}
                 </ng-template>
             </ngx-datatable-column>
             <ngx-datatable-column name="Action" prop="action"></ngx-datatable-column>
-    </ngx-datatable>
-</ng-container>
+        </ngx-datatable>
+    </ng-container>
 </form>
 
-<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been successfully." icon="success"
-    (close)="saveClose()">
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been successfully." icon="success" (close)="saveClose()">
 </swal>
