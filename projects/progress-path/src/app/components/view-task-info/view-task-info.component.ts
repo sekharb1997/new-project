@@ -20,11 +20,12 @@ export class ViewTaskInfoComponent implements OnInit{
     taskInfo:any = {};
     HistoryComm:any = [];
     comments=[];
-
+    showComments = false;
     ViewTaskForm: FormGroup;
     employees: any;
     showHistoryTable: boolean = false;
     showCommentsSection: boolean = false;
+    lastComment: any;
 
     newComment: Comment = {
         taskId : this.taskInfo.taskId,
@@ -43,8 +44,12 @@ export class ViewTaskInfoComponent implements OnInit{
     ngOnInit(): void {
        this.createForm();
        this.getAllEmployees();
+       this.getcomments();
        this.getAllFilesInFolder();
+       this.postcomments();
+       this.lastComment = this.comments[this.comments.length - 1];
 
+console.log(this.lastComment,'last comm')
     }
 
     getAllFilesInFolder()
@@ -147,6 +152,11 @@ export class ViewTaskInfoComponent implements OnInit{
         })
     }
 
+    toggleComments() {
+        this.showComments = !this.showComments;
+        // this.comments = this.comments.slice(0, -1);
+      }
+
     postcomments(){
         this.newComment.taskId =  this.taskInfo.taskId;
         if (this.newComment.comment.trim() !== '') {
@@ -158,10 +168,14 @@ export class ViewTaskInfoComponent implements OnInit{
         })
     }
     }
-
     viewDocument(url)
     {
         window.open(url, '_blank');
+    }
+    cancelComment() {
+        this.newComment.comment = "";
+
+
     }
 
 }
