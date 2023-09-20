@@ -9,9 +9,10 @@ import { DueFilterComponent } from './report-sidebar/due-filter/due-filter.compo
 import { TaskFilterComponent } from './report-sidebar/task-flter/task-filter.component';
 import { CompletedSprintFilterComponent } from './report-sidebar/completed-sprint-filter/completed-sprint-filter.component';
 import { OverdueFilterComponent } from './report-sidebar/overdue-filter/overdue-filter.component';
+import { AllocationReportFilterComponent } from './report-sidebar/allocation-report-filter/allocation-report-filter.component';
 
 
-const shared = [HeaderBarComponent, ReportSidebarComponent, SettingSideBarComponent, DepartmentWiseStatusFilterComponent, TaskFilterComponent,CompletedSprintFilterComponent];
+const shared = [HeaderBarComponent, ReportSidebarComponent, SettingSideBarComponent, DepartmentWiseStatusFilterComponent, TaskFilterComponent,CompletedSprintFilterComponent, AllocationReportFilterComponent];
 
 @NgModule({
     declarations: [
@@ -19,7 +20,8 @@ const shared = [HeaderBarComponent, ReportSidebarComponent, SettingSideBarCompon
         DueFilterComponent,
         TaskFilterComponent,
         CompletedSprintFilterComponent,
-        OverdueFilterComponent
+        OverdueFilterComponent,
+        AllocationReportFilterComponent
     ],
     imports: [
         SharedModule,

@@ -57,12 +57,13 @@ export class AddEditTaskComponent implements OnInit {
         this.taskForm = this.formBuilder.group({
             title:["", Validators.required],
             description:["", Validators.required],
-            assignedTo:[null, Validators.required],
+            assignedEmpId:[null, Validators.required],
             participants:[[]],
             responsibleTeam:["", Validators.required],
             dueDate:[new Date()],
             startDate:[new Date()],
             timeEstimateHours:[1, Validators.required],
+            actualTimeSpentHours:[0, Validators.required],
         });
     }
     private setFormData() {
@@ -77,6 +78,7 @@ export class AddEditTaskComponent implements OnInit {
             participants: taskInfo?.participants,
             responsibleTeam: taskInfo?.responsibleTeam,
             timeEstimateHours:taskInfo?.timeEstimateHours,
+            actualTimeSpentHours:taskInfo?.actualTimeSpentHours,
             taskId:taskInfo?.taskId,
         };
         this.taskForm.patchValue(data);

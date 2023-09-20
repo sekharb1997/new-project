@@ -196,5 +196,10 @@ export class ProgressPathService extends CRUDService<any> {
     addHolidays(data: any) {
         return this.baseService.post(`${APIConstant.addHolidays}`, data);
     }
+
+    getAllocationReport(sprintId,department)
+    {
+        return this.baseService.get(`${APIConstant.allocationReport}?sprintId=`+sprintId+"&departmentName="+department);
+    }
 }
 

@@ -6,7 +6,7 @@ import { CompletedSprintSummeryComponent } from "./completed-sprint-summery/comp
 import { OrverdueSummeryComponent } from "./orverdue-summery/orverdue-summery.component";
 import { DueOverdueSummeryComponent } from "./due-overdue-summery/due-overdue-summery.component";
 import { CompleatedTaskReportComponent } from "./compleated-task-report/compleated-task-report.component";
-
+import { AllocationReportComponent } from "./allocation-report/allocation-report.component";
 
 const routes: Routes = [
     {
@@ -18,7 +18,8 @@ const routes: Routes = [
             {path:'compleated-sprint-summery',component:CompletedSprintSummeryComponent},
             {path:'overdue-summery',component:OrverdueSummeryComponent},
             {path:'due-overdue-summery',component: DueOverdueSummeryComponent},
-            {path:'compleated-task-report',component: CompleatedTaskReportComponent}
+            {path:'compleated-task-report',component: CompleatedTaskReportComponent},
+            {path:'allocation-report',component: AllocationReportComponent},
         ],
     },
 ];
@@ -35,7 +36,8 @@ export const ReportsRoutingComponents = [
     CompletedSprintSummeryComponent,
     OrverdueSummeryComponent,
     DueOverdueSummeryComponent,
-    CompleatedTaskReportComponent
+    CompleatedTaskReportComponent,
+    AllocationReportComponent
 ];
 
 export const ReportEntryComponents = [];

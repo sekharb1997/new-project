@@ -9,7 +9,8 @@ enum Reports {
   compleatedTask='compleated-sprint-summery',
   overDueSummery="overdue-summery",
   dueOverDueSummery='due-overdue-summery',
-  compleatedTasksReport='compleated-task-report'
+  compleatedTasksReport='compleated-task-report',
+  allocationReport='allocation-report',
   
 }
 

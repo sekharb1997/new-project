@@ -35,7 +35,8 @@ export const APIConstant = {
     addHolidays: `${apiPath}/progresspath/sprintholiday/list`,
     getCardHistory:`${apiPath}/progresspath/history/by-taskid`,
     getComments:`${apiPath}/progresspath/comments/`,
-    postComments:`${apiPath}/progresspath/comments`
+    postComments:`${apiPath}/progresspath/comments`,
+    allocationReport:`${apiPath}/progresspath/reports/allocations`,
 };
 
 export const PublicAPI = [];
