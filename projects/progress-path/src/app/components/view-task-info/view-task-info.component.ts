@@ -6,6 +6,7 @@ import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
 import { AddEditTaskComponent } from "../add-task/add-edit-task.component";
 import { ProtrackService } from "../../core/service/protrack.service";
 import { Comment } from  "../../core/constant/common.constant";
+import { ProgressPathService } from "../../core/service/progress-path.service";
 
 @Component({
     templateUrl: "./view-task-info.component.html",
@@ -13,7 +14,8 @@ import { Comment } from  "../../core/constant/common.constant";
 })
 
 export class ViewTaskInfoComponent implements OnInit{
-    
+
+    files:File[] =[];    
     AddTaskModal: BsModalRef;
     taskInfo:any = {};
     HistoryComm:any = [];
@@ -33,14 +35,27 @@ export class ViewTaskInfoComponent implements OnInit{
         private formBuilder: FormBuilder,
         private employeeService: EmployeeService,
         private modalService: BsModalService,
-        private proSrvc:ProtrackService)
+        private proSrvc:ProtrackService,
+        private progressService : ProgressPathService)
     {
 
     }
     ngOnInit(): void {
        this.createForm();
        this.getAllEmployees();
+       this.getAllFilesInFolder();
 
+    }
+
+    getAllFilesInFolder()
+    {
+        this.progressService.getAllFilesInFolder(this.taskInfo.taskId).subscribe((res) => {
+            this.files = res;
+            this.files.forEach(file => {
+                console.log('type '+file.type);
+            })
+            console.log("res "+JSON.stringify(res));
+        })
     }
     
     createForm()
@@ -142,6 +157,11 @@ export class ViewTaskInfoComponent implements OnInit{
 
         })
     }
+    }
+
+    viewDocument(url)
+    {
+        window.open(url, '_blank');
     }
 
 }

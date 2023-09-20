@@ -110,6 +110,12 @@
             </div>
         </div>
         <br/>
+        <div class="row" style="display: block;">
+            <div class="col-sm-12" *ngFor = "let file of files;">
+                <a href="javascript:void(0);" (click)="viewDocument(file.url)">{{ file.name }}</a>
+            </div>
+        </div>
+        <br/>
         <div class="task-comments">
             <button type="button" [ngClass]="{ 'outline' : !showCommentsSection}" class="app-btn" (click)="commentsSelected()"><i ></i>&nbsp;Comments</button>&nbsp;
             <button type="submit" [ngClass]="{ 'outline' : !showHistoryTable}" class="app-btn" (click)="historySelected()"><i  aria-hidden="true"></i>&nbsp;History</button>

@@ -28,6 +28,10 @@ export class ProgressPathService extends CRUDService<any> {
         return this.baseService.get<any>(`${APIConstant.basePath}/documents/allFilesInFolder?module=Employees`);
     }
 
+    getAllFilesInFolder(taskId): Observable<any> {
+        return this.baseService.get<any>(`${APIConstant.basePath}/documents/allFilesInFolder?module=ProgressPath&folderName=`+taskId);
+    }
+
     getDepartments() {
         return this.baseService.get(`${APIConstant.departments}`);
     }
