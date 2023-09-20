@@ -1,4 +1,13 @@
 <section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel"  *ngIf="securityRights('DASHBOARD_VIEW')">
+            <div class="col-auto col-sm-6 col-12 d-inline-flex">
+                <ng-select [items]="allDepartments" [(ngModel)]="department"
+          placeholder="Select Department" (change)="changeDepartment()"></ng-select>
+            </div>
+        </div>
+    </div>
+    
     <div class="container-fluid mb-5 card">
         <div class="app-box">
             <div class="title-row">
@@ -8,6 +17,7 @@
             </div>
             <div>
                 <div class="row card_mb_20">
+                    <ng-container *ngIf="!securityRights('DASHBOARD_VIEW')">
                     <div class="col-md-6">
                         <div class="app-box" style="margin-left: 0%;max-width: 100%">
                             <div class="title-row">
@@ -59,6 +69,35 @@
                             </div>
                         </div>
                     </div>
+                </ng-container>
+                <ng-container *ngIf="securityRights('DASHBOARD_VIEW')">
+                    <div class="col-md-6">
+                        <div class="app-box" style="margin-left: 0%;max-width: 100%">
+                            <div class="title-row">
+                                <span class="title">Team Task Status</span>
+                            </div>
+                            <div class="app-list">
+                                <div
+                                    *ngIf="teamTaskStatusList && teamTaskStatusList.length > 0; else elseTeamTaskChart">
+                                    <ngx-charts-bar-vertical [view]="view" [results]="teamTaskStatusList"
+                                        [xAxis]="showXAxis" [yAxis]="showYAxis" [showXAxisLabel]="showXAxisLabel"
+                                        [showYAxisLabel]="showYAxisLabel" [showGridLines]="false" [showDataLabel]="true"
+                                        [scheme]="colorSchemes">
+                                        <ng-template #tooltipTemplate let-model="model">
+                                            <pre class="tooltip-css">{{model.name}}: {{model.value}}</pre>
+                                        </ng-template>
+                                    </ngx-charts-bar-vertical>
+                                </div>
+                                <ng-template #elseTeamTaskChart>
+                                    <div class="empty-punch">
+                                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                        <p class="empty-message">Team Task Status don't exist.</p>
+                                    </div>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
                 </div>
                 <div class="row card_mb_20">
                     <div class="col-md-12">

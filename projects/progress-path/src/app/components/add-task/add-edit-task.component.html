@@ -31,10 +31,10 @@
                 <div class="form-group">
                     
                         <label class="required">Assigned To</label>                          
-                            <ng-select [items]="employees" formControlName="assignedTo" placeholder=""
+                            <ng-select [items]="employees" formControlName="assignedEmpId" placeholder=""
                             bindLabel="fullName" bindValue="employeeProfileId">
                             </ng-select>
-                            <validation-message [control]="taskForm.controls.assignedTo" message="Assignee"
+                            <validation-message [control]="taskForm.controls.assignedEmpId" message="Assignee"
                                 [isFormSubmitted]="isFormSubmitted"></validation-message>
                     
                 </div>
@@ -126,6 +126,7 @@
             <div style="display:block;padding-left:15px;">    
                 <ng-container *ngIf="uploadeFiles && uploadeFiles.length >0">
                     <ng-container *ngFor = "let file of uploadeFiles">
+                       <div class="col-sm-12"> {{ file.name }}</div>
                         <img [src]="file.content" class="img app-image rounded" />
                         </ng-container>
                 </ng-container>

@@ -74,7 +74,7 @@ export class AddEditTaskComponent implements OnInit {
             startDate: taskInfo?.dueDate ? DateUtility.stringToDate(taskInfo?.startDate) : new Date(),
             title:taskInfo?.title,
             description: taskInfo?.description,
-            assignedTo: taskInfo?.assignedEmpId,
+            assignedEmpId: taskInfo?.assignedEmpId,
             participants: taskInfo?.participants,
             responsibleTeam: taskInfo?.responsibleTeam,
             timeEstimateHours:taskInfo?.timeEstimateHours,
@@ -111,6 +111,12 @@ export class AddEditTaskComponent implements OnInit {
             });
         
         this.taskForm.get('participants').setValue(participant1)
+        this.employees.forEach( emp => {
+            if(emp.employeeProfileId == this.taskForm.value.assignedEmpId)
+            {
+                this.taskForm.value['assignedTo']=emp.fullName;
+            }
+        })
         console.log(this.taskForm.value);
         if(this.isEdit)
         {
