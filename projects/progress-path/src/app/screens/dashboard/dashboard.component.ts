@@ -130,7 +130,7 @@ export class DashboardComponent implements OnInit {
         this.colour = [];
         for (const [key, value] of Object.entries(result)) {
           let obj = {
-            value: value,
+            value: parseFloat(value.toString()),
             name: key,
             legend: key
           }
@@ -142,6 +142,7 @@ export class DashboardComponent implements OnInit {
             name: key
           });
         }
+        console.log(this.agingReport);
         this.spinner.hide();
       },
       (error) => {
