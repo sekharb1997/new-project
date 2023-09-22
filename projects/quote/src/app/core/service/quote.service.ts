@@ -10,7 +10,7 @@ import { HttpClient } from "@angular/common/http";
     providedIn: "root",
 })
 export class QuoteService extends CRUDService<any> {
-    constructor(protected baseService: BaseService,  private http: HttpClient) {
+    constructor(protected baseService: BaseService, private http: HttpClient) {
         super(baseService, APIConstant.quote + "/");
     }
 
@@ -430,5 +430,65 @@ export class QuoteService extends CRUDService<any> {
         }
 
         return this.http.post<any>(`${APIConstant.createSchool}`, data, { headers: headers });
+    }
+
+    getAllSchoolInfoByName(searchStr) {
+        const headers = {};
+        headers["Authorization"] = `${window.sessionStorage.getItem(CommonConstant.token)}`;
+        headers['SCHOOL_CODE'] = `${window.sessionStorage.getItem(CommonConstant.orgCode)}`;
+        headers['EMPLOYEE_PROFILE_ID'] = `${window.sessionStorage.getItem(CommonConstant.employeeId)}`;
+        headers['Accept'] = '*/*';
+        if ((`${window.sessionStorage.getItem(CommonConstant.appName)}` === 'SmartParent')) {
+            headers['APP_NAME'] = 'SmartParent';
+        } else {
+            headers['APP_NAME'] = 'Spectrum';
+        }
+
+        return this.http.get(`${APIConstant.getSchool}/search?schoolNameSearchString=${searchStr}`, { headers: headers });
+    }
+
+    basicInfo(schoolCd: number): Observable<any> {
+        return this.baseService.get<any>(`${APIConstant.getSchoolByCode}?schoolCd=${schoolCd}`);
+    }
+
+    getMilestoneStatus(): Observable<any> {
+        return this.baseService.get<any>(`${APIConstant.allMilestoneStatus}`);
+    }
+
+    updateMileStoneStatus(data) {
+        const headers = {};
+        headers["Authorization"] = `${window.sessionStorage.getItem(CommonConstant.token)}`;
+        headers['SCHOOL_CODE'] = `${window.sessionStorage.getItem(CommonConstant.orgCode)}`;
+        headers['EMPLOYEE_PROFILE_ID'] = `${window.sessionStorage.getItem(CommonConstant.employeeId)}`;
+        headers['Accept'] = '*/*';
+        if ((`${window.sessionStorage.getItem(CommonConstant.appName)}` === 'SmartParent')) {
+            headers['APP_NAME'] = 'SmartParent';
+        } else {
+            headers['APP_NAME'] = 'Spectrum';
+        }
+
+        return this.http.put(`${APIConstant.getSchool}/`, data, { headers: headers });
+    }
+
+    updateSchool(data) {
+        const headers = {};
+        headers["Authorization"] = `${window.sessionStorage.getItem(CommonConstant.token)}`;
+        headers['SCHOOL_CODE'] = `${window.sessionStorage.getItem(CommonConstant.orgCode)}`;
+        headers['EMPLOYEE_PROFILE_ID'] = `${window.sessionStorage.getItem(CommonConstant.employeeId)}`;
+        headers['Accept'] = '*/*';
+        if ((`${window.sessionStorage.getItem(CommonConstant.appName)}` === 'SmartParent')) {
+            headers['APP_NAME'] = 'SmartParent';
+        } else {
+            headers['APP_NAME'] = 'Spectrum';
+        }
+        return this.http.put(`${APIConstant.getSchool}/`, data, { headers: headers });
+    }
+
+    getProtendTasks(schoolCd) {
+        return this.baseService.get<any>(`${APIConstant.protendTasks}?associatedSchoolCode=${schoolCd}`);
+    }
+
+    getSchoolTasks(schoolCd) {
+        return this.baseService.get<any>(`${APIConstant.schoolTasks}?associatedSchoolCode=${schoolCd}`);
     }
 }

@@ -43,7 +43,11 @@ const routes: Routes = [
         component: ScreensComponent,
         children: [
             { path: '', redirectTo: 'onboarding', pathMatch: 'full', },
-            { path: "onboarding", component: OnBoardingComponent },
+            {
+                path: "onboarding",
+                loadChildren: () => import("./onboarding/onboarding.module").then(m => m.OnBoardingModule),
+            },
+            // { path: "onboarding", component: OnBoardingComponent },
             { path: "publisher-preferences", component: PublisherPreferenceComponent ,canActivate:[QuotationGuard]},
             { path: "notebook-preferences", component: NoteBookPreferenceComponent },
             { path: "stationery-preferences", component: StationeryPreferenceComponent },
@@ -105,9 +109,7 @@ export const ScreensComponents = [
     AddEditGradeSetupComponent,
     SystemAdminOrderSummaryReport,
     SystemAdminCustomerSummaryReport,
-    SystemAdminCustomerDetailedReport,
-    OnBoardingComponent,
-    AddEditOnBoardingComponent
+    SystemAdminCustomerDetailedReport
 ];
 
 export const ScreensEntryComponents = [];

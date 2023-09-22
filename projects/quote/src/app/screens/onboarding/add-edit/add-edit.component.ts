@@ -7,7 +7,7 @@ import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
 import { DateUtility, LookupService, ValidationService } from "projects/common/src/lib";
 import * as moment from 'moment';
 import { ToastrService } from "ngx-toastr";
-import { QuoteService } from "../../../core";
+import { CommonConstant, QuoteService } from "../../../core";
 import { LookupCategory } from "models";
 
 @Component({
@@ -49,6 +49,26 @@ export class AddEditOnBoardingComponent implements OnInit {
     }
 
     ngOnInit() {
+        this.isEdit = this.onBoardingData && this.onBoardingData.schoolId ? true : false;
+        if (this.isEdit) {
+            this.setFormData();
+        }
+    }
+
+    private setFormData() {
+        const onBoardingData: any = { ...this.onBoardingData };
+        // const data = {
+        //     sprintId: sprintData.sprintId,
+        //     sprintName: sprintData.sprintName,
+        //     deptName: this.department,
+        //     startDate: sprintData.startDate ? DateUtility.stringToDate(sprintData.startDate) : '',
+        //     endDate: sprintData.endDate ? DateUtility.stringToDate(sprintData.endDate) : '',
+        //     retrospectPoints: sprintData.retrospectPoints,
+        //     goals: sprintData.goals,
+        //     achievements: sprintData.achievements,
+        //     status: sprintData.status
+        // };
+        this.onBoardingForm.patchValue(onBoardingData);
     }
 
     private getInstituteType() {
@@ -77,7 +97,9 @@ export class AddEditOnBoardingComponent implements OnInit {
 
     private createForm() {
         this.onBoardingForm = this.formBuilder.group({
+            schoolId: [],
             schoolName: ["", Validators.required],
+            schoolCd: [window.sessionStorage.getItem(CommonConstant.orgCode)],
             instituteType: ["", Validators.required],
             currentAcademicYear: ["", Validators.required],
             educationBoard: ["", Validators.required],
@@ -121,21 +143,26 @@ export class AddEditOnBoardingComponent implements OnInit {
             return;
         }
         this.spinner.show();
-        this.quoteService.addSchool(this.onBoardingForm.value).subscribe(
-            () => {
-                this.spinner.hide();
-                modal.fire();
-            },
-            (error) => {
-                this.spinner.hide();
-                if (error.status === 400) {
-                    this.error = error['error'].message;
-                } else if (error.status === 406) {
-                    this.error = error['error'].message;
-                } else {
-                    this.error = 'Error while creating onboard institute';
+        const schoolRequestCall = this.isEdit
+            ? this.quoteService.updateSchool(this.onBoardingForm.value)
+            : this.quoteService.addSchool(this.onBoardingForm.value);
+
+        schoolRequestCall
+            .subscribe(
+                () => {
+                    this.spinner.hide();
+                    modal.fire();
+                },
+                (error) => {
+                    this.spinner.hide();
+                    if (error.status === 400) {
+                        this.error = error['error'].message;
+                    } else if (error.status === 406) {
+                        this.error = error['error'].message;
+                    } else {
+                        this.error = 'Error while creating onboard institute';
+                    }
                 }
-            }
-        );
+            );
     }
 }
