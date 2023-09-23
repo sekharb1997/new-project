@@ -72,7 +72,7 @@ export class AllocationReportComponent implements OnInit
       download()
       {
         console.log("downlaod")
-        this.exportService.exportAsExcelFileUsingTableDOM('allocation_report', "Allocation Reportt");
+        this.exportService.exportAsExcelFileUsingTableDOM('allocation-report', "Allocation Report");
       }
  
 }

@@ -189,8 +189,8 @@ export class ProgressPathService extends CRUDService<any> {
 
     getOverDue(data: any) {
         // const encodedGreaterThan = encodeURIComponent(data);
-        let params = new HttpParams().set('overDueDays', `%3E${data}`)
-        return this.http.get('https://schooladminportal.com/spectrum-api/progresspath/taskdefinition/getalloverduerange/by-departments', { params })
+        //let params = new HttpParams().set('overDueDays', `%3E${data}`)
+        return this.http.get(`${APIConstant.overDueData}?overDueDays=`+data);
     }
 
     searchData(data: any) {

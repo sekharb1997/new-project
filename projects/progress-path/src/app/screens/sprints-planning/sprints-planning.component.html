@@ -28,14 +28,14 @@
                             <span style="color: #5B50FF; font-weight: 500;">BackLog Tasks</span>
                             <span style="font-size: 12px; color: #5B50FF;">Tasks: {{totalBackLogs}}</span>
                         </div>
-                        <div class="card-body">
+                        <div class="card-body sections">
                             <ul class="list-group app-ul-list" cdkDropList #backlogList="cdkDropList"
                                 [cdkDropListData]="backlogSprintData"
                                 (cdkDropListDropped)="sprintTaskDrop($event, 'backlog')">
                                 <li cdkDrag class="list-group-item"
                                     *ngFor="let item of backlogSprintData; let i = index" (click)="viewTask(i,'backlog')">
                                     <div>
-                                        <div>{{ item.title }}
+                                        <div class="text-truncate">{{ item.title | slice:0:10}}
                                             <!-- <i class="fa fa-info-circle" [tooltip]="item.description"
                                                 placement="bottom" content="body"></i> -->
                                         </div>
@@ -55,7 +55,7 @@
                 </div>
                 <div class="col-md-7">
                     <accordion [closeOthers]="oneAtATime">
-                        <accordion-group [panelClass]="customClass" class="mb-3" *ngFor="let maps of sprintData">
+                        <accordion-group [panelClass]="customClass" class="mb-3" *ngFor="let maps of sprintData"  [isOpen]="maps.sprintStatus == 'In Progress'">
                             <button class="btn btn-block" accordion-heading type="button">
                                 <div class="header" style="display: flex; justify-content: space-between;">
                                     <div style="display: grid;">
@@ -87,7 +87,7 @@
                                     <li cdkDrag class="list-group-item"
                                         *ngFor="let item of maps.tasksBySprint; let i = index" (click)="viewSprintTask(i,maps.tasksBySprint)">
                                         <div>
-                                            <div>{{ item.title }}
+                                            <div>{{ item.title | slice:0:40}}
                                             </div>
                                             <div>
                                                 {{item.dueDate}}

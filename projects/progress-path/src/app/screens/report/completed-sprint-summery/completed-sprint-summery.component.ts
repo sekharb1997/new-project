@@ -1,8 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormGroup, FormControl,Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ProgressPathService } from '../../../core/service/progress-path.service';
-import { ExcelExportService, LookupService } from 'projects/common/src/lib';
+import { CommonUtility, ExcelExportService, LookupService } from 'projects/common/src/lib';
 
 
 
@@ -14,7 +14,7 @@ import { ExcelExportService, LookupService } from 'projects/common/src/lib';
 export class CompletedSprintSummeryComponent implements OnInit {
 
   getRowClass:any;
-  sprintReport:any;
+  sprintReport:any = [];
   loading:boolean;
   search:any;
   total:number;
@@ -25,6 +25,8 @@ export class CompletedSprintSummeryComponent implements OnInit {
   allSprints:any[]=[];
    newSprintId:any;
    columnMetaInfo: any[]=[];
+
+   @ViewChild('aksharTable') table: any;
 
    sprintForm = new FormGroup({
     employeeDept: new FormControl(null, [Validators.required]),
@@ -74,7 +76,8 @@ export class CompletedSprintSummeryComponent implements OnInit {
   }
 
   download(){
-    this.exportService.exportAsExcelFileUsingTableDOM('sprint_summary', "Completed Sprint Summary");
+    const data = CommonUtility.exportExcelDataGenerator(this.sprintReport, this.columnMetaInfo);
+    this.exportService.exportAsExcelFile(data, "Completed Sprint Summary");
   }
 
   private getQueryData(){

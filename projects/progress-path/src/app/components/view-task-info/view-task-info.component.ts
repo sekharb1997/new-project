@@ -7,6 +7,7 @@ import { AddEditTaskComponent } from "../add-task/add-edit-task.component";
 import { ProtrackService } from "../../core/service/protrack.service";
 import { Comment } from  "../../core/constant/common.constant";
 import { ProgressPathService } from "../../core/service/progress-path.service";
+import { AngularEditorConfig } from "@kolkov/angular-editor";
 
 @Component({
     templateUrl: "./view-task-info.component.html",
@@ -32,6 +33,30 @@ export class ViewTaskInfoComponent implements OnInit{
         comment : ''
     };
 
+    config: AngularEditorConfig = {
+        editable: false,
+        spellcheck: true,
+        height: '15rem',
+        minHeight: '5rem',
+        placeholder: 'Enter description here...',
+        translate: 'no',
+        defaultParagraphSeparator: 'p',
+        defaultFontName: 'Arial',
+        showToolbar:false,
+        toolbarHiddenButtons: [
+          ['bold']
+        ],
+        customClasses: [
+          {
+            name: "titleText",
+            class: "titleText",
+            tag: "h1",
+          }
+        ]
+      };
+    
+    
+
     constructor(private bsModalRef: BsModalRef,
         private formBuilder: FormBuilder,
         private employeeService: EmployeeService,
@@ -55,7 +80,7 @@ console.log(this.lastComment,'last comm')
     getAllFilesInFolder()
     {
         this.progressService.getAllFilesInFolder(this.taskInfo.taskId).subscribe((res) => {
-            this.files = res;
+              this.files = res;
             this.files.forEach(file => {
                 console.log('type '+file.type);
             })
@@ -66,7 +91,7 @@ console.log(this.lastComment,'last comm')
     createForm()
     {
         this.ViewTaskForm = this.formBuilder.group({
-
+            description:[this.taskInfo?.description]
         })
     }
 

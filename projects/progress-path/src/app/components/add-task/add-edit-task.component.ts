@@ -7,6 +7,7 @@ import { EmployeeService } from "@hr-core";
 import { ProgressPathService } from "../../core/service/progress-path.service";
 import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
 import { DateUtility, DefaultDateOption, UploadService } from "projects/common/src/public-api";
+import { AngularEditorConfig } from "@kolkov/angular-editor";
 
 @Component({
     templateUrl: "./add-edit-task.component.html",
@@ -33,6 +34,28 @@ export class AddEditTaskComponent implements OnInit {
         ...DefaultDateOption,
     };
 
+    config: AngularEditorConfig = {
+        editable: true,
+        spellcheck: true,
+        height: '15rem',
+        minHeight: '5rem',
+        placeholder: 'Enter description here...',
+        translate: 'no',
+        defaultParagraphSeparator: 'p',
+        defaultFontName: 'Arial',
+        showToolbar:false,
+        toolbarHiddenButtons: [
+          ['bold']
+        ],
+        customClasses: [
+          {
+            name: "titleText",
+            class: "titleText",
+            tag: "h1",
+          }
+        ]
+      };
+    
     
     constructor(private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
@@ -120,9 +143,9 @@ export class AddEditTaskComponent implements OnInit {
         console.log(this.taskForm.value);
         if(this.isEdit)
         {
-            
-            const request = this.taskForm.value;
-            request['taskId'] = this.taskInfo.taskId;
+            this.taskForm.value['statusId'] = this.taskInfo.statusId;
+            const request =  Object.assign({}, this.taskInfo, this.taskForm.value);
+            //request['taskId'] = this.taskInfo.taskId;
             this.progressService.updateTask(request).subscribe((response:any) => {
                 console.log(response);
                 this.uploadeFiles.forEach(file => {

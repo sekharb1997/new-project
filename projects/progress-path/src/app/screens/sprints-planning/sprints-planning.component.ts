@@ -187,7 +187,7 @@ export class SprintsPlanningComponent implements OnInit {
       department: this.department
     };
   
-    this.sprintModalRef = this.modalService.show(StartSprintComponent, { initialState, class: "modal-lg" });
+    this.sprintModalRef = this.modalService.show(StartSprintComponent, { initialState, class: "modal-lg" ,backdrop:'static'});
     this.sprintModalRef.content.onClose.subscribe((result) => {
       if (result) {
         this.submit();

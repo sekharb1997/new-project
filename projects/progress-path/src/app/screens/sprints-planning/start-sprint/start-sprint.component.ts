@@ -163,7 +163,7 @@ export class StartSprintComponent implements OnInit {
             this.progressPathService.addHolidays(this.selectedDates).subscribe(data=> {
 
             }, err=> {
-                this.error = 'Error while starting sprint';
+                this.error = err.message;
             })
         }
     }

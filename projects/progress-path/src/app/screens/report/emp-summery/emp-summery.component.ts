@@ -3,7 +3,7 @@ import { ProgressPathService } from '../../../core/service/progress-path.service
 import { FormBuilder,FormGroup,FormControl,Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { NgxSpinnerService } from "ngx-spinner";
-import { ExcelExportService, LookupService } from 'projects/common/src/lib';
+import { CommonUtility, ExcelExportService, LookupService } from 'projects/common/src/lib';
 
 @Component({
   selector: 'app-emp-summery',
@@ -104,8 +104,8 @@ setColumnConfig(column) {
 }
 
 download(){
-    this.exportService.exportAsExcelFileUsingTableDOM('emp_summery', "Employeewise Task Summary Report");
-
+  const data = CommonUtility.exportExcelDataGenerator(this.empTaskReport, this.columnMetaInfo);
+  this.exportService.exportAsExcelFile(data, "Employee Taskwise Summary");
 }
 
 viewSummaryReport(){

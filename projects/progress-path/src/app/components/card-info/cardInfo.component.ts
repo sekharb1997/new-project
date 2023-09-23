@@ -49,14 +49,21 @@ export class cardInfoComponent implements OnInit {
     console.log("date "+date);
     console.log("dueDate "+dueDate);
 
-    if(date > dueDate)
+    if(date.getDate() > dueDate.getDate())
     {
       this.issue['showOverDueFlag'] = true;
+    }
+    else{
+      this.issue['showOverDueFlag'] = false;
     }
 
     if(dueDate.getDate() == date.getDate())
     {
       this.issue['showDueTodayFlag'] = true;
+    }
+    else
+    {
+      this.issue['showDueTodayFlag'] = false;
     }
     
    }

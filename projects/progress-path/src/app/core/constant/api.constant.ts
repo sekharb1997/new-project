@@ -39,6 +39,7 @@ export const APIConstant = {
     getComments:`${apiPath}/progresspath/comments/`,
     postComments:`${apiPath}/progresspath/comments`,
     allocationReport:`${apiPath}/progresspath/reports/allocations`,
+    overDueData:`${apiPath}/progresspath/taskdefinition/getalloverduerange/by-departments`,
 };
 
 export const PublicAPI = [];

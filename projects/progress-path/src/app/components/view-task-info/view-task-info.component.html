@@ -44,7 +44,11 @@
                 <div class="form-group">
                     <span class="has-float-label">
                         <label style="font-weight: 400;font-size: 12px;">Description</label>
-                        <textarea rows="5" class="form-control">{{this.taskInfo?.description}}</textarea>
+                        <angular-editor placeholder="Description" formControlName="description" [config]="config">
+                           
+                        </angular-editor>
+                    
+                        <!--<textarea rows="5" class="form-control">{{this.taskInfo?.description}}</textarea>-->
                     </span>
                 </div>
             </div>
