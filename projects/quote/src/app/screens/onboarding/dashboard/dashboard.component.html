@@ -1,0 +1,138 @@
+<section>
+    <div class="container-fluid mb-5">
+        <div class="app-box summary-row">
+            <div>
+                <img appImgFallback [src]="defaultImage" class="rounded" [alt]="schoolData?.schoolName" />
+                <ng-container>
+                    <span [title]="schoolData?.schoolName" class="bold">
+                        {{ schoolData?.schoolName }}
+                    </span>
+                    <button class="app-icon-button outline" (click)="addEditOnBoarding()">
+                        <i class="fa fa-pencil"></i> </button>
+                </ng-container>
+                <span [title]="schoolData?.schoolCd" class="bold">{{schoolData?.schoolCd}}</span>
+                <ng-container>
+                    <span class="ml-5 bold">Milestone Status: </span>
+                    <span>{{ schoolData?.milestoneStatus }}</span>
+                    <button class="app-icon-button outline" (click)="editMileStoneStatus()">
+                        <i class="fa fa-pencil"></i> </button>
+                </ng-container>
+                <ng-container *ngIf="schoolData">
+                    <button class="app-btn outline">
+                        <i class="fa fa-print mr-2"></i> Download Agreement/Proposal
+                    </button>
+                </ng-container>
+            </div>
+        </div>
+        <div class="mt-2 pl-pr-4">
+            <div class="row">
+                <div class="col-md-12 col-12">
+                    <div class="app-box report-box">
+                        <div class="title-row">
+                            <span class="title">Milestone</span>
+                        </div>
+                        <div class="tiles-body" style="display: flex; justify-content: center;">
+                            <div *ngIf="milestoneStatuses && milestoneStatuses.length > 0; else elseMileStoneJourney"
+                                style="display:inline-block;width:100%;overflow-y:auto;height: 300px;">
+                                <ul class="timeline timeline-horizontal">
+                                    <li class="timeline-item" *ngFor="let m of milestoneStatuses; let i = index">
+                                        <div [ngStyle]="{ 'border-color' : m.order <= milestoneOrder ? '#59ba1f' : '#bfc1c3', 'background' : m.order <= milestoneOrder ? 'transparent' : 'transparent'}"
+                                            class="timeline-badge success"><i
+                                                [ngStyle]="{'color' : m.order <= milestoneOrder ? '#59ba1f' : '#bfc1c3'}"
+                                                class="fa fa-check"></i></div>
+                                        <div
+                                            [ngStyle]="{position : 0 === i % 2 ? 'absolute' : 'relative', top : 0 === i % 2 ? 'none' : '-50px'}">
+                                            {{m.status}}
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <ng-template #elseMileStoneJourney>
+                                <div class="empty-punch-max-height tiles-body">
+                                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                    <p class="empty-message">No milestone journey track are available.</p>
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-6 col-12">
+                    <div class="app-box report-box">
+                        <div class="title-row">
+                            <span class="title">Task Report</span>
+                        </div>
+                        <div class="tiles-body">
+                            <div class="table-header">Protend Tasks</div>
+                            <div class="table-responsive" style="padding: 10px;"
+                                *ngIf="protendTasks && protendTasks.length > 0; else elseProtendTaskReport">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Task #</th>
+                                            <th>Title</th>
+                                            <th>Status</th>
+                                            <th>Assigned To</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let item of protendTasks; let i = index">
+                                            <td><span>{{item.taskId}}</span></td>
+                                            <td><span>{{item.title}}</span></td>
+                                            <td><span>{{item.taskStatus}}</span></td>
+                                            <td><span>{{item.assignedTo}}</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <ng-template #elseProtendTaskReport>
+                                <div class="empty-punch">
+                                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                    <p class="empty-message">Protend Tasks don't exist.</p>
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12">
+                    <div class="app-box report-box">
+                        <div class="title-row">
+                            <span class="title">Task Report</span>
+                        </div>
+                        <div class="tiles-body">
+                            <div class="table-header">School Tasks</div>
+                            <div class="table-responsive" style="padding: 10px;"
+                                *ngIf="schoolTasks && schoolTasks.length > 0; else elseSchoolTaskReport">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Task #</th>
+                                            <th>Title</th>
+                                            <th>Status</th>
+                                            <th>Assigned To</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let item of schoolTasks; let i = index">
+                                            <td><span>{{item.taskId}}</span></td>
+                                            <td><span>{{item.title}}</span></td>
+                                            <td><span>{{item.taskStatus}}</span></td>
+                                            <td><span>{{item.assignedTo}}</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <ng-template #elseSchoolTaskReport>
+                                <div class="empty-punch">
+                                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                    <p class="empty-message">School Tasks don't exist.</p>
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

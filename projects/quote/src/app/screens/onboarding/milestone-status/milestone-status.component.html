@@ -1,0 +1,28 @@
+<div class="modal-header">
+    <h4 class="title">Milestone Status</h4>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<form novalidate [formGroup]="milestoneStatusForm">
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-12 form-group">
+                <ng-select [items]="milestoneStatuses" bindLabel="status" bindValue="status" formControlName="milestoneStatus"
+                    placeholder="Select Milestone Status">
+                </ng-select>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn" (click)="updateMilestoneStatus(issueSwal)"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been edited successfully." icon="success" (close)="saveClose()">
+</swal>
