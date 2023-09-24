@@ -4,7 +4,7 @@
         
         <div class="col-md-2">
           <ng-select [items]="allEmployees" formControlName="employeeProfileId" bindLabel="fullName" bindValue="employeeProfileId" placeholder="Select Employee Name"
-            [multiple]="false">
+            [multiple]="false" (change)="changeEmployee()">
           </ng-select>
         </div>
         <div class="col-md-2">

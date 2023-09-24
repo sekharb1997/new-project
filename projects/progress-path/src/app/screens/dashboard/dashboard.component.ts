@@ -47,7 +47,7 @@ export class DashboardComponent implements OnInit {
   showLabels: boolean = true;
   isDoughnut: boolean = true;
   legendPosition: string = 'below';
-  department:string = null;
+  department:string ;
 
   ngOnInit(): void {
     this.getDepartments();
@@ -56,10 +56,6 @@ export class DashboardComponent implements OnInit {
     this.getAllTasks();
     this.getAgingReport();
     
-    if(this.securityRights("DASHBOARD_VIEW"))
-    {
-      this.getSuperUserTeamTaskStatus();
-    }
   }
 
   getMyTaskStatus() {
@@ -144,6 +140,14 @@ getSuperUserTeamTaskStatus()
       this.progressPathService.getDepartments().subscribe((response) => {
           this.allDepartments = response;
           this.department = this.allDepartments[0];
+          console.log("department "+this.department)
+          if(this.securityRights("DASHBOARD_VIEW"))
+    {
+      this.getSuperUserTeamTaskStatus();
+      this.getTeamTaskStatus();
+      this.getAllTasks();
+      this.getAgingReport();
+    }
       });
   }
 
@@ -194,6 +198,7 @@ getSuperUserTeamTaskStatus()
     this.agingReport = [];
     if(!this.securityRights("DASHBOARD_VIEW"))
     {
+      this.agingReport =[];
     this.progressPathService.getAgingReport(window.sessionStorage.getItem(CommonConstant.employeeId)).subscribe(
       (result: any) => {
         this.colour = [];
@@ -220,6 +225,7 @@ getSuperUserTeamTaskStatus()
     );
     }
     else{
+      this.agingReport =[];
       this.progressPathService.getAgingReportByDepartment(this.department).subscribe(
         (result: any) => {
           this.colour = [];

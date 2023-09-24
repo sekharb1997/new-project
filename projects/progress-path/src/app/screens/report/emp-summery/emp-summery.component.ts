@@ -4,6 +4,7 @@ import { FormBuilder,FormGroup,FormControl,Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { NgxSpinnerService } from "ngx-spinner";
 import { CommonUtility, ExcelExportService, LookupService } from 'projects/common/src/lib';
+import { EmployeeService } from '@hr-core';
 
 @Component({
   selector: 'app-emp-summery',
@@ -34,7 +35,8 @@ export class EmpSummeryComponent implements OnInit {
     private activedRoute: ActivatedRoute,
     private exportService: ExcelExportService,
     private spinner: NgxSpinnerService, 
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private hrService : EmployeeService
     ) {
       this.createForm()
      }
@@ -81,10 +83,17 @@ export class EmpSummeryComponent implements OnInit {
 
   
     private allNewSprints(){
-      this.api.getAllSprints().subscribe((res:any)=>{
+      this.api.getAllSprintsData(this.department).subscribe((res:any)=>{
         this.allSprints=res;
       //  const newSprintId= this.newSprints[0].sprintName
       })
+    }
+
+    public changeEmployee(){
+      const employeeProfileId = this.empForm.value['employeeProfileId'];
+        this.hrService.get(employeeProfileId).subscribe((res) => {
+          this.department = res['department']
+        })
     }
 
   private getEmpData() {

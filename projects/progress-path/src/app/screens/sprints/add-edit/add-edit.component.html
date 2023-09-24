@@ -37,31 +37,6 @@
         </div>
         <div class="row">
             <div class="col-12 form-group">
-                <label class="required">Retrospect Points</label>
-                <input type="text" class="form-control" formControlName="retrospectPoints"
-                    placeholder="Retrospect Points" />
-                <validation-message [control]="sprintForm.controls.retrospectPoints" message="Retrospect Points"
-                    [isFormSubmitted]="isFormSubmitted"></validation-message>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-12 form-group">
-                <label class="required">Goals</label>
-                <input type="text" class="form-control" formControlName="goals" placeholder="Goals" />
-                <validation-message [control]="sprintForm.controls.goals" message="Goals"
-                    [isFormSubmitted]="isFormSubmitted"></validation-message>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-12 form-group">
-                <label class="required">Achievements</label>
-                <input type="text" class="form-control" formControlName="achievements" placeholder="Achievements" />
-                <validation-message [control]="sprintForm.controls.achievements" message="Achievements"
-                    [isFormSubmitted]="isFormSubmitted"></validation-message>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-12 form-group">
                 <label class="required">Status</label>
                 <!-- <input type="text" class="form-control" formControlName="status" placeholder="Status" /> -->
                 <ng-select [items]="statusList" bindLabel="value" bindValue="value" formControlName="status"

@@ -1,6 +1,8 @@
 import { Component, OnInit, Output,EventEmitter } from '@angular/core';
 import { FormGroup,FormControl,Validators } from '@angular/forms';
 import { ProgressPathService } from '../../../core/service/progress-path.service';
+import { Employee } from 'models';
+import { EmployeeService } from '@hr-core';
 
 @Component({
   selector: 'app-task-filter',
@@ -22,7 +24,8 @@ export class TaskFilterComponent implements OnInit {
     department: new FormControl(null)
   });
 
-  constructor(public progresspathService: ProgressPathService, ) { 
+  constructor(public progresspathService: ProgressPathService, 
+    public hrService: EmployeeService) { 
    
   }
 
@@ -44,8 +47,19 @@ export class TaskFilterComponent implements OnInit {
   );
   }
 
+  public changeEmployee(){
+    const employeeProfileId = this.filterForm.value['employeeProfileId'];
+   console.log("id " ,employeeProfileId);
+    const filter=  this.allEmployees.filter( emp => {
+      return emp.employeeProfileId == employeeProfileId });
+      console.log('filter'+JSON.stringify(filter))
+    this.empDept = filter[0]['department'];
+    this.allNewSprints();
+  }
+
+
   private allNewSprints(){
-    this.progresspathService.getAllSprints().subscribe((res:any)=>{
+    this.progresspathService.getAllSprintsData(this.empDept).subscribe((res:any)=>{
       this.allSprints=res
     })
   }

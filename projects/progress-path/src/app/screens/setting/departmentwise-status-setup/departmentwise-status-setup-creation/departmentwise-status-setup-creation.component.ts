@@ -51,7 +51,6 @@ export class AddEditDepartmentWiseStatusComponent implements OnInit {
             stateId: [null, [Validators.required]],
             schoolCd: [window.sessionStorage.getItem('orgCode'), [Validators.required]],
             departmentName: [this.department, [Validators.required]],
-            isDefaultStatus: ["Y"]
         });
     }
 

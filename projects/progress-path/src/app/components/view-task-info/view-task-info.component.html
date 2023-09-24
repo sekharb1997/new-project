@@ -139,7 +139,7 @@
                     <div>
                         <div class="comment comment-level-1">
                             <div class="d-flex flex-row align-items-start">
-                                <img class="rounded-circle" src="https://i.imgur.com/RpzrMR2.jpg" width="40">
+                               
                                 <div >
                                     <div class="comment-flow">
                                     <div class="comment-label">
@@ -149,12 +149,7 @@
                                         {{elements.comment}}
                                     </div>
                                 </div >
-                                    <div class="comment-action">
-                                        <span> <i class="far fa-heart"></i> Like </span>
-                                        <span> <i class="far fa-comment-alt"></i> Reply</span>
-                                        <span> <i class="far fa-comment-alt"></i> More</span>
-    
-                                    </div>
+                                   
                                 </div>
                                 
                             </div>
@@ -166,7 +161,7 @@
                 <div>
                     <div class="comment comment-level-1">
                         <div class="d-flex flex-row align-items-start">
-                            <img class="rounded-circle" src="https://i.imgur.com/RpzrMR2.jpg" width="40">
+                            
                             <div >
                                 <div class="comment-flow">
                                 <div class="comment-label">
@@ -176,12 +171,6 @@
                                     {{ comments[comments.length - 1].comment }}
                                 </div>
                             </div >
-                                <div class="comment-action">
-                                    <span> <i class="far fa-heart"></i> Like </span>
-                                    <span> <i class="far fa-comment-alt"></i> Reply</span>
-                                    <span> <i class="far fa-comment-alt"></i> More</span>
-
-                                </div>
                             </div>
                             
                         </div>  
@@ -193,8 +182,10 @@
                 <div class="comment-input">
                     <form (ngSubmit)="postcomments()" #commentForm="ngForm">
                         <input class="message-text" [(ngModel)]="newComment.comment" name="text" required/>
-                        <button type="submit" class="send" [disabled]="!commentForm.valid">Send</button>
-                        <button class="cancel" (click)="cancelComment()">Cancel</button>
+                        <div class="modal-footer">
+                        <button type="submit" class="app-btn" [disabled]="!commentForm.valid">Send</button>
+                        <button class="cancel" class="app-btn  outline" (click)="cancelComment()">Cancel</button>
+                        </div>
                     </form>
                 </div>
     
