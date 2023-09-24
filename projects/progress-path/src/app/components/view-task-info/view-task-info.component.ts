@@ -96,7 +96,7 @@ console.log(this.lastComment,'last comm')
     }
 
     showHistory(){
-        this.proSrvc.getHistoryComment().subscribe(res =>{
+        this.proSrvc.getHistoryComment(this.taskInfo?.taskId).subscribe(res =>{
         console.log(res,'His');
         this.HistoryComm = res;
         console.log(this.HistoryComm,'Hiscomm');
@@ -161,6 +161,7 @@ console.log(this.lastComment,'last comm')
     {
         this.showHistoryTable = true;
         this.showCommentsSection = false;
+        this.showHistory();
     }
 
     commentsSelected()
@@ -171,7 +172,7 @@ console.log(this.lastComment,'last comm')
 
     getcomments(){
 
-        this.proSrvc.getCommentS().subscribe(res =>{
+        this.proSrvc.getCommentS(this.taskInfo.taskId).subscribe(res =>{
             this.comments = res;
             console.log(this.comments,'getcomments');
         })

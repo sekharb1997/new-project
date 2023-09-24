@@ -42,13 +42,13 @@ export class ProtrackService extends CRUDService<any> {
     return this.baseService.post(`${APIConstant.searchProBoard}?departmentName=${params}`, data);
   }
 
-  getHistoryComment(): Observable<any>{
-    return this.baseService.get<any>(`${APIConstant.getCardHistory}` + "?taskId=10");
+  getHistoryComment(taskId): Observable<any>{
+    return this.baseService.get<any>(`${APIConstant.getCardHistory}` + "?taskId="+taskId);
   }
 
 
-  getCommentS(): Observable<any>{
-    return this.baseService.get<any>(`${APIConstant.getComments}`+ "by-taskid?taskId=1");
+  getCommentS(taskId): Observable<any>{
+    return this.baseService.get<any>(`${APIConstant.getComments}`+ "by-taskid?taskId="+taskId);
   }
 
   PostCommentS(data:any): Observable<any>{

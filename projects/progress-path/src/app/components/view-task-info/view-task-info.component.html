@@ -184,7 +184,6 @@
                         <input class="message-text" [(ngModel)]="newComment.comment" name="text" required/>
                         <div class="modal-footer">
                         <button type="submit" class="app-btn" [disabled]="!commentForm.valid">Send</button>
-                        <button class="cancel" class="app-btn  outline" (click)="cancelComment()">Cancel</button>
                         </div>
                     </form>
                 </div>
@@ -204,6 +203,27 @@
                 </ng-template>
             </ngx-datatable-column>
             <ngx-datatable-column name="Action" prop="action"></ngx-datatable-column>
+            <ngx-datatable-column name="Responsible Person">
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    <ng-container *ngIf = "row.auditFields.updatedBy">
+                    {{ row.auditFields.updatedBy}}
+                    </ng-container>
+                    <ng-container *ngIf = "!row.auditFields.updatedBy">
+                    {{ row.auditFields.createdBy}}
+                    </ng-container>
+                </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column name="Time Stamp">
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    <ng-container *ngIf = "row.auditFields.updatedTs">
+                    {{ row.auditFields.updatedTs}}
+                    </ng-container>
+                    <ng-container *ngIf = "!row.auditFields.updatedTs">
+                    {{ row.auditFields.createdTs}}
+                    </ng-container>
+                </ng-template>
+            </ngx-datatable-column>
+            
         </ngx-datatable>
     </ng-container>
 </form>
