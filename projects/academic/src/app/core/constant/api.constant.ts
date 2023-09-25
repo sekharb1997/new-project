@@ -49,6 +49,7 @@ export const APIConstant = {
     generateProgressReport: `${apiPath}/documents/get`,
     defaultSubjects: `${apiPath}/academics/subjects/default`,
     copyGradeSetup: `${apiPath}/academics/grade/copy-grade-setup`,
+    copySubjectSetup: `${apiPath}/academics/subjects/byClassrooms/copy-from-ref-classroom`,
 };
 
 export const PublicAPI = [];
