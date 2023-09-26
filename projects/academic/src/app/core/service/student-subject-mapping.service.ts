@@ -9,7 +9,7 @@ import { Observable } from 'rxjs/internal/Observable';
 })
 export class StudentSubjectMappingService {
 
-  constructor(protected baseService: BaseService) {}
+  constructor(protected baseService: BaseService) { }
 
   getStudentMappedToSubject(data: any): Observable<StudentSubjectMapping[]> {
     const params = CommonUtility.convertObjectToParams(data);
@@ -19,5 +19,9 @@ export class StudentSubjectMappingService {
   addOrUpdateStudentsMappedToSubject(queryParams: any, data: any): Observable<MappedUnMappedResponse<StudentMapping>> {
     const params = CommonUtility.convertObjectToParams(queryParams);
     return this.baseService.post<MappedUnMappedResponse<StudentMapping>>(`${APIConstant.studentMappedToSubject}?${params}`, data);
+  }
+
+  copySubjectTeacherSetup(data: any) {
+    return this.baseService.post<any>(`${APIConstant.copySubjectSetup}?referenceClassroomId=${data.referenceClassroomId}&copyTeacher=${data.copyTeacher}`, data.classroomIdList);
   }
 }

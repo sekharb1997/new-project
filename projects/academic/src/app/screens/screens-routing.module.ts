@@ -28,6 +28,7 @@ import { AddEditChangeCurrentYearComponent } from "./academic-year-setup/change-
 import { SubjectQuickSetupComponent } from "./subject-setup/quick-setup/quick-setup-popup.component";
 import { CopyGradeSetupComponent } from "./grade-setup/copy-grade/copy-grade.component";
 import { ClasswiseSubjectQuickSetupComponent } from "./subject-teacher-mapping/quick-setup/quick-setup-popup.component";
+import { CopySubjectSetupComponent } from "./subject-teacher-mapping/copy-subject-setup/copy-subject-setup.component";
 
 const routes: Routes = [
     {
@@ -75,4 +76,4 @@ export const ScreensComponents = [
     ExaminationSetupComponent, StudentHouseMapping, StudentPromoteDemoteComponent, StudentSubjectPopupComponent, TimetableComponent, EditExaminationPopupComponent,
     ];
 
-export const ScreensEntryComponents = [AddEditSubjectSetupComponent, SubjectTeacherAddEditPopupComponent, AddEditGradeSetupComponent, AddEditReportCardSetupComponent, EditExaminationPopupComponent, AddEditAcademicYearSetupComponent,AddEditChangeCurrentYearComponent,SubjectQuickSetupComponent, CopyGradeSetupComponent, ClasswiseSubjectQuickSetupComponent];
+export const ScreensEntryComponents = [AddEditSubjectSetupComponent, SubjectTeacherAddEditPopupComponent, AddEditGradeSetupComponent, AddEditReportCardSetupComponent, EditExaminationPopupComponent, AddEditAcademicYearSetupComponent,AddEditChangeCurrentYearComponent,SubjectQuickSetupComponent, CopyGradeSetupComponent, ClasswiseSubjectQuickSetupComponent, CopySubjectSetupComponent];

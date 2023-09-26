@@ -9,6 +9,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { RoleService } from 'projects/common/src/lib';
 import { ClasswiseSubjectQuickSetupComponent } from '../quick-setup/quick-setup-popup.component';
+import { CopySubjectSetupComponent } from '../copy-subject-setup/copy-subject-setup.component';
 
 @Component({
     templateUrl: './list.component.html',
@@ -31,6 +32,7 @@ export class SubjectTeacherMappingListComponent implements OnInit {
     classroomId: number = null;
     showNote = true;
     quickSetupModalRef: BsModalRef;
+    copySubjectSetupModalRef: BsModalRef;
 
     ngOnInit() {
         //this.getAllEmployeeData();
@@ -143,6 +145,18 @@ export class SubjectTeacherMappingListComponent implements OnInit {
 
     securityRights(group: string) {
         return this.roleService.securityRights(group);
+    }
+
+    copySubjectSetup() {
+        let initialState = {
+            referenceClassroomId: this.classroomId
+        }
+        this.copySubjectSetupModalRef = this.modalService.show(CopySubjectSetupComponent, { initialState, class: "modal-md" });
+        this.copySubjectSetupModalRef.content.onClose.subscribe((result) => {
+            if (result) {
+                this.getData(this.classroomId);
+            }
+        });
     }
 
     openQuickFix()
