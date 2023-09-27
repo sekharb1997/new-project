@@ -10,9 +10,13 @@ import { DragDropModule } from "@angular/cdk/drag-drop";
 import { SidebarModule } from "ng-sidebar";
 import { TabsModule } from "ngx-bootstrap/tabs";
 import { AccordionModule } from "ngx-bootstrap/accordion";
+import { MilestoneSetupComponent } from './milestone-setup/milestone-setup.component';
+
+
+
 
 @NgModule({
-    declarations: [...ScreensComponents, ...ScreensEntryComponents],
+    declarations: [...ScreensComponents, ...ScreensEntryComponents, MilestoneSetupComponent],
     imports: [
         LayoutModule,
         ScreensRoutingModule,

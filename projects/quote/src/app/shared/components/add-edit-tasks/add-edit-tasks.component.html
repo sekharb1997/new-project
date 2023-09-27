@@ -1,0 +1,49 @@
+<form novalidate [formGroup]="taskForm" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add New" }} Task</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <div class="modal-body form-body">
+        <div class="form-row">
+            <div class="row col-12 mb-3">
+                <label for="templateName">Task Title</label>
+                <input id="templateName" type="text" class="form-control" placeholder="Template Name" formControlName="title">
+            </div>
+            <div class="row col-12 mb-3">
+                <label for="templateName">Description</label>
+                <input id="templateName" type="text" class="form-control" placeholder="Template Name" formControlName="description">
+            </div>
+            <div class="row col-12 mb-3">
+                <label for="templateName">Responsbile Department</label>
+                <!-- <ng-select [items]="groupByList" class="class1" bindLabel="label" bindValue="value" formControlName="departmentName"
+                placeholder="Select notification type" (change)="onGroupChange($event)"></ng-select> -->
+                <input id="templateName" type="text" class="form-control" placeholder="Department Name" formControlName="departmentName">
+            </div>
+            <div class="row col-12 mb-3">
+                <label for="templateName">Responsbile Party</label>
+                <!-- <ng-select [items]="groupByList" class="class1" bindLabel="label" bindValue="value" formControlName="responsibleParty"
+                placeholder="Select notification type" (change)="onGroupChange($event)"></ng-select> -->
+                <ng-select [items]="receipent" class="class1" bindLabel="label" bindValue="value" formControlName="responsibleParty"
+                      placeholder="Select Receipent party"></ng-select>
+            </div>
+            <div class="row col-12 mb-3">
+                <label for="templateName">Deadline</label>
+                <input id="templateName" type="text" class="form-control" placeholder="Deadline" formControlName="deadlineInDays">
+            </div>
+         </div>
+        <div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+    <!-- Modal footer end -->
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Task has been {{isEdit ? 'updated': 'added' }} successfully." icon="success" (close)="saveClose()">
+</swal>

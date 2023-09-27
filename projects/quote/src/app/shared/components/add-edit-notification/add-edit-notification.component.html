@@ -1,0 +1,73 @@
+<form novalidate [formGroup]="notificationForm" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add New" }} Notification</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <div class="modal-body form-body">
+        <div class="form-row">
+            <div class="row col-12 mb-3">
+                <label for="templateName">Notification Type</label>
+                    <ng-select [items]="groupByList" class="class1" bindLabel="label" bindValue="value" formControlName="notificationType"
+                      placeholder="Select notification type"></ng-select>
+            </div>
+            <div class="row col-12 mb-3">
+                <label for="templateName">Receipent_type</label>
+                    <ng-select [items]="receipent" class="class1" formControlName="receipent_party"
+                      placeholder="Select Receipent party"></ng-select>
+            </div>
+            <div class="row col-12 mb-3">
+                <label for="templateName">DLT Template ID</label>
+                <input id="templateName" type="text" class="form-control" placeholder="Template Name" formControlName="dltTemplateId">
+                <validation-message [control]="notificationForm.controls.templateName" message="Template"
+                                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="row col-12 mb-3">
+                <label for="templateName">Template Name</label>
+                <input id="templateName" type="text" class="form-control" placeholder="Template Name" formControlName="templateName">
+                <validation-message [control]="notificationForm.controls.templateName" message="Template"
+                                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <ng-container *ngIf="notificationForm.value.notificationType === 'EMAIL' || notificationForm.value.notificationType === 'Whatsapp'">
+                <div class="row col-12 mb-3">
+                    <label for="subject">Subject</label>
+                    <input id="subject" type="text" class="form-control" formControlName="subject" placeholder="Subject">
+                    <validation-message [control]="notificationForm.controls.subject" message="Subject"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="notificationForm.value.notificationType === 'SMS'">
+                <div class="row col-12 mb-3">
+                    <label for="body">Message Content&nbsp;</label>
+                    <div class="col-6"></div>
+                    <br/><br/>
+                    <textarea id="body" style="width: 100%" class="form-control"
+                              placeholder="Message Content" formControlName="messageBody"></textarea>
+                    <validation-message [control]="notificationForm.controls.desciption" message="Content"
+                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                </div>
+            </ng-container>
+
+            <ng-container *ngIf="notificationForm.value.notificationType === 'EMAIL' || notificationForm.value.notificationType === 'Whatsapp'">
+                <div class="row col-12 mb-3">
+                    <label for="body">Message Content&nbsp;</label>
+                    <div class="col-6"></div>
+                    <br/><br/>
+                   <angular-editor style="width: 100%" id="body" formControlName="messageBody" [config]="config"></angular-editor>
+                </div>
+            </ng-container>
+        </div>
+        <div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Notification has been {{isEdit ? 'updated': 'added' }} successfully." icon="success" (close)="saveClose()">
+</swal>

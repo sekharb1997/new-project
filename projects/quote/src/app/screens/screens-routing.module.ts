@@ -33,6 +33,7 @@ import { AddEditGradeSetupComponent } from "./grade-sku-setup/add-grade-sku-setu
 import { SystemAdminOrderSummaryReport } from "./sa-order-summary-report/sa-order-summary-report.component";
 import { SystemAdminCustomerSummaryReport } from "./sa-customer-summary-report/sa-customer-summary-report.component";
 import { SystemAdminCustomerDetailedReport } from "./sa-customer-detailed-report/sa-customer-detailed-report.component";
+import { MilestoneSetupComponent } from "./milestone-setup/milestone-setup.component";
 
 const routes: Routes = [
     {
@@ -54,6 +55,7 @@ const routes: Routes = [
             { path: "detailed-report", component: DetailedOrderReport},
             { path: "dashboard", component: DashboardComponent},
             { path: "grade-sku-setup", component: GradeSKUSetupComponent},
+            { path: "milestone-setup", component: MilestoneSetupComponent},
             { path: "sa-order-report", component: SystemAdminOrderSummaryReport},
             { path: "sa-customerwise-summary-report", component: SystemAdminCustomerSummaryReport},
             { path: "sa-customerwise-detailed-report", component: SystemAdminCustomerDetailedReport},
@@ -99,6 +101,7 @@ export const ScreensComponents = [
     DashboardComponent,
     AddEditSchoolStatus,
     GradeSKUSetupComponent,
+    MilestoneSetupComponent,
     AddEditGradeSetupComponent,
     SystemAdminOrderSummaryReport,
     SystemAdminCustomerSummaryReport,

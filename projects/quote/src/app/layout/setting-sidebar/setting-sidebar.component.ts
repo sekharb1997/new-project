@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { RoleService } from 'projects/common/src/lib';
 enum Reports {
     GradeSetup = 'grade-sku-setup',
+    milestone= 'milestone-setup'
 }
 @Component({
     selector: 'setting-sidebar',
