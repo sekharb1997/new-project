@@ -38,6 +38,7 @@
             <!-- <div class="col-3"></div> -->
             <div class="col-12">
                 <div class="calendar-header">
+                    <span>Select Holidays</span>
                     <div style="display: flex;
                     justify-content: space-evenly;">
                         <div style="cursor: pointer;" mwlCalendarPreviousView [view]="view" (click)="previous($event)"
@@ -54,7 +55,8 @@
                     </div>
                     <ng-container>
                         <mwl-calendar-month-view [viewDate]="viewDate" [activeDayIsOpen]="activeDayIsOpen"
-                            [events]="indicators" (dayClicked)="dayClicked($event.day)">
+                            [events]="indicators" (dayClicked)="dayClicked($event.day)"
+                            (beforeViewRender)="beforeMonthViewRender($event)">
                         </mwl-calendar-month-view>
                     </ng-container>
                 </div>

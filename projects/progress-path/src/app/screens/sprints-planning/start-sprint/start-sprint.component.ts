@@ -85,8 +85,8 @@ export class StartSprintComponent implements OnInit {
     dayClicked(day: CalendarMonthViewDay): void {
         const startDate = moment(this.sprintForm.value['startDate']).format('YYYY-MM-DD');
         const endDate = moment(this.sprintForm.value['endDate']).format('YYYY-MM-DD');
-        const sDate =  moment(day.date).format('YYYY-MM-DD')
-        if(day && sDate >= startDate && sDate <= endDate) {
+        const sDate = moment(day.date).format('YYYY-MM-DD')
+        if (day && sDate >= startDate && sDate <= endDate) {
             this.selectedMonthViewDay = day;
             const selectedDateTime = this.selectedMonthViewDay.date.getTime();
             const dateIndex = this.selectedDays.findIndex(
@@ -105,24 +105,28 @@ export class StartSprintComponent implements OnInit {
                 this.selectedMonthViewDay = day;
             }
         }
+        console.log(this.selectedDays);
+    }
+
+    beforeMonthViewRender({ body }: { body: CalendarMonthViewDay[] }): void {
+        body.forEach((day) => {
+            if (
+                this.selectedDays.some(
+                    (selectedDay) => selectedDay.date.getTime() === day.date.getTime()
+                )
+            ) {
+                day.cssClass = 'cal-day-selected';
+            }
+        });
     }
 
     next(event) {
         this.isLoadCal = false;
-        this.getCalendarEventIndicators(this.viewDate);
-      }
-    
-      previous(event) {
+    }
+
+    previous(event) {
         this.isLoadCal = false;
-        this.getCalendarEventIndicators(this.viewDate);
-      }
-    
-      getCalendarEventIndicators(date) {
-        this.indicators = [];
-        const firstDay = moment(new Date(date.getFullYear(), date.getMonth(), 1)).format('YYYY-MM-DD');
-        const lastDay = moment(new Date(date.getFullYear(), date.getMonth() + 1, 0)).format('YYYY-MM-DD');
-      }
-    
+    }
 
     private createForm() {
         this.sprintForm = this.formBuilder.group({
@@ -160,16 +164,16 @@ export class StartSprintComponent implements OnInit {
                 });
             });
 
-            this.progressPathService.addHolidays(this.selectedDates).subscribe(data=> {
+            this.progressPathService.addHolidays(this.selectedDates).subscribe(data => {
 
-            }, err=> {
+            }, err => {
                 this.error = err.message;
             })
         }
     }
 
     save(modal: any) {
-        this.addHolidays(); 
+        this.addHolidays();
         this.isFormSubmitted = true;
         if (this.sprintForm.invalid) {
             return;
