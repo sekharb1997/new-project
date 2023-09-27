@@ -20,6 +20,7 @@ export class ValidateComponent implements OnInit {
         this.getToken();
         this.getAllEmployeeImages();
         this.getSecurityGroups();
+        this.getColumnConfig()
     }
 
     private async getToken() {
@@ -53,7 +54,7 @@ export class ValidateComponent implements OnInit {
     }
 
     private getSecurityGroups() {
-        this.roleService.getSecurityGroups('School');
+        this.roleService.getSecurityGroups('ProgressPath');
       }
 
       private getAllEmployeeImages() {
@@ -64,5 +65,7 @@ export class ValidateComponent implements OnInit {
     
         });
       }
-
+      private getColumnConfig() {
+        this.appService.datatableSetup('PROGRESSPATH');
+    }
 }

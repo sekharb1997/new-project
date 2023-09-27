@@ -1,0 +1,50 @@
+<section>
+    <div class="container-fluid  ">
+
+        <ng-container>
+            <div class="app-box mb-5">
+                <div class="row title-row">
+                  <div class="col-m-2">
+                    <span class="title">Departmentwise Due and Overdue Report</span>
+                  </div>
+             
+                  <div class="col">
+                    <div class="row filter-inputs justify-content-end">
+                      <div class="mr-3">
+                        <!-- <app-column-config
+                          [tableName]="'EMPLOYEEWISE_TASK_REPORT'" (setColumnConfig)="setColumnConfig($event)">
+                        </app-column-config> -->
+                      </div>
+                      <div class="mr-3">
+                        <button class=" app-btn float-right" type="button" (click)="download()">
+                          <i class="fa fa-download" aria-hidden="true"></i>&nbsp;Download</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <table class="table" id="due_overdue_summary">
+                    <thead style="background: #F2F2F2; padding: 14.4px 19.2px; font-weight: 500;">
+                      <tr>
+                        <th class="header">S.No</th>
+                        <th class="header">Department</th>
+                        <th class="header">Due Today</th>
+                        <th class="header">Due ThisWeek</th>
+                        <th class="header">Over Due</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let due of allDue; let i=index">
+                        <th class="row-class">{{i+1}}</th>
+                        <td class="row-class">{{due.responsibleTeam}}</td>
+                        <td class="row-class">{{due.dueToday}}</td>
+                        <td class="row-class">{{due.dueThisWeek}}</td>
+                        <td class="row-class">{{due.overDue}}</td>
+                      </tr>
+                    </tbody>
+                    <br/>
+                  </table>
+                </div>
+        </ng-container>
+    </div>
+
+</section>

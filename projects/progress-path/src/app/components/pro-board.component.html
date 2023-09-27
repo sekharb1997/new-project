@@ -1,32 +1,33 @@
 <section>
 
-    <div class="container-fluid class1">
+    <div class="container-fluid">
 
         <div class="app-box filter-panel">
-            <div class="col-9 d-inline-flex">
-                <div class="col-sm-3 col-3 d-inline-flex">
+            <div class="col-sm-8 d-inline-flex">
+                <div class="col-sm-3 d-inline-flex">
+                
                     <div class="btn-container">
-
+                      
                         <label class="switch btn-color-mode-switch">
+                           
                             <input type="checkbox" name="color_mode" id="color_mode" value="1" (change)="switchBoard()">
-                            <label for="color_mode" data-on="Team Tasks" data-off="My Tasks"
+                            <label for="color_mode" data-on="Team" data-off="My"
                                 class="btn-color-mode-switch-inner"></label>
                         </label>
                     </div>
                 </div>
-                <div class="col-sm-7 col-12 d-inline-flex">
+                <div class="col-sm-9 d-inline-flex" style="justify-content: flex-end;">
                     <progress-path-scrum-search-box (search)="searchData($event, 'html')"
                         (searchString)="getSearchString($event)">
                     </progress-path-scrum-search-box>
                 </div>
             </div>
-            <div>
+            <div class="col-sm-4 d-inline-flex">
                 <a class="btn app-btn" href="javascript:void(0);" (click)="addTask()">
                     <i class="fa fa-plus" aria-hidden="true"></i>
-                    <span>Add New Task</span>
+                    <span>Add Task</span>
                 </a>
-            </div>
-            <div>
+                &nbsp;
                 <a *ngIf="(sprintData | json) != '{}'" class="btn app-btn" href="javascript:void(0);"
                     (click)="finishSprint()">
                     <span>Finish Sprint</span>

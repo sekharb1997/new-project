@@ -49,8 +49,8 @@
           <img style="width: 18px; height: 18px; margin-left:20px;" src="assets/icons/Vector.png" id="btn"/>
         </div>
         <hr style="background-color: rgb(0, 58, 128); margin-top: 0px;">
-        <ul class="nav-list" *ngIf="securityRights('STUDENT_VERFIFICATION_VIEW')">
-          <li (click)="closeSettingReports()">
+        <ul class="nav-list">
+          <li (click)="closeSettingReports()" *ngIf="securityRights('STUDENT_VERFIFICATION_VIEW')">
             <a [routerLink]="['/student-verification']" routerLinkActive="active">
                 <i class="fa fa-graduation-cap" aria-hidden="true"></i>
               <span class="link_name">Verification</span>

@@ -24,7 +24,7 @@ export class AddEditSprintComponent implements OnInit {
         showWeekNumbers: false,
         adaptivePosition: true
     };
-    statusList: any = ['Not Started', 'In Progress', 'Completed', 'Future'];
+    statusList: any = [ 'Future', 'In Progress', 'Completed'];
     sprintForm: FormGroup;
     isFormSubmitted: boolean;
     isEdit: boolean;
@@ -55,10 +55,7 @@ export class AddEditSprintComponent implements OnInit {
             deptName: [this.department, Validators.required],
             startDate: [new Date(), [Validators.required]],
             endDate: [new Date(), [Validators.required]],
-            retrospectPoints: ['', [Validators.required]],
-            goals: ['', [Validators.required]],
-            achievements: ['', [Validators.required]],
-            status: ['Not Started', Validators.required],
+            status: ['Future', Validators.required],
             recordStatus: ['CURRENT', Validators.required]
         });
     }
@@ -71,9 +68,6 @@ export class AddEditSprintComponent implements OnInit {
             deptName: this.department,
             startDate: sprintData.startDate ? DateUtility.stringToDate(sprintData.startDate) : '',
             endDate: sprintData.endDate ? DateUtility.stringToDate(sprintData.endDate) : '',
-            retrospectPoints: sprintData.retrospectPoints,
-            goals: sprintData.goals,
-            achievements: sprintData.achievements,
             status: sprintData.status
         };
         this.sprintForm.patchValue(data);

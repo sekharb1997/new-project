@@ -45,6 +45,11 @@ export class DesignSetupComponent implements OnInit {
         this.productService.getPersonalizedProductDesignsBySchool(this.profileType).subscribe((response) => {
             this.loading = false;
             this.productDesigns = response;
+        },(error) => {
+            if(error.status === 406)
+            {
+                this.productDesigns = [];
+            }
         })
     }
 

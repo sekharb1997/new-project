@@ -1,5 +1,14 @@
 <section>
-    <div class="container-fluid mb-5 card class1">
+    <div class="container-fluid">
+        <div class="app-box filter-panel"  *ngIf="securityRights('DASHBOARD_VIEW')">
+            <div class="col-auto col-sm-6 col-12 d-inline-flex">
+                <ng-select [items]="allDepartments" [(ngModel)]="department"
+          placeholder="Select Department" (change)="changeDepartment()"></ng-select>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container-fluid mb-5 card">
         <div class="app-box">
             <div class="title-row">
                 <span class="title mr-5">Dashboard</span>
@@ -8,8 +17,9 @@
             </div>
             <div>
                 <div class="row card_mb_20">
+                    <ng-container *ngIf="!securityRights('DASHBOARD_VIEW')">
                     <div class="col-md-6">
-                        <div class="app-box">
+                        <div class="app-box" style="margin-left: 0%;max-width: 100%">
                             <div class="title-row">
                                 <span class="title">My Task Status</span>
                             </div>
@@ -18,7 +28,7 @@
                                     <ngx-charts-bar-vertical [view]="view" [results]="myTaskStatusList"
                                         [xAxis]="showXAxis" [yAxis]="showYAxis" [showXAxisLabel]="showXAxisLabel"
                                         [showYAxisLabel]="showYAxisLabel" [showGridLines]="false"
-                                        [scheme]="colorScheme">
+                                        [scheme]="colorSchemes" [showDataLabel]="true">
                                         <ng-template #tooltipTemplate let-model="model">
                                             <pre class="tooltip-css">{{model.name}}: {{model.value}}</pre>
                                         </ng-template>
@@ -34,7 +44,7 @@
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="app-box">
+                        <div class="app-box" style="margin-left: 0%;max-width: 100%">
                             <div class="title-row">
                                 <span class="title">Team Task Status</span>
                             </div>
@@ -43,8 +53,8 @@
                                     *ngIf="teamTaskStatusList && teamTaskStatusList.length > 0; else elseTeamTaskChart">
                                     <ngx-charts-bar-vertical [view]="view" [results]="teamTaskStatusList"
                                         [xAxis]="showXAxis" [yAxis]="showYAxis" [showXAxisLabel]="showXAxisLabel"
-                                        [showYAxisLabel]="showYAxisLabel" [showGridLines]="false"
-                                        [scheme]="colorScheme">
+                                        [showYAxisLabel]="showYAxisLabel" [showGridLines]="false" [showDataLabel]="true"
+                                        [scheme]="colorSchemes">
                                         <ng-template #tooltipTemplate let-model="model">
                                             <pre class="tooltip-css">{{model.name}}: {{model.value}}</pre>
                                         </ng-template>
@@ -59,10 +69,78 @@
                             </div>
                         </div>
                     </div>
+                </ng-container>
+                <ng-container *ngIf="securityRights('DASHBOARD_VIEW')">
+                    <div class="col-md-6">
+                        <div class="app-box" style="margin-left: 0%;max-width: 100%">
+                            <div class="title-row">
+                                <span class="title">Team Task Status</span>
+                            </div>
+                            <div class="app-list">
+                                <div
+                                    *ngIf="teamTaskStatusList && teamTaskStatusList.length > 0; else elseTeamTaskChart">
+                                    <ngx-charts-bar-vertical [view]="view" [results]="teamTaskStatusList"
+                                        [xAxis]="showXAxis" [yAxis]="showYAxis" [showXAxisLabel]="showXAxisLabel"
+                                        [showYAxisLabel]="showYAxisLabel" [showGridLines]="false" [showDataLabel]="true"
+                                        [scheme]="colorSchemes">
+                                        <ng-template #tooltipTemplate let-model="model">
+                                            <pre class="tooltip-css">{{model.name}}: {{model.value}}</pre>
+                                        </ng-template>
+                                    </ngx-charts-bar-vertical>
+                                </div>
+                                <ng-template #elseTeamTaskChart>
+                                    <div class="empty-punch">
+                                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                        <p class="empty-message">Team Task Status don't exist.</p>
+                                    </div>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
                 </div>
                 <div class="row card_mb_20">
-                    <div class="col-md-6">
-                        <div class="app-box">
+                    <div class="col-md-12">
+                        <div class="app-box" style="margin-left: 0%; max-width: 100%">
+                            <div class="title-row">
+                                <span class="title">Aging Report</span>
+                            </div>
+                            <div>
+                                <div
+                                    *ngIf="agingReport && agingReport.length > 0; else elseAgingChart">
+                                    <div class="row">
+                                        <div class="col-md-12 col-12" style="height: 290px;display: flex; justify-content: center">
+                                            <ngx-charts-pie-chart [view]="view1" [results]="agingReport" [legend]="false"
+                                                legendPosition="bottom" [scheme]="randomColourScheme" [labels]="false"
+                                                legendTitle="" [doughnut]="true">
+                                            </ngx-charts-pie-chart>
+                                        </div>
+                                        <div class="col-md-12 col-12 custom-legend-main"
+                                            style="display: inline-flex; justify-content: center;">
+                                            <div class="custom-legend-all-assignments"
+                                                *ngFor="let d of agingReport; let i = index"><span
+                                                    class="color-box"
+                                                    [ngStyle]="{'background-color': randomColourScheme?.domain[i]}"></span>{{
+                                                d?.legend
+                                                }}
+                                                <br /><b>{{ d?.value }}</b>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <ng-template #elseAgingChart>
+                                    <div class="empty-punch">
+                                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                                        <p class="empty-message">Aging Report don't exist.</p>
+                                    </div>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row card_mb_20">
+                    <div class="col-md-12">
+                        <div class="app-box" style="margin-left: 0%; max-width: 100%;">
                             <div class="title-row">
                                 <span class="title">All Task Report</span>
                             </div>
@@ -100,44 +178,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="app-box">
-                            <div class="title-row">
-                                <span class="title">Aging Report</span>
-                            </div>
-                            <div>
-                                <div
-                                    *ngIf="agingReport && agingReport.length > 0; else elseAgingChart">
-                                    <div class="row">
-                                        <div class="col-md-12 col-12" style="height: 290px;display: flex; justify-content: center">
-                                            <ngx-charts-pie-chart [view]="view1" [results]="agingReport" [legend]="false"
-                                                legendPosition="bottom" [scheme]="randomColourScheme" [labels]="false"
-                                                legendTitle="" [doughnut]="true">
-                                            </ngx-charts-pie-chart>
-                                        </div>
-                                        <div class="col-md-12 col-12 custom-legend-main"
-                                            style="display: inline-flex; justify-content: center;">
-                                            <div class="custom-legend-all-assignments"
-                                                *ngFor="let d of agingReport; let i = index"><span
-                                                    class="color-box"
-                                                    [ngStyle]="{'background-color': randomColourScheme?.domain[i]}"></span>{{
-                                                d?.legend
-                                                }}
-                                                <br /><b>{{ d?.value }}</b>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <ng-template #elseAgingChart>
-                                    <div class="empty-punch">
-                                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
-                                        <p class="empty-message">Aging Report don't exist.</p>
-                                    </div>
-                                </ng-template>
-                            </div>
-                        </div>
                     </div>
-                </div>
             </div>
         </div>
     </div>

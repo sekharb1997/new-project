@@ -7,6 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { CdkDragDrop, moveItemInArray, transferArrayItem } from "@angular/cdk/drag-drop";
 import { StartSprintComponent } from './start-sprint/start-sprint.component';
+import { ViewTaskInfoComponent } from '../../components/view-task-info/view-task-info.component';
 
 @Component({
   selector: 'app-sprints-planning',
@@ -15,6 +16,7 @@ import { StartSprintComponent } from './start-sprint/start-sprint.component';
 })
 export class SprintsPlanningComponent implements OnInit {
   oneAtATime = true;
+  AddTaskModal: BsModalRef;
   customClass = 'customClass';
   departmentOptions: any = [];
   department: any;
@@ -185,7 +187,7 @@ export class SprintsPlanningComponent implements OnInit {
       department: this.department
     };
   
-    this.sprintModalRef = this.modalService.show(StartSprintComponent, { initialState, class: "modal-lg" });
+    this.sprintModalRef = this.modalService.show(StartSprintComponent, { initialState, class: "modal-lg" ,backdrop:'static'});
     this.sprintModalRef.content.onClose.subscribe((result) => {
       if (result) {
         this.submit();
@@ -195,6 +197,32 @@ export class SprintsPlanningComponent implements OnInit {
 
   securityRights(group: string) {
     return this.roleService.securityRights(group);
+  }
+
+  viewTask(rowIndex,type)
+  {
+    console.log('item'+JSON.stringify(this.sprintData))
+    let initialState ;
+    if(type=='backlog')
+    {
+      initialState = {taskInfo :this.backlogSprintData[rowIndex]};
+    }
+    else
+    {
+      initialState = { taskInfo : this.sprintData.tasksBySprint[rowIndex]}
+    }
+    this.AddTaskModal = this.modalService.show(ViewTaskInfoComponent, {initialState, class:"modal-xl",backdrop:'static', }); 
+  }
+
+  viewSprintTask(rowIndex,type)
+  {
+    console.log('item'+JSON.stringify(type))
+    let initialState ;
+    
+    
+      initialState = { taskInfo : type[rowIndex]}
+    
+    this.AddTaskModal = this.modalService.show(ViewTaskInfoComponent, {initialState, class:"modal-xl",backdrop:'static', }); 
   }
 
 }

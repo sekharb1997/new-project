@@ -1,0 +1,87 @@
+<section>
+    <div class="container-fluid  ">
+      <form class="app-box filter-panel" [formGroup]="allocationForm">
+        <div class="col-auto col-sm-6 col-12 d-inline-flex">
+        <div class="col-md-4">
+          <ng-select [items]="allDepartments" formControlName="department"
+          placeholder="Select Department" (change)="sendData($event)"></ng-select>
+        </div>
+        <div class="col-md-4">
+            <ng-select [items]="allSprints" bindLabel="sprintName" bindValue="sprintId" formControlName="sprintId"
+          placeholder="Select Sprint"></ng-select>
+        </div>
+        <div class="col-1">
+            <button class="app-btn outline" (click)="getAllocationReport()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+        </div>
+       
+        </div>
+        <div>
+
+        </div>
+    </form>
+    
+    <div class="app-box mb-5" *ngIf="allocationData && allocationData.length > 0; else elseBlock">
+        <div class="row title-row">
+          <div class="col-m-2">
+            <span class="title">Allocation Report</span>
+          </div>
+     
+          <div class="col">
+            <div class="row filter-inputs justify-content-end">
+              <div class="mr-3">
+                <button class=" app-btn float-right" type="button" (click)="download()">
+                  <i class="fa fa-download" aria-hidden="true"></i>&nbsp;Download</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ngx-datatable id="allocation-report" #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+        [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="allocationData"
+        [externalPaging]="false" >
+        <ngx-datatable-column [flexGrow]="0.4" name="S.No">
+            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                {{ rowIndex + 1 }}
+            </ng-template>
+        </ngx-datatable-column>
+              <ngx-datatable-column [flexGrow]="1" name="Employee Name" >
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ row.empName }}
+                </ng-template>
+              </ngx-datatable-column>
+              <ngx-datatable-column [flexGrow]="1" name="Spent Hours" >
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ row.spentHours }}
+                </ng-template>
+              </ngx-datatable-column>
+              <ngx-datatable-column [flexGrow]="1" name="Available Hours" >
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ row.availableHours }}
+                </ng-template>
+              </ngx-datatable-column>
+              <ngx-datatable-column [flexGrow]="1" name="Completed Hours" >
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ row.completedTasksHours }}
+                </ng-template>
+              </ngx-datatable-column>
+              <ngx-datatable-column [flexGrow]="1" name="Pending Hours" >
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ row.pendingTasksHours }}
+                </ng-template>
+              </ngx-datatable-column>
+              <ngx-datatable-column [flexGrow]="1" name="Percentage Allocation" >
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ row.percentageAllocation }}
+                </ng-template>
+              </ngx-datatable-column>
+          
+    </ngx-datatable>
+        </div>
+        <ng-template #elseBlock>
+          <div class="app-box mb-5 empty-punch">
+              <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+              <p class="empty-message">Please enter filter to view the records.</p>
+          </div>
+      </ng-template>
+     </div>
+    </section>
+  

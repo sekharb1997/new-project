@@ -1,11 +1,52 @@
+
 <div class="title-row">
     <div class="title">
-        <i class="fa fa-times mr-3" (click)="close.emit()"></i>
+        <i class="fa fa-times mr-3" (click)="closeReport.emit()"></i>
         Reports
     </div>
 </div>
 <div class="row m-0">
     <div class="col-12 px-0">
-       
+        <accordion [isAnimated]="true" [closeOthers]="true">
+
+            <accordion-group>
+                <button class="btn-block report-header  clearfix" accordion-heading (click)="passRoute()">
+                    <div class="pull-left float-left">Departmentwise Due and Overdue Report</div>
+                </button>
+            </accordion-group>
+            <accordion-group>
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Employeewise Task Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <app-task-filter (reportClick)="reportClick(reports.empsummery, $event)"></app-task-filter>
+            </accordion-group>
+            <accordion-group>
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Completed Sprints</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <app-completed-sprint-filter (reportClick)="reportClick(reports.compleatedTask, $event)"></app-completed-sprint-filter>
+            </accordion-group>
+            <accordion-group>
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Overdue Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <app-overdue-filter (reportClick)="reportClick(reports.overDueSummery, $event)"></app-overdue-filter>
+            </accordion-group>
+            <accordion-group>
+                <button class="btn-block report-header  clearfix" accordion-heading (click)="reportRoute()">
+                    <div class="pull-left float-left">Completed Task Report</div>
+                </button>
+            </accordion-group>
+            <accordion-group>
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Allocation Task Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <allocation-report-filter (reportClick)="reportClick(reports.allocationReport, $event)"></allocation-report-filter>
+            </accordion-group>
+        </accordion>
     </div>
 </div>

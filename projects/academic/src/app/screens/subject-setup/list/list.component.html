@@ -1,5 +1,5 @@
 <section>
-    <div class="container-fluid class1" [formGroup]=frmRequest>
+    <div class="container-fluid  " [formGroup]=frmRequest>
         <div class="row title-row">
             <div class="col-12">
                 <div class="alert alert-primary" role="alert">
@@ -8,12 +8,12 @@
             </div>
         </div>
         <div class="app-box filter-panel">      
-            <div class="d-inline-flex">
+           <!--<div class="d-inline-flex">
                 <a *ngIf="securityRights('SUBJECT_SETUP_ADD')" class="btn app-btn class2" href="javascript:void(0);" (click)="openQuickFix()">
                     
                     <span><i class="fa fa-bolt"></i>&nbsp;&nbsp;Quick Setup</span>
                 </a>
-            </div>&nbsp;&nbsp;  
+            </div>&nbsp;&nbsp;   --> 
             <div class="d-inline-flex">
                 <a *ngIf="securityRights('SUBJECT_SETUP_ADD')" class="btn app-btn class3" href="javascript:void(0);" (click)="addSubjectSetup()">
                     <i class="fa fa-plus" aria-hidden="true"></i>

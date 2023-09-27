@@ -1,0 +1,18 @@
+<form class="row form-body " novalidate [formGroup]="filterForm" (ngSubmit)="viewSummaryReport()">
+    <div class="col-12 form-group my-2">
+        <ng-select [items]="allEmployees" formControlName="employeeProfileId" bindLabel="fullName" bindValue="employeeProfileId" placeholder="Select Employee Name"
+        [multiple]="false" (change)="changeEmployee()">
+   </ng-select>
+    </div>
+    
+    <div class="col-12 form-group my-2">
+        <ng-select [items]="allSprints" bindLabel="sprintName" bindValue="sprintId" formControlName="sprintId"
+                    placeholder="Select Sprints" ></ng-select>
+    </div>
+    <div class="col-12 form-group my-2" *ngIf="filterForm?.value.requestType === 'CLASSROOM_WISE'">
+    </div>
+    <div class="col-12 my-2 ">
+        <button class="app-btn float-right" [disabled]="filterForm.invalid" type="submit"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>
+

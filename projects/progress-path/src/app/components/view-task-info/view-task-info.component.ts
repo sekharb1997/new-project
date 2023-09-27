@@ -2,7 +2,12 @@ import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
 import { EmployeeService, Images } from "@hr-core";
 import { Input } from "hammerjs";
-import { BsModalRef } from "ngx-bootstrap/modal";
+import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
+import { AddEditTaskComponent } from "../add-task/add-edit-task.component";
+import { ProtrackService } from "../../core/service/protrack.service";
+import { Comment } from  "../../core/constant/common.constant";
+import { ProgressPathService } from "../../core/service/progress-path.service";
+import { AngularEditorConfig } from "@kolkov/angular-editor";
 
 @Component({
     templateUrl: "./view-task-info.component.html",
@@ -10,31 +15,95 @@ import { BsModalRef } from "ngx-bootstrap/modal";
 })
 
 export class ViewTaskInfoComponent implements OnInit{
-    
-    taskInfo:any;
 
-
+    files:File[] =[];    
+    AddTaskModal: BsModalRef;
+    taskInfo:any = {};
+    HistoryComm:any = [];
+    comments=[];
+    showComments = false;
     ViewTaskForm: FormGroup;
     employees: any;
+    showHistoryTable: boolean = false;
+    showCommentsSection: boolean = false;
+    lastComment: any;
+
+    newComment: Comment = {
+        taskId : this.taskInfo.taskId,
+        comment : ''
+    };
+
+    config: AngularEditorConfig = {
+        editable: false,
+        spellcheck: true,
+        height: '15rem',
+        minHeight: '5rem',
+        placeholder: 'Enter description here...',
+        translate: 'no',
+        defaultParagraphSeparator: 'p',
+        defaultFontName: 'Arial',
+        showToolbar:false,
+        toolbarHiddenButtons: [
+          ['bold']
+        ],
+        customClasses: [
+          {
+            name: "titleText",
+            class: "titleText",
+            tag: "h1",
+          }
+        ]
+      };
+    
+    
 
     constructor(private bsModalRef: BsModalRef,
         private formBuilder: FormBuilder,
-        private employeeService: EmployeeService)
+        private employeeService: EmployeeService,
+        private modalService: BsModalService,
+        private proSrvc:ProtrackService,
+        private progressService : ProgressPathService)
     {
 
     }
     ngOnInit(): void {
        this.createForm();
        this.getAllEmployees();
+       this.getcomments();
+       this.getAllFilesInFolder();
+       this.postcomments();
+       this.lastComment = this.comments[this.comments.length - 1];
 
+console.log(this.lastComment,'last comm')
+    }
+
+    getAllFilesInFolder()
+    {
+        this.progressService.getAllFilesInFolder(this.taskInfo.taskId).subscribe((res) => {
+              this.files = res;
+            this.files.forEach(file => {
+                console.log('type '+file.type);
+            })
+            console.log("res "+JSON.stringify(res));
+        })
     }
     
     createForm()
     {
         this.ViewTaskForm = this.formBuilder.group({
+            description:[this.taskInfo?.description]
+        })
+    }
+
+    showHistory(){
+        this.proSrvc.getHistoryComment(this.taskInfo?.taskId).subscribe(res =>{
+        console.log(res,'His');
+        this.HistoryComm = res;
+        console.log(this.HistoryComm,'Hiscomm');
 
         })
     }
+
 
     close() {
         this.bsModalRef.hide();
@@ -78,4 +147,61 @@ export class ViewTaskInfoComponent implements OnInit{
         }, error => {
         })
     }
+
+    editTask()
+    {
+        this.bsModalRef.hide();
+        console.log("b4 "+JSON.stringify(this.taskInfo))
+        const initialState = { taskInfo:this.taskInfo,
+            isEdit: true};
+        this.AddTaskModal = this.modalService.show(AddEditTaskComponent, {initialState, class:"modal-xl",backdrop:'static', });
+    }
+
+    historySelected()
+    {
+        this.showHistoryTable = true;
+        this.showCommentsSection = false;
+        this.showHistory();
+    }
+
+    commentsSelected()
+    {
+        this.showHistoryTable = false;
+        this.showCommentsSection = true;
+    }
+
+    getcomments(){
+
+        this.proSrvc.getCommentS(this.taskInfo.taskId).subscribe(res =>{
+            this.comments = res;
+            console.log(this.comments,'getcomments');
+        })
+    }
+
+    toggleComments() {
+        this.showComments = !this.showComments;
+        // this.comments = this.comments.slice(0, -1);
+      }
+
+    postcomments(){
+        this.newComment.taskId =  this.taskInfo.taskId;
+        if (this.newComment.comment.trim() !== '') {
+        this.proSrvc.PostCommentS(this.newComment).subscribe(res =>{
+        console.log(this.comments,'postcomments');
+        this.getcomments();
+        this.newComment.comment = "";
+
+        })
+    }
+    }
+    viewDocument(url)
+    {
+        window.open(url, '_blank');
+    }
+    cancelComment() {
+        this.newComment.comment = "";
+
+
+    }
+
 }

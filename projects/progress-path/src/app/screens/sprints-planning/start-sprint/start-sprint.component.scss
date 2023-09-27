@@ -7,3 +7,52 @@
 .save-btn {
   padding: 10px 30px;
 }
+
+::ng-deep.cal-day-selected,
+    .cal-day-selected:hover {
+    color: #ffffff !important;
+    // border-radius: 50%;
+    position: relative !important;
+    background-color: #5B50FF !important;
+    // padding: 1px 12px 1px 12px !important;
+    opacity: 1 !important;
+}
+
+
+
+::ng-deep.cal-month-view .cal-day-cell {
+  // border: none !important;
+  min-height: 60px !important;
+
+}
+
+::ng-deep.cal-month-view .cal-header {
+  background-color: transparent !important;
+}
+
+::ng-deep.cal-month-view .cal-cell-top {
+  min-height: 60px !important;
+}
+
+::ng-deep.cal-month-view .cal-events {
+  justify-content: center;
+}
+
+::ng-deep .cal-day-badge {
+  display: none !important;
+}
+
+::ng-deep.cal-month-view .cal-day-cell.cal-today {
+  background-color: transparent !important;
+}
+
+::ng-deep.cal-month-view .cal-day-cell.cal-today .cal-day-number {
+  font-size: 1.2em;
+  display: block;
+  padding: 1px 9px 1px 9px;
+  color: #ffffff;
+  border-radius: 50%;
+  position: relative;
+  background-color: #337ab7;
+  opacity: 1 !important;
+}

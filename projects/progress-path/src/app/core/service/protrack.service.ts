@@ -12,8 +12,6 @@ export class ProtrackService extends CRUDService<any> {
 
   constructor(private http: HttpClient, protected baseService: BaseService) {
     super(baseService, APIConstant.progressPath + "/");
-
-
   }
 
 
@@ -44,5 +42,17 @@ export class ProtrackService extends CRUDService<any> {
     return this.baseService.post(`${APIConstant.searchProBoard}?departmentName=${params}`, data);
   }
 
+  getHistoryComment(taskId): Observable<any>{
+    return this.baseService.get<any>(`${APIConstant.getCardHistory}` + "?taskId="+taskId);
+  }
+
+
+  getCommentS(taskId): Observable<any>{
+    return this.baseService.get<any>(`${APIConstant.getComments}`+ "by-taskid?taskId="+taskId);
+  }
+
+  PostCommentS(data:any): Observable<any>{
+    return this.baseService.post<any>(APIConstant.postComments,data);
+  }
 
 }

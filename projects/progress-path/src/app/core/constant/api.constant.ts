@@ -17,7 +17,9 @@ export const APIConstant = {
     getAllTasksStatisticsByDeptName: `${apiPath}/progresspath/taskdefinition/task-statistics/by-deptname`,
     employeeInfo: `${apiPath}/hr/employees`,
     getAllTasks: `${apiPath}/progresspath/taskdefinition/getAll/EmployeeProfileId`,
+    getAllTasksByDepartmentName:`${apiPath}/progresspath/taskdefinition/getAll/DepartmentName`,
     getAgingReport: `${apiPath}/progresspath/taskdefinition/task-agingreport/by-empid`,
+    getAgingReportByDept: `${apiPath}/progresspath/taskdefinition/task-agingreport/bydepartmentName`,
     searchProBoard: `${apiPath}/progresspath/taskdefinition/search`,
     tasksByDeptName: `${apiPath}/progresspath/taskdefinition/getAllTasks/responsibleTeam`,
     searchWithString: `${apiPath}/progresspath/taskdefinition/search`,
@@ -31,7 +33,13 @@ export const APIConstant = {
     moveFromActiveToBacklog: `${apiPath}/progresspath/taskdefinition/backlog`,
     startSprint: `${apiPath}/progresspath/sprintdefinition/start-sprint`,
     activeSprint: `${apiPath}/progresspath/sprintdefinition/activeSprint`,
-    incompletedTasks: `${apiPath}/progresspath/taskdefinition/incomplete-tasks`
+    incompletedTasks: `${apiPath}/progresspath/taskdefinition/incomplete-tasks`,
+    addHolidays: `${apiPath}/progresspath/sprintholiday/list`,
+    getCardHistory:`${apiPath}/progresspath/history/by-taskid`,
+    getComments:`${apiPath}/progresspath/comments/`,
+    postComments:`${apiPath}/progresspath/comments`,
+    allocationReport:`${apiPath}/progresspath/reports/allocations`,
+    overDueData:`${apiPath}/progresspath/taskdefinition/getalloverduerange/by-departments`,
 };
 
 export const PublicAPI = [];

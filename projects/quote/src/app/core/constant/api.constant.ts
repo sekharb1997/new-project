@@ -79,6 +79,13 @@ export const APIConstant = {
     getMilesotne: `${apiPath}/quoteapp/sysadmin/notification`,
     getAllNotification:`${apiPath}/quoteapp/sysadmin/notification/milestone`,
     taskDefinition: `${apiPath}/quoteapp/sysadmin/taskdef`
+    allSchool: `${apiPath}/quoteapp/sysadmin/schoolInfo/all`,
+    getSchool: `${apiPath}/quoteapp/sysadmin/schoolInfo`,
+    createSchool: `${apiPath}/quoteapp/sysadmin/schoolInfo/create-schoolInfo`,
+    getSchoolByCode: `${apiPath}/quoteapp/sysadmin/schoolInfo/onlineStoreDataBySchoolCode`,
+    allMilestoneStatus: `${apiPath}/quoteapp/sysadmin/milestones/all`,
+    protendTasks: `${apiPath}/progresspath/taskdefinition/prontedTasks/byAssociatedSchoolCode`,
+    schoolTasks: `${apiPath}/progresspath/taskdefinition/schoolTasks/byAssociatedSchoolCode`
 };
 
 export const PublicAPI = [];

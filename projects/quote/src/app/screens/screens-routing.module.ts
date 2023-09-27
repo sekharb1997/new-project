@@ -34,6 +34,8 @@ import { SystemAdminOrderSummaryReport } from "./sa-order-summary-report/sa-orde
 import { SystemAdminCustomerSummaryReport } from "./sa-customer-summary-report/sa-customer-summary-report.component";
 import { SystemAdminCustomerDetailedReport } from "./sa-customer-detailed-report/sa-customer-detailed-report.component";
 import { MilestoneSetupComponent } from "./milestone-setup/milestone-setup.component";
+import { OnBoardingComponent } from "./onboarding/onboarding.component";
+import { AddEditOnBoardingComponent } from "./onboarding/add-edit/add-edit.component";
 
 const routes: Routes = [
     {
@@ -41,7 +43,12 @@ const routes: Routes = [
         canActivate: [AuthGuard],
         component: ScreensComponent,
         children: [
-            { path: '', redirectTo: 'publisher-preferences', pathMatch: 'full', },
+            { path: '', redirectTo: 'onboarding', pathMatch: 'full', },
+            {
+                path: "onboarding",
+                loadChildren: () => import("./onboarding/onboarding.module").then(m => m.OnBoardingModule),
+            },
+            // { path: "onboarding", component: OnBoardingComponent },
             { path: "publisher-preferences", component: PublisherPreferenceComponent ,canActivate:[QuotationGuard]},
             { path: "notebook-preferences", component: NoteBookPreferenceComponent },
             { path: "stationery-preferences", component: StationeryPreferenceComponent },
@@ -105,7 +112,7 @@ export const ScreensComponents = [
     AddEditGradeSetupComponent,
     SystemAdminOrderSummaryReport,
     SystemAdminCustomerSummaryReport,
-    SystemAdminCustomerDetailedReport,
+    SystemAdminCustomerDetailedReport
 ];
 
 export const ScreensEntryComponents = [];

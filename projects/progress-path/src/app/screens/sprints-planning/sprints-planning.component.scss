@@ -9,6 +9,12 @@
   overflow: hidden;
 }
 
+.sections{
+max-height: 350px;
+overflow-y: scroll;
+}
+
+
 .list-group-item {
   display: flex;
   flex-direction: row;
@@ -22,7 +28,7 @@
   border: none;
   font-size: 0.85rem;
   font-weight: 500;
-  cursor: move;
+  cursor: pointer;
   &.active {
       background-color: $app-color;
       border-color: $app-color;
@@ -85,6 +91,10 @@
 .scroll {
   max-height: 400px;
   overflow-y: auto;
+}
+
+.card-body{
+  cursor: pointer;
 }
 
 .user-image {

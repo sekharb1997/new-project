@@ -11,6 +11,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
         component: ScreensComponent,
         children: [
+
+         
             { path: '', redirectTo: "dashboard", pathMatch: 'full' },
             { path: "scrum-board", component: ProBoardComponent },
             {
@@ -29,6 +31,10 @@ const routes: Routes = [
                 path: "setting",
                 loadChildren: () => import("./setting/setting.module").then((m) => m.SettingModule),
             },
+            {
+                path: "report",
+                loadChildren: () => import("./report/report.module").then((m) => m.ReportModule),
+            },
         ],
     },
 ];
@@ -37,6 +43,7 @@ const routes: Routes = [
     imports: [RouterModule.forChild(routes)],
     exports: [RouterModule],
 })
+
 export class ScreensRoutingModule { }
 
 export const ScreensComponents = [

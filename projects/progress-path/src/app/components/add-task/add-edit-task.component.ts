@@ -6,7 +6,8 @@ import { NgxSpinnerService } from "ngx-spinner";
 import { EmployeeService } from "@hr-core";
 import { ProgressPathService } from "../../core/service/progress-path.service";
 import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
-import { DefaultDateOption, UploadService } from "projects/common/src/public-api";
+import { DateUtility, DefaultDateOption, UploadService } from "projects/common/src/public-api";
+import { AngularEditorConfig } from "@kolkov/angular-editor";
 
 @Component({
     templateUrl: "./add-edit-task.component.html",
@@ -19,6 +20,7 @@ export class AddEditTaskComponent implements OnInit {
     taskForm: FormGroup;
     imageUrl: any;
     uploadedFile: File;
+    taskInfo:any;
     uploadeFiles: File[] = [];
     onClose: Subject<boolean> = new Subject();
     isFormSubmitted: boolean;
@@ -32,6 +34,28 @@ export class AddEditTaskComponent implements OnInit {
         ...DefaultDateOption,
     };
 
+    config: AngularEditorConfig = {
+        editable: true,
+        spellcheck: true,
+        height: '15rem',
+        minHeight: '5rem',
+        placeholder: 'Enter description here...',
+        translate: 'no',
+        defaultParagraphSeparator: 'p',
+        defaultFontName: 'Arial',
+        showToolbar:false,
+        toolbarHiddenButtons: [
+          ['bold']
+        ],
+        customClasses: [
+          {
+            name: "titleText",
+            class: "titleText",
+            tag: "h1",
+          }
+        ]
+      };
+    
     
     constructor(private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
@@ -40,29 +64,49 @@ export class AddEditTaskComponent implements OnInit {
         private progressService : ProgressPathService,
         private uploadService : UploadService) {
         this.createForm();
+        
     }
 
     ngOnInit() {
         this.allEmployees();
         this.getDepartments();
+        if(this.isEdit)
+        {
+            this.setFormData();
+        }
     }
 
     private createForm() {
         this.taskForm = this.formBuilder.group({
             title:["", Validators.required],
             description:["", Validators.required],
-            assignedTo:[null, Validators.required],
+            assignedEmpId:[null, Validators.required],
             participants:[[]],
             responsibleTeam:["", Validators.required],
             dueDate:[new Date()],
             startDate:[new Date()],
             timeEstimateHours:[1, Validators.required],
+            actualTimeSpentHours:[0, Validators.required],
         });
     }
-
     private setFormData() {
-     
+        console.log(' taskInfo '+JSON.stringify(this.taskInfo))
+        const taskInfo: any = { ...this.taskInfo };
+        const data = {
+            dueDate: taskInfo?.dueDate ? DateUtility.stringToDate(taskInfo?.dueDate) : new Date(),
+            startDate: taskInfo?.dueDate ? DateUtility.stringToDate(taskInfo?.startDate) : new Date(),
+            title:taskInfo?.title,
+            description: taskInfo?.description,
+            assignedEmpId: taskInfo?.assignedEmpId,
+            participants: taskInfo?.participants,
+            responsibleTeam: taskInfo?.responsibleTeam,
+            timeEstimateHours:taskInfo?.timeEstimateHours,
+            actualTimeSpentHours:taskInfo?.actualTimeSpentHours,
+            taskId:taskInfo?.taskId,
+        };
+        this.taskForm.patchValue(data);
     }
+
 
     close() {
         this.bsModalRef.hide();
@@ -90,13 +134,34 @@ export class AddEditTaskComponent implements OnInit {
             });
         
         this.taskForm.get('participants').setValue(participant1)
-        console.log(this.taskForm.value);
-        this.progressService.addTask(this.taskForm.value).subscribe((response:any) => {
-            console.log(response);
-            this.uploadeFiles.forEach(file => {
-                this.UploadFilesForAssignment(response.taskId,file);
-            })
+        this.employees.forEach( emp => {
+            if(emp.employeeProfileId == this.taskForm.value.assignedEmpId)
+            {
+                this.taskForm.value['assignedTo']=emp.fullName;
+            }
         })
+        console.log(this.taskForm.value);
+        if(this.isEdit)
+        {
+            this.taskForm.value['statusId'] = this.taskInfo.statusId;
+            const request =  Object.assign({}, this.taskInfo, this.taskForm.value);
+            //request['taskId'] = this.taskInfo.taskId;
+            this.progressService.updateTask(request).subscribe((response:any) => {
+                console.log(response);
+                this.uploadeFiles.forEach(file => {
+                    this.UploadFilesForAssignment(response.taskId,file);
+                })
+            })
+        }
+        else
+        {
+            this.progressService.addTask(this.taskForm.value).subscribe((response:any) => {
+                console.log(response);
+                this.uploadeFiles.forEach(file => {
+                    this.UploadFilesForAssignment(response.taskId,file);
+                })
+            })
+        }
         this.onClose.next(true);
         this.bsModalRef.hide();
     }  
@@ -130,7 +195,7 @@ export class AddEditTaskComponent implements OnInit {
         this.error = '';
         if (uploadfile && taskId) {
             let fileName = taskId ;
-            this.uploadService.uploadDocument('ProgressPath', taskId+"/"+uploadfile.name, '', uploadfile).subscribe(() => {
+            this.uploadService.uploadDocument('ProgressPath', taskId+"/"+uploadfile.name, uploadfile.type, uploadfile).subscribe(() => {
                 this.spinner.hide();
             }, (error) => {
                 this.spinner.hide();

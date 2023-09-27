@@ -4,7 +4,7 @@
     </div>
     <div class="modal-body form-body">
         <div class="row">
-            <div class="col-12 form-group">
+            <div class="col-6 form-group">
                 <label class="required">Start Date</label>
                 <input type="text" class="form-control" placeholder="Start Date" formControlName="startDate"
                     #dp="bsDatepicker" aria-describedby="Start Date" [bsConfig]="bsConfig" bsDatepicker />
@@ -14,9 +14,7 @@
                 <validation-message [control]="sprintForm.controls.startDate" message="Start Date"
                     [isFormSubmitted]="isFormSubmitted"></validation-message>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-12 form-group">
+            <div class="col-6 form-group">
                 <label class="required">End Date</label>
                 <input type="text" class="form-control" placeholder="End Date" formControlName="endDate"
                     #dp1="bsDatepicker" aria-describedby="End Date" [bsConfig]="bsConfig" bsDatepicker />
@@ -35,6 +33,33 @@
                 <validation-message [control]="sprintForm.controls.goals" message="Goals"
                     [isFormSubmitted]="isFormSubmitted"></validation-message>
             </div>
+        </div>
+        <div class="row">
+            <!-- <div class="col-3"></div> -->
+            <div class="col-12">
+                <div class="calendar-header">
+                    <div style="display: flex;
+                    justify-content: space-evenly;">
+                        <div style="cursor: pointer;" mwlCalendarPreviousView [view]="view" (click)="previous($event)"
+                            [(viewDate)]="viewDate">
+                            <i class="fa fa-chevron-circle-left" aria-hidden="true"></i>
+                        </div>
+                        <div mwlCalendarToday [(viewDate)]="viewDate">
+                            <h5>{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</h5>
+                        </div>
+                        <div style="cursor: pointer;" mwlCalendarNextView [view]="view" [(viewDate)]="viewDate"
+                            (click)="next($event)">
+                            <i class="fa fa-chevron-circle-right" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                    <ng-container>
+                        <mwl-calendar-month-view [viewDate]="viewDate" [activeDayIsOpen]="activeDayIsOpen"
+                            [events]="indicators" (dayClicked)="dayClicked($event.day)">
+                        </mwl-calendar-month-view>
+                    </ng-container>
+                </div>
+            </div>
+            <!-- <div class="col-4"></div> -->
         </div>
         <div class="row mt-3" *ngIf="error">
             <div class="col-12 form-group">

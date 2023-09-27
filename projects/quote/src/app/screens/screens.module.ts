@@ -11,15 +11,15 @@ import { SidebarModule } from "ng-sidebar";
 import { TabsModule } from "ngx-bootstrap/tabs";
 import { AccordionModule } from "ngx-bootstrap/accordion";
 import { MilestoneSetupComponent } from './milestone-setup/milestone-setup.component';
-
-
-
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 
 @NgModule({
     declarations: [...ScreensComponents, ...ScreensEntryComponents, MilestoneSetupComponent],
     imports: [
         LayoutModule,
         ScreensRoutingModule,
+        LayoutModule,
+        FormsModule,
         SharedModule,
         TabsModule.forRoot(),
         BsDatepickerModule.forRoot(),
@@ -27,6 +27,7 @@ import { MilestoneSetupComponent } from './milestone-setup/milestone-setup.compo
         ModalModule.forRoot(),
         BsDropdownModule.forRoot(),
         DragDropModule,
+        ReactiveFormsModule,
         AccordionModule.forRoot(),
     ],
     entryComponents: [ScreensEntryComponents],

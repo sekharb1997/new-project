@@ -1,5 +1,5 @@
 <section>
-    <div class="container-fluid class1">
+    <div class="container-fluid  ">
         <div class="alert alert-primary" *ngIf="showNote" role="alert">
             <i class="fa fa-info-circle"></i>&nbsp;The subject order will be used in Progress Reports,
             Examination Schedules etc.
@@ -12,21 +12,28 @@
             <div class="col-sm-7 col-12 d-inline-flex">
                 <app-single-classroom [(value)]="classroomId" (valueChange)="classroomChanged($event)">
                 </app-single-classroom>
-                <button class="app-btn outline" style="margin-left: 10px;" (click)="filter()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+                <button class="app-btn outline" style="margin-left: 10px;" (click)="filter()"><i
+                        class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+            </div>
+
+            <div class="col-3 d-inline-flex" style="justify-content: end;">
+                <a *ngIf="classroomId" href="javascript:void(0);" class="btn app-btn" (click)="copySubjectSetup()">
+                    <i class="fa fa-plus" aria-hidden="true"></i>
+                    <span>Copy Setup</span>
+                </a>
             </div>
             <div class="col-sm-3 col-12 d-inline-flex">
-            <div class="d-inline-flex">
+                <!-- <div class="d-inline-flex">
                 <a *ngIf="securityRights('SUBJECT_SETUP_ADD')" class="btn app-btn" href="javascript:void(0);" (click)="openQuickFix()">
                     
                     <span><i class="fa fa-bolt"></i>&nbsp;&nbsp;Quick Setup</span>
                 </a>
-            </div>&nbsp;&nbsp;  
-
-            <a *ngIf="securityRights('SUBJECT_TEACHER_MAPPING_ADD')" [ngClass]="{'disabled-div' : !classroomId}" class="btn app-btn"
-                href="javascript:void(0);" (click)="classroomId && add()">
-                <i class="fa fa-plus" aria-hidden="true"></i>
-                <span>Add Subject</span>
-            </a>
+            </div>&nbsp;&nbsp;  -->
+                <a *ngIf="securityRights('SUBJECT_TEACHER_MAPPING_ADD')" [ngClass]="{'disabled-div' : !classroomId}"
+                    class="btn app-btn" href="javascript:void(0);" (click)="classroomId && add()">
+                    <i class="fa fa-plus" aria-hidden="true"></i>
+                    <span>Add Subject</span>
+                </a>
             </div>
         </div>
         <div class="app-box mb-5">
@@ -87,4 +94,5 @@
     confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
 </swal>
 
-<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Subject has been deleted." icon="success"> </swal>
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Subject has been deleted." icon="success">
+</swal>

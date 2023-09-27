@@ -9,46 +9,48 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="form-group">
-                    <span class="has-float-label">
-                        <label class="required">Title</label>
+                    <label class="required">Title</label>
                         <input type="text" class="form-control" formControlName="title" placeholder="Title"/>
-                    </span>
+                        
+                    
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-12">
                 <div class="form-group">
-                    <span class="has-float-label">
+                    
                         <label class="required">Description</label>
-                        <textarea rows="5" class="form-control" formControlName="description" placeholder="Description"></textarea>
-                    </span>
+                        <!--<textarea rows="5" class="form-control" formControlName="description" placeholder="Description"></textarea> -->
+                        <angular-editor formControlName="description" placeholder="Description" [config]="config">
+                        </angular-editor>
+                    
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-4">
                 <div class="form-group">
-                    <span class="has-float-label">
+                    
                         <label class="required">Assigned To</label>                          
-                            <ng-select [items]="employees" formControlName="assignedTo" placeholder=""
+                            <ng-select [items]="employees" formControlName="assignedEmpId" placeholder=""
                             bindLabel="fullName" bindValue="employeeProfileId">
                             </ng-select>
-                            <validation-message [control]="taskForm.controls.assignedTo" message="Assignee"
+                            <validation-message [control]="taskForm.controls.assignedEmpId" message="Assignee"
                                 [isFormSubmitted]="isFormSubmitted"></validation-message>
-                    </span>
+                    
                 </div>
             </div>
             <div class="col-sm-4">
                 <div class="form-group">
-                    <span class="has-float-label">
+                    
                         <label class="required">Responsible Team</label>                   
                         <ng-select [items]="departments" formControlName="responsibleTeam" placeholder=""
                             bindLabel="name" bindValue="name">
                             </ng-select>
                             <validation-message [control]="taskForm.controls.responsibleTeam" message="Responsible Team"
                                 [isFormSubmitted]="isFormSubmitted"></validation-message>
-                    </span>
+                    
                 </div>
             </div>
         </div>
@@ -104,6 +106,16 @@
                         <!-- <app-date-time-picker formControlName="dueDate" name="dueDate"></app-date-time-picker>   -->
                 </div>
             </div>
+
+            <div class="col-sm-4 form-group">
+                <div class="form-group">                    
+                        <label class="required">Actual Hours</label>    
+                        <div style="position: relative;">
+                            <input type="number" class="form-control" formControlName="actualTimeSpentHours" placeholder="Actual Hours"/>
+                        </div>       
+                        <!-- <app-date-time-picker formControlName="dueDate" name="dueDate"></app-date-time-picker>   -->
+                </div>
+            </div>
            
         </div>
 
@@ -116,6 +128,7 @@
             <div style="display:block;padding-left:15px;">    
                 <ng-container *ngIf="uploadeFiles && uploadeFiles.length >0">
                     <ng-container *ngFor = "let file of uploadeFiles">
+                       <div class="col-sm-12"> {{ file.name }}</div>
                         <img [src]="file.content" class="img app-image rounded" />
                         </ng-container>
                 </ng-container>

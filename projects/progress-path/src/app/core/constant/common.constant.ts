@@ -20,3 +20,8 @@ export const Type = {
     school: "School",
     collage: "Collage",
 };
+
+export interface Comment {
+    taskId:number,
+    comment:string,
+  }
