@@ -4,6 +4,8 @@
         Settings
     </div>
 </div>
+
+
 <div class="row m-0">
     <div class="col-12 px-0">
         <accordion [isAnimated]="true" [closeOthers]="true">
@@ -15,6 +17,16 @@
                 </button>
                 
             </accordion-group> 
+
+            <accordion-group >
+                <button class="btn btn-link btn-block report-header  clearfix" 
+                accordion-heading type="button" (click)="reportClick(reports.milestone, $event)">
+                    <div class="pull-left float-left">Milestone Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                
+            </accordion-group> 
+
          </accordion>
     </div>
 </div>

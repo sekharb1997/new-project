@@ -402,6 +402,58 @@ export class QuoteService extends CRUDService<any> {
         return this.baseService.get(`${APIConstant.systemAdminCustomerwiseDetailedReport}?${queryParams}`);
     }
 
+    postMileStone(data:any){
+        return this.baseService.post(`${APIConstant.postMilestone}`,data)
+    }
+
+    updateMileStone(data:any){
+        return this.baseService.put(`${APIConstant.postMilestone}`,data)
+    }
+
+    getMileStone(){
+        return this.baseService.get(`${APIConstant.postMilestone}/all`)
+    }
+    deleteMileStone(data:number){
+          return this.baseService.delete(`${APIConstant.postMilestone}?id=${data}`)
+    }
+    
+    deleteNotification(data:any){
+       return this.baseService.delete(`${APIConstant.getMilesotne}?id=${data}`)
+    }
+
+   addNotification(data:any){
+        return this.baseService.post(`${APIConstant.getMilesotne}`,data)
+    }
+    updateNotification(data:any){
+        return this.baseService.put(`${APIConstant.getMilesotne}`,data)
+    }
+
+    getAllNotifications(data: any){
+        return this.baseService.get(`${APIConstant.getAllNotification}?milestoneId=${data}`)
+    }
+
+    addTask(data:any){
+        return this.baseService.post(`${APIConstant.taskDefinition}`,data)
+    }
+    updateTask(data:any){
+        return this.baseService.post(`${APIConstant.taskDefinition}`,data)
+    }
+    getAllTasks(data:any){
+       return this.baseService.get(`${APIConstant.taskDefinition}/milestone?milestoneId=${data}`)
+    }
+    deleteTask(data:any){
+        return this.baseService.delete(`${APIConstant.taskDefinition}?id=${data}`)
+    }
+
+    changeOrder(fromOrder:number, to:number): Observable<any>{
+
+        const params = CommonUtility.convertObjectToParams({
+            fromOrder: fromOrder,
+            toOrder: to,
+        });
+        return this.baseService.put(`${APIConstant.postMilestone}/changeOrder?${params}`,null)
+    }
+  }
     getAllSchoolInfo() {
         const headers = {};
         headers["Authorization"] = `${window.sessionStorage.getItem(CommonConstant.token)}`;

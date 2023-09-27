@@ -10,6 +10,13 @@ import { SweetAlert2Module } from "@sweetalert2/ngx-sweetalert2";
 import { BsDatepickerModule } from "ngx-bootstrap/datepicker";
 import { NgxChartsModule } from "@swimlane/ngx-charts";
 import { AppCommonModule } from "projects/common/src/public-api";
+import { AddEditMilestoneComponent } from './components/add-edit-milestone/add-edit-milestone.component';
+import { AddEditNotificationComponent } from './components/add-edit-notification/add-edit-notification.component';
+import { AddEditTasksComponent } from './components/add-edit-tasks/add-edit-tasks.component';
+import { AngularEditorModule } from "@kolkov/angular-editor";
+
+
+
 const sharedModule = [
     CommonModule,
     FormsModule,
@@ -20,6 +27,7 @@ const sharedModule = [
     SweetAlert2Module,
     NgxChartsModule,
     AppCommonModule,
+    AngularEditorModule
 ];
 
 const sharedDirectives = [];
@@ -28,12 +36,16 @@ const entryComponents = [];
 
 const sharedPipes = [];
 
-const sharedComponents = [];
+const sharedComponents = [
+    AddEditMilestoneComponent,
+    AddEditNotificationComponent,
+    AddEditTasksComponent,
+];
 
 const sharedServices = [];
 @NgModule({
     imports: [...sharedModule, ModalModule.forRoot(), BsDatepickerModule.forRoot()],
-    declarations: [...sharedDirectives, ...sharedComponents, ...sharedPipes, ...entryComponents],
+    declarations: [...sharedDirectives, ...sharedComponents, ...sharedPipes, ...entryComponents, AddEditMilestoneComponent, AddEditNotificationComponent, AddEditTasksComponent],
     providers: [...sharedServices],
     exports: [...sharedModule, ...sharedDirectives, ...sharedComponents, ...sharedPipes],
     entryComponents: [...entryComponents],
