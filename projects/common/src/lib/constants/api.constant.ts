@@ -23,6 +23,7 @@ export const CommonAPIConstant = {
     otherIncomeExpenseCategory: `/finance/otherIncomeAndExpense/categories`,
     updateDocumentTemplate: `/documents/templates`,
     userAccess: `https://schooladminportal.com/auth/user-access`,
+    classroomsByTemplate: `/academics/reportCard/get-classroomids`,
 
 
 };

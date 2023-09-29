@@ -1,0 +1,75 @@
+<div class="modal-header">
+    <h4 class="title">Change Template</h4>
+    <div>
+        <button type="button" class="app-btn pull-right save-btn" *ngIf="isStepOne"
+            (click)="isStepTwo = true; isStepOne = false" [disabled]="!selectedTemplate">Next
+        </button>
+        <button type="button" class="app-btn pull-right save-btn" *ngIf="isStepTwo"
+            (click)="isStepOne = true; isStepTwo = false" [disabled]="!selectedTemplate">Prev
+        </button>
+        <button type="submit" class="app-btn pull-right mr-2 save-btn" *ngIf="isStepTwo"
+            (click)="chooseTemplate(issueSwal)" [disabled]="!selectedTemplate">Submit </button>
+        <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i
+                class="fa fa-times"></i>&nbsp;Cancel</button>
+    </div>
+</div>
+<div class="modal-body form-body">
+    <div class="row justify-content-center" *ngIf="isStepOne">
+        <div class="col-12">
+            <ngu-carousel #myCarousel [inputs]="carouselTile" [dataSource]="templateData">
+                <ngu-tile *nguCarouselDef="let item; let i = index">
+                    <span style="display: flex; justify-content: center;">{{i + 1}} / {{templateData?.length}}</span>
+                    <div class="banner" style="min-height: 200px">
+                        <app-single-preview [templateData]="item" (download)="download($event)"
+                            (selectedTemplate)="onCardClick($event)"></app-single-preview>
+                    </div>
+                </ngu-tile>
+                <button *ngIf="templateData && templateData.length > 1" NguCarouselPrev style="text-align: center; border: none;  font-size: 38px;
+                    position: absolute;left: 1%;top: 40%" class="leftRs" [style.opacity]="0.5">&lt;
+                </button>
+                <button *ngIf="templateData && templateData.length > 1" NguCarouselNext style="text-align: center; float: right; border: none;  font-size: 38px;
+                    position: absolute;left: 94%;top: 40%" class="rightRs" [style.opacity]="0.5">&gt;
+                </button>
+            </ngu-carousel>
+            <!-- <app-preview [templateData]="templateData" (download)="download($event)" (selectedTemplate)="onCardClick($event)"></app-preview> -->
+        </div>
+    </div>
+    <div *ngIf="isStepTwo">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <label for="routeType">Do want to change this template in other class/sections</label>
+                <div id="routeType">
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" [(ngModel)]="changeTemp" [ngModelOptions]="{standalone: true}" id="radioY"
+                            class="custom-control-input" value="true" />
+                        <label class="custom-control-label" for="radioY">Yes</label>
+                    </div>
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" [(ngModel)]="changeTemp" [ngModelOptions]="{standalone: true}" id="radioN"
+                            class="custom-control-input" value="false" />
+                        <label class="custom-control-label" for="radioN">No</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{changeTemp}}
+        <div class="row justify-content-center" *ngIf="changeTemp">
+            <div class="col-12">
+                <label>Classroom</label>
+                <app-report-card-multiple-classroom [(examType)]="examType" [(templateName)]="selectedTemplate.templateName"
+                    [(value)]="classroomIdList" (valueChange)="classroomChangedMultiple($event)">
+                </app-report-card-multiple-classroom>
+                <div class="app-text-danger" *ngIf="isFormSubmitted && !classroomIdList">Classroom is required
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row justify-content-center">
+        <div class="col-12">
+
+        </div>
+    </div>
+</div>
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Template has been selected successfully." icon="success"
+    (close)="saveClose()">
+</swal>
