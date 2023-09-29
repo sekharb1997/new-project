@@ -453,7 +453,7 @@ export class QuoteService extends CRUDService<any> {
         });
         return this.baseService.put(`${APIConstant.postMilestone}/changeOrder?${params}`,null)
     }
-  }
+  
     getAllSchoolInfo() {
         const headers = {};
         headers["Authorization"] = `${window.sessionStorage.getItem(CommonConstant.token)}`;

@@ -78,7 +78,7 @@ export const APIConstant = {
     postMilestone:`${apiPath}/quoteapp/sysadmin/milestones`,
     getMilesotne: `${apiPath}/quoteapp/sysadmin/notification`,
     getAllNotification:`${apiPath}/quoteapp/sysadmin/notification/milestone`,
-    taskDefinition: `${apiPath}/quoteapp/sysadmin/taskdef`
+    taskDefinition: `${apiPath}/quoteapp/sysadmin/taskdef`,
     allSchool: `${apiPath}/quoteapp/sysadmin/schoolInfo/all`,
     getSchool: `${apiPath}/quoteapp/sysadmin/schoolInfo`,
     createSchool: `${apiPath}/quoteapp/sysadmin/schoolInfo/create-schoolInfo`,
