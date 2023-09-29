@@ -61,7 +61,7 @@ export class ReportCardMultipleClassroomComponent implements OnInit, OnChanges {
     private structureTree(result: Tree[]): TreeviewItem[] {
         return result.map(item => {
             const parent = new TreeviewItem({
-                text: item['displayName'],
+                text: item['classroomName'],
                 value: item['classroomId'],
                 children: [],
                 checked: false
