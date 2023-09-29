@@ -41,19 +41,18 @@
                 <div id="routeType">
                     <div class="custom-control custom-radio custom-control-inline">
                         <input type="radio" [(ngModel)]="changeTemp" [ngModelOptions]="{standalone: true}" id="radioY"
-                            class="custom-control-input" value="true" />
+                            class="custom-control-input" value="Y" (click)="onClick($event)" />
                         <label class="custom-control-label" for="radioY">Yes</label>
                     </div>
                     <div class="custom-control custom-radio custom-control-inline">
                         <input type="radio" [(ngModel)]="changeTemp" [ngModelOptions]="{standalone: true}" id="radioN"
-                            class="custom-control-input" value="false" />
+                            class="custom-control-input" value="N" (click)="onClick($event)" />
                         <label class="custom-control-label" for="radioN">No</label>
                     </div>
                 </div>
             </div>
         </div>
-        {{changeTemp}}
-        <div class="row justify-content-center" *ngIf="changeTemp">
+        <div class="row justify-content-center" *ngIf="changeTemp === 'Y'">
             <div class="col-12">
                 <label>Classroom</label>
                 <app-report-card-multiple-classroom [(examType)]="examType" [(templateName)]="selectedTemplate.templateName"

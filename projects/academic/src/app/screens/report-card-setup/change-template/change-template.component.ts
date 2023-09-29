@@ -35,7 +35,7 @@ export class ChangeTemplateComponent implements OnInit {
         touch: true,
         easing: 'cubic-bezier(0, 0, 0.2, 1)'
     };
-    changeTemp: boolean;
+    changeTemp: any;
     isStepTwo: boolean = false;
     isStepOne: boolean = true;
     classroomIdList: any;
@@ -56,6 +56,14 @@ export class ChangeTemplateComponent implements OnInit {
 
     classroomChangedMultiple(item) {
         this.classroomIdList = item;
+    }
+
+    onClick(event) {
+        if (event.target.value === 'Y') {
+            this.changeTemp = 'Y';
+        } else {
+            this.changeTemp = 'N';
+        }
     }
 
     getPreviewTemplate() {
@@ -96,7 +104,8 @@ export class ChangeTemplateComponent implements OnInit {
         delete payload.previewUrl;
         delete (payload as any).description;
         payload['classroomIds'] = this.classroomIdList;
-        
+        console.log(payload)
+
         this._libService.updateDocumentTemplate(payload, this.chooseTemplateUrl).subscribe((data) => {
             this.spinner.hide();
             modal.fire();
