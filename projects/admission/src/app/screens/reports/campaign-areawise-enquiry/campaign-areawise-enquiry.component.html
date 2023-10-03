@@ -39,24 +39,6 @@
                     </button>
                 </ngu-carousel>
             </div>
-            <!-- <div class="col-sm-3" *ngFor="let stat of stats | keyvalue;" (click)="onStatClicked(stat.key)">
-                <div class="card text-white mb-3" [ngStyle]="{'background-color' : '#' + ('000000' + color).slice(-6)}">
-                    <div class="card-body">
-                        <h5 class="card-title">{{stat.key}}</h5>
-                        <div class="tiles-data" *ngIf="stat.value; else elseStudentCount">
-                            <div class="tiles-data-item" *ngFor="let s of stat.value">
-                                <h6 class="card-text">{{s?.count}}</h6>
-                                <p class="card-text">{{ s?.status }}</p>
-                            </div>
-                        </div>
-                        <ng-template #elseStudentCount>
-                            <div class="tiles-data">
-                                N/A
-                            </div>
-                        </ng-template>
-                    </div>
-                </div>
-            </div> -->
         </div>
         <div class="app-box mb-5">
             <div class="row title-row">
