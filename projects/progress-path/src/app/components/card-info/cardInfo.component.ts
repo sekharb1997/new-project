@@ -4,6 +4,7 @@ import { ProtrackService } from '../../core/service/protrack.service';
 import { Images } from '../../core/constant';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { ViewTaskInfoComponent } from '../view-task-info/view-task-info.component';
+import { regExpEscape } from '@ng-bootstrap/ng-bootstrap/util/util';
 
 @Component({
   selector: 'cardInfo',
@@ -83,6 +84,10 @@ export class cardInfoComponent implements OnInit {
     })
     console.log(issue);
     this.AddTaskModal = this.modalService.show(ViewTaskInfoComponent, {initialState, class:"modal-xl",backdrop:'static', });
+    this.AddTaskModal.content.onClose.subscribe((result) => {
+      console.log('result '+result)
+      this.issue = result;
+    })
 
   }
 

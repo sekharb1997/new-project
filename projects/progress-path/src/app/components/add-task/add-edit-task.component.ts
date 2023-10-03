@@ -148,6 +148,8 @@ export class AddEditTaskComponent implements OnInit {
             //request['taskId'] = this.taskInfo.taskId;
             this.progressService.updateTask(request).subscribe((response:any) => {
                 console.log(response);
+                this.taskInfo = response;
+                this.onClose.next(response);
                 this.uploadeFiles.forEach(file => {
                     this.UploadFilesForAssignment(response.taskId,file);
                 })
@@ -162,7 +164,7 @@ export class AddEditTaskComponent implements OnInit {
                 })
             })
         }
-        this.onClose.next(true);
+        
         this.bsModalRef.hide();
     }  
     

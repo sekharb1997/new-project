@@ -9,6 +9,7 @@ import { Comment } from  "../../core/constant/common.constant";
 import { ProgressPathService } from "../../core/service/progress-path.service";
 import { AngularEditorConfig } from "@kolkov/angular-editor";
 import { HttpClient } from "@angular/common/http";
+import { Subject } from "rxjs";
 
 @Component({
     templateUrl: "./view-task-info.component.html",
@@ -19,6 +20,7 @@ export class ViewTaskInfoComponent implements OnInit{
 
     files:File[] =[];    
     AddTaskModal: BsModalRef;
+    onClose: Subject<boolean> = new Subject();
     taskInfo:any = {};
     HistoryComm:any = [];
     comments=[];
@@ -112,7 +114,7 @@ console.log(this.lastComment,'last comm')
     }
 
     saveClose() {
-       
+        this.onClose.next(true);
         this.bsModalRef.hide();
     }
 
@@ -157,6 +159,12 @@ console.log(this.lastComment,'last comm')
         const initialState = { taskInfo:this.taskInfo,
             isEdit: true};
         this.AddTaskModal = this.modalService.show(AddEditTaskComponent, {initialState, class:"modal-xl",backdrop:'static', });
+        this.AddTaskModal.content.onClose.subscribe((result) => {
+            if (result) {
+                this.onClose.next(result);    
+                this.bsModalRef.hide();
+          }
+          });
     }
 
     historySelected()
