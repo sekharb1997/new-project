@@ -67,4 +67,9 @@ export class EnquiryService {
     const params = CommonUtility.convertObjectToParams(query);
     return this.baseService.get<Stats[]>(`${APIConstant.enquiryStatsByAssignee}?${params}`);
   }
+
+  getChannelwiseEnquiries(query: any): Observable<any[]> {
+    const params = CommonUtility.convertObjectToParams(query);
+    return this.baseService.get<any[]>(`${APIConstant.channelwiseEnquiries}?${params}`);
+  }
 }
