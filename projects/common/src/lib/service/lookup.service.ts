@@ -112,4 +112,8 @@ export class LookupService extends CRUDService<Lookup> {
         let url: string = `${this.configService._config.apiPath}${CommonAPIConstant.createDefaultCourses}`;
         return this.baseService.post<any>(url, data);
     }
+
+    getClassroomByTemplateAndExamType(templateName, examType): Observable<Tree[]> {
+        return this.baseService.get<Tree[]>(`${this.configService._config.apiPath}${CommonAPIConstant.classroomsByTemplate}?templateName=${templateName}&examType=${examType}`);
+    }
 }
