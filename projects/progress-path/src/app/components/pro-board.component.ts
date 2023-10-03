@@ -63,7 +63,6 @@ export class ProBoardComponent implements OnInit {
 
   getStatusByDepatment()
   {
-    console.log("department "+this.department);
     this.progressService.getStatusByDepatment(this.department).subscribe((res) => {
         this.statusList =res;
         window.sessionStorage.setItem("Department Status",JSON.stringify(res));
@@ -71,22 +70,18 @@ export class ProBoardComponent implements OnInit {
     })
   }
   getTaskDefinationData() {
-    console.log(" inisid e task");
     const employeeId = sessionStorage.getItem("employeeId");
     
     this.proserv.getUsersData(employeeId).subscribe((res) => {
 
       this.lanes = Object.keys(res).map((key, index) => {
         let statusId;
-        console.log("ss "+JSON.stringify(this.statusList))
         this.statusList.forEach( st => {
-          console.log(" st.statusCd "+st.statusCd+" key "+key)
           if(st.statusCd == key)
           {
             statusId = st.statusId;
           }
         });
-        console.log(" statusId "+statusId)
         return {
           statusId :statusId,
           status: key,
@@ -94,7 +89,6 @@ export class ProBoardComponent implements OnInit {
           count: res[key].length,
         }
       })
-      console.log(" this lanes " + JSON.stringify(this.lanes))
     });
   }
 
@@ -112,7 +106,6 @@ export class ProBoardComponent implements OnInit {
               statusId = st.statusId;
             }
           });
-          console.log("status id "+statusId)
           return {
             statusId :statusId,
             status: key,
@@ -151,7 +144,6 @@ export class ProBoardComponent implements OnInit {
 
   /*  searchData(event)
     {
-      console.log('eve '+event.keyCode)
       if(event.keyCode === 13)
       {
         this.progressService.searchTaskWithInputText(this.searchText, this.department).subscribe((res) => {
@@ -169,7 +161,6 @@ export class ProBoardComponent implements OnInit {
 
   getSearchString(event) {
     this.searchString = event;
-    console.log(" 171 "+JSON.stringify(this.searchString))
     if (this.searchString) {
       let statusId;
       this.lanes = Object.keys(this.searchString).map(key => {
@@ -224,7 +215,6 @@ export class ProBoardComponent implements OnInit {
               this.spinner.hide();
             }
           }, (error) => {
-            console.log(error);
             this.spinner.hide();
             if (error['error'].status == '406') {
               this.searchDataList = [];
