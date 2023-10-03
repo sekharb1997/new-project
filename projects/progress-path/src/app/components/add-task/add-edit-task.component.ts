@@ -194,8 +194,10 @@ export class AddEditTaskComponent implements OnInit {
         this.spinner.show();
         this.error = '';
         if (uploadfile && taskId) {
-            let fileName = taskId ;
-            this.uploadService.uploadDocument('ProgressPath', taskId+"/"+uploadfile.name, uploadfile.type, uploadfile).subscribe(() => {
+            
+        console.log('upload files '+uploadfile.name)
+        const fileName = uploadfile.name.split('.')[0];
+            this.uploadService.uploadDocument('ProgressPath', taskId+"/"+fileName, '', uploadfile).subscribe(() => {
                 this.spinner.hide();
             }, (error) => {
                 this.spinner.hide();

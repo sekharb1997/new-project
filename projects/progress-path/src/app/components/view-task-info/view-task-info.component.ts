@@ -8,6 +8,7 @@ import { ProtrackService } from "../../core/service/protrack.service";
 import { Comment } from  "../../core/constant/common.constant";
 import { ProgressPathService } from "../../core/service/progress-path.service";
 import { AngularEditorConfig } from "@kolkov/angular-editor";
+import { HttpClient } from "@angular/common/http";
 
 @Component({
     templateUrl: "./view-task-info.component.html",
@@ -62,7 +63,8 @@ export class ViewTaskInfoComponent implements OnInit{
         private employeeService: EmployeeService,
         private modalService: BsModalService,
         private proSrvc:ProtrackService,
-        private progressService : ProgressPathService)
+        private progressService : ProgressPathService,
+        private http: HttpClient)
     {
 
     }
@@ -194,14 +196,33 @@ console.log(this.lastComment,'last comm')
         })
     }
     }
-    viewDocument(url)
+    viewDocument(file)
     {
-        window.open(url, '_blank');
+        console.log('type '+file.type)
+        
+        window.open(file.url,"_blank");
+        this.downloadFile(file);
     }
     cancelComment() {
         this.newComment.comment = "";
 
 
     }
+
+    public downloadFile(file: any) {
+        return this.http.get(file.url)
+          .subscribe((response : any) => {
+            var json = JSON.stringify(response);
+            
+             var blob = new Blob([json], { type : file.type})
+             const url = URL.createObjectURL(blob);
+        // Create a new anchor element
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = file.name || 'download';
+        a.click();
+        a.remove();
+        });
+     }
 
 }

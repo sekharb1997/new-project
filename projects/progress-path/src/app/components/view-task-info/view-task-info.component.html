@@ -117,7 +117,10 @@
         <br/>
         <div class="row" style="display: block;">
             <div class="col-sm-12" *ngFor = "let file of files;">
-                <a href="javascript:void(0);" (click)="viewDocument(file.url)">{{ file.name }}</a>
+               
+                    <a href="javascript:void(0);" (click)="viewDocument(file)">{{ file.name }}</a>
+                
+        
             </div>
         </div>
         <br/>
