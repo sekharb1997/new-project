@@ -9,6 +9,7 @@ import { Enquiry, Stats } from 'projects/model/enquiry';
 import { Subject } from 'rxjs';
 import { EnquiryService } from '../../../core/service/enquiry.service';
 import { ToastrService } from 'ngx-toastr';
+import { NguCarouselConfig } from '@ngu/carousel';
 
 @Component({
   selector: 'app-channelwise-enquiry',
@@ -30,12 +31,24 @@ export class ChannelwiseEnquiryComponent implements OnInit {
   filterForm = this.formBuilder.group({
     academicYear: [null, [Validators.required]]
   })
-  stats: Stats[] = null;
+  stats: any[] = [];
   columnMetaInfo: any;
   pageSizes = [10, 20, 50, 100];
   selectedPageSize = 10;
   @ViewChild('aksharTable') table: any;
-  color: any;
+
+  public carouselTileLine: NguCarouselConfig = {
+    grid: { xs: 1, sm: 1, md: 2, lg: 4, all: 0 },
+    slide: 1,
+    speed: 250,
+    point: {
+      visible: true
+    },
+    load: 1,
+    velocity: 0,
+    touch: true,
+    easing: 'cubic-bezier(0, 0, 0.2, 1)'
+  };
 
   constructor(
     private spinner: NgxSpinnerService,
@@ -106,9 +119,19 @@ export class ChannelwiseEnquiryComponent implements OnInit {
     }
     this.spinner.show();
     this.enquiryService.getEnquiryStats(searchParams).subscribe((result: any) => {
-      this.stats = result;
-      this.getAllEnquiryData(Object.keys(this.stats)[0]);
-      this.color = Math.floor(0x1000000 * Math.random()).toString(16);
+      this.stats = [];
+      let maps = new Map(Object.entries(result));
+      for (let [key, value] of maps) {
+        let color = Math.floor(0x1000000 * Math.random()).toString(16);
+        let mapKey = key;
+        let mapValue = value;
+        this.stats.push({
+          key: mapKey,
+          color: '#' + ('000000' + color).slice(-6),
+          value: mapValue
+        })
+      }
+      this.getAllEnquiryData(this.stats[0]);
       this.spinner.hide();
     }, (error) => {
       this.stats = null;
@@ -146,7 +169,7 @@ export class ChannelwiseEnquiryComponent implements OnInit {
       this.enquiries = [];
       this.loading = false;
       this.spinner.hide();
-      if(error.status == 406) {
+      if (error.status == 406) {
         this.toastr.error(error['error'].message);
       }
     });
