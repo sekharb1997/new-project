@@ -5,6 +5,7 @@ import { EnquiryByDateRangeComponent } from './enquiry-by-date-range/enquiry-by-
 import { EnquiryStatisticsComponent } from './enquiry-statistics/enquiry-statistics.component';
 
 import { ReportsComponent } from './reports.component';
+import { CampaignAreawiseEnquiryComponent } from './campaign-areawise-enquiry/campaign-areawise-enquiry.component';
 
 const routes: Routes = [{
   path: '', component: ReportsComponent,
@@ -12,7 +13,8 @@ const routes: Routes = [{
     { path: "", redirectTo: "enquiry-statistics", pathMatch: "full" },
     { path: "enquiry-statistics", component: EnquiryStatisticsComponent },
     { path: "enquiry-by-assignee", component: EnquiryByAssigneeComponent },
-    { path: "enquiry-by-date-range", component: EnquiryByDateRangeComponent }
+    { path: "enquiry-by-date-range", component: EnquiryByDateRangeComponent },
+    { path: "campaign-areawise-enquiry", component: CampaignAreawiseEnquiryComponent }
   ],
 }];
 
@@ -23,6 +25,6 @@ const routes: Routes = [{
 export class ReportsRoutingModule { }
 
 export const ReportsComponents = [
-  EnquiryStatisticsComponent, EnquiryByDateRangeComponent, EnquiryByAssigneeComponent,
+  EnquiryStatisticsComponent, EnquiryByDateRangeComponent, EnquiryByAssigneeComponent, CampaignAreawiseEnquiryComponent,
   ReportsComponent
 ]

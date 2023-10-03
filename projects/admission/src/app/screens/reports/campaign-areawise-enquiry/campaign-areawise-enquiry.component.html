@@ -1,0 +1,140 @@
+<section>
+    <div class="container-fluid">
+        <div class="app-box filter-panel" [formGroup]="filterForm">
+            <div class="col-sm-2">
+                <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year"
+                    [multiple]="false">
+                </ng-select>
+            </div>
+            <div class="col-sm-2">
+                <button class="app-btn outline" (click)="filterChanged()"><i class="fa fa-arrow-right"
+                        aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+            <div class="col-sm-8"></div>
+        </div>
+        <div class="row stats">
+            <div class="col-md-12">
+                <ngu-carousel #myCarouselLine [inputs]="carouselTileLine" [dataSource]="stats">
+                    <ngu-tile *nguCarouselDef="let stat of stats | keyvalue;  let i = index"
+                        (click)="onStatClicked(stat.key)">
+                        <div class="card text-white mb-3" [ngStyle]="{'background-color' : stat.color }">
+                            <div class="card-body">
+                                <h5 class="card-title">{{stat.key}}</h5>
+                                <div class="tiles-data" *ngIf="stat.value;">
+                                    <div class="tiles-data-item" *ngFor="let s of stat.value">
+                                        <h6 class="card-text">{{s?.count}}</h6>
+                                        <p class="card-text">{{ s?.status }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ngu-tile>
+                    <button NguCarouselPrev
+                        style="text-align: center;     position: absolute; top: 30%; left: 0%;border: none; font-size: 38px"
+                        class="leftRs" [style.opacity]="0.5">&lt;
+                    </button>
+                    <button NguCarouselNext
+                        style="text-align: center; float: right;position: absolute;left: 96%;  top: 30%;border: none; font-size: 38px"
+                        class="rightRs" [style.opacity]="0.5">&gt;
+                    </button>
+                </ngu-carousel>
+            </div>
+            <!-- <div class="col-sm-3" *ngFor="let stat of stats | keyvalue;" (click)="onStatClicked(stat.key)">
+                <div class="card text-white mb-3" [ngStyle]="{'background-color' : '#' + ('000000' + color).slice(-6)}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{stat.key}}</h5>
+                        <div class="tiles-data" *ngIf="stat.value; else elseStudentCount">
+                            <div class="tiles-data-item" *ngFor="let s of stat.value">
+                                <h6 class="card-text">{{s?.count}}</h6>
+                                <p class="card-text">{{ s?.status }}</p>
+                            </div>
+                        </div>
+                        <ng-template #elseStudentCount>
+                            <div class="tiles-data">
+                                N/A
+                            </div>
+                        </ng-template>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Campaign Areawise Enquiry Report</span>
+                </div>
+                <div class="col">
+                    <div class="row filter-inputs justify-content-end">
+                        <div class="col-sm-2">
+                            <app-column-config [tableName]="'ENQUIRIES_BY_ASSIGNEE'"
+                                (setColumnConfig)="setColumnConfig($event)">
+                            </app-column-config>
+                        </div>
+                        <div class="col-sm-2">
+                            <button class="btn app-btn" type="button" (click)="download()">
+                                <i class="fa fa-download mr-1" aria-hidden="true"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <ngx-datatable #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+                [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="enquiries" [externalPaging]="true"
+                [count]="total" [offset]="search.page" [limit]="search.size" [externalSorting]="true"
+                [loadingIndicator]="loading" (sort)="onSort($event)" (page)="setPage($event)">
+                <ngx-datatable-column [flexGrow]="0.3" name="S.No" prop="studentProfileId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ search.page * 10 + rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ng-container *ngFor="let column of columnMetaInfo">
+                    <ng-container *ngIf="column.isVisible" [ngSwitch]="column.columnName">
+                        <ng-container *ngSwitchCase="'nextFollowUpDate'">
+                            <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    {{ row['nextFollowUpDate'] | date : 'dd-MMM-yyyy' }}
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'enquiryDate'">
+                            <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    {{ row['enquiryDate'] | date : 'dd-MMM-yyyy' }}
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ng-container>
+                        <ng-container *ngSwitchDefault>
+                            <ngx-datatable-column [flexGrow]="1" [name]="column.displayName" [prop]="column.columnName">
+                            </ngx-datatable-column>
+                        </ng-container>
+                    </ng-container>
+                </ng-container>
+                <ngx-datatable-footer *ngIf="enquiries?.length">
+                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
+                        let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset"
+                        let-isVisible="isVisible">
+                        <span class="pl-3">Displaying</span>&nbsp;
+                        <ng-container *ngIf="rowCount && rowCount > 10;else lessRows">
+                            <ng-select appendTo="ngx-datatable" class="col-1" placeholder="Page Size"
+                                [items]="pageSizes" [(ngModel)]="selectedPageSize"
+                                (ngModelChange)="selectedPageChange()">
+                            </ng-select>
+                        </ng-container>
+                        <ng-template #lessRows>
+                            <span>
+                                {{ rowCount }}
+                            </span>&nbsp;
+                        </ng-template>
+                        <span>of {{rowCount?.toLocaleString()}} entries</span>
+                        <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'"
+                            [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                            [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize"
+                            [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
+                        </datatable-pager>
+                    </ng-template>
+                </ngx-datatable-footer>
+            </ngx-datatable>
+        </div>
+    </div>
+</section>
