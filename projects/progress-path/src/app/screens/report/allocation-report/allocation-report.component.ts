@@ -2,7 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { ProgressPathService } from "../../../core/service/progress-path.service";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { ActivatedRoute } from "@angular/router";
-import { ExcelExportService } from "projects/common/src/public-api";
+import { ExcelExportService, LookupService,CommonUtility } from 'projects/common/src/lib';
 
 @Component({
     selector:"allocation-report",    
@@ -15,6 +15,7 @@ export class AllocationReportComponent implements OnInit
     allocationForm:FormGroup;
     allSprints:any = [];
     allocationData: any = [];
+    columnMetaInfo: any[]=[];
     
     constructor(private progressPathService: ProgressPathService,
         private formBuilder : FormBuilder,
@@ -69,10 +70,11 @@ export class AllocationReportComponent implements OnInit
         })
       }
     
-      download()
-      {
-        console.log("downlaod")
-        this.exportService.exportAsExcelFileUsingTableDOM('allocation_report_1', "Allocation Report");
+
+
+      download(){
+        const data = CommonUtility.exportExcelDataGenerator(this.allocationData, this.columnMetaInfo);
+        this.exportService.exportAsExcelFile(data, "Completed Sprint Summary");
       }
  
 }

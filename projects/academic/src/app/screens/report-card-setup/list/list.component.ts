@@ -4,9 +4,10 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { ReportCardSetupService } from '../../../core/service/report-card-setup.service';
 import { AddEditReportCardSetupComponent } from '../add-edit/add-edit.component';
 import { ActivatedRoute } from '@angular/router';
-import { RoleService, ChangeTemplateComponent } from "projects/common/src/lib";
+import { RoleService } from "projects/common/src/lib";
 import { DocumentTemplateSetup } from "models";
 import { APIConstant } from "../../../core/constant";
+import { ChangeTemplateComponent } from "../change-template/change-template.component";
 
 @Component({
     templateUrl: "./list.component.html",

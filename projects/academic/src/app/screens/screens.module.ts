@@ -23,9 +23,13 @@ import { AddEditPeriodComponent } from './timetable/add-edit-period/add-edit-per
 import { TooltipModule } from "ngx-bootstrap/tooltip";
 import { AddSkillComponent } from './assessment/add-skill/add-skill.component';
 import { AssessmentCategoryComponent } from './assessment-category/assessment-category.component';
+import { ChangeTemplateComponent } from "./report-card-setup/change-template/change-template.component";
+import { NguCarouselModule } from "@ngu/carousel";
+import { ReportCardMultipleClassroomComponent } from "./report-card-setup/report-card-multiple-classroom/report-card-multiple-classroom.component";
+import { TreeviewModule } from "ngx-treeview";
 
 @NgModule({
-    declarations: [...ScreensComponents, ...ScreensEntryComponents, StudentEvaluationComponent, MarksEntryComponent, TeacherRemarksComponent, ResultEntryComponent, FilterBoxComponent, EvaluationFilterComponent, ExaminationScheduleComponent, CreateScheduleComponent, AddEditTestPopupComponent, AddEditExamPopupComponent, StudentSubjectMappingComponent, AddNewPeriodComponent, AddEditPeriodComponent, AddSkillComponent, AssessmentCategoryComponent],
+    declarations: [...ScreensComponents, ...ScreensEntryComponents, StudentEvaluationComponent, MarksEntryComponent, TeacherRemarksComponent, ResultEntryComponent, FilterBoxComponent, EvaluationFilterComponent, ExaminationScheduleComponent, CreateScheduleComponent, AddEditTestPopupComponent, AddEditExamPopupComponent, StudentSubjectMappingComponent, AddNewPeriodComponent, AddEditPeriodComponent, AddSkillComponent, AssessmentCategoryComponent, ChangeTemplateComponent, ReportCardMultipleClassroomComponent],
     imports: [
         LayoutModule,
         ScreensRoutingModule,
@@ -35,7 +39,9 @@ import { AssessmentCategoryComponent } from './assessment-category/assessment-ca
         BsDropdownModule.forRoot(),
         SidebarModule.forRoot(),
         TooltipModule.forRoot(),
-        DragDropModule
+        NguCarouselModule,
+        DragDropModule,
+        TreeviewModule.forRoot(),
     ],
     entryComponents: [ScreensEntryComponents],
     providers: [],
