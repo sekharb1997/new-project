@@ -40,10 +40,17 @@
                             </div>
                         </div>
                         <div class="col-sm-6">
-                            <div class="form-group">
+                            <label>Assigned To</label>                          
+                            <ng-select [items]="employees" formControlName="assignedTo" placeholder="Assigned To"
+                            bindLabel="fullName" bindValue="employeeProfileId">
+                            </ng-select>
+                            <validation-message [control]="filterForm.controls.assignedTo" message="Assignee"
+                                [isFormSubmitted]="isFormSubmitted"></validation-message>
+
+                            <!-- <div class="form-group">
                                 <label>Assigned To</label>
                                 <input type="text" placeholder="Assigned To" class="form-control" formControlName="assignedTo">
-                            </div>
+                            </div> -->
                         </div>
                     </div>
                     <div class="row">

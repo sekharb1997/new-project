@@ -6,7 +6,8 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { BsDatepickerConfig } from 'ngx-bootstrap/datepicker';
 import { DefaultDateOption } from 'projects/common/src/lib';
 import { BsDatepickerModule } from "ngx-bootstrap/datepicker";
-import { ExcelExportService, LookupService } from 'projects/common/src/lib';
+import { ExcelExportService, LookupService,CommonUtility } from 'projects/common/src/lib';
+import { EmployeeService } from "@hr-core";
 
 
 
@@ -18,12 +19,14 @@ import { ExcelExportService, LookupService } from 'projects/common/src/lib';
 export class CompleatedTaskReportComponent implements OnInit {
   searchStr:any;
   modalRef: BsModalRef;
+  employees:any = [];
+  isFormSubmitted: boolean;
   columnMetaInfo: any[]=[];
   getRowClass:any;
   reportData:any = [];
   loading:boolean;
-  search:any;
   total:number;
+  search:any;
   filterForm: FormGroup;
   bsConfig: Partial<BsDatepickerConfig> = {
     ...DefaultDateOption,
@@ -32,9 +35,11 @@ export class CompleatedTaskReportComponent implements OnInit {
   constructor(private modalService: BsModalService,
     private progressService: ProgressPathService,
     private exportService: ExcelExportService,
+    private employeeService : EmployeeService,
     private formBuilder : FormBuilder) { }
 
   ngOnInit(): void {
+    this.allEmployees()
     this.filterForm = this.formBuilder.group({
       title: [null],
       assignedTo: [null],
@@ -58,9 +63,9 @@ export class CompleatedTaskReportComponent implements OnInit {
 
       {
           if (this.searchStr) {
+            console.log(this.searchStr)
               this.progressService.searchData(this.searchStr).subscribe((result:any) => {
                  this.reportData = result;
-                 console.log('reportData'+JSON.stringify(this.reportData))
               }, err => {
               });
           } 
@@ -79,13 +84,22 @@ export class CompleatedTaskReportComponent implements OnInit {
     this.modalRef.hide();
 }
 
+
   download(){
-    this.exportService.exportAsExcelFileUsingTableDOM('emp_summery', "Completed Task Report");
+    const data = CommonUtility.exportExcelDataGenerator(this.reportData, this.columnMetaInfo);
+    this.exportService.exportAsExcelFile(data, "Completed Sprint Summary");
   }
+
  
+  allEmployees()
+  {
+      this.employeeService.getAllEmployees().subscribe((response) => {
+
+          this.employees = response;
+      })
+  }
 
   setColumnConfig(column) {
     this.columnMetaInfo = column;
-    console.log(this.columnMetaInfo)
   }
 }

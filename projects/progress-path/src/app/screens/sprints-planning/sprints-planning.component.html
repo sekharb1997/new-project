@@ -87,7 +87,7 @@
                                     <li cdkDrag class="list-group-item"
                                         *ngFor="let item of maps.tasksBySprint; let i = index" (click)="viewSprintTask(i,maps.tasksBySprint)">
                                         <div>
-                                            <div>{{ item.title | slice:0:40}}
+                                            <div>{{ item.title | slice:0:100}}
                                             </div>
                                             <div>
                                                 {{item.dueDate}}
