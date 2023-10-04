@@ -180,7 +180,9 @@ export class ProgressPathService extends CRUDService<any> {
 
     }
     
-    
+    changeStatusOrder(departmentName, fromOrder, toOrder) {
+        return this.http.put(`${APIConstant.changeStatusOrder}?fromOrder=${fromOrder}&toOrder=${toOrder}&departmentName=${departmentName}`, null);
+    }
 
     searchData(data: any) {
         return this.baseService.get(`${APIConstant.searchData}?searchBy=${data}`)

@@ -53,8 +53,8 @@ export class AddEditSprintComponent implements OnInit {
             sprintId: [null],
             sprintName: ['', Validators.required],
             deptName: [this.department, Validators.required],
-            startDate: [new Date(), [Validators.required]],
-            endDate: [new Date(), [Validators.required]],
+            startDate: [new Date()],
+            endDate: [new Date()],
             status: ['Future', Validators.required],
             recordStatus: ['CURRENT', Validators.required]
         });
@@ -88,15 +88,15 @@ export class AddEditSprintComponent implements OnInit {
             return;
         }
         const formValue = this.sprintForm.value;
-        if (formValue.startDate == null) {
-            this.toastr.error('Please select start date');
-            return;
-        }
+        // if (formValue.startDate == null) {
+        //     this.toastr.error('Please select start date');
+        //     return;
+        // }
 
-        if (formValue.endDate == null) {
-            this.toastr.error('Please select end date');
-            return;
-        }
+        // if (formValue.endDate == null) {
+        //     this.toastr.error('Please select end date');
+        //     return;
+        // }
 
         if (formValue.startDate != null && formValue.endDate != null) {
             if (formValue.startDate > formValue.endDate) {

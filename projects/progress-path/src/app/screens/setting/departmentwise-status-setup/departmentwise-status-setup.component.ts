@@ -7,6 +7,7 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { ToastrService } from "ngx-toastr";
 import { ProgressPathService } from "../../../core/service/progress-path.service";
 import { AddEditDepartmentWiseStatusComponent } from "./departmentwise-status-setup-creation/departmentwise-status-setup-creation.component";
+import { CdkDragDrop, moveItemInArray } from "@angular/cdk/drag-drop";
 
 @Component({
     templateUrl: "./departmentwise-status-setup.component.html",
@@ -94,6 +95,14 @@ export class DepartmentWiseStatusSetupComponent implements OnInit {
                 this.statusList = [];
             }
         });
+    }
+
+    statusDrop(event: CdkDragDrop<string[]>) {
+        const data: any = { ...this.statusList[event.currentIndex] };
+        this.progressPathService.changeStatusOrder(data.departmentName, event.previousIndex, event.currentIndex).subscribe((res) => {
+            console.log(res);
+        });
+        moveItemInArray(this.statusList, event.previousIndex, event.currentIndex);
     }
 
     securityRights(group: string) {
