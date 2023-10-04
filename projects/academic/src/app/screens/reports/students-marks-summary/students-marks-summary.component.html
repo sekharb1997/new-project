@@ -30,9 +30,6 @@
                 <div class="col">
                     <div class="row filter-inputs justify-content-end">
                       <div class="mr-3">
-                        <!-- <app-column-config
-                          [tableName]="'STUDENT_HALL_TICKET_MAPPING'" (setColumnConfig)="setColumnConfig($event)">
-                        </app-column-config> -->
                       </div>
                       <div class="mr-3">
                         <button class=" app-btn float-right" type="button" (click)="download()">
@@ -41,7 +38,74 @@
                     </div>
                   </div>
             </div>
-            <ngx-datatable id="emp_summary" #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+            <ngx-datatable id="allocation-report" #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+            [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="studentMarksReport"
+            [externalPaging]="false">
+            <ngx-datatable-column [flexGrow]="0.4" name="S.No">
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ rowIndex + 1 }}
+                </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column [flexGrow]="1" name="Roll Number">
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ row.empName }}
+                </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column [flexGrow]="1" name="Admission Number">
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ row.studentResultDTO.admissionNumber }}
+                </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column [flexGrow]="1" name="Student Name">
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ row.studentName }}
+                </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column [flexGrow]="1" name="Subjectwise Marks">
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    <!-- Add nested columns here -->
+                    <ngx-datatable-column [flexGrow]="1" name="Telugu">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ row.examMarksReport.scholasticMarksLis[3] }}
+                        </ng-template>
+                    </ngx-datatable-column> 
+                    <ngx-datatable-column [flexGrow]="1" name="English">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ row.subjectwiseMarks.english }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Maths">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ row.subjectwiseMarks.maths }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Physics">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ row.subjectwiseMarks.physics }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Social">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ row.subjectwiseMarks.social }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column [flexGrow]="1" name="Teacher Remarks">
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ row.teacherRemarks }}
+                </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column [flexGrow]="1" name="Result">
+                <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                    {{ row.studentResultDTO.result }}
+                </ng-template>
+            </ngx-datatable-column>
+        </ngx-datatable>
+        
+     
+
+            <!-- <ngx-datatable id="emp_summary" #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
             [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="studentMarksReport"
             [externalPaging]="true" [count]="total">
 
@@ -62,7 +126,7 @@
   </ng-container>
 </ng-container>
 
-</ngx-datatable>
+</ngx-datatable> -->
 
 
 
@@ -106,6 +170,3 @@
         </ng-template>
     </div>
 </section>
-
-
-{{studentMarksReport|json}}
