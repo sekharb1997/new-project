@@ -37,9 +37,16 @@
             </div>
           </div>
         </div>
-        <ngx-datatable #aksharTable id="emp_summery" class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+        <!-- <ngx-datatable id="emp_summery" #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
         [headerHeight]="50" [footerHeight]="50" rowHeight="auto"  [rows]="reportData"
-        [externalPaging]="false" >
+        [externalPaging]="false" > -->
+        
+        <ngx-datatable id="completed-task-report" #aksharTable class="material no-sort" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+                    [headerHeight]="50" [footerHeight]="50" rowHeight="auto"  [rows]="reportData"
+                        [count]="total" [loadingIndicator]="loading" >
+
+
+
         
         <ngx-datatable-column [flexGrow]="0.4" name="S.No">
             <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
@@ -82,10 +89,17 @@
                             </div>
                         </div>
                         <div class="col-sm-6">
-                            <div class="form-group">
+                            <label>Assigned To</label>                          
+                            <ng-select [items]="employees" formControlName="assignedTo" placeholder="Assigned To"
+                            bindLabel="fullName" bindValue="employeeProfileId">
+                            </ng-select>
+                            <validation-message [control]="filterForm.controls.assignedTo" message="Assignee"
+                                [isFormSubmitted]="isFormSubmitted"></validation-message>
+
+                            <!-- <div class="form-group">
                                 <label>Assigned To</label>
                                 <input type="text" placeholder="Assigned To" class="form-control" formControlName="assignedTo">
-                            </div>
+                            </div> -->
                         </div>
                     </div>
                     <div class="row">
