@@ -77,4 +77,9 @@ export class EnquiryService {
     const params = CommonUtility.convertObjectToParams(query);
     return this.baseService.get<any[]>(`${APIConstant.statuswiseEnquiries}?${params}`);
   }
+
+  getLeadEnquiries(query: any): Observable<any[]> {
+    const params = CommonUtility.convertObjectToParams(query);
+    return this.baseService.get<any[]>(`${APIConstant.leadEnquiries}?${params}`);
+  }
 }
