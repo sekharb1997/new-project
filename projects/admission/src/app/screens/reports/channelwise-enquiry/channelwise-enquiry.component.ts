@@ -131,7 +131,9 @@ export class ChannelwiseEnquiryComponent implements OnInit {
           value: mapValue
         })
       }
-      this.getAllEnquiryData(this.stats[0]);
+      if(this.stats && this.stats.length > 0) {
+        this.getAllEnquiryData(this.stats[0].key);
+      }
       this.spinner.hide();
     }, (error) => {
       this.stats = null;
