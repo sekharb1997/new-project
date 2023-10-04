@@ -94,4 +94,8 @@ export class ExaminationService extends CRUDService<Exam> {
   deleteTest(testId: any): Observable<any> {
     return this.baseService.delete(`${APIConstant.deleteExam}/tests?testId=${testId}`);
   }
+  getStudentMarks(examId:any, classroomId:number){
+   return this.baseService.get(`https://schooladminportal.com/spectrum-api/academics/marks/byclassroomId?examId=${examId}&classroomId=${classroomId}`)
+  }
+  
 }
