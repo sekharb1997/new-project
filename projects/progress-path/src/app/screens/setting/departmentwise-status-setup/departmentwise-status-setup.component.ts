@@ -99,7 +99,7 @@ export class DepartmentWiseStatusSetupComponent implements OnInit {
 
     statusDrop(event: CdkDragDrop<string[]>) {
         const data: any = { ...this.statusList[event.currentIndex] };
-        this.progressPathService.changeStatusOrder(data.departmentName, event.previousIndex, event.currentIndex).subscribe((res) => {
+        this.progressPathService.changeStatusOrder(data.departmentName, event.previousIndex + 1, event.currentIndex + 1).subscribe((res) => {
             console.log(res);
         });
         moveItemInArray(this.statusList, event.previousIndex, event.currentIndex);
