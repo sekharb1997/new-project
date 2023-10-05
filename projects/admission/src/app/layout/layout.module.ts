@@ -8,6 +8,7 @@ import { ReportSidebarComponent } from './report-sidebar/report-sidebar.componen
 import { AssigneeFilterComponent } from './report-sidebar/assignee-filter/assignee-filter.component';
 import { DateRangeComponent } from './report-sidebar/date-range/date-range.component';
 import { SettingSideBarComponent } from './setting-sidebar/setting-sidebar.component';
+import { GradewiseFilterComponent } from './report-sidebar/gradewise-filter/gradewise-filter.component';
 
 const shared = [HeaderBarComponent, ReportSidebarComponent, SettingSideBarComponent];
 
@@ -15,7 +16,8 @@ const shared = [HeaderBarComponent, ReportSidebarComponent, SettingSideBarCompon
     declarations: [
         ...shared,
         AssigneeFilterComponent,
-        DateRangeComponent
+        DateRangeComponent,
+        GradewiseFilterComponent
     ],
     imports: [
         BsDatepickerModule.forRoot(),

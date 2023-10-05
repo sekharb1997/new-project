@@ -14,6 +14,7 @@
                 </button>
                 <app-assignee-filter (reportClick)="reportClick('enquiry-statistics', $event)"></app-assignee-filter>
             </accordion-group>
+
             <accordion-group *ngIf="securityRights('ENQUIRIES_BY_ASSIGNEE_REPORT')">
                 <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
                     <div class="pull-left float-left">Enquiries By Assignee</div>
@@ -21,6 +22,7 @@
                 </button>
                 <app-assignee-filter [showEmployee]="true" (reportClick)="reportClick('enquiry-by-assignee', $event)"></app-assignee-filter>
             </accordion-group>
+
             <accordion-group *ngIf="securityRights('ENQUIRIES_BY_DATE_RANGE_REPORT')">
                 <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
                     <div class="pull-left float-left">Enquiries By Date Range</div>
@@ -28,6 +30,15 @@
                 </button>
                 <app-date-range (reportClick)="reportClick('enquiry-by-date-range', $event)"></app-date-range>
             </accordion-group>
+
+            <accordion-group *ngIf="securityRights('ENQUIRIES_BY_DATE_RANGE_REPORT')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Gradewise Enquiry Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+               <app-gradewise-filter (reportClick)="reportClick('gradewise-enquiry', $event)"></app-gradewise-filter>
+            </accordion-group>
+            
         </accordion>
     </div>
 </div>
