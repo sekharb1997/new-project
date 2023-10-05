@@ -160,3 +160,7 @@ line-height: normal;
       margin-left: calc((50px + 1rem) * 2);
     }
   }
+
+  .form-control:disabled{
+    background-color: rgba(242, 242, 242, 0.3);
+  }
