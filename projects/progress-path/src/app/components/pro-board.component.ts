@@ -139,7 +139,7 @@ export class ProBoardComponent implements OnInit {
 
   addTask() {
     const initialState = {};
-    this.AddTaskModal = this.modalService.show(AddEditTaskComponent, { initialState, class: "modal-xl",backdrop:'static' });
+    this.AddTaskModal = this.modalService.show(AddEditTaskComponent, { initialState, class: "modal-xl",backdrop:'static',keyboard: false });
     this.AddTaskModal.content.subscribe((result) => {
       if (result) {
         this.getStatusByDepatment();

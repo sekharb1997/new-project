@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, HostListener, OnInit } from "@angular/core";
 import { BsModalRef } from "ngx-bootstrap/modal";
 import { Subject } from "rxjs";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
@@ -16,6 +16,8 @@ import { AngularEditorConfig } from "@kolkov/angular-editor";
 
 
 export class AddEditTaskComponent implements OnInit {
+
+    
 
     taskForm: FormGroup;
     imageUrl: any;
@@ -110,6 +112,16 @@ export class AddEditTaskComponent implements OnInit {
 
     close() {
         this.bsModalRef.hide();
+    }
+
+    @HostListener('document:keydown.escape', ['$event']) onKeydownHandler(event: KeyboardEvent) {
+        if(event.keyCode==27){
+        let a =window.confirm("All unsaved changes will be lost. Are you sure to close the window?")
+        if(a){
+           this.close() 
+        }
+        }
+        
     }
 
     saveClose() {
