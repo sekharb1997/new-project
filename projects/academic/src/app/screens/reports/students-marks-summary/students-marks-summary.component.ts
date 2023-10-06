@@ -5,9 +5,10 @@ import { ActivatedRoute } from '@angular/router';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
-import { LookupService, UploadService } from 'projects/common/src/lib';
+import { LookupService, UploadService,ExcelExportService,CommonUtility } from 'projects/common/src/lib';
 import Swal from 'sweetalert2';
 import { ExaminationService } from '../../../core/service/examination.service';
+
 
 @Component({
   selector: 'app-students-marks-summary',
@@ -22,29 +23,13 @@ export class StudentsMarksSummaryComponent implements OnInit {
   getRowClass:any;
 
   progressForm: FormGroup
+  columnMetaInfo: any[]=[];
   studentReport: any;
   academicYears: any = [];
   exams: any[] = [];
   selectedExam: any;
   reportTemplates: any[] = [];
   url: any;
-
-  columnMetaInfo = [
-    { columnName: 'Roll Number', displayName: 'Roll Number', isVisible: true },
-    { columnName: 'Admission Number', displayName: 'Admission Number', isVisible: true },
-    { columnName: 'Student Name', displayName: 'Student Name', isVisible: true },
-    { columnName: 'Subjectwise Marks', displayName: 'Subjectwise Marks', isVisible: true },
-    { columnName: 'Teacher Remarks', displayName: 'Teacher Remarks', isVisible: true },
-    { columnName: 'Result', displayName: 'Result', isVisible: true },
-    ];
-
-  // Your data array
-  rows = [
-    { name: 'John', age: 28 },
-    { name: 'Alice', age: 24 },
-    // Add more data...
-  ];
-
 
 
   constructor(
@@ -57,7 +42,8 @@ export class StudentsMarksSummaryComponent implements OnInit {
     private toast: ToastrService,
     private upload: UploadService,
     private cd: ChangeDetectorRef,
-    private lookupService: LookupService
+    private lookupService: LookupService,
+    private exportService: ExcelExportService
   ) { }
 
   ngOnInit(): void {
@@ -82,7 +68,8 @@ export class StudentsMarksSummaryComponent implements OnInit {
   }
 
   download(){
-
+    const data = CommonUtility.exportExcelDataGenerator(this.studentMarksReport, this.columnMetaInfo);
+  this.exportService.exportAsExcelFile(data, "Employee Taskwise Summary");
   }
 
   getQueryParams = () => {
