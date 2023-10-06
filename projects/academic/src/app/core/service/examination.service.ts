@@ -94,4 +94,12 @@ export class ExaminationService extends CRUDService<Exam> {
   deleteTest(testId: any): Observable<any> {
     return this.baseService.delete(`${APIConstant.deleteExam}/tests?testId=${testId}`);
   }
+
+  getExams(classroomId) {
+    return this.baseService.get(`${APIConstant.exams}?classroomId=${classroomId}&status=true`);
+  }
+
+  copyExamSetup(data) {
+    return this.baseService.post(`${APIConstant.copyExamSetup}?examId=${data.examId}&classroomIds=${data.classroomIdList}`, data);
+  }
 }
