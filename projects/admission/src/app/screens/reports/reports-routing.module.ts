@@ -6,6 +6,7 @@ import { EnquiryStatisticsComponent } from './enquiry-statistics/enquiry-statist
 
 import { ReportsComponent } from './reports.component';
 import { GradewiseEnquiryComponent } from './gradewise-enquiry/gradewise-enquiry.component';
+import { EnquiryReportComponent } from './enquiry-report/enquiry-report.component';
 
 const routes: Routes = [{
   path: '', component: ReportsComponent,
@@ -14,7 +15,8 @@ const routes: Routes = [{
     { path: "enquiry-statistics", component: EnquiryStatisticsComponent },
     { path: "enquiry-by-assignee", component: EnquiryByAssigneeComponent },
     { path: "enquiry-by-date-range", component: EnquiryByDateRangeComponent },
-    { path: "gradewise-enquiry", component: GradewiseEnquiryComponent }
+    { path: "gradewise-enquiry", component: GradewiseEnquiryComponent },
+    { path: "enquiry-report", component: EnquiryReportComponent }
   ],
 }];
 
@@ -25,6 +27,6 @@ const routes: Routes = [{
 export class ReportsRoutingModule { }
 
 export const ReportsComponents = [
-  EnquiryStatisticsComponent, EnquiryByDateRangeComponent, EnquiryByAssigneeComponent, GradewiseEnquiryComponent,
+  EnquiryStatisticsComponent, EnquiryByDateRangeComponent, EnquiryByAssigneeComponent, GradewiseEnquiryComponent,EnquiryReportComponent,
   ReportsComponent
 ]

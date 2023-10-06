@@ -1,0 +1,23 @@
+<form class="row form-body " novalidate [formGroup]="reportForm" (ngSubmit)="generateReport()">
+    <div class="col-12 form-group my-2">
+        <label>Academic Year</label>
+        <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year"
+            [multiple]="false">
+        </ng-select>
+    </div>
+    <div class="col-12 form-group my-2">
+        <label>Class of Admission<span class="required">*</span></label>
+        <app-select-box [ngClass]="{'disabled-div' : isEditButton}" module="ADMISSIONS"
+            customFields="" controlName="admittedClass" [group]="reportForm"
+            displayName="Class of Admission" [isFormSubmitted]="isFormSubmitted"
+            [categoryName]="lookupCategory.CLASS_OF_ADMISSION" [allowAdd]="true">
+        </app-select-box>
+       
+        <div class="app-text-danger" *ngIf="isCourse">*Class of Admission is required</div>
+    </div>
+   
+    <div class="col-12 my-2 ">
+        <button class="app-btn float-right" [disabled]="reportForm.invalid" type="submit"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>
+

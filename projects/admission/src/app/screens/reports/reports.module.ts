@@ -4,11 +4,13 @@ import { ReportsComponents, ReportsRoutingModule } from './reports-routing.modul
 import { SharedModule } from '@admission-shared';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { GradewiseEnquiryComponent } from './gradewise-enquiry/gradewise-enquiry.component';
+import { EnquiryReportComponent } from './enquiry-report/enquiry-report.component';
 
 @NgModule({
   declarations: [
     ...ReportsComponents,
-    GradewiseEnquiryComponent
+    GradewiseEnquiryComponent,
+    EnquiryReportComponent
   ],
   imports: [
     CommonModule,
