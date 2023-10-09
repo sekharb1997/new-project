@@ -8,6 +8,7 @@ import { ProgressPathService } from "../../core/service/progress-path.service";
 import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
 import { DateUtility, DefaultDateOption, UploadService } from "projects/common/src/public-api";
 import { AngularEditorConfig } from "@kolkov/angular-editor";
+import Swal from "sweetalert2";
 
 @Component({
     templateUrl: "./add-edit-task.component.html",
@@ -116,12 +117,23 @@ export class AddEditTaskComponent implements OnInit {
 
     @HostListener('document:keydown.escape', ['$event']) onKeydownHandler(event: KeyboardEvent) {
         if(event.keyCode==27){
-        let a =window.confirm("All unsaved changes will be lost. Are you sure to close the window?")
-        if(a){
-           this.close() 
-        }
-        }
-        
+                Swal.fire({
+            title: 'Warning',
+            icon: 'warning',
+            html: `
+            <span style="font-size: medium;">
+            "All unsaved changes will be lost. Are you sure to close the window?"
+            </span> <br>
+            `,
+            showCancelButton: true,
+            focusConfirm: false,
+            confirmButtonText: 'Ok',
+        }).then((result) => {
+            if (result.isConfirmed) {
+             this.bsModalRef.hide();
+            }
+          });
+    }
     }
 
     saveClose() {

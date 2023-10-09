@@ -20,7 +20,11 @@ export const APIConstant = {
     enquiryReport: `${apiPath}/admissions/enquiries/report`,
     admissionForm: `${apiPath}/admissions/enquiries/admissionForm`,
     enquiryForms: `${apiPath}/admissions/enquiries/settings`,
-    gradeEnquiry: `${apiPath}/admissions/enquiries/byAcademicYear/getStatics`
+    gradeEnquiry: `${apiPath}/admissions/enquiries/byAcademicYear/getStatics`,
+    campaignAreawiseEnquiries: `${apiPath}/admissions/enquiries/enquiries/byCampaignArea`,
+    statuswiseEnquiries: `${apiPath}/admissions/enquiries/enquiries/byEnquiryStatus`,
+    leadEnquiries: `${apiPath}/admissions/enquiries/enquiries/byLeadSource`,
+    channelwiseEnquiries: `${apiPath}/admissions/enquiries/enquiries/byChannel`,
 };
 
 export const PublicAPI = [];
