@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup,FormBuilder } from '@angular/forms';
+import { FormGroup,FormBuilder, Validators } from '@angular/forms';
 import { DefaultDateOption, LookupService } from 'projects/common/src/lib';
 import { EmployeeService } from 'projects/hr/src/app/core/service/employee.service';
 import { LookupCategory } from 'models';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-enquiry-report',
@@ -16,12 +17,14 @@ export class EnquiryReportComponent implements OnInit {
   academicYears: string[] = [];
   lookupCategory: any = LookupCategory;
   columnMetaInfo:any;
-
+  classList:any[]=[];
+  classroomId:number;
+  elseBlock: boolean = false;
   isEditButton: boolean = true;
   isFormSubmitted: boolean;
 
 
-  gradewiseReport:any;
+  enquiryReport:any;
   getRowClass:any;
   loading:boolean;
   search:any;
@@ -31,24 +34,37 @@ export class EnquiryReportComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private employeeService: EmployeeService,
-    private lookupService: LookupService
+    private lookupService: LookupService,
+    private activatedRoute : ActivatedRoute,
   ) { }
 
   ngOnInit(): void {
     this.getAcademicData()
     this.createForm()
+    this.getQueryData()
   }
 
   private createForm() {
     this.enquiryForm = this.formBuilder.group({
-      academicYear: null,
-      admittedClass: [""]
+      academicYear:null,
+      classroomId:null
     });
   }
-  sendEnquiryReport(){
-
-  }
-  private getAcademicData() {
+  private getQueryData(){
+    this.activatedRoute.queryParams.subscribe(result => {
+      this.academicYear=result.academicYear;
+      this.classroomId=result.classroomId
+      this.enquiryForm.patchValue({
+        academicYear: result.academicYear,
+        classroomId:+result.classroomId
+      })
+      this.employeeService.getEnquiryData(this.academicYear,this.classroomId).subscribe((res:any)=>{
+        this.enquiryReport=res
+      })
+  })
+   }
+  
+   private getAcademicData() {
     const params = {
       includeFutureYears: true
     };
@@ -67,5 +83,15 @@ export class EnquiryReportComponent implements OnInit {
   }
   download(){
 
+  }
+  sendEnquiryReport(){
+    this.employeeService.getEnquiryData(this.enquiryForm.value.academicYear,this.enquiryForm.value.classroomId).subscribe((res:any)=>{
+      this.enquiryReport=res
+    })
+  }
+  sendData(data:any){
+    this.employeeService.getClassroomId(data).subscribe((res) => {
+        this.classList=res
+    })
   }
 }

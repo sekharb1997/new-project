@@ -44,6 +44,10 @@ export class EnquiryService {
     return this.baseService.get<any>(`${APIConstant.enquiryStats}?${params}`);
   }
 
+  getGradeEnquiry(data:any){
+      return this.baseService.get<any>(`${APIConstant.gradeEnquiry}?academicYear=${data}`)
+  }
+
   updateEnquiryStatus(data: { enquiryId: number, enquiryStatus: string, classroomId?: number }): Observable<void> {
     const params = CommonUtility.convertObjectToParams({ ...data });
     return this.baseService.put<void>(`${APIConstant.enquiryStatus}?${params}`, {});

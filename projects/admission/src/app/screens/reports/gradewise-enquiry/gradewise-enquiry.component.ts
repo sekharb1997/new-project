@@ -17,6 +17,7 @@ export class GradewiseEnquiryComponent implements OnInit {
   columnMetaInfo:any;
   gradewiseReport:any;
   getRowClass:any;
+  elseBlock: boolean = false;
 
   loading:boolean;
   search:any;
@@ -51,6 +52,10 @@ export class GradewiseEnquiryComponent implements OnInit {
   
   private getQueryData() {
     this.activedRoute.queryParams.subscribe(result => {
+      this.academicYear=result.academicYear
+       this.enquiryService.getGradeEnquiry(this.academicYear).subscribe((res:any)=>{
+             this.gradewiseReport=res
+       })
       if (result?.academicYear) {
         this.academicYear = result?.academicYear;
         this.filterChanged();
@@ -63,7 +68,9 @@ export class GradewiseEnquiryComponent implements OnInit {
   }
 
   filterChanged(){
-
+    this.enquiryService.getGradeEnquiry(this.academicYear).subscribe((res:any)=>{
+      this.gradewiseReport=res
+})
   }
 
   download(){

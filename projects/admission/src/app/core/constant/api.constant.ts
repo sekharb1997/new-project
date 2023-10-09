@@ -19,7 +19,8 @@ export const APIConstant = {
     enquiryStatsByAssignee: `${apiPath}/admissions/enquiries/stats/byassignee`,
     enquiryReport: `${apiPath}/admissions/enquiries/report`,
     admissionForm: `${apiPath}/admissions/enquiries/admissionForm`,
-    enquiryForms: `${apiPath}/admissions/enquiries/settings`
+    enquiryForms: `${apiPath}/admissions/enquiries/settings`,
+    gradeEnquiry: `${apiPath}/admissions/enquiries/byAcademicYear/getStatics`
 };
 
 export const PublicAPI = [];

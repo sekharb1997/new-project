@@ -14,6 +14,7 @@ export class EnquiryFilterComponent implements OnInit {
   isCourse = false;
   isEditButton: boolean = true;
   isFormSubmitted: boolean;
+  classList:any;
  
   academicYears: string[] = [];
   reportForm: FormGroup
@@ -35,7 +36,7 @@ export class EnquiryFilterComponent implements OnInit {
   private createForm() {
     this.reportForm = this.formBuilder.group({
       academicYear: null,
-      admittedClass: [""]
+      classroomId:null
     });
   }
 
@@ -58,11 +59,15 @@ export class EnquiryFilterComponent implements OnInit {
     if (this.reportForm.invalid) {
       return;
     }
-    const formValue = this.reportForm.value;
-    const result: Record<string, string> = {
-      academicYear: formValue?.academicYear,
-    }
-    this.reportClick.emit(result);
+    this.reportClick.emit(this.reportForm.value);
   }
 
+
+  
+
+  sendData(data:any){
+    this.employeeService.getClassroomId(data).subscribe((res) => {
+        this.classList=res
+    })
+  }
 }

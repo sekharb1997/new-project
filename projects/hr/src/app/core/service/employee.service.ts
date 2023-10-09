@@ -130,4 +130,12 @@ export class EmployeeService extends CRUDService<Employee> {
     validateEmail(email: any): Observable<any> {
         return this.baseService.get<any>(`${APIConstant.validateEmail}?email=${email}`);
     }
+
+    getClassroomId(data:any){
+        return this.baseService.get<any>(`${APIConstant.getClass}?academicYear=${data}`)
+    }
+
+    getEnquiryData(academicYear:any,classroomId:any){
+        return this.baseService.get<any>(`${APIConstant.getEnquiry}?academicYear=${academicYear}&classroomId=${classroomId}`)
+    }
 }

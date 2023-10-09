@@ -1,4 +1,4 @@
-<form class="row form-body " novalidate [formGroup]="reportForm" (ngSubmit)="generateReport()">
+<!-- <form class="row form-body " novalidate [formGroup]="reportForm" (ngSubmit)="generateReport()">
     <div class="col-12 form-group my-2">
         <label>Academic Year</label>
         <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year"
@@ -20,4 +20,26 @@
         <button class="app-btn float-right" [disabled]="reportForm.invalid" type="submit"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
     </div>
 </form>
+ -->
+
+ <form class="row form-body " novalidate [formGroup]="reportForm" (ngSubmit)="generateReport()">
+    <div class="col-12 form-group my-2">
+        <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year"
+            [multiple]="false" (change)="sendData($event)">
+        </ng-select>
+    </div>
+    
+    <div class="col-12 form-group my-2">
+        <ng-select [items]="classList" bindLabel="admittedClass" bindValue="classroomId" formControlName="classroomId"
+                    placeholder="Class of Admission" ></ng-select>
+    </div>
+    <div class="col-12 my-2 ">
+        <button class="app-btn float-right" type="submit"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>
+
+
+
+
+
 
