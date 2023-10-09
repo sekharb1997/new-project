@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReportsComponents, ReportsRoutingModule } from './reports-routing.module';
 import { SharedModule } from '@admission-shared';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { NguCarouselModule } from '@ngu/carousel';
 
 @NgModule({
   declarations: [
@@ -13,6 +14,7 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
     SharedModule,
     ReportsRoutingModule,
     BsDatepickerModule.forRoot(),
+    NguCarouselModule
   ]
 })
 export class ReportsModule { }
