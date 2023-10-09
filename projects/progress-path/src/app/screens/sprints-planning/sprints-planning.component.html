@@ -33,9 +33,19 @@
                                 [cdkDropListData]="backlogSprintData"
                                 (cdkDropListDropped)="sprintTaskDrop($event, 'backlog')">
                                 <li cdkDrag class="list-group-item"
-                                    *ngFor="let item of backlogSprintData; let i = index" (click)="viewTask(i,'backlog')">
+                                    *ngFor="let item of backlogSprintData; let i = index"
+                                    (click)="viewTask(i,'backlog')">
                                     <div>
-                                        <div class="text-truncate">{{ item.title | slice:0:10}}
+                                        <div class="text-truncate">
+                                            <span style="white-space: break-spaces;" *ngIf="item.sliced">{{ item.title |
+                                                slice:
+                                                0 : 30 }} <span (click)="item.sliced = false"
+                                                    *ngIf="item.title.length > 30" class="cursor-pointer"
+                                                    style="color: #5B50FF;">...more</span>
+                                            </span>
+                                            <span style="white-space: break-spaces;" *ngIf="item.title.length < 30">{{
+                                                item.title }}
+                                            </span>
                                             <!-- <i class="fa fa-info-circle" [tooltip]="item.description"
                                                 placement="bottom" content="body"></i> -->
                                         </div>
@@ -48,18 +58,21 @@
                                         <div class="user-image"><img src="{{ item.assignedToImage }}" alt="UserImage" />
                                         </div>
                                         <div style="margin-top: 5px;">{{ item.assignedTo }}</div>
-                                    </div>                                </li>
+                                    </div>
+                                </li>
                             </ul>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-7">
                     <accordion [closeOthers]="oneAtATime">
-                        <accordion-group [panelClass]="customClass" class="mb-3" *ngFor="let maps of sprintData"  [isOpen]="maps.sprintStatus == 'In Progress'">
+                        <accordion-group [panelClass]="customClass" class="mb-3" *ngFor="let maps of sprintData"
+                            [isOpen]="maps.sprintStatus == 'In Progress'">
                             <button class="btn btn-block" accordion-heading type="button">
                                 <div class="header" style="display: flex; justify-content: space-between;">
                                     <div style="display: grid;">
-                                        <span style="color: #5B50FF; font-weight: 500; text-align: initial;">{{maps.sprintName}}</span>
+                                        <span
+                                            style="color: #5B50FF; font-weight: 500; text-align: initial;">{{maps.sprintName}}</span>
                                         <span style="color: #5B50FF; font-size: 12px;">Tasks:
                                             {{maps.tasksBySprint?.length}}
                                             &nbsp; &nbsp;
@@ -68,7 +81,8 @@
                                             'dd MMMM'}} </span>
                                     </div>
                                     <div>
-                                        <button *ngIf="maps.sprintStatus !== 'In Progress'" class="app-btn" (click)="startSprint(maps)">Start Sprint</button>
+                                        <button *ngIf="maps.sprintStatus !== 'In Progress'" class="app-btn"
+                                            (click)="startSprint(maps)">Start Sprint</button>
                                         <span *ngIf="maps.sprintStatus === 'In Progress'" class="badge badge-primary">
                                             {{maps.sprintStatus}}
                                         </span>
@@ -85,9 +99,22 @@
                                     [cdkDropListData]="maps.tasksBySprint"
                                     (cdkDropListDropped)="sprintTaskDrop($event, 'active')">
                                     <li cdkDrag class="list-group-item"
-                                        *ngFor="let item of maps.tasksBySprint; let i = index" (click)="viewSprintTask(i,maps.tasksBySprint)">
+                                        *ngFor="let item of maps.tasksBySprint; let i = index"
+                                        (click)="viewSprintTask(i,maps.tasksBySprint)">
                                         <div>
-                                            <div>{{ item.title | slice:0:100}}
+                                            <div>
+                                                <!-- {{ item.title | slice:0:100}} -->
+                                                <span style="white-space: break-spaces;" *ngIf="item.sliced">{{
+                                                    item.title |
+                                                    slice:
+                                                    0 : 30 }} <span (click)="item.sliced = false"
+                                                        *ngIf="item.title.length > 30" class="cursor-pointer"
+                                                        style="color: #5B50FF;">...more</span>
+                                                </span>
+                                                <span style="white-space: break-spaces;"
+                                                    *ngIf="item.title.length < 30">{{
+                                                    item.title }}
+                                                </span>
                                             </div>
                                             <div>
                                                 {{item.dueDate}}

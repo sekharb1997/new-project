@@ -65,6 +65,9 @@ export class SprintsPlanningComponent implements OnInit {
         this.totalBackLogs = this.backlogSprintData.length;
         if (this.backlogSprintData && this.backlogSprintData.length > 0) {
           this.backlogSprintData.forEach((ele) => {
+            if (ele.title && ele.title.length > 30) {
+              ele.sliced = true;
+            } 
             const params = {
               module: 'Employees',
               fileName: ele.assignedEmpId
@@ -101,6 +104,9 @@ export class SprintsPlanningComponent implements OnInit {
               this.connectedTo.push(t.taskId);
             };
             item.tasksBySprint.forEach(ele => {
+              if (ele.title && ele.title.length > 30) {
+                ele.sliced = true;
+              } 
               const params = {
                 module: 'Employees',
                 fileName: ele.assignedEmpId
@@ -186,8 +192,8 @@ export class SprintsPlanningComponent implements OnInit {
       sprintData: sprint,
       department: this.department
     };
-  
-    this.sprintModalRef = this.modalService.show(StartSprintComponent, { initialState, class: "modal-lg" ,backdrop:'static'});
+
+    this.sprintModalRef = this.modalService.show(StartSprintComponent, { initialState, class: "modal-lg", backdrop: 'static' });
     this.sprintModalRef.content.onClose.subscribe((result) => {
       if (result) {
         this.submit();
@@ -199,30 +205,26 @@ export class SprintsPlanningComponent implements OnInit {
     return this.roleService.securityRights(group);
   }
 
-  viewTask(rowIndex,type)
-  {
-    console.log('item'+JSON.stringify(this.sprintData))
-    let initialState ;
-    if(type=='backlog')
-    {
-      initialState = {taskInfo :this.backlogSprintData[rowIndex]};
+  viewTask(rowIndex, type) {
+    console.log('item' + JSON.stringify(this.sprintData))
+    let initialState;
+    if (type == 'backlog') {
+      initialState = { taskInfo: this.backlogSprintData[rowIndex] };
     }
-    else
-    {
-      initialState = { taskInfo : this.sprintData.tasksBySprint[rowIndex]}
+    else {
+      initialState = { taskInfo: this.sprintData.tasksBySprint[rowIndex] }
     }
-    this.AddTaskModal = this.modalService.show(ViewTaskInfoComponent, {initialState, class:"modal-xl",backdrop:'static', }); 
+    this.AddTaskModal = this.modalService.show(ViewTaskInfoComponent, { initialState, class: "modal-xl", backdrop: 'static', });
   }
 
-  viewSprintTask(rowIndex,type)
-  {
-    console.log('item'+JSON.stringify(type))
-    let initialState ;
-    
-    
-      initialState = { taskInfo : type[rowIndex]}
-    
-    this.AddTaskModal = this.modalService.show(ViewTaskInfoComponent, {initialState, class:"modal-xl",backdrop:'static', }); 
+  viewSprintTask(rowIndex, type) {
+    console.log('item' + JSON.stringify(type))
+    let initialState;
+
+
+    initialState = { taskInfo: type[rowIndex] }
+
+    this.AddTaskModal = this.modalService.show(ViewTaskInfoComponent, { initialState, class: "modal-xl", backdrop: 'static', });
   }
 
 }

@@ -67,6 +67,12 @@ export class OrverdueSummeryComponent implements OnInit {
       const reqBody= params.department
      this.api.statisticdata(reqBody).subscribe((result:any)=>{
          this.allTiles=result
+         console.log(this.allTiles)
+         const resultArray = Object.entries(this.allTiles);
+        console.log(resultArray[0]);
+
+
+
              Object.keys(this.allTiles).forEach((key:any)=>{
               Object.keys(this.allTiles[key]).forEach((element:any)=>{
                 if(this.newData.hasOwnProperty(element)){

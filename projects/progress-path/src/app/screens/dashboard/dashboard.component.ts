@@ -52,7 +52,13 @@ export class DashboardComponent implements OnInit {
   ngOnInit(): void {
     this.getDepartments();
     this.getMyTaskStatus();
+    if(this.securityRights('DASHBOARD_VIEW')){
+       this.getSuperUserTeamTaskStatus();
+    }
+    else
+    {
     this.getTeamTaskStatus();
+    }
     this.getAllTasks();
     this.getAgingReport();
     
@@ -85,6 +91,7 @@ getSuperUserTeamTaskStatus()
 {
   this.spinner.show();
     this.teamTaskStatusList = [];
+    console.log(' getSuperUserTeamTaskStatus '+this.department)
         this.progressPathService.getTeamTaskStatus(this.department).subscribe(
           (result: any) => {
             if (result) {
@@ -133,6 +140,7 @@ getSuperUserTeamTaskStatus()
         );
       }
     });
+    
   }
 
   getDepartments()
@@ -144,7 +152,7 @@ getSuperUserTeamTaskStatus()
           if(this.securityRights("DASHBOARD_VIEW"))
     {
       this.getSuperUserTeamTaskStatus();
-      this.getTeamTaskStatus();
+      //this.getTeamTaskStatus();
       this.getAllTasks();
       this.getAgingReport();
     }
@@ -186,9 +194,9 @@ getSuperUserTeamTaskStatus()
 
   changeDepartment()
   {
-    
+    console.log("  deprtment "+this.department);
     this.getAgingReport();
-    this.getTeamTaskStatus();
+    this.getSuperUserTeamTaskStatus();
     this.getAllTasks();
 
   }
@@ -255,7 +263,6 @@ getSuperUserTeamTaskStatus()
   }
 
   securityRights(group: string) {
-    console.log("security rights "+group)
     return this.roleService.securityRights(group);
   }
 

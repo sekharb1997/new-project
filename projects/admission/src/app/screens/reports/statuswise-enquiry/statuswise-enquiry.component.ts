@@ -131,6 +131,7 @@ export class StatuswiseEnquiryComponent implements OnInit {
       }
       if (this.stats && this.stats.length > 0) {
         this.getAllEnquiryData(this.stats[0]);
+        this.getAllEnquiryData(this.stats[0].key);
       }
       this.spinner.hide();
     }, (error) => {

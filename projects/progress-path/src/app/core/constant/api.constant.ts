@@ -46,7 +46,8 @@ export const APIConstant = {
     overDueData:`${apiPath}/progresspath/taskdefinition/getalloverduerange/by-departments`,
     taskReport: `${apiPath}/progresspath/taskdefinition/getalloverdue-reprts/by-departments`,
     all: `${apiPath}/hr/employees/all`,
-    searchData:`${apiPath}/progresspath/taskdefinition/search-by/completed-tasks`
+    searchData:`${apiPath}/progresspath/taskdefinition/search-by/completed-tasks`,
+    changeStatusOrder:`${apiPath}/progresspath/statusdefinition/display-order`,
 };
 
 export const PublicAPI = [];

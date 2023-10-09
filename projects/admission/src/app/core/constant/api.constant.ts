@@ -23,6 +23,7 @@ export const APIConstant = {
     campaignAreawiseEnquiries: `${apiPath}/admissions/enquiries/enquiries/byCampaignArea`,
     statuswiseEnquiries: `${apiPath}/admissions/enquiries/enquiries/byEnquiryStatus`,
     leadEnquiries: `${apiPath}/admissions/enquiries/enquiries/byLeadSource`,
+    channelwiseEnquiries: `${apiPath}/admissions/enquiries/enquiries/byChannel`,
 };
 
 export const PublicAPI = [];

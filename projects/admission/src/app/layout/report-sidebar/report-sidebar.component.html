@@ -30,10 +30,12 @@
             </accordion-group>
             <accordion-group>
                 <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+
                     <div class="pull-left float-left">Campaign Areawise Enquiry Report</div>
                     <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
                 </button>
                 <app-assignee-filter (reportClick)="reportClick('campaign-areawise-enquiry', $event)"></app-assignee-filter>
+
             </accordion-group>
             <accordion-group>
                 <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
@@ -48,6 +50,17 @@
                     <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
                 </button>
                 <app-assignee-filter (reportClick)="reportClick('lead-enquiry', $event)"></app-assignee-filter>
+                    <div class="pull-left float-left">Channelwise Enquiry Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <app-assignee-filter (reportClick)="reportClick('channelwise-enquiry', $event)"></app-assignee-filter>
+            </accordion-group>
+            <accordion-group>
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Statuswise Enquiry Report</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <app-assignee-filter (reportClick)="reportClick('statuswise-enquiry', $event)"></app-assignee-filter>
             </accordion-group>
         </accordion>
     </div>
