@@ -52,7 +52,6 @@ export class TaskFilterComponent implements OnInit {
    console.log("id " ,employeeProfileId);
     const filter=  this.allEmployees.filter( emp => {
       return emp.employeeProfileId == employeeProfileId });
-      console.log('filter'+JSON.stringify(filter))
     this.empDept = filter[0]['department'];
     this.allNewSprints();
   }

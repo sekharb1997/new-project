@@ -10,6 +10,7 @@ import { ProtrackService } from '../../core/service/protrack.service';
 import { BsDatepickerConfig } from 'ngx-bootstrap/datepicker';
 import { ProgressPathService } from '../../core/service/progress-path.service';
 import { CommonConstant } from '../../core';
+import { EmployeeService } from "@hr-core";
 
 @Component({
     selector: 'progress-path-scrum-search-box',
@@ -26,9 +27,10 @@ export class ScrumSearchBoxComponent implements OnInit {
     search: EventEmitter<EmployeeBasicInfo> = new EventEmitter();
     @Output()
     searchString = new EventEmitter<string>();
-
+    isFormSubmitted: boolean;
     searchStr: any;
     department: any;
+    employees:any = [];
     employeeLoading: boolean;
     employeeInput$ = new Subject<string>();
     modalRef: BsModalRef;
@@ -41,10 +43,12 @@ export class ScrumSearchBoxComponent implements OnInit {
         private protrackService: ProtrackService,
         private progressService: ProgressPathService,
         private modalService: BsModalService,
+        private employeeService : EmployeeService,
         private formBuilder: FormBuilder) {
     }
 
     ngOnInit() {
+        this.allEmployees()
         // this.getSearch();
         this.progressService.getEmployeeInfo(window.sessionStorage.getItem(CommonConstant.employeeId)).subscribe(res => {
             if (res) {
@@ -84,6 +88,14 @@ export class ScrumSearchBoxComponent implements OnInit {
 
     resetFilter() {
         this.modalRef.hide();
+    }
+
+    allEmployees()
+    {
+        this.employeeService.getAllEmployees().subscribe((response) => {
+
+            this.employees = response;
+        })
     }
 
     searchData() {

@@ -95,7 +95,8 @@ console.log(this.lastComment,'last comm')
     createForm()
     {
         this.ViewTaskForm = this.formBuilder.group({
-            description:[this.taskInfo?.description]
+            title:[{value:this.taskInfo?.title, disabled: true}],
+            description:[{value:this.taskInfo?.description, disabled: true}]
         })
     }
 

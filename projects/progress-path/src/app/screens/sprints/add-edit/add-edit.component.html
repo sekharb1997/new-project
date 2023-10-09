@@ -13,26 +13,26 @@
         </div>
         <div class="row">
             <div class="col-12 form-group">
-                <label class="required">Start Date</label>
+                <label>Start Date</label>
                 <input type="text" class="form-control" placeholder="Start Date" formControlName="startDate"
                     #dp="bsDatepicker" aria-describedby="Start Date" [bsConfig]="bsConfig" bsDatepicker />
                 <div class="icon-box">
                     <i class="fa fa-calendar-o" (click)="dp.toggle()" aria-hidden="true"></i>
                 </div>
-                <validation-message [control]="sprintForm.controls.startDate" message="Start Date"
-                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+                <!-- <validation-message [control]="sprintForm.controls.startDate" message="Start Date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message> -->
             </div>
         </div>
         <div class="row">
             <div class="col-12 form-group">
-                <label class="required">End Date</label>
+                <label>End Date</label>
                 <input type="text" class="form-control" placeholder="End Date" formControlName="endDate"
                     #dp1="bsDatepicker" aria-describedby="End Date" [bsConfig]="bsConfig" bsDatepicker />
                 <div class="icon-box">
                     <i class="fa fa-calendar-o" (click)="dp1.toggle()" aria-hidden="true"></i>
                 </div>
-                <validation-message [control]="sprintForm.controls.endDate" message="End Date"
-                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+                <!-- <validation-message [control]="sprintForm.controls.endDate" message="End Date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message> -->
             </div>
         </div>
         <div class="row">
