@@ -61,8 +61,6 @@ export class EmpSummeryComponent implements OnInit {
         this.loading = true;
         this.spinner.show();
         this.activedRoute.queryParams.subscribe((res:any)=>{
-          console.log("paradata",res)
-          
         this.department=res.department;
         this.empId=res.employeeProfileId;
         this.sprintId=res.sprintId;
@@ -77,7 +75,6 @@ export class EmpSummeryComponent implements OnInit {
       }
       this.empForm.patchValue( {sprintId :parseInt(this.sprintId.toString(),10),
         employeeProfileId : parseInt(this.empId.toString(),10)});
-        console.log("form value"+JSON.stringify(this.empForm.value))
   }
  
 

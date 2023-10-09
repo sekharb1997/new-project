@@ -1,5 +1,5 @@
 <form novalidate [formGroup]="taskForm" (submit)="save(issueSwal)">
-    <div class="modal-header">
+    <div class="modal-header" data-backdrop="static">
         <h4 class="title">{{ isEdit ? "Edit" : "Add New" }} Task</h4>
         <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
             <span aria-hidden="true">&times;</span>
@@ -69,9 +69,9 @@
         </div>
         <br/>
         <div class="row">
-            <div class="col-sm-4 form-group">
+            <!-- <div class="col-sm-4 form-group">
                 <div class="form-group">                    
-                        <label class="required">Start Date</label>    
+                        <label>Start Date</label>    
                         <div style="position: relative;">
                             <input type="text" class="form-control" formControlName="startDate" placeholder="Start Date"
                                 [bsConfig]="bsConfig" bsDatepicker required role="button">
@@ -79,13 +79,24 @@
                                 <i class="fa fa-calendar-o" aria-hidden="true"></i>
                             </div>
                         </div>       
-                        <!-- <app-date-time-picker formControlName="dueDate" name="dueDate"></app-date-time-picker>   -->
                 </div>
-            </div>
-            
+            </div> -->
+
             <div class="col-sm-4 form-group">
                 <div class="form-group">                    
-                        <label class="required">Due Date</label>    
+                    <label>Start Date</label>    
+                    <div style="position: relative;">
+                        <input type="text" class="form-control" placeholder="Start Date" [bsConfig]="bsConfig" bsDatepicker role="button">
+                        <div class="icon-box caledar-icon">
+                            <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                        </div>
+                    </div>       
+                </div>
+            </div>
+<!--             
+            <div class="col-sm-4 form-group">
+                <div class="form-group">                    
+                        <label>Due Date</label>    
                         <div style="position: relative;">
                             <input type="text" class="form-control" formControlName="dueDate" placeholder="Due Date"
                                 [bsConfig]="bsConfig" bsDatepicker required role="button">
@@ -93,7 +104,18 @@
                                 <i class="fa fa-calendar-o" aria-hidden="true"></i>
                             </div>
                         </div>       
-                        <!-- <app-date-time-picker formControlName="dueDate" name="dueDate"></app-date-time-picker>   -->
+                </div>
+            </div> -->
+            <div class="col-sm-4 form-group">
+                <div class="form-group">                    
+                    <label>Due Date</label>    
+                    <div style="position: relative;">
+                        <input type="text" class="form-control" placeholder="Due Date" [bsConfig]="bsConfig" bsDatepicker role="button">
+                        <div class="icon-box caledar-icon">
+                            <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                        </div>
+                    </div>       
+                    <!-- <app-date-time-picker name="dueDate"></app-date-time-picker> -->
                 </div>
             </div>
 
@@ -146,3 +168,9 @@
 <swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been {{ isEdit ? 'updated' : 'saved' }} successfully." icon="success"
     (close)="saveClose()">
 </swal>
+
+
+
+
+
+

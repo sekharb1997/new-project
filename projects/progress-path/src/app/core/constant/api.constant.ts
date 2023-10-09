@@ -8,6 +8,7 @@ export const APIConstant = {
     departments: `${apiPath}/hr/employees/departments`,
     progressPath:`${apiPath}/progresspath/taskdefinition/getAll/EmployeeProfileId`,
     searchCards:`${apiPath}/progresspath/taskdefinition/search`,
+    searchNewData:`${apiPath}/progresspath/taskdefinition/search/completed-tasks`,
     statusByDepartment: `${apiPath}/progresspath/statusdefinition/all`,
     deleteStatusByDepartment: `${apiPath}/progresspath/statusdefinition`,
     defaultTaskStates: `${apiPath}/progresspath/statedefinition/all`,
@@ -24,7 +25,10 @@ export const APIConstant = {
     tasksByDeptName: `${apiPath}/progresspath/taskdefinition/getAllTasks/responsibleTeam`,
     searchWithString: `${apiPath}/progresspath/taskdefinition/search`,
     advanceSearch: `${apiPath}/progresspath/taskdefinition/search`,
-    addTask:`${apiPath}/progresspath/taskdefinition`,
+    addTask:`${apiPath}/progresspath/taskdefinition/`,
+    taskDueAndOverDue:`${apiPath}/progresspath/taskdefinition/tasksDueAndOverduereport`,
+    allEmp:`${apiPath}/progresspath/sprintdefinition/all-tasks-bysprintid-byempid`,
+    taskBySprint:`${apiPath}/progresspath/taskdefinition/all/bySprintId`,
     allSprints: `${apiPath}/progresspath/sprintdefinition/all-sprints-bydeptname`,
     sprint: `${apiPath}/progresspath/sprintdefinition`,
     backlogSprintTasks: `${apiPath}/progresspath/taskdefinition/backlog-tasks`,
@@ -40,6 +44,10 @@ export const APIConstant = {
     postComments:`${apiPath}/progresspath/comments`,
     allocationReport:`${apiPath}/progresspath/reports/allocations`,
     overDueData:`${apiPath}/progresspath/taskdefinition/getalloverduerange/by-departments`,
+    taskReport: `${apiPath}/progresspath/taskdefinition/getalloverdue-reprts/by-departments`,
+    all: `${apiPath}/hr/employees/all`,
+    searchData:`${apiPath}/progresspath/taskdefinition/search-by/completed-tasks`,
+    changeStatusOrder:`${apiPath}/progresspath/statusdefinition/display-order`,
 };
 
 export const PublicAPI = [];

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup,FormControl,Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ProgressPathService } from '../../../core/service/progress-path.service';
-import { ExcelExportService, LookupService } from 'projects/common/src/lib';
+import { CommonUtility, ExcelExportService, LookupService } from 'projects/common/src/lib';
 
 @Component({
   selector: 'app-orverdue-summery',
@@ -15,6 +15,7 @@ export class OrverdueSummeryComponent implements OnInit {
   columnMetaInfo: any[]=[];
   getRowClass:any;
   academicYearData:any[]=[];
+  overDueReport:any
   loading:boolean;
   search:any;
   total:number;
@@ -24,7 +25,7 @@ export class OrverdueSummeryComponent implements OnInit {
   queryData:string;
   summary:any[]=[];
   allTiles: any[]=[];
-
+  paramData:any;
   indexValue:number
 
   original_object:any;
@@ -59,15 +60,21 @@ export class OrverdueSummeryComponent implements OnInit {
 
   private getQueryData(){
     this.activedRoute.queryParams.subscribe((params:any)=>{
+      this.paramData=params.department
       this.overDueForm.patchValue({
         department: params.department
       });
       const reqBody= params.department
      this.api.statisticdata(reqBody).subscribe((result:any)=>{
          this.allTiles=result
+         console.log(this.allTiles)
+         const resultArray = Object.entries(this.allTiles);
+        console.log(resultArray[0]);
+
+
+
              Object.keys(this.allTiles).forEach((key:any)=>{
               Object.keys(this.allTiles[key]).forEach((element:any)=>{
-                console.log(element,this.allTiles[key][element])
                 if(this.newData.hasOwnProperty(element)){
                    this.newData[element]=this.newData[element]+this.allTiles[key][element]
                 }else{
@@ -94,20 +101,35 @@ export class OrverdueSummeryComponent implements OnInit {
    }
 
   viewSummaryReport(){
-    this.api.statisticdata(this.overDueForm.value.department).subscribe((res:any)=>{
-      console.log("mahela",res)
-    })
+   this.api.statisticdata(this.overDueForm.value.department).subscribe((res: any) => {
+        this.allTiles=res
+        Object.keys(this.allTiles).forEach((key:any)=>{
+          Object.keys(this.allTiles[key]).forEach((element:any)=>{
+            if(this.newData.hasOwnProperty(element)){
+               this.newData[element]=this.newData[element]+this.allTiles[key][element]
+            }else{
+              this.newData[element]=this.allTiles[key][element]
+            }
+          })
+         })
+         this.objectKeys(this.newData).forEach(head => {
+          let color = Math.floor(0x1000000 * Math.random()).toString(16);
+          this.colors.push('#' + ('000000' + color).slice(-6));
+        });
+  });
 
   }
 
 
-  setColumnConfig(data:any){
-
+  setColumnConfig(column) {
+    this.columnMetaInfo = column;
   }
- 
+
   download(){
-    this.exportService.exportAsExcelFileUsingTableDOM('overdue_summary', "overdue_summary");
+    const data = CommonUtility.exportExcelDataGenerator(this.overDueReport, this.columnMetaInfo);
+    this.exportService.exportAsExcelFile(data, "Overdue Summary");
   }
+
 
   sendTile(data:any,i: number){
     if(i==0){
@@ -122,8 +144,8 @@ export class OrverdueSummeryComponent implements OnInit {
     else if(i==3){
      this.indexValue=7
     }
-    console.log(this.indexValue)
-    this.api.getOverDue(this.indexValue).subscribe((res:any)=>{
+    this.api.postOverDue(this.paramData,this.indexValue,).subscribe((res:any)=>{
+      this.overDueReport=res
     })
   }
 }

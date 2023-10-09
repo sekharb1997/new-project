@@ -46,6 +46,7 @@ export class DesignSetupComponent implements OnInit {
             this.loading = false;
             this.productDesigns = response;
         },(error) => {
+            this.loading = false;
             if(error.status === 406)
             {
                 this.productDesigns = [];

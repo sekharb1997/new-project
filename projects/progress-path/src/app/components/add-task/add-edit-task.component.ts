@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, HostListener, OnInit } from "@angular/core";
 import { BsModalRef } from "ngx-bootstrap/modal";
 import { Subject } from "rxjs";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
@@ -8,6 +8,7 @@ import { ProgressPathService } from "../../core/service/progress-path.service";
 import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
 import { DateUtility, DefaultDateOption, UploadService } from "projects/common/src/public-api";
 import { AngularEditorConfig } from "@kolkov/angular-editor";
+import Swal from "sweetalert2";
 
 @Component({
     templateUrl: "./add-edit-task.component.html",
@@ -16,6 +17,8 @@ import { AngularEditorConfig } from "@kolkov/angular-editor";
 
 
 export class AddEditTaskComponent implements OnInit {
+
+    
 
     taskForm: FormGroup;
     imageUrl: any;
@@ -110,6 +113,27 @@ export class AddEditTaskComponent implements OnInit {
 
     close() {
         this.bsModalRef.hide();
+    }
+
+    @HostListener('document:keydown.escape', ['$event']) onKeydownHandler(event: KeyboardEvent) {
+        if(event.keyCode==27){
+                Swal.fire({
+            title: 'Warning',
+            icon: 'warning',
+            html: `
+            <span style="font-size: medium;">
+            "All unsaved changes will be lost. Are you sure to close the window?"
+            </span> <br>
+            `,
+            showCancelButton: true,
+            focusConfirm: false,
+            confirmButtonText: 'Ok',
+        }).then((result) => {
+            if (result.isConfirmed) {
+             this.bsModalRef.hide();
+            }
+          });
+    }
     }
 
     saveClose() {

@@ -35,7 +35,7 @@
             </div>
           </div>
         </div>
-        <ngx-datatable id="allocation-report" #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+        <ngx-datatable id="allocation_report_1" #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
         [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="allocationData"
         [externalPaging]="false" >
         <ngx-datatable-column [flexGrow]="0.4" name="S.No">
@@ -48,27 +48,27 @@
                     {{ row.empName }}
                 </ng-template>
               </ngx-datatable-column>
-              <ngx-datatable-column [flexGrow]="1" name="Spent Hours" >
+              <ngx-datatable-column [flexGrow]="1" name="Hours Spent" >
                 <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
                     {{ row.spentHours }}
                 </ng-template>
               </ngx-datatable-column>
-              <ngx-datatable-column [flexGrow]="1" name="Available Hours" >
+              <ngx-datatable-column [flexGrow]="1" name="Hours remaining" >
                 <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
                     {{ row.availableHours }}
                 </ng-template>
               </ngx-datatable-column>
-              <ngx-datatable-column [flexGrow]="1" name="Completed Hours" >
+              <ngx-datatable-column [flexGrow]="1" name="Completed Tasks Estimates" >
                 <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
                     {{ row.completedTasksHours }}
                 </ng-template>
               </ngx-datatable-column>
-              <ngx-datatable-column [flexGrow]="1" name="Pending Hours" >
+              <ngx-datatable-column [flexGrow]="1" name="Pending Task Estimates" >
                 <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
                     {{ row.pendingTasksHours }}
                 </ng-template>
               </ngx-datatable-column>
-              <ngx-datatable-column [flexGrow]="1" name="Percentage Allocation" >
+              <ngx-datatable-column [flexGrow]="1" name="Allocation %" >
                 <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
                     {{ row.percentageAllocation }}
                 </ng-template>
