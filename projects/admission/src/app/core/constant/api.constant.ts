@@ -21,6 +21,7 @@ export const APIConstant = {
     admissionForm: `${apiPath}/admissions/enquiries/admissionForm`,
     enquiryForms: `${apiPath}/admissions/enquiries/settings`,
     campaignAreawiseEnquiries: `${apiPath}/admissions/enquiries/enquiries/byCampaignArea`,
+    statuswiseEnquiries: `${apiPath}/admissions/enquiries/enquiries/byEnquiryStatus`,
     channelwiseEnquiries: `${apiPath}/admissions/enquiries/enquiries/byChannel`,
 };
 
