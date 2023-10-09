@@ -102,4 +102,8 @@ export class ExaminationService extends CRUDService<Exam> {
   copyExamSetup(data) {
     return this.baseService.post(`${APIConstant.copyExamSetup}?examId=${data.examId}&classroomIds=${data.classroomIdList}`, data);
   }
+
+  getPredictedScheduleByExamId(examId) {
+    return this.baseService.get(`${APIConstant.predictedSchedule}?examId=${examId}`);
+  }
 }

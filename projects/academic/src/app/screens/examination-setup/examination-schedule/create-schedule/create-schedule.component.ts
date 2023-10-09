@@ -27,6 +27,9 @@ export class CreateScheduleComponent implements OnInit {
   bsConfig: Partial<BsDatepickerConfig> = {
     ...DefaultDateOption,
   };
+  predictedSchedules: any = [];
+  step1: boolean = true;
+  step2: boolean = false;
 
   constructor(
     private bsModalRef: BsModalRef,
@@ -59,6 +62,27 @@ export class CreateScheduleComponent implements OnInit {
     this.close();
   }
 
+  nextSchedule() {
+    this.isFormSubmitted = true;
+    if (this.scheduleForm.invalid) {
+      return;
+    }
+    this.step1 = false;
+    this.step2 = true;
+    if (this.examId) {
+      this.spinner.show();
+      this.examinationService.getPredictedScheduleByExamId(this.examId).subscribe(res => {
+        console.log(res);
+        this.predictedSchedules = res;
+      }, error => {
+        this.predictedSchedules = [];
+        this.spinner.hide();
+      });
+    } else {
+      this.predictedSchedules = [];
+    }
+  }
+
   save(modal: any) {
     this.isFormSubmitted = true;
     if (this.scheduleForm.invalid) {
@@ -81,7 +105,7 @@ export class CreateScheduleComponent implements OnInit {
           this.close();
           this.handleError(error);
           this.messageService.error(error?.error?.status, error?.error?.message, 'Error');
-        }  else {
+        } else {
           this.handleError(error);
           this.messageService.error(error?.error?.status, error?.error?.message, 'Error');
         }
