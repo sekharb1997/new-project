@@ -7,9 +7,10 @@ import { SettingRoutingComponents, SettingRoutingModule, SettingEntryComponents 
 import { AccordionModule } from "ngx-bootstrap/accordion";
 import { DragDropModule } from "@angular/cdk/drag-drop";
 import { QRCodeModule } from "angularx-qrcode";
+import { AdmissionFeeComponent } from './admission-fee/admission-fee.component';
 
 @NgModule({
-    declarations: [...SettingRoutingComponents, ...SettingEntryComponents],
+    declarations: [...SettingRoutingComponents, ...SettingEntryComponents, AdmissionFeeComponent],
     imports: [
         SettingRoutingModule,
         SharedModule,

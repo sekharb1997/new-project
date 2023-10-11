@@ -5,7 +5,8 @@ import { RoleService } from 'projects/common/src/lib';
 
 enum Setting {
     EnquiryFormSetting = 'enquiry-form-setting',
-    GenerateQRCode = 'generate-qr-code'
+    GenerateQRCode = 'generate-qr-code',
+    Admissionfee= 'admission-fee'
 }
 
 @Component({
