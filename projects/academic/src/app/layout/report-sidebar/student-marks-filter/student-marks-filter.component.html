@@ -1,0 +1,17 @@
+<form class="row form-body " novalidate [formGroup]="progressForm" (ngSubmit)="generateReport()">
+    <div class="col-12 my-2 ">
+        <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year"
+        (change)="onYearChange()">
+        </ng-select>
+    </div>
+    <div class=" col-12 my-2 ">
+        <app-single-classroom [(value)]="progressForm.value.classroomId" (valueChange)="classroomChangeEvent($event)">
+        </app-single-classroom>
+    </div>
+    <div class=" col-12 my-2 ">
+        <ng-select [items]="exams" formControlName="examId" bindLabel="examName" bindValue="examId" placeholder="Select exam" (change)="examinationChanged($event)"></ng-select>
+    </div>
+    <div class=" col-12 my-2 ">
+        <button class=" app-btn float-right" [disabled]="progressForm.invalid" type="submit"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>

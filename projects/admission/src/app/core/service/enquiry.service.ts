@@ -44,6 +44,10 @@ export class EnquiryService {
     return this.baseService.get<any>(`${APIConstant.enquiryStats}?${params}`);
   }
 
+  getGradeEnquiry(data:any){
+      return this.baseService.get<any>(`${APIConstant.gradeEnquiry}?academicYear=${data}`)
+  }
+
   updateEnquiryStatus(data: { enquiryId: number, enquiryStatus: string, classroomId?: number }): Observable<void> {
     const params = CommonUtility.convertObjectToParams({ ...data });
     return this.baseService.put<void>(`${APIConstant.enquiryStatus}?${params}`, {});
@@ -66,5 +70,21 @@ export class EnquiryService {
   getEnquiryStatsByAssignee(query: any): Observable<Stats[]> {
     const params = CommonUtility.convertObjectToParams(query);
     return this.baseService.get<Stats[]>(`${APIConstant.enquiryStatsByAssignee}?${params}`);
+  }
+  getCampaignAreawiseEnquiries(query: any): Observable<any[]> {
+    const params = CommonUtility.convertObjectToParams(query);
+    return this.baseService.get<any[]>(`${APIConstant.campaignAreawiseEnquiries}?${params}`);
+  }
+  getStatuswiseEnquiries(query: any): Observable<any[]> {
+    const params = CommonUtility.convertObjectToParams(query);
+    return this.baseService.get<any[]>(`${APIConstant.statuswiseEnquiries}?${params}`);
+  }
+  getLeadEnquiries(query: any): Observable<any[]> {
+    const params = CommonUtility.convertObjectToParams(query);
+    return this.baseService.get<any[]>(`${APIConstant.leadEnquiries}?${params}`);
+  }
+  getChannelwiseEnquiries(query: any): Observable<any[]> {
+    const params = CommonUtility.convertObjectToParams(query);
+    return this.baseService.get<any[]>(`${APIConstant.channelwiseEnquiries}?${params}`);
   }
 }

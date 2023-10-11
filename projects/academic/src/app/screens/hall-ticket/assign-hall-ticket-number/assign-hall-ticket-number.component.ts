@@ -42,6 +42,7 @@ export class AssignHallTicketNumberComponent implements OnInit {
 
   setColumnConfig(column) {
     this.columnMetaInfo = column;
+    console.log(this.columnMetaInfo)
   }
 
   getAllStudentData() {

@@ -37,6 +37,15 @@ export class StudentService extends CRUDService<Student> {
         return this.baseService.get<Student>(`${APIConstant.studentBasicInfo}?studentProfileId=${studentProfileId}`);
     }
 
+    basicPostInfo(searchStudentProfileId:number){
+        const requestBody = {
+            studentSearchId: {
+              searchStudentProfileId: searchStudentProfileId
+            }
+          };
+          return this.baseService.post(`https://schooladminportal.com/spectrum-api/students/search-data`,requestBody)
+    }
+
     getFeedback(studentProfileId: number, classroomId: number): Observable<APIPagedResponse<FeedBackRequest>> {
         let params = null;
         if (classroomId) {
