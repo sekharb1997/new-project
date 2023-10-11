@@ -1,0 +1,50 @@
+<form novalidate (submit)="save(issueSwal)">
+    <!-- Modal header start -->
+    <div class="modal-header">
+        <h4 class="title">Copy Exam Setup</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <!-- Modal header end -->
+    <!-- Modal body start -->
+    <div class="modal-body form-body">
+        <div class="form-row">
+            <div class="col-md-6 mb-3">
+                <label>Select other class/section you want to copy<span class="required"></span></label>
+                <app-multiple-classroom [(value)]="classroomIdList" (valueChange)="classroomChangedMultiple($event)">
+                </app-multiple-classroom>
+                <div class="app-text-danger"
+                    *ngIf="isFormSubmitted && (!classroomIdList || classroomIdList.length == 0)">
+                    Classroom is required</div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-6 mb-3">
+                <label>Select exams you which you want to copy<span class="required"></span></label>
+                <ng-select [items]="exams" placeholder="Select Exam" [(ngModel)]="examId"
+                    [ngModelOptions]="{standalone: true}" bindLabel="examName" bindValue="examId"
+                    [multiple]="true"></ng-select>
+                <div class="app-text-danger" *ngIf="isFormSubmitted && (!examId || examId.length == 0)">
+                    Exam is required</div>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{error}}</div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal body end -->
+    <!-- Modal footer start -->
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn  outline"><i
+                class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+    <!-- Modal footer end -->
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Test has been updated successfully." icon="success"
+    (close)="saveClose()">
+</swal>

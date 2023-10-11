@@ -6,6 +6,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { MessageService, RoleService } from 'projects/common/src/lib';
 import { ExaminationService } from '../../core/service/examination.service';
 import { AddEditExamPopupComponent } from './add-edit-exam-popup/add-edit-exam-popup.component';
+import { CopyExamPopupComponent } from './copy-exam-popup/copy-exam-popup.component';
 
 @Component({
   selector: 'app-examination-setup',
@@ -21,6 +22,7 @@ export class ExaminationSetupComponent implements OnInit {
   examinations: Exam[] = [];
   selectedExam: Exam;
   examinationModalRef: BsModalRef;
+  copyExamModalRef: BsModalRef;
   isSubmitted = false;
 
   constructor(
@@ -96,6 +98,22 @@ export class ExaminationSetupComponent implements OnInit {
 
   actionButton(event) {
     event.stopPropagation();
+  }
+
+  copyExamSetup() {
+    if(this.search?.classroomId) {
+      const initialState = {
+        classroomId: this.search?.classroomId
+      };
+      this.copyExamModalRef = this.modalService.show(CopyExamPopupComponent, { initialState, class: "modal-lg" });
+      this.copyExamModalRef.content.onClose.subscribe(result => {
+        if (result) {
+          this.getExamination();
+        }
+      });
+    } else {
+      this.messageService.error(400, 'Please select classroom filter', 'Error');
+    }
   }
 
   publish() {
