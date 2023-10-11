@@ -2,11 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { ExamScheduleList } from 'models';
 import { BsDatepickerConfig } from 'ngx-bootstrap/datepicker';
-import { BsModalRef } from 'ngx-bootstrap/modal';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ExaminationService } from 'projects/academic/src/app/core/service/examination.service';
 import { DefaultDateOption, MessageService } from 'projects/common/src/lib';
 import { Subject } from 'rxjs';
+import { CopyExamSchedulePopupComponent } from '../../copy-exam-schedule-popup/copy-exam-schedule-popup.component';
 
 @Component({
   selector: 'app-create-schedule',
@@ -30,11 +31,13 @@ export class CreateScheduleComponent implements OnInit {
   predictedSchedules: any = [];
   step1: boolean = true;
   step2: boolean = false;
+  copyExamScheduleModalRef: BsModalRef;
 
   constructor(
     private bsModalRef: BsModalRef,
     private examinationService: ExaminationService,
     private spinner: NgxSpinnerService,
+    private modalService: BsModalService,
     private messageService: MessageService) { }
 
   ngOnInit(): void {
@@ -73,6 +76,7 @@ export class CreateScheduleComponent implements OnInit {
       this.spinner.show();
       this.examinationService.getPredictedScheduleByExamId(this.examId).subscribe(res => {
         console.log(res);
+        this.spinner.hide();
         this.predictedSchedules = res;
       }, error => {
         this.predictedSchedules = [];
@@ -81,6 +85,23 @@ export class CreateScheduleComponent implements OnInit {
     } else {
       this.predictedSchedules = [];
     }
+  }
+
+  copyExamSchedule() {
+    const initialState = {
+      examId: this.examId
+    };
+    this.copyExamScheduleModalRef = this.modalService.show(CopyExamSchedulePopupComponent, { initialState, class: "modal-lg" });
+    this.copyExamScheduleModalRef.content.onClose.subscribe(result => {
+      if (result) {
+        this.close();
+      }
+    });
+  }
+
+  deleteSchedule(schedule) {
+    this.spinner.show();
+    //
   }
 
   save(modal: any) {

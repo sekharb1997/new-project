@@ -51,6 +51,7 @@ export const APIConstant = {
     copyGradeSetup: `${apiPath}/academics/grade/copy-grade-setup`,
     copySubjectSetup: `${apiPath}/academics/subjects/byClassrooms/copy-from-ref-classroom`,
     copyExamSetup: `${apiPath}/academics/exams/copyExamSetup/byClassroomIdsAndExamId`,
+    copyExamScheduleSetup: `${apiPath}/academics/exams/copyExamSchedule/byClassroomIdsAndExamid`,
     predictedSchedule: `${apiPath}/academics/exams/predicted-schedule`
 };
 
