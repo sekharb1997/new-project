@@ -10,6 +10,7 @@ enum Reorts {
     PurchasePayment = 'purchase-payment',
     TeacherOccupancy = 'teacher-occupancy',
     ProgressReport = 'progressreport',
+    StudentMarks= 'studentsmarks'
 }
 
 @Component({

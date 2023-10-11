@@ -5,12 +5,14 @@ import { SharedModule } from '@admission-shared';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { ProgressreportsComponent } from './progressreports/progressreports.component';
 import { ProgressPreviewComponent } from './components/progress-preview/progress-preview.component';
+import { StudentsMarksSummaryComponent } from './students-marks-summary/students-marks-summary.component';
 
 @NgModule({
   declarations: [
     ...ReportsComponents,
     ProgressreportsComponent,
-    ProgressPreviewComponent
+    ProgressPreviewComponent,
+    StudentsMarksSummaryComponent
   ],
   imports: [
     CommonModule,

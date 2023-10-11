@@ -38,6 +38,8 @@ export const APIConstant = {
     currentAcademicYear: `${apiPath}/academics/academic-year-setup/current-academic-year`,
     validateMobile: `${apiPath}/hr/employees/validate-mobile`,
     validateEmail: `${apiPath}/hr/employees/validate-email`,
+    getClass:`${apiPath}/admissions/enquiries/getAdmisssions/byAcademicYear`,
+    getEnquiry:`${apiPath}/admissions/enquiries/getEnquiries/byAcademicYearAndClass`
 };
 
 export const PublicAPI = [];

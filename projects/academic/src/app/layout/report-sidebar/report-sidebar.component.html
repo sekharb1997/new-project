@@ -22,6 +22,13 @@
                 </button>
                 <app-progress-report-filter (reportClick)="reportClick(reports.ProgressReport, $event)"></app-progress-report-filter>
             </accordion-group>
+            <accordion-group *ngIf="securityRights('PROGRESS_REPORT_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Students Marks Summary</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <app-student-marks-filter (reportClick)="reportClick(reports.StudentMarks, $event)"></app-student-marks-filter>
+            </accordion-group>
         </accordion>
     </div>
 </div>

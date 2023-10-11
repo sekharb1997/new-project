@@ -102,4 +102,8 @@ export class ExaminationService extends CRUDService<Exam> {
   copyExamSetup(data) {
     return this.baseService.post(`${APIConstant.copyExamSetup}?examId=${data.examId}&classroomIds=${data.classroomIdList}`, data);
   }
+
+  getStudentMarks(examId:any, classroomId:number){
+   return this.baseService.get(`https://schooladminportal.com/spectrum-api/academics/marks/byclassroomId?examId=${examId}&classroomId=${classroomId}`)
+  }
 }
