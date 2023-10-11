@@ -4,6 +4,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { ReportsComponent } from './reports.component';
 import { TeacherOccupancyComponent } from './teacher-occupancy/teacher-occupancy.component';
 import { ProgressreportsComponent } from "./progressreports/progressreports.component";
+import { StudentsMarksSummaryComponent } from './students-marks-summary/students-marks-summary.component';
 
 const routes: Routes = [{
     path: '',
@@ -22,6 +23,10 @@ const routes: Routes = [{
           component: ProgressreportsComponent
         },
         {
+          path: "studentsmarks",
+          component: StudentsMarksSummaryComponent
+        },
+        {
             path: "**",
             redirectTo: "teacher-occupancy",
         }
@@ -36,5 +41,6 @@ export class ReportsRoutingModule { }
 
 export const ReportsComponents = [
   TeacherOccupancyComponent,
-  ReportsComponent
+  ReportsComponent,
+  StudentsMarksSummaryComponent
 ]
