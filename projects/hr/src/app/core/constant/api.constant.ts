@@ -39,7 +39,8 @@ export const APIConstant = {
     validateMobile: `${apiPath}/hr/employees/validate-mobile`,
     validateEmail: `${apiPath}/hr/employees/validate-email`,
     getClass:`${apiPath}/admissions/enquiries/getAdmisssions/byAcademicYear`,
-    getEnquiry:`${apiPath}/admissions/enquiries/getEnquiries/byAcademicYearAndClass`
+    getEnquiry:`${apiPath}/admissions/enquiries/getEnquiries/byAcademicYearAndClass`,
+    postInfo:`${apiPath}/hr/employees/search-data`
 };
 
 export const PublicAPI = [];
