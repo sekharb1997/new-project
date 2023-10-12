@@ -48,6 +48,7 @@ export const APIConstant = {
     all: `${apiPath}/hr/employees/all`,
     searchData:`${apiPath}/progresspath/taskdefinition/search-by/completed-tasks`,
     changeStatusOrder:`${apiPath}/progresspath/statusdefinition/display-order`,
+    getTask:`${apiPath}/progresspath/taskdefinition`,
 };
 
 export const PublicAPI = [];
