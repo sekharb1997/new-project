@@ -68,9 +68,13 @@ export class EnquiryDetailsComponent implements OnInit {
       }
     );
   }
+  change(data:any){
+    console.log(data)
+  }
 
   enquiryChangeEvent() {
-    if (this.enquiry.enquiryStatus && this.enquiry.enquiryStatus == 'Admitted') {
+      if (this.enquiry.enquiryStatus && this.enquiry.enquiryStatus == 'Admitted') {
+      
       if (this.classroomId == null) {
         this.isAdmittedSection = true;
       } else {

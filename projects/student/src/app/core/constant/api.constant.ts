@@ -19,6 +19,7 @@ export const APIConstant = {
     studentViewAllReport: `${apiPath}/students/report`,
     studentImport: `${apiPath}/students/import`,
     birthdays: `${apiPath}/students/birthdays`,
+    postInfo:`${apiPath}/students/search-data`,
 
 
 
