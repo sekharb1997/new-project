@@ -135,10 +135,11 @@ export class EmployeeService extends CRUDService<Employee> {
     }
 
     getClassroomId(data:any){
-        return this.baseService.get<any>(`${APIConstant.getClass}?academicYear=${data}`)
+        // return this.baseService.get<any>(`${APIConstant.getClass}?academicYear=${data}`)
+        return this.baseService.get<any>(`https://schooladminportal.com/spectrum-api/admissions/enquiries/allEnquiries/byAcademicYear?academicYear=${data}`)
     }
 
-    getEnquiryData(academicYear:any,classroomId:any){
-        return this.baseService.get<any>(`${APIConstant.getEnquiry}?academicYear=${academicYear}&classroomId=${classroomId}`)
+    getEnquiryData(academicYear:any,admittedClass:any){
+        return this.baseService.get<any>(`${APIConstant.getEnquiry}?academicYear=${academicYear}&admittedClass=${admittedClass}`)
     }
 }

@@ -14,6 +14,7 @@ export class EnquiryReportComponent implements OnInit {
 
   enquiryForm: FormGroup;
   academicYear: string;
+  admittedClass: string
   academicYears: string[] = [];
   lookupCategory: any = LookupCategory;
   columnMetaInfo:any;
@@ -47,18 +48,18 @@ export class EnquiryReportComponent implements OnInit {
   private createForm() {
     this.enquiryForm = this.formBuilder.group({
       academicYear:null,
-      classroomId:null
+      admittedClass:null
     });
   }
   private getQueryData(){
     this.activatedRoute.queryParams.subscribe(result => {
       this.academicYear=result.academicYear;
-      this.classroomId=result.classroomId
+      this.admittedClass=result.admittedClass
       this.enquiryForm.patchValue({
         academicYear: result.academicYear,
-        classroomId:+result.classroomId
+        admittedClass:result.admittedClass
       })
-      this.employeeService.getEnquiryData(this.academicYear,this.classroomId).subscribe((res:any)=>{
+      this.employeeService.getEnquiryData(this.academicYear,this.admittedClass).subscribe((res:any)=>{
         this.enquiryReport=res
       })
   })
@@ -85,7 +86,7 @@ export class EnquiryReportComponent implements OnInit {
 
   }
   sendEnquiryReport(){
-    this.employeeService.getEnquiryData(this.enquiryForm.value.academicYear,this.enquiryForm.value.classroomId).subscribe((res:any)=>{
+    this.employeeService.getEnquiryData(this.enquiryForm.value.academicYear,this.enquiryForm.value.admittedClass).subscribe((res:any)=>{
       this.enquiryReport=res
     })
   }
