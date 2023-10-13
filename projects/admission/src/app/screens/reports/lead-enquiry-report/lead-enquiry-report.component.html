@@ -29,11 +29,11 @@
                             </div>
                         </div>
                     </ngu-tile>
-                    <button NguCarouselPrev
+                    <button NguCarouselPrev *ngIf="stats && stats.length >= 3"
                         style="text-align: center; position: absolute; top: 30%; left: 0%;border: none; font-size: 38px"
                         class="leftRs" [style.opacity]="0.5">&lt;
                     </button>
-                    <button NguCarouselNext
+                    <button NguCarouselNext *ngIf="stats && stats.length >= 3"
                         style="text-align: center; float: right;position: absolute;left: 96%;  top: 30%;border: none; font-size: 38px"
                         class="rightRs" [style.opacity]="0.5">&gt;
                     </button>
