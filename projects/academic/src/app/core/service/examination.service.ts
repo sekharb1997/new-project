@@ -107,11 +107,15 @@ export class ExaminationService extends CRUDService<Exam> {
     return this.baseService.post(`${APIConstant.copyExamScheduleSetup}?examId=${data.examId}&classroomIds=${data.classroomIdList}`, null);
   }
 
-  getPredictedScheduleByExamId(examId) {
-    return this.baseService.get(`${APIConstant.predictedSchedule}?examId=${examId}`);
+  getPredictedScheduleByExamId(data) {
+    return this.baseService.post(`${APIConstant.predictedSchedule}`, data);
   }
 
-  getStudentMarks(examId:any, classroomId:number){
-   return this.baseService.get(`https://schooladminportal.com/spectrum-api/academics/marks/byclassroomId?examId=${examId}&classroomId=${classroomId}`)
+  getHolidays(date) {
+    return this.baseService.get<any>(`${APIConstant.getHolidays}?date=${date}`);
+  }
+
+  getStudentMarks(examId: any, classroomId: number) {
+    return this.baseService.get(`https://schooladminportal.com/spectrum-api/academics/marks/byclassroomId?examId=${examId}&classroomId=${classroomId}`)
   }
 }

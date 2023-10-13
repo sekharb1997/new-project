@@ -46,10 +46,10 @@
                             <tr>
                                 <th class="col-xs" scope="col">S.No</th>
                                 <th class="col-md" scope="col">Subject Name</th>
-                                <th class="col-md" scope="col">Exam Date</th>
+                                <th class="col-lg" scope="col">Exam Date</th>
                                 <th class="col-sm" scope="col">Start Time</th>
                                 <th class="col-sm" scope="col">End Time</th>
-                                <th class="col-xs" scope="col">Duration(min)</th>
+                                <th class="col-xs" scope="col">Duration</th>
                                 <th class="col-sm" scope="col">Actions</th>
                             </tr>
                         </thead>
@@ -57,13 +57,12 @@
                             <tr *ngFor="let schedule of predictedSchedules; let i = index">
                                 <td class="col-xs">{{ i + 1 }}</td>
                                 <td class="col-md">{{ schedule?.subjectName }}</td>
-                                <td class="col-md">{{ schedule?.date | date: 'dd-MMM-yyyy' }}</td>
-                                <td class="col-sm">{{ schedule?.startTime }}</td>
-                                <td class="col-sm">{{ schedule?.endTime }}</td>
+                                <td class="col-lg">{{ schedule?.date | date: 'dd-MMM-yyyy' }}</td>
+                                <td class="col-md">{{ schedule?.startTime }}</td>
+                                <td class="col-md">{{ schedule?.endTime }}</td>
                                 <td class="col-xs">{{ schedule?.duration }}</td>
                                 <td class="col-sm">
-                                    <button type="button" 
-                                        (confirm)="deleteSchedule(schedule)"
+                                    <button type="button" (click)="deleteSchedule(schedule)"
                                         class="app-icon-button danger">
                                         <i class="fa fa-trash"></i>
                                     </button>
@@ -95,7 +94,7 @@
         <button type="button" class="app-btn" *ngIf="step2" (click)="step2 = false; step1 = true">Prev</button>
         <button type="button" class="app-btn" *ngIf="step1" (click)="nextSchedule()">Next</button>
         <button type="button" class="app-btn" *ngIf="step2" (click)="save(issueSwal)">Create Schedule</button>
-        <button type="button" class="app-btn" *ngIf="step2" (click)="copyExamSchedule()">Copy Exam Schedule</button>
+        <!-- <button type="button" class="app-btn" *ngIf="step2" (click)="copyExamSchedule()">Copy Exam Schedule</button> -->
     </div>
     <!-- Modal footer end -->
 </form>
