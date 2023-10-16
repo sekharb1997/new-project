@@ -7,9 +7,14 @@
                 </app-single-classroom>
             </div>
             <div class="col-1">
-                <button class="app-btn outline" (click)="getExamination()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+                <button class="app-btn outline" (click)="getExamination()"><i class="fa fa-arrow-right"
+                        aria-hidden="true"></i>&nbsp;Submit</button>
             </div>
-            <div class="col-9"></div>
+            <div class="col-7"></div>
+            <div class="col-2">
+                <button type="button" class="app-btn" (click)="copyExamSetup()"><i aria-hidden="true"
+                        class="fa fa-plus"></i>Copy Exam Setup</button>
+            </div>
         </div>
         <!-- Filter area end -->
         <div class="app-box mb-5">
@@ -50,8 +55,7 @@
                                                 </button>
                                             </li>
                                             <li *ngIf="isAllowed('EXAM_SETUP_DELETE')">
-                                                <button class="dropdown-item app-icon-button danger"
-                                                    [swal]="deleteSwal"
+                                                <button class="dropdown-item app-icon-button danger" [swal]="deleteSwal"
                                                     (confirm)="deleteExamination(deleteConfirmSwal, exam)">
                                                     <i class="fa fa-trash"></i> Delete
                                                 </button>
@@ -105,8 +109,11 @@
     </ng-template>
 </section>
 
-<swal #deleteSwal title="Are you sure?" text="Deleting Exam will delete corresponding Tests, Examination Schedule and Student Marks" icon="warning" [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6"
-    cancelButtonColor="#d33" [allowOutsideClick]="false" confirmButtonText="Yes, delete it!">
+<swal #deleteSwal title="Are you sure?"
+    text="Deleting Exam will delete corresponding Tests, Examination Schedule and Student Marks" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    [allowOutsideClick]="false" confirmButtonText="Yes, delete it!">
 </swal>
 
-<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Exam has been deleted." icon="success"> </swal>
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Exam has been deleted." icon="success">
+</swal>

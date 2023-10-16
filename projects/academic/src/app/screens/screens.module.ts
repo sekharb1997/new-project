@@ -27,9 +27,10 @@ import { ChangeTemplateComponent } from "./report-card-setup/change-template/cha
 import { NguCarouselModule } from "@ngu/carousel";
 import { ReportCardMultipleClassroomComponent } from "./report-card-setup/report-card-multiple-classroom/report-card-multiple-classroom.component";
 import { TreeviewModule } from "ngx-treeview";
+import { CopyExamPopupComponent } from "./examination-setup/copy-exam-popup/copy-exam-popup.component";
 
 @NgModule({
-    declarations: [...ScreensComponents, ...ScreensEntryComponents, StudentEvaluationComponent, MarksEntryComponent, TeacherRemarksComponent, ResultEntryComponent, FilterBoxComponent, EvaluationFilterComponent, ExaminationScheduleComponent, CreateScheduleComponent, AddEditTestPopupComponent, AddEditExamPopupComponent, StudentSubjectMappingComponent, AddNewPeriodComponent, AddEditPeriodComponent, AddSkillComponent, AssessmentCategoryComponent, ChangeTemplateComponent, ReportCardMultipleClassroomComponent],
+    declarations: [...ScreensComponents, ...ScreensEntryComponents, StudentEvaluationComponent, MarksEntryComponent, TeacherRemarksComponent, ResultEntryComponent, FilterBoxComponent, EvaluationFilterComponent, ExaminationScheduleComponent, CreateScheduleComponent, AddEditTestPopupComponent, AddEditExamPopupComponent, StudentSubjectMappingComponent, AddNewPeriodComponent, AddEditPeriodComponent, AddSkillComponent, AssessmentCategoryComponent, ChangeTemplateComponent, ReportCardMultipleClassroomComponent, CopyExamPopupComponent],
     imports: [
         LayoutModule,
         ScreensRoutingModule,

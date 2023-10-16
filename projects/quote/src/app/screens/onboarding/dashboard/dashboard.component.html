@@ -36,8 +36,8 @@
                             <div *ngIf="milestoneStatuses && milestoneStatuses.length > 0; else elseMileStoneJourney"
                                 style="display: contents;width:100%;overflow-y:auto;height: 300px;">
                                 <ul class="timeline timeline-horizontal mt-4">
-                                    <li class="timeline-item"  *ngFor="let m of milestoneStatuses; let i = index">
-                                        <div [ngStyle]="{ 'border-color' : m.order <= milestoneOrder ? '#59ba1f' : '#bfc1c3', 'background' : m.order <= milestoneOrder ? 'transparent' : 'transparent'}"
+                                    <li class="timeline-item" *ngFor="let m of milestoneStatuses; let i = index">
+                                        <div [ngStyle]="{ 'border-color' : m.order <= milestoneOrder ? '#59ba1f' : '#bfc1c3', 'background' : m.order <= milestoneOrder ? '#ffffff' : '#ffffff'}"
                                             class="timeline-badge success"><i
                                                 [ngStyle]="{'color' : m.order <= milestoneOrder ? '#59ba1f' : '#bfc1c3'}"
                                                 class="fa fa-check"></i></div>

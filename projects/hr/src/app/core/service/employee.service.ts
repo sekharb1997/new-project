@@ -38,6 +38,9 @@ export class EmployeeService extends CRUDService<Employee> {
     basicInfo(employeeProfileId: number): Observable<EmployeeBasicInfo> {
         return this.baseService.get<EmployeeBasicInfo>(`${APIConstant.employee}/basicInfo?employeeProfileId=` + employeeProfileId);
     }
+    basicPostInfo(data:any): Observable<EmployeeBasicInfo> {
+        return this.baseService.post(`${APIConstant.postInfo}?searchEmployeeProfileId=${data}`,null)
+    }
 
     getSubjectsMappedToTeacher(employeeProfileId: number, academicYear?: string): Observable<TeacherSubject[]> {
         const query = CommonUtility.convertObjectToParams({

@@ -39,8 +39,9 @@
 
 .tiles-data {
     display: inline-flex;
-    width: 100%;
+    width: auto;
 }
 .tiles-data-item {
     width: 33%;
+    margin-left: 1%;
 }
