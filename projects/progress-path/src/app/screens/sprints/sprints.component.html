@@ -33,19 +33,19 @@
                             {{ rowIndex + 1 }}
                         </ng-template>
                     </ngx-datatable-column>
-                    <ngx-datatable-column [flexGrow]="2.5" name="Sprint Name" prop="sprintName">
+                    <ngx-datatable-column [flexGrow]="1" name="Sprint Name" prop="sprintName">
                     </ngx-datatable-column>
-                    <ngx-datatable-column [flexGrow]="1.5" name="Start Date" prop="startDate">
+                    <ngx-datatable-column [flexGrow]="0.5" name="Start Date" prop="startDate">
                     </ngx-datatable-column>
-                    <ngx-datatable-column [flexGrow]="1.5" name="End Date" prop="endDate">
+                    <ngx-datatable-column [flexGrow]="0.5" name="End Date" prop="endDate">
                     </ngx-datatable-column>
-                    <ngx-datatable-column [flexGrow]="2" name="Goals" prop="goals">
+                    <ngx-datatable-column [flexGrow]="1" name="Goals" prop="goals">
                     </ngx-datatable-column>
                     <ngx-datatable-column [flexGrow]="1" name="Retrospect Points" prop="retrospectPoints">
                     </ngx-datatable-column>
-                    <ngx-datatable-column [flexGrow]="1" name="Status" prop="status">
+                    <ngx-datatable-column [flexGrow]="0.8" name="Status" prop="status">
                     </ngx-datatable-column>
-                    <ngx-datatable-column [flexGrow]="1.2" name="Actions" prop="sprintId" [sortable]="false">
+                    <ngx-datatable-column [flexGrow]="1" name="Actions" prop="sprintId" [sortable]="false">
                         <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
                             <button class="app-icon-button outline" (click)="addEditSprint(rowIndex)">
                                 <i class="fa fa-pencil"></i>

@@ -61,11 +61,21 @@
                     {{ row.studentName }}
                 </ng-template>
             </ngx-datatable-column>
+
+            <ng-container *ngFor="let subject of subjects">
+                <ngx-datatable-column [flexGrow]="1" [name]="subject.subjectName">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ subject.marksScored }}
+                    </ng-template>
+                </ngx-datatable-column>
+            </ng-container>
+
+
             <!-- <ngx-datatable-column [flexGrow]="1" name="Subjectwise Marks">
                 <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
                 </ng-template>
             </ngx-datatable-column> -->
-            <ngx-datatable-column [flexGrow]="1" name="Telugu">
+            <!-- <ngx-datatable-column [flexGrow]="1" name="Telugu">
                 <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
                           {{row.examMarksReport.scholasticMarksList[3].marksScored}}
                 </ng-template>
@@ -97,7 +107,7 @@
                 <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
                     {{row.examMarksReport.scholasticMarksList[2].marksScored}}
                 </ng-template>
-            </ngx-datatable-column>
+            </ngx-datatable-column> -->
 
             <ngx-datatable-column [flexGrow]="1" name="Teacher Remarks">
                 <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
@@ -119,3 +129,4 @@
         </ng-template>
     </div>
 </section>
+

@@ -55,11 +55,11 @@ export class GradewiseEnquiryComponent implements OnInit {
       this.academicYear=result.academicYear
        this.enquiryService.getGradeEnquiry(this.academicYear).subscribe((res:any)=>{
              this.gradewiseReport=res
+             console.log(this.gradewiseReport)
        })
-      if (result?.academicYear) {
-        this.academicYear = result?.academicYear;
-        this.filterChanged();
-      }
+      // if (result?.academicYear) {
+      //   this.academicYear = result?.academicYear;
+      // }
     })
   }
 

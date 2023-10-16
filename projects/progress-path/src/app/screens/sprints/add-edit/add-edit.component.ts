@@ -24,7 +24,7 @@ export class AddEditSprintComponent implements OnInit {
         showWeekNumbers: false,
         adaptivePosition: true
     };
-    statusList: any = [ 'Future', 'In Progress', 'Completed'];
+    statusList: any = ['Future', 'In Progress', 'Completed'];
     sprintForm: FormGroup;
     isFormSubmitted: boolean;
     isEdit: boolean;
@@ -104,8 +104,12 @@ export class AddEditSprintComponent implements OnInit {
                 return;
             }
         }
-        formValue['startDate'] = moment(formValue.startDate).format('YYYY-MM-DD');
-        formValue['endDate'] = moment(formValue.endDate).format('YYYY-MM-DD');
+        if (formValue.startDate != null && formValue.startDate != '') {
+            formValue['startDate'] = moment(formValue.startDate).format('YYYY-MM-DD');
+        }
+        if (formValue['endDate'] != null && formValue['endDate'] != '') {
+            formValue['endDate'] = moment(formValue.endDate).format('YYYY-MM-DD');
+        }
         this.spinner.show();
         const bankRequestCall = this.isEdit
             ? this.progressPathService.updateSprint(formValue)

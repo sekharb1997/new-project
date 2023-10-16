@@ -50,7 +50,10 @@ export const APIConstant = {
     defaultSubjects: `${apiPath}/academics/subjects/default`,
     copyGradeSetup: `${apiPath}/academics/grade/copy-grade-setup`,
     copySubjectSetup: `${apiPath}/academics/subjects/byClassrooms/copy-from-ref-classroom`,
-    copyExamSetup: `${apiPath}/academics/exams/copyExamSetup/byClassroomIdsAndExamId`
+    copyExamSetup: `${apiPath}/academics/exams/copyExamSetup/byClassroomIdsAndExamId`,
+    copyExamScheduleSetup: `${apiPath}/academics/exams/copyExamSchedule/byClassroomIdsAndExamid`,
+    predictedSchedule: `${apiPath}/academics/exams/predicted-schedule`,
+    getHolidays: `${apiPath}/calendar/holidays/next30days`
 };
 
 export const PublicAPI = [];

@@ -36,7 +36,7 @@ export class EnquiryFilterComponent implements OnInit {
   private createForm() {
     this.reportForm = this.formBuilder.group({
       academicYear: null,
-      classroomId:null
+      admittedClass:null
     });
   }
 
