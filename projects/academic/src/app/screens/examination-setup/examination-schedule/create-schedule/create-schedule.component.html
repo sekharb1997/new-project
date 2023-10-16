@@ -1,4 +1,4 @@
-<form novalidate [formGroup]="scheduleForm" (submit)="save(issueSwal)">
+<form novalidate [formGroup]="scheduleForm">
     <!-- Modal header start -->
     <div class="modal-header">
         <h4 class="title">Create Schedule</h4>
@@ -9,14 +9,14 @@
     <!-- Modal header end -->
     <!-- Modal body start -->
     <div class="modal-body form-body">
-        <div class="form-row">
+        <div class="form-row" *ngIf="step1">
             <div class="col-md-4 mb-3" style="position: relative;">
                 <label for="validationServer01">Start Date</label>
                 <input type="text" class="form-control" formControlName="startDate" aria-describedby="Start date"
-                    [bsConfig]="bsConfig" #dp="bsDatepicker" bsDatepicker required >
-                    <div class="icon-box icon">
-                        <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
-                    </div>
+                    [bsConfig]="bsConfig" #dp="bsDatepicker" bsDatepicker required>
+                <div class="icon-box icon">
+                    <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                </div>
                 <validation-message [control]="scheduleForm.controls.startDate" message="Start date"
                     [isFormSubmitted]="isFormSubmitted"></validation-message>
             </div>
@@ -38,6 +38,48 @@
                     [isFormSubmitted]="isFormSubmitted"></validation-message>
             </div>
         </div>
+        <div class="form-row" *ngIf="step2">
+            <div class="col-md-12">
+                <div *ngIf="predictedSchedules && predictedSchedules?.length > 0; else elseExamSchedule">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th class="col-xs" scope="col">S.No</th>
+                                <th class="col-md" scope="col">Subject Name</th>
+                                <th class="col-lg" scope="col">Exam Date</th>
+                                <th class="col-sm" scope="col">Start Time</th>
+                                <th class="col-sm" scope="col">End Time</th>
+                                <th class="col-xs" scope="col">Duration</th>
+                                <th class="col-sm" scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let schedule of predictedSchedules; let i = index">
+                                <td class="col-xs">{{ i + 1 }}</td>
+                                <td class="col-md">{{ schedule?.subjectName }}</td>
+                                <td class="col-lg">{{ schedule?.date | date: 'dd-MMM-yyyy' }}</td>
+                                <td class="col-md">{{ schedule?.startTime }}</td>
+                                <td class="col-md">{{ schedule?.endTime }}</td>
+                                <td class="col-xs">{{ schedule?.duration }}</td>
+                                <td class="col-sm">
+                                    <button type="button" (click)="deleteSchedule(schedule)"
+                                        class="app-icon-button danger">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <ng-template #elseExamSchedule>
+                    <div class="empty-punch">
+                        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                        <p class="empty-message">Predicted Exam Schedule not available for this exam.
+                        </p>
+                    </div>
+                </ng-template>
+            </div>
+        </div>
         <div class="row" *ngIf="error">
             <div class="col-12 form-group">
                 <div class="app-text-danger">{{error}}</div>
@@ -47,8 +89,12 @@
     <!-- Modal body end -->
     <!-- Modal footer start -->
     <div class="modal-footer">
-        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
-        <button type="submit" class="app-btn"><i class="fas fa-calendar-check"></i>&nbsp;Create Schedule</button>
+        <button type="button" (click)="close()" class="app-btn  outline"><i
+                class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="button" class="app-btn" *ngIf="step2" (click)="step2 = false; step1 = true">Prev</button>
+        <button type="button" class="app-btn" *ngIf="step1" (click)="nextSchedule()">Next</button>
+        <button type="button" class="app-btn" *ngIf="step2" (click)="save(issueSwal)">Create Schedule</button>
+        <!-- <button type="button" class="app-btn" *ngIf="step2" (click)="copyExamSchedule()">Copy Exam Schedule</button> -->
     </div>
     <!-- Modal footer end -->
 </form>
