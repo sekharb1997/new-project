@@ -85,7 +85,8 @@ export const APIConstant = {
     getSchoolByCode: `${apiPath}/quoteapp/sysadmin/schoolInfo/onlineStoreDataBySchoolCode`,
     allMilestoneStatus: `${apiPath}/quoteapp/sysadmin/milestones/all`,
     protendTasks: `${apiPath}/progresspath/taskdefinition/prontedTasks/byAssociatedSchoolCode`,
-    schoolTasks: `${apiPath}/progresspath/taskdefinition/schoolTasks/byAssociatedSchoolCode`
+    schoolTasks: `${apiPath}/progresspath/taskdefinition/schoolTasks/byAssociatedSchoolCode`,
+    generateDocument : `${apiPath}/quoteapp/sysadmin/schoolInfo/agreement`,
 };
 
 export const PublicAPI = [];

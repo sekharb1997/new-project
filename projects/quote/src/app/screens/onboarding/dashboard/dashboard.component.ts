@@ -155,4 +155,14 @@ export class OnBoardingDashboardComponent {
     securityRights(group: string) {
         return this.roleService.securityRights(group);
     }
+
+    generateDocument()
+    {
+        console.log('generate document')
+        this.quoteService.generateDocument(this.schoolCd).subscribe((res) => {
+            
+            console.log('URL '+res);
+            window.open(res.toString(),'_blank');
+        })
+    }
 }

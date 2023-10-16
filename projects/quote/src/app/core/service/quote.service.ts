@@ -543,4 +543,12 @@ export class QuoteService extends CRUDService<any> {
     getSchoolTasks(schoolCd) {
         return this.baseService.get<any>(`${APIConstant.schoolTasks}?associatedSchoolCode=${schoolCd}`);
     }
+
+    generateDocument(schoolCd)
+    {   
+        const headers = new Headers();
+        headers.set('Content-Type', 'text/html; charset=UTF-8');
+        
+        return this.baseService.getWithResponseType<string>(`${APIConstant.generateDocument}?schoolCd=${schoolCd}`, "text");
+    }
 }
