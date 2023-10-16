@@ -7,7 +7,7 @@
     </ng-select>
       </div>
       <div class="col-sm-2">
-        <ng-select [items]="classList" bindLabel="admittedClass" bindValue="classroomId" formControlName="classroomId"
+        <ng-select [items]="classList" bindLabel="admittedClass" bindValue="admittedClass" formControlName="admittedClass"
         placeholder="Class of Admission" ></ng-select>
       </div>
       <div class="col-sm-2">
@@ -15,10 +15,10 @@
     </div>
     <div class="col-sm-8"></div>
    </div>
-   <div class="app-box mb-5" >
+   <div class="app-box mb-5" *ngIf="enquiryReport && enquiryReport.length > 0; else elseBlock">
     <div class="row title-row">
       <div class="col-m-2">
-        <span class="title">Year and Classwise Enquiry Report</span>
+        <span class="title">Year and Class Wise Enquiry Report</span>
       </div>
  
       <div class="col">
@@ -76,13 +76,16 @@
                     </ng-template>
                   </ngx-datatable-column>
               </ngx-datatable>
-              <ng-template #elseBlock>
-                <div class="app-box mb-5 empty-punch">
-                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
-                    <p class="empty-message">Please enter filter to view the records.</p>
-                </div>
-            </ng-template>
+              
     </div> 
+    <ng-template #elseBlock>
+      <div class="app-box mb-5 empty-punch">
+          <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+          <p class="empty-message">Please enter filter to view the records.</p>
+      </div>
+  </ng-template>
   </div>
  
 </section>
+
+

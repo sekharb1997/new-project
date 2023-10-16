@@ -30,6 +30,7 @@ export class StudentsMarksSummaryComponent implements OnInit {
   selectedExam: any;
   reportTemplates: any[] = [];
   url: any;
+  subjects:any;
 
 
   constructor(
@@ -64,13 +65,17 @@ export class StudentsMarksSummaryComponent implements OnInit {
   }
 
   getStudentMark(){
-
+    this.examinationService.getStudentMarks(this.progressForm.value.examId,this.progressForm.value.classroomId).subscribe((res:any)=>{
+      this.studentMarksReport=res
+      this.subjects=res[0].examMarksReport.scholasticMarksList
+     })
   }
 
   download(){
     const data = CommonUtility.exportExcelDataGenerator(this.studentMarksReport, this.columnMetaInfo);
-  this.exportService.exportAsExcelFile(data, "Employee Taskwise Summary");
+  this.exportService.exportAsExcelFile(data, "Student-Marks Summary");
   }
+ 
 
   getQueryParams = () => {
     // get classroomId and examinationId from activated route
@@ -84,7 +89,7 @@ export class StudentsMarksSummaryComponent implements OnInit {
          this.getProgressReport();
          this.examinationService.getStudentMarks(params.examId,params.classroomId).subscribe((res:any)=>{
           this.studentMarksReport=res
-          console.log(this.studentMarksReport)
+          this.subjects=res[0].examMarksReport.scholasticMarksList
          })
       });
      }
@@ -114,7 +119,7 @@ export class StudentsMarksSummaryComponent implements OnInit {
     this.studentReport = undefined;
   }
 
-   /* Used to generate the progress report. */
+
    getProgressReport = () => {
     const formValue = this.progressForm.value;
     const exaMId = formValue.exam?.examId ?? this.selectedExam?.examId;
@@ -172,8 +177,10 @@ export class StudentsMarksSummaryComponent implements OnInit {
   }
 
   
-//   setColumnConfig(column) {
-//     this.columnMetaInfo = column;
-//     console.log("karthik",this.columnMetaInfo)
-// }
+  setColumnConfig(column) {
+    this.columnMetaInfo = column;
+}
+
+ 
+
 }
