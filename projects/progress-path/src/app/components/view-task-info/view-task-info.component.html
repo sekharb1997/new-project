@@ -129,6 +129,7 @@
         <div class="task-comments">
             <button type="button" [ngClass]="{ 'outline' : !showCommentsSection}" class="app-btn" (click)="commentsSelected()"><i></i>&nbsp;Comments</button>&nbsp;
             <button type="submit" [ngClass]="{ 'outline' : !showHistoryTable}" class="app-btn" (click)="historySelected()"><i aria-hidden="true"></i>&nbsp;History</button>
+            <button type="button" class="app-btn outline" (click)="copyTask()"><i aria-hidden="true"></i>&nbsp;Copy Task</button>
         </div>
     </div>
 

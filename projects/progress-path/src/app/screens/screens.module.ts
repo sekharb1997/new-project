@@ -21,9 +21,10 @@ import { FinishSprintComponent } from "../components/finish-sprint/finish-sprint
 import { AngularEditorModule } from "@kolkov/angular-editor";
 import { CalendarModule, DateAdapter } from "angular-calendar";
 import { adapterFactory } from "angular-calendar/date-adapters/date-fns";
+import { CopyTaskComponent } from "../components/copy-task/copy-task.component";
 
 @NgModule({
-    declarations: [...ScreensComponents, ...ScreensEntryComponents, ProBoardComponent, cardInfoComponent, ProListComponent, CardViewComponent, SearchNamePipe, AddEditTaskComponent, ScrumSearchBoxComponent, ViewTaskInfoComponent, FinishSprintComponent],
+    declarations: [...ScreensComponents, ...ScreensEntryComponents, ProBoardComponent, cardInfoComponent, ProListComponent, CardViewComponent, SearchNamePipe, AddEditTaskComponent, ScrumSearchBoxComponent, ViewTaskInfoComponent, FinishSprintComponent, CopyTaskComponent],
     imports: [
         TagInputModule,
         LayoutModule,
