@@ -84,7 +84,15 @@
                         </li>
             
                       <li>
-                        <a *ngIf="securityRights('ENQUIRY_STATISTICS_REPORT') || securityRights('ENQUIRIES_BY_ASSIGNEE_REPORT') || securityRights('ENQUIRIES_BY_DATE_RANGE_REPORT')"
+                        <a *ngIf="securityRights('ENQUIRY_STATISTICS_REPORT') 
+                        || securityRights('ENQUIRIES_BY_ASSIGNEE_REPORT') || 
+                         securityRights('ENQUIRIES_BY_DATE_RANGE_REPORT') || 
+                         securityRights('GRADEWISE_ENQUIRY_REPORT') ||  
+                         securityRights('YEAR_AND_CLASSWISE_ENQUIRY_REPORT') || 
+                         securityRights('CAMPAIGN_AREAWISE_ENQUIRY_REPORT') || 
+                         securityRights('CHANNELWISE_ENQUIRY_REPORT') || 
+                         securityRights('STATUSWISE_ENQUIRY_REPORT') || 
+                         securityRights('LEADWISE_ENQUIRY_REPORT')"
                         href="javascript:void(0);" (click)="openReports()">
                         <i class="fa fa-bar-chart" aria-hidden="true"></i>
                                 <span class="link_name">Reports</span>
