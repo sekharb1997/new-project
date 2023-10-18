@@ -90,6 +90,7 @@ export class AddEditTaskComponent implements OnInit {
             startDate:[new Date()],
             timeEstimateHours:[1, Validators.required],
             actualTimeSpentHours:[0, Validators.required],
+            remainingHours: [0, Validators.required]
         });
     }
     private setFormData() {
@@ -105,6 +106,7 @@ export class AddEditTaskComponent implements OnInit {
             responsibleTeam: taskInfo?.responsibleTeam,
             timeEstimateHours:taskInfo?.timeEstimateHours,
             actualTimeSpentHours:taskInfo?.actualTimeSpentHours,
+            remainingHours: taskInfo?.remainingHours,
             taskId:taskInfo?.taskId,
         };
         this.taskForm.patchValue(data);

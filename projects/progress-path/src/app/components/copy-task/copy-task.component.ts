@@ -81,6 +81,7 @@ export class CopyTaskComponent implements OnInit {
             startDate: [new Date()],
             timeEstimateHours: [1, Validators.required],
             actualTimeSpentHours: [0, Validators.required],
+            remainingHours: [0, Validators.required]
         });
     }
 
@@ -96,6 +97,7 @@ export class CopyTaskComponent implements OnInit {
             responsibleTeam: taskInfo?.responsibleTeam,
             timeEstimateHours: taskInfo?.timeEstimateHours ? taskInfo?.timeEstimateHours : 1,
             actualTimeSpentHours: taskInfo?.actualTimeSpentHours ? taskInfo?.actualTimeSpentHours : 0,
+            remainingHours: taskInfo?.remainingHours ? taskInfo?.remainingHours : 0,
             taskId: null,
         };
         this.taskForm.patchValue(data);
