@@ -1,0 +1,198 @@
+import { Component, HostListener, OnInit } from "@angular/core";
+import { BsModalRef } from "ngx-bootstrap/modal";
+import { Subject } from "rxjs";
+import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { NgxSpinnerService } from "ngx-spinner";
+import { EmployeeService } from "@hr-core";
+import { ProgressPathService } from "../../core/service/progress-path.service";
+import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
+import { DateUtility, DefaultDateOption, UploadService } from "projects/common/src/public-api";
+import { AngularEditorConfig } from "@kolkov/angular-editor";
+import Swal from "sweetalert2";
+
+@Component({
+    templateUrl: "./copy-task.component.html",
+    styleUrls: ["copy-task.component.scss"],
+})
+export class CopyTaskComponent implements OnInit {
+    taskForm: FormGroup;
+    imageUrl: any;
+    uploadedFile: File;
+    taskInfo: any;
+    uploadeFiles: File[] = [];
+    onClose: Subject<boolean> = new Subject();
+    isFormSubmitted: boolean;
+    error: string;
+    isEdit: boolean;
+    employees: any = [];
+    defaultSkill: any = [];
+    employeeData: any = [];
+    departments: any = [];
+    bsConfig: Partial<BsDatepickerConfig> = {
+        ...DefaultDateOption,
+    };
+    config: AngularEditorConfig = {
+        editable: true,
+        spellcheck: true,
+        height: '15rem',
+        minHeight: '5rem',
+        placeholder: 'Enter description here...',
+        translate: 'no',
+        defaultParagraphSeparator: 'p',
+        defaultFontName: 'Arial',
+        showToolbar: false,
+        toolbarHiddenButtons: [
+            ['bold']
+        ],
+        customClasses: [
+            {
+                name: "titleText",
+                class: "titleText",
+                tag: "h1",
+            }
+        ]
+    };
+
+    constructor(private formBuilder: FormBuilder,
+        private bsModalRef: BsModalRef,
+        private spinner: NgxSpinnerService,
+        private employeeService: EmployeeService,
+        private progressService: ProgressPathService,
+        private uploadService: UploadService) {
+        this.createForm();
+    }
+
+    ngOnInit() {
+        this.allEmployees();
+        this.getDepartments();
+        if (this.isEdit) {
+            this.setFormData();
+        }
+    }
+
+    private createForm() {
+        this.taskForm = this.formBuilder.group({
+            title: ["", Validators.required],
+            description: ["", Validators.required],
+            assignedEmpId: [null, Validators.required],
+            participants: [[]],
+            responsibleTeam: ["", Validators.required],
+            dueDate: [new Date()],
+            startDate: [new Date()],
+            timeEstimateHours: [1, Validators.required],
+            actualTimeSpentHours: [0, Validators.required],
+        });
+    }
+
+    private setFormData() {
+        const taskInfo: any = { ...this.taskInfo };
+        const data = {
+            dueDate: taskInfo?.dueDate ? DateUtility.stringToDate(taskInfo?.dueDate) : new Date(),
+            startDate: taskInfo?.dueDate ? DateUtility.stringToDate(taskInfo?.startDate) : new Date(),
+            title: taskInfo?.title,
+            description: taskInfo?.description,
+            assignedEmpId: taskInfo?.assignedEmpId,
+            participants: taskInfo?.participants ? taskInfo?.participants : [],
+            responsibleTeam: taskInfo?.responsibleTeam,
+            timeEstimateHours: taskInfo?.timeEstimateHours ? taskInfo?.timeEstimateHours : 1,
+            actualTimeSpentHours: taskInfo?.actualTimeSpentHours ? taskInfo?.actualTimeSpentHours : 0,
+            taskId: null,
+        };
+        this.taskForm.patchValue(data);
+    }
+
+
+    close() {
+        this.bsModalRef.hide();
+    }
+
+    @HostListener('document:keydown.escape', ['$event']) onKeydownHandler(event: KeyboardEvent) {
+        if (event.keyCode == 27) {
+            Swal.fire({
+                title: 'Warning',
+                icon: 'warning',
+                html: `
+            <span style="font-size: medium;">
+            "All unsaved changes will be lost. Are you sure to close the window?"
+            </span> <br>
+            `,
+                showCancelButton: true,
+                focusConfirm: false,
+                confirmButtonText: 'Ok',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.bsModalRef.hide();
+                }
+            });
+        }
+    }
+
+    saveClose() {
+        this.onClose.next(true);
+        this.bsModalRef.hide();
+    }
+
+    save(modal: any) {
+        this.isFormSubmitted = true;
+        if (this.taskForm.invalid) {
+            return;
+        }
+        let participant1: any = [];
+        this.taskForm.value.participants.forEach(element => {
+            const participant = {
+                assignedEmpId: element.value,
+                assignedTo: element.display
+            }
+            participant1.push(participant);
+        });
+
+        this.taskForm.get('participants').setValue(participant1)
+        this.employees.forEach(emp => {
+            if (emp.employeeProfileId == this.taskForm.value.assignedEmpId) {
+                this.taskForm.value['assignedTo'] = emp.fullName;
+            }
+        })
+        this.progressService.addTask(this.taskForm.value).subscribe((response: any) => {
+            this.uploadeFiles.forEach(file => {
+                this.UploadFilesForAssignment(response.taskId, file);
+            })
+        })
+        this.bsModalRef.hide();
+    }
+
+
+    allEmployees() {
+        this.employeeService.getAllEmployees().subscribe((response) => {
+            this.employees = response;
+            this.employeeData = this.employees.map(x => ({ display: x.fullName, value: x.employeeProfileId }));
+        })
+    }
+
+    getDepartments() {
+        this.progressService.getDepartments().subscribe((response) => {
+            this.departments = response;
+        });
+    }
+
+    handleFileInput(files: FileList) {
+        if (files.length > 0) {
+            const file = files[0];
+            this.uploadeFiles.push(file);
+        }
+    }
+
+    UploadFilesForAssignment(taskId: string, uploadfile: File) {
+        this.spinner.show();
+        this.error = '';
+        if (uploadfile && taskId) {
+            const fileName = uploadfile.name.split('.')[0];
+            this.uploadService.uploadDocument('ProgressPath', taskId + "/" + fileName, '', uploadfile).subscribe(() => {
+                this.spinner.hide();
+            }, (error) => {
+                this.spinner.hide();
+                this.error = "Error occurred while uploading document."
+            })
+        }
+    }
+
+}

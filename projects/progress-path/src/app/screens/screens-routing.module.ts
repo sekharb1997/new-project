@@ -3,7 +3,6 @@ import { NgModule } from "@angular/core";
 import { ScreensComponent } from "./screens.component";
 import { AuthGuard } from "projects/common/src/public-api";
 import { ProBoardComponent } from "../components/pro-board.component";
-import { AddEditTaskComponent } from "../components/add-task/add-edit-task.component";
 
 const routes: Routes = [
     {
@@ -34,6 +33,10 @@ const routes: Routes = [
             {
                 path: "report",
                 loadChildren: () => import("./report/report.module").then((m) => m.ReportModule),
+            },
+            {
+                path: "task",
+                loadChildren: () => import("./task/task.module").then((m) => m.TaskModule),
             },
         ],
     },

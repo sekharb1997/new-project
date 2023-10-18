@@ -5,25 +5,26 @@ import { Input } from "hammerjs";
 import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
 import { AddEditTaskComponent } from "../add-task/add-edit-task.component";
 import { ProtrackService } from "../../core/service/protrack.service";
-import { Comment } from  "../../core/constant/common.constant";
+import { Comment } from "../../core/constant/common.constant";
 import { ProgressPathService } from "../../core/service/progress-path.service";
 import { AngularEditorConfig } from "@kolkov/angular-editor";
 import { HttpClient } from "@angular/common/http";
 import { Subject } from "rxjs";
+import { CopyTaskComponent } from "../copy-task/copy-task.component";
 
 @Component({
     templateUrl: "./view-task-info.component.html",
     styleUrls: ["view-task-info.component.scss"],
 })
 
-export class ViewTaskInfoComponent implements OnInit{
+export class ViewTaskInfoComponent implements OnInit {
 
-    files:File[] =[];    
+    files: File[] = [];
     AddTaskModal: BsModalRef;
     onClose: Subject<boolean> = new Subject();
-    taskInfo:any = {};
-    HistoryComm:any = [];
-    comments=[];
+    taskInfo: any = {};
+    HistoryComm: any = [];
+    comments = [];
     showComments = false;
     ViewTaskForm: FormGroup;
     employees: any;
@@ -32,8 +33,8 @@ export class ViewTaskInfoComponent implements OnInit{
     lastComment: any;
 
     newComment: Comment = {
-        taskId : this.taskInfo.taskId,
-        comment : ''
+        taskId: this.taskInfo.taskId,
+        comment: ''
     };
 
     config: AngularEditorConfig = {
@@ -45,66 +46,61 @@ export class ViewTaskInfoComponent implements OnInit{
         translate: 'no',
         defaultParagraphSeparator: 'p',
         defaultFontName: 'Arial',
-        showToolbar:false,
+        showToolbar: false,
         toolbarHiddenButtons: [
-          ['bold']
+            ['bold']
         ],
         customClasses: [
-          {
-            name: "titleText",
-            class: "titleText",
-            tag: "h1",
-          }
+            {
+                name: "titleText",
+                class: "titleText",
+                tag: "h1",
+            }
         ]
-      };
-    
-    
+    };
+
+
 
     constructor(private bsModalRef: BsModalRef,
         private formBuilder: FormBuilder,
         private employeeService: EmployeeService,
         private modalService: BsModalService,
-        private proSrvc:ProtrackService,
-        private progressService : ProgressPathService,
-        private http: HttpClient)
-    {
+        private proSrvc: ProtrackService,
+        private progressService: ProgressPathService,
+        private http: HttpClient) {
 
     }
     ngOnInit(): void {
-       this.createForm();
-       this.getAllEmployees();
-       this.getcomments();
-       this.getAllFilesInFolder();
-       this.postcomments();
-       this.lastComment = this.comments[this.comments.length - 1];
-
-console.log(this.lastComment,'last comm')
+        this.createForm();
+        this.getAllEmployees();
+        this.getcomments();
+        this.getAllFilesInFolder();
+        this.postcomments();
+        this.lastComment = this.comments[this.comments.length - 1];
+        console.log(this.lastComment, 'last comm')
     }
 
-    getAllFilesInFolder()
-    {
+    getAllFilesInFolder() {
         this.progressService.getAllFilesInFolder(this.taskInfo.taskId).subscribe((res) => {
-              this.files = res;
+            this.files = res;
             this.files.forEach(file => {
-                console.log('type '+file.type);
+                console.log('type ' + file.type);
             })
-            console.log("res "+JSON.stringify(res));
-        })
-    }
-    
-    createForm()
-    {
-        this.ViewTaskForm = this.formBuilder.group({
-            title:[{value:this.taskInfo?.title, disabled: true}],
-            description:[{value:this.taskInfo?.description, disabled: true}]
         })
     }
 
-    showHistory(){
-        this.proSrvc.getHistoryComment(this.taskInfo?.taskId).subscribe(res =>{
-        console.log(res,'His');
-        this.HistoryComm = res;
-        console.log(this.HistoryComm,'Hiscomm');
+    createForm() {
+        this.ViewTaskForm = this.formBuilder.group({
+            title: [{ value: this.taskInfo?.title, disabled: true }],
+            description: [{ value: this.taskInfo?.description, disabled: true }]
+        })
+    }
+
+    showHistory() {
+        this.proSrvc.getHistoryComment(this.taskInfo?.taskId).subscribe(res => {
+            console.log(res, 'His');
+            this.HistoryComm = res;
+            console.log(this.HistoryComm, 'Hiscomm');
 
         })
     }
@@ -119,33 +115,30 @@ console.log(this.lastComment,'last comm')
         this.bsModalRef.hide();
     }
 
-    save(modal)
-    {
+    save(modal) {
 
     }
 
-    getAllEmployees()
-    {
+    getAllEmployees() {
         this.employeeService.getAllEmployees().subscribe(res => {
             if (res) {
                 this.employees = res;
                 this.employees.forEach(emp => {
-                    if(emp.employeeProfileId == this.taskInfo.createdById)
-                    {
+                    if (emp.employeeProfileId == this.taskInfo.createdById) {
                         console.log("matched")
                         this.taskInfo.createdBy = emp.fullName;
                         const employeeImages: any[] = JSON.parse(sessionStorage.getItem('employeeImages'));
-                        if(employeeImages) {
-                          const filter = employeeImages.filter(image => image['name'].startsWith(emp.employeeProfileId));
-                          console.log('filtered list ' + JSON.stringify(filter))
-                          if (filter && filter.length > 0) {
-                            this.taskInfo['createdByImageUrl'] = filter[0].url;
-                          }
-                          else {
-                            this.taskInfo['createdByImageUrl'] = Images.user;
-                          }
+                        if (employeeImages) {
+                            const filter = employeeImages.filter(image => image['name'].startsWith(emp.employeeProfileId));
+                            console.log('filtered list ' + JSON.stringify(filter))
+                            if (filter && filter.length > 0) {
+                                this.taskInfo['createdByImageUrl'] = filter[0].url;
+                            }
+                            else {
+                                this.taskInfo['createdByImageUrl'] = Images.user;
+                            }
                         }
-                    
+
                     }
                 })
             }
@@ -153,63 +146,76 @@ console.log(this.lastComment,'last comm')
         })
     }
 
-    editTask()
-    {
+    editTask() {
         this.bsModalRef.hide();
-        console.log("b4 "+JSON.stringify(this.taskInfo))
-        const initialState = { taskInfo:this.taskInfo,
-            isEdit: true};
-        this.AddTaskModal = this.modalService.show(AddEditTaskComponent, {initialState, class:"modal-xl",backdrop:'static', });
+        console.log("b4 " + JSON.stringify(this.taskInfo))
+        const initialState = {
+            taskInfo: this.taskInfo,
+            isEdit: true
+        };
+        this.AddTaskModal = this.modalService.show(AddEditTaskComponent, { initialState, class: "modal-xl", backdrop: 'static', });
         this.AddTaskModal.content.onClose.subscribe((result) => {
             if (result) {
-                this.onClose.next(result);    
+                this.onClose.next(result);
                 this.bsModalRef.hide();
-          }
-          });
+            }
+        });
     }
 
-    historySelected()
-    {
+    copyTask() {
+        this.bsModalRef.hide();
+        const initialState = {
+            taskInfo: this.taskInfo,
+            isEdit: true
+        };
+        this.AddTaskModal = this.modalService.show(CopyTaskComponent, { initialState, class: "modal-xl", backdrop: 'static', });
+        this.AddTaskModal.content.onClose.subscribe((result) => {
+            if (result) {
+                this.onClose.next(result);
+                this.bsModalRef.hide();
+            }
+        });
+    }
+
+    historySelected() {
         this.showHistoryTable = true;
         this.showCommentsSection = false;
         this.showHistory();
     }
 
-    commentsSelected()
-    {
+    commentsSelected() {
         this.showHistoryTable = false;
         this.showCommentsSection = true;
     }
 
-    getcomments(){
+    getcomments() {
 
-        this.proSrvc.getCommentS(this.taskInfo.taskId).subscribe(res =>{
+        this.proSrvc.getCommentS(this.taskInfo.taskId).subscribe(res => {
             this.comments = res;
-            console.log(this.comments,'getcomments');
+            console.log(this.comments, 'getcomments');
         })
     }
 
     toggleComments() {
         this.showComments = !this.showComments;
         // this.comments = this.comments.slice(0, -1);
-      }
+    }
 
-    postcomments(){
-        this.newComment.taskId =  this.taskInfo.taskId;
+    postcomments() {
+        this.newComment.taskId = this.taskInfo.taskId;
         if (this.newComment.comment.trim() !== '') {
-        this.proSrvc.PostCommentS(this.newComment).subscribe(res =>{
-        console.log(this.comments,'postcomments');
-        this.getcomments();
-        this.newComment.comment = "";
+            this.proSrvc.PostCommentS(this.newComment).subscribe(res => {
+                console.log(this.comments, 'postcomments');
+                this.getcomments();
+                this.newComment.comment = "";
 
-        })
+            })
+        }
     }
-    }
-    viewDocument(file)
-    {
-        console.log('type '+file.type)
-        
-        window.open(file.url,"_blank");
+    viewDocument(file) {
+        console.log('type ' + file.type)
+
+        window.open(file.url, "_blank");
         this.downloadFile(file);
     }
     cancelComment() {
@@ -220,18 +226,18 @@ console.log(this.lastComment,'last comm')
 
     public downloadFile(file: any) {
         return this.http.get(file.url)
-          .subscribe((response : any) => {
-            var json = JSON.stringify(response);
-            
-             var blob = new Blob([json], { type : file.type})
-             const url = URL.createObjectURL(blob);
-        // Create a new anchor element
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = file.name || 'download';
-        a.click();
-        a.remove();
-        });
-     }
+            .subscribe((response: any) => {
+                var json = JSON.stringify(response);
+
+                var blob = new Blob([json], { type: file.type })
+                const url = URL.createObjectURL(blob);
+                // Create a new anchor element
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = file.name || 'download';
+                a.click();
+                a.remove();
+            });
+    }
 
 }
