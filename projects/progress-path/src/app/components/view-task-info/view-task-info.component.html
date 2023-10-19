@@ -2,7 +2,8 @@
     <div class="modal-header">
         <div style="display: inline-flex;">
             <h4 class="title" style="margin-top: 6px;">Task# {{ this.taskInfo.taskId }}
-                <span class="status">&nbsp;{{ this.taskInfo.taskStatus? this.taskInfo.taskStatus: 'Backlog'}}&nbsp;</span>
+                <span class="status">&nbsp;{{ this.taskInfo.taskStatus? this.taskInfo.taskStatus:
+                    'Backlog'}}&nbsp;</span>
 
                 <span>
                     <ng-container *ngIf="this.taskInfo.showOverDueFlag">
@@ -34,7 +35,7 @@
                 <div class="form-group">
                     <span class="has-float-label">
                         <label style="font-weight: 400;font-size: 12px;">Title</label>
-                        <input class="form-control"  formControlName="title" />
+                        <input class="form-control" formControlName="title" />
                     </span>
                 </div>
             </div>
@@ -45,9 +46,9 @@
                     <span class="has-float-label">
                         <label style="font-weight: 400;font-size: 12px;">Description</label>
                         <angular-editor placeholder="Description" formControlName="description" [config]="config">
-                           
+
                         </angular-editor>
-                    
+
                         <!--<textarea rows="5" class="form-control">{{this.taskInfo?.description}}</textarea>-->
                     </span>
                 </div>
@@ -100,84 +101,98 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label style="font-weight: 400;font-size: 12px;">Created On: <span style="font-weight: 600;">{{this.taskInfo.dueDate}}</span></label>
+                <label style="font-weight: 400;font-size: 12px;">Created On: <span
+                        style="font-weight: 600;">{{this.taskInfo.dueDate}}</span></label>
             </div>
             <div class="col-sm-3">
-                <label style="font-weight: 400;font-size: 12px;">Actual Time Spent: <span style="font-weight: 600;">{{this.taskInfo.actualTimeSpentHours}}</span></label>
+                <label style="font-weight: 400;font-size: 12px;">Actual Time Spent: <span
+                        style="font-weight: 600;">{{this.taskInfo.actualTimeSpentHours}}</span></label>
             </div>
             <div class="col-sm-3">
-                <label style="font-weight: 400;font-size: 12px;">Estimate: <span style="font-weight: 600;">{{this.taskInfo.timeEstimateHours}}</span></label>
+                <label style="font-weight: 400;font-size: 12px;">Estimate: <span
+                        style="font-weight: 600;">{{this.taskInfo.timeEstimateHours}}</span></label>
 
             </div>
             <div class="col-sm-3">
-                <label style="font-weight: 400;font-size: 12px;">Due Date: <span style="font-weight: 600;">{{this.taskInfo.dueDate}}</span></label>
+                <label style="font-weight: 400;font-size: 12px;">Due Date: <span
+                        style="font-weight: 600;">{{this.taskInfo.dueDate}}</span></label>
             </div>
         </div>
-
-        <br/>
+        <div class="row mt-4">
+            <div class="col-sm-3">
+                <label style="font-weight: 400;font-size: 12px;">Remaining Hours: <span
+                        style="font-weight: 600;">{{this.taskInfo.remainingHours}}</span></label>
+            </div>
+        </div>
+        <br />
         <div class="row" style="display: block;">
-            <div class="col-sm-12" *ngFor = "let file of files;">
-               
-                    <a href="javascript:void(0);" (click)="viewDocument(file)">{{ file.name }}</a>
-                
-        
+            <div class="col-sm-12" *ngFor="let file of files;">
+
+                <a href="javascript:void(0);" (click)="viewDocument(file)">{{ file.name }}</a>
+
+
             </div>
         </div>
-        <br/>
+        <br />
 
         <br />
         <div class="task-comments">
-            <button type="button" [ngClass]="{ 'outline' : !showCommentsSection}" class="app-btn" (click)="commentsSelected()"><i></i>&nbsp;Comments</button>&nbsp;
-            <button type="submit" [ngClass]="{ 'outline' : !showHistoryTable}" class="app-btn" (click)="historySelected()"><i aria-hidden="true"></i>&nbsp;History</button>
-            <button type="button" class="app-btn outline" (click)="copyTask()"><i aria-hidden="true"></i>&nbsp;Copy Task</button>
+            <button type="button" [ngClass]="{ 'outline' : !showCommentsSection}" class="app-btn"
+                (click)="commentsSelected()"><i></i>&nbsp;Comments</button>&nbsp;
+            <button type="submit" [ngClass]="{ 'outline' : !showHistoryTable}" class="app-btn"
+                (click)="historySelected()"><i aria-hidden="true"></i>&nbsp;History</button>
+            <button type="button" class="app-btn outline" (click)="copyTask()"><i aria-hidden="true"></i>&nbsp;Copy
+                Task</button>
         </div>
     </div>
 
     <div class="comment" *ngIf="showCommentsSection">
         <div class="t-comments-box ">
-            
-            <span (click)="toggleComments()">{{ showComments ? 'Hide pings' : 'Show previous pings'}} ({{comments.length}})</span>
+
+            <span (click)="toggleComments()">{{ showComments ? 'Hide pings' : 'Show previous pings'}}
+                ({{comments.length}})</span>
             <ul *ngIf="showComments">
 
                 <div *ngFor=" let elements of comments">
                     <div>
                         <div class="comment comment-level-1">
                             <div class="d-flex flex-row align-items-start">
-                               
-                                <div >
+
+                                <div>
                                     <div class="comment-flow">
-                                    <div class="comment-label">
-                                        <span class="comment-name">{{elements.createdByName}}</span>
+                                        <div class="comment-label">
+                                            <span class="comment-name">{{elements.createdByName}}</span>
+                                        </div>
+                                        <div class="comment-content">
+                                            {{elements.comment}}
+                                        </div>
                                     </div>
-                                    <div class="comment-content">
-                                        {{elements.comment}}
-                                    </div>
-                                </div >
-                                   
+
                                 </div>
-                                
+
                             </div>
                         </div>
                     </div>
                 </div>
-            </ul> 
+            </ul>
             <div *ngIf="comments.length > 0">
                 <div>
                     <div class="comment comment-level-1">
                         <div class="d-flex flex-row align-items-start">
-                            
-                            <div >
+
+                            <div>
                                 <div class="comment-flow">
-                                <div class="comment-label">
-                                    <span class="comment-name">{{ comments[comments.length - 1].createdByName }}</span>
+                                    <div class="comment-label">
+                                        <span class="comment-name">{{ comments[comments.length - 1].createdByName
+                                            }}</span>
+                                    </div>
+                                    <div class="comment-content">
+                                        {{ comments[comments.length - 1].comment }}
+                                    </div>
                                 </div>
-                                <div class="comment-content">
-                                    {{ comments[comments.length - 1].comment }}
-                                </div>
-                            </div >
                             </div>
-                            
-                        </div>  
+
+                        </div>
                     </div>
                 </div>
             </div>
@@ -185,21 +200,23 @@
 
                 <div class="comment-input">
                     <form (ngSubmit)="postcomments()" #commentForm="ngForm">
-                        <textarea  class="form-control message-text" rows="3" [(ngModel)]="newComment.comment" name="text" required></textarea>
+                        <textarea class="form-control message-text" rows="3" [(ngModel)]="newComment.comment"
+                            name="text" required></textarea>
                         <div class="modal-footer">
-                        <button type="submit" class="app-btn" [disabled]="!commentForm.valid">Send</button>
+                            <button type="submit" class="app-btn" [disabled]="!commentForm.valid">Send</button>
                         </div>
                     </form>
                 </div>
-    
+
             </div>
 
         </div>
-        
+
     </div>
 
     <ng-container *ngIf="showHistoryTable">
-        <ngx-datatable [rows]="HistoryComm" class="material" [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'">
+        <ngx-datatable [rows]="HistoryComm" class="material" [columnMode]="'force'" [headerHeight]="50"
+            [footerHeight]="50" [rowHeight]="'auto'">
 
             <ngx-datatable-column name="S.No">
                 <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
@@ -209,28 +226,29 @@
             <ngx-datatable-column name="Action" prop="action"></ngx-datatable-column>
             <ngx-datatable-column name="Responsible Person">
                 <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
-                    <ng-container *ngIf = "row.auditFields.updatedBy">
-                    {{ row.auditFields.updatedBy}}
+                    <ng-container *ngIf="row.auditFields.updatedBy">
+                        {{ row.auditFields.updatedBy}}
                     </ng-container>
-                    <ng-container *ngIf = "!row.auditFields.updatedBy">
-                    {{ row.auditFields.createdBy}}
+                    <ng-container *ngIf="!row.auditFields.updatedBy">
+                        {{ row.auditFields.createdBy}}
                     </ng-container>
                 </ng-template>
             </ngx-datatable-column>
             <ngx-datatable-column name="Time Stamp">
                 <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
-                    <ng-container *ngIf = "row.auditFields.updatedTs">
-                    {{ row.auditFields.updatedTs}}
+                    <ng-container *ngIf="row.auditFields.updatedTs">
+                        {{ row.auditFields.updatedTs}}
                     </ng-container>
-                    <ng-container *ngIf = "!row.auditFields.updatedTs">
-                    {{ row.auditFields.createdTs}}
+                    <ng-container *ngIf="!row.auditFields.updatedTs">
+                        {{ row.auditFields.createdTs}}
                     </ng-container>
                 </ng-template>
             </ngx-datatable-column>
-            
+
         </ngx-datatable>
     </ng-container>
 </form>
 
-<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been successfully." icon="success" (close)="saveClose()">
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been successfully." icon="success"
+    (close)="saveClose()">
 </swal>

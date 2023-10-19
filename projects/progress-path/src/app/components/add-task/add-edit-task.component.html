@@ -10,64 +10,65 @@
             <div class="col-sm-12">
                 <div class="form-group">
                     <label class="required">Title</label>
-                        <input type="text" class="form-control" formControlName="title" placeholder="Title"/>
-                        
-                    
+                    <input type="text" class="form-control" formControlName="title" placeholder="Title" />
+
+
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-12">
                 <div class="form-group">
-                    
-                        <label class="required">Description</label>
-                        <!--<textarea rows="5" class="form-control" formControlName="description" placeholder="Description"></textarea> -->
-                        <angular-editor formControlName="description" placeholder="Description" [config]="config">
-                        </angular-editor>
-                    
+
+                    <label class="required">Description</label>
+                    <!--<textarea rows="5" class="form-control" formControlName="description" placeholder="Description"></textarea> -->
+                    <angular-editor formControlName="description" placeholder="Description" [config]="config">
+                    </angular-editor>
+
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-4">
                 <div class="form-group">
-                    
-                        <label class="required">Assigned To</label>                          
-                            <ng-select [items]="employees" formControlName="assignedEmpId" placeholder=""
-                            bindLabel="fullName" bindValue="employeeProfileId">
-                            </ng-select>
-                            <validation-message [control]="taskForm.controls.assignedEmpId" message="Assignee"
-                                [isFormSubmitted]="isFormSubmitted"></validation-message>
-                    
+
+                    <label class="required">Assigned To</label>
+                    <ng-select [items]="employees" formControlName="assignedEmpId" placeholder="" bindLabel="fullName"
+                        bindValue="employeeProfileId">
+                    </ng-select>
+                    <validation-message [control]="taskForm.controls.assignedEmpId" message="Assignee"
+                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+
                 </div>
             </div>
             <div class="col-sm-4">
                 <div class="form-group">
-                    
-                        <label class="required">Responsible Team</label>                   
-                        <ng-select [items]="departments" formControlName="responsibleTeam" placeholder=""
-                            bindLabel="name" bindValue="name">
-                            </ng-select>
-                            <validation-message [control]="taskForm.controls.responsibleTeam" message="Responsible Team"
-                                [isFormSubmitted]="isFormSubmitted"></validation-message>
-                    
+
+                    <label class="required">Responsible Team</label>
+                    <ng-select [items]="departments" formControlName="responsibleTeam" placeholder="" bindLabel="name"
+                        bindValue="name">
+                    </ng-select>
+                    <validation-message [control]="taskForm.controls.responsibleTeam" message="Responsible Team"
+                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+
                 </div>
             </div>
         </div>
-        
-        
+
+
         <div class="row">
             <div class="col-12 form-group">
                 <label class="required" for="validationServer01">Participants</label>
-                <tag-input [ngModel]="defaultSkill" [onlyFromAutocomplete]="true" [placeholder]="'Enter new Participant'"
-                    [secondaryPlaceholder]="'Enter Participant'" name="participants" formControlName="participants">
-                    <tag-input-dropdown [autocompleteItems]="employeeData" [showDropdownIfEmpty]="true" [dynamicUpdate]="false"
-                        [appendToBody]="false">
+                <tag-input [ngModel]="defaultSkill" [onlyFromAutocomplete]="true"
+                    [placeholder]="'Enter new Participant'" [secondaryPlaceholder]="'Enter Participant'"
+                    name="participants" formControlName="participants">
+                    <tag-input-dropdown [autocompleteItems]="employeeData" [showDropdownIfEmpty]="true"
+                        [dynamicUpdate]="false" [appendToBody]="false">
                     </tag-input-dropdown>
                 </tag-input>
             </div>
         </div>
-        <br/>
+        <br />
         <div class="row">
             <!-- <div class="col-sm-4 form-group">
                 <div class="form-group">                    
@@ -83,17 +84,18 @@
             </div> -->
 
             <div class="col-sm-4 form-group">
-                <div class="form-group">                    
-                    <label>Start Date</label>    
+                <div class="form-group">
+                    <label>Start Date</label>
                     <div style="position: relative;">
-                        <input type="text" class="form-control" placeholder="Start Date" [bsConfig]="bsConfig" bsDatepicker role="button">
+                        <input type="text" class="form-control" placeholder="Start Date" [bsConfig]="bsConfig"
+                            bsDatepicker role="button">
                         <div class="icon-box caledar-icon">
                             <i class="fa fa-calendar-o" aria-hidden="true"></i>
                         </div>
-                    </div>       
+                    </div>
                 </div>
             </div>
-<!--             
+            <!--             
             <div class="col-sm-4 form-group">
                 <div class="form-group">                    
                         <label>Due Date</label>    
@@ -107,57 +109,70 @@
                 </div>
             </div> -->
             <div class="col-sm-4 form-group">
-                <div class="form-group">                    
-                    <label>Due Date</label>    
+                <div class="form-group">
+                    <label>Due Date</label>
                     <div style="position: relative;">
-                        <input type="text" class="form-control" placeholder="Due Date" [bsConfig]="bsConfig" bsDatepicker role="button">
+                        <input type="text" class="form-control" placeholder="Due Date" [bsConfig]="bsConfig"
+                            bsDatepicker role="button">
                         <div class="icon-box caledar-icon">
                             <i class="fa fa-calendar-o" aria-hidden="true"></i>
                         </div>
-                    </div>       
+                    </div>
                     <!-- <app-date-time-picker name="dueDate"></app-date-time-picker> -->
                 </div>
             </div>
 
             <div class="col-sm-4 form-group">
-                <div class="form-group">                    
-                        <label class="required">Estimated Hours</label>    
-                        <div style="position: relative;">
-                            <input type="number" class="form-control" formControlName="timeEstimateHours" placeholder="Estimated Hours"/>
-                        </div>       
-                        <!-- <app-date-time-picker formControlName="dueDate" name="dueDate"></app-date-time-picker>   -->
+                <div class="form-group">
+                    <label class="required">Estimated Hours</label>
+                    <div style="position: relative;">
+                        <input type="number" class="form-control" formControlName="timeEstimateHours"
+                            placeholder="Estimated Hours" />
+                    </div>
+                    <!-- <app-date-time-picker formControlName="dueDate" name="dueDate"></app-date-time-picker>   -->
                 </div>
             </div>
 
             <div class="col-sm-4 form-group">
-                <div class="form-group">                    
-                        <label class="required">Actual Hours</label>    
-                        <div style="position: relative;">
-                            <input type="number" class="form-control" formControlName="actualTimeSpentHours" placeholder="Actual Hours"/>
-                        </div>       
-                        <!-- <app-date-time-picker formControlName="dueDate" name="dueDate"></app-date-time-picker>   -->
+                <div class="form-group">
+                    <label class="required">Actual Hours</label>
+                    <div style="position: relative;">
+                        <input type="number" class="form-control" formControlName="actualTimeSpentHours"
+                            placeholder="Actual Hours" />
+                    </div>
+                    <!-- <app-date-time-picker formControlName="dueDate" name="dueDate"></app-date-time-picker>   -->
                 </div>
             </div>
-           
-        </div>
 
-        <div class="row">
-            <div style="display:block;padding-left:5px;">
-                <button  style="border:none;"type="button" (click)="file.click()" class="app-btn outline"><i class="fa fa-paperclip" aria-hidden="true"></i>&nbsp;Files</button>
+            <div class="col-sm-4 form-group">
+                <div class="form-group">
+                    <label class="required">Remaining Hours</label>
+                    <div style="position: relative;">
+                        <input type="number" class="form-control" formControlName="remainingHours"
+                            placeholder="Remaining Hours" />
+                    </div>
+                    <!-- <app-date-time-picker formControlName="dueDate" name="dueDate"></app-date-time-picker>   -->
+                </div>
             </div>
         </div>
-        <div class="row" >
-            <div style="display:block;padding-left:15px;">    
-                <ng-container *ngIf="uploadeFiles && uploadeFiles.length >0">
-                    <ng-container *ngFor = "let file of uploadeFiles">
-                       <div class="col-sm-12"> {{ file.name }}</div>
-                        <img [src]="file.content" class="img app-image rounded" />
-                        </ng-container>
-                </ng-container>
-                <input  type="file" #file (change)="handleFileInput($event.target.files)">
-            </div>            
+        <div class="row">
+            <div style="display:block;padding-left:5px;">
+                <button style="border:none;" type="button" (click)="file.click()" class="app-btn outline"><i
+                        class="fa fa-paperclip" aria-hidden="true"></i>&nbsp;Files</button>
+            </div>
         </div>
-        
+        <div class="row">
+            <div style="display:block;padding-left:15px;">
+                <ng-container *ngIf="uploadeFiles && uploadeFiles.length >0">
+                    <ng-container *ngFor="let file of uploadeFiles">
+                        <div class="col-sm-12"> {{ file.name }}</div>
+                        <img [src]="file.content" class="img app-image rounded" />
+                    </ng-container>
+                </ng-container>
+                <input type="file" #file (change)="handleFileInput($event.target.files)">
+            </div>
+        </div>
+
     </div>
     <div class="modal-footer">
         <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
@@ -165,12 +180,6 @@
     </div>
 </form>
 
-<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been {{ isEdit ? 'updated' : 'saved' }} successfully." icon="success"
-    (close)="saveClose()">
+<swal #issueSwal title="" [allowOutsideClick]="false"
+    text="Request has been {{ isEdit ? 'updated' : 'saved' }} successfully." icon="success" (close)="saveClose()">
 </swal>
-
-
-
-
-
-
