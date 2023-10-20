@@ -3,7 +3,7 @@ import { NgxSpinnerService } from "ngx-spinner";
 import { ToastrService } from "ngx-toastr";
 import { RoleService } from "projects/common/src/public-api";
 import { ProgressPathService } from "../../core/service/progress-path.service";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { ProtrackService } from "../../core/service/protrack.service";
 import { HttpClient } from "@angular/common/http";
 
@@ -20,7 +20,7 @@ export class TaskComponent implements OnInit {
     files: any = [];
 
     ngOnInit(): void {
-
+        console.log('init', window.sessionStorage.getItem('token'));
     }
 
     constructor(
@@ -30,7 +30,22 @@ export class TaskComponent implements OnInit {
         private protrackService: ProtrackService,
         private toastr: ToastrService,
         private route: ActivatedRoute,
+        private router: Router,
         private http: HttpClient) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get("token");
+        if (!token) {
+            localStorage.clear();
+            sessionStorage.clear();
+            this.router.navigate(['login']);
+        } else {
+            window.sessionStorage.setItem('token', token);
+            window.sessionStorage.setItem('orgCode', urlParams.get('code'));
+            window.sessionStorage.setItem('employeeId', urlParams.get('employeeId'));
+            window.sessionStorage.setItem('employeeName', urlParams.get('employeeName'));
+            window.sessionStorage.setItem('school', urlParams.get('schoolName'));
+            window.sessionStorage.setItem('userName', urlParams.get('userName'));
+        }
         this.taskId = this.route.snapshot.paramMap.get('taskId');
         if (this.taskId) {
             this.getTaskDetails();
