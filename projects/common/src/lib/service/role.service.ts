@@ -23,10 +23,6 @@ export class RoleService {
             sessionStorage.setItem('security', JSON.stringify(this.securityGroups));
         }, error => {
             this.securityGroups = [];
-            if (error.status === 400) {
-                sessionStorage.clear();
-                window.location.href = environment.apiPath.split('/')[1] + '/login';
-            }
         });
     }
 
