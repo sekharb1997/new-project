@@ -11,6 +11,8 @@ import { AngularEditorConfig } from "@kolkov/angular-editor";
 import { HttpClient } from "@angular/common/http";
 import { Subject } from "rxjs";
 import { CopyTaskComponent } from "../copy-task/copy-task.component";
+import { Router } from "@angular/router";
+import { UserAuthService } from "projects/common/src/public-api";
 
 @Component({
     templateUrl: "./view-task-info.component.html",
@@ -67,6 +69,8 @@ export class ViewTaskInfoComponent implements OnInit {
         private modalService: BsModalService,
         private proSrvc: ProtrackService,
         private progressService: ProgressPathService,
+        private router: Router,
+        private authService: UserAuthService,
         private http: HttpClient) {
 
     }
@@ -239,5 +243,10 @@ export class ViewTaskInfoComponent implements OnInit {
                 a.remove();
             });
     }
+
+    redirectToTask(taskId) {
+        let link = `/task/${taskId}?token=${this.authService.getToken()}&code=${this.authService.getOrgCodes()}&appName=${this.authService.getAppName()}&employeeId=${this.authService.getEmployeeId()}&employeeName=${this.authService.getEmployeeName()}&schoolName=${this.authService.getSchoolName()}&userName=${window.sessionStorage.getItem('userName')}`
+        this.router.navigate([]).then(result => {  window.open(link, '_blank'); });
+       }
 
 }

@@ -21,7 +21,7 @@ export class ResponseInterceptor implements HttpInterceptor {
                     if (err.status === 406) {
                         this.spinner.hide();
                     } else if (err.status === 401) {
-                        this.router.navigate(['login']);
+                        this.router.navigate(['/login']);
                     }else if (err.status === 408) {
                         this.handle408();
                     } else if (err.status === 500) {
@@ -38,14 +38,14 @@ export class ResponseInterceptor implements HttpInterceptor {
     handle432 = () => {
         localStorage.clear();
         sessionStorage.clear();
-        this.router.navigate(['login']);
+        this.router.navigate(['/login']);
         this.messageService.error(432, 'Error', 'Your session has been expired. Please login again.')
     }
 
     handle408 = () => {
         localStorage.clear();
         sessionStorage.clear();
-        this.router.navigate(['login']);
+        this.router.navigate(['/login']);
         this.messageService.error(408, 'Error', 'Your session has been expired. Please login again.')
     }
 }

@@ -16,7 +16,13 @@
                         <img src="/assets/orange flag.jpg" class="img icon-img-flag" />
                     </ng-container>
                 </span>
-
+                <span>
+                    <ng-container>
+                        &nbsp;
+                        <a style="cursor: pointer;" (click)="redirectToTask(taskInfo?.taskId)" target="_blank"> <i
+                                class="fa fa-link"></i></a>
+                    </ng-container>
+                </span>
             </h4>
             <div class="col-sm-1">
                 <button type="button" style="height: 30px;" class="app-btn outline" (click)="editTask()">

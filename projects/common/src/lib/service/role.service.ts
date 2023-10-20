@@ -3,6 +3,7 @@ import { BaseService } from './base.service';
 import { AppConfigService } from './config.service';
 import { CommonAPIConstant } from '../constants';
 import { CommonUtility } from "../utilities";
+import { Router } from "@angular/router";
 
 @Injectable({
     providedIn: "root",
@@ -11,7 +12,7 @@ export class RoleService {
 
     private securityGroups: string[] = [];
 
-    constructor(protected baseService: BaseService, private configService: AppConfigService) {
+    constructor(protected baseService: BaseService, private configService: AppConfigService, private router: Router) {
     }
 
     getSecurityGroups(module: string) {
@@ -21,6 +22,10 @@ export class RoleService {
             sessionStorage.setItem('security', JSON.stringify(this.securityGroups));
         }, error => {
             this.securityGroups = [];
+            if(error.status === 400) {
+                sessionStorage.clear();
+                this.router.navigate(['/login']);
+            }
         });
     }
 
