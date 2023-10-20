@@ -38,8 +38,6 @@ export class TaskComponent implements OnInit {
         if (!token) {
             localStorage.clear();
             sessionStorage.clear();
-            // this.router.navigate(['login']);
-            console.log(environment.loginAPIPath + '/login?redirectURL=' + encodeURIComponent(window.location.href))
             window.location.href = environment.loginAPIPath + '/login?redirectURL=' + encodeURIComponent(window.location.href);
         } else {
             window.sessionStorage.setItem('token', token);
