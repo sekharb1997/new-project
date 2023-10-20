@@ -4,6 +4,7 @@ import { AppConfigService } from './config.service';
 import { CommonAPIConstant } from '../constants';
 import { CommonUtility } from "../utilities";
 import { Router } from "@angular/router";
+import { environment } from "projects/public/src/environments/environment";
 
 @Injectable({
     providedIn: "root",
@@ -22,9 +23,9 @@ export class RoleService {
             sessionStorage.setItem('security', JSON.stringify(this.securityGroups));
         }, error => {
             this.securityGroups = [];
-            if(error.status === 400) {
+            if (error.status === 400) {
                 sessionStorage.clear();
-                this.router.navigate(['/login']);
+                window.location.href = environment.apiPath.split('/')[1] + '/login';
             }
         });
     }
