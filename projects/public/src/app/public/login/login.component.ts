@@ -2,7 +2,7 @@ import { Component, ElementRef, ViewChild } from "@angular/core";
 import { PublicService } from "../public.service";
 import { FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
 import { LoginRequest } from "models";
-import { Router } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { ThemeHelpersService, UserAuthService } from "projects/common/src/public-api";
 import { NgxSpinnerService } from "ngx-spinner";
 import { CommonConstant, UploadService, ValidationService } from "projects/common/src/lib";
@@ -45,6 +45,7 @@ export class LoginComponent {
         private formBuilder: FormBuilder,
         private publicService: PublicService,
         private router: Router,
+        private activatedRoute: ActivatedRoute,
         private userServive: UserAuthService,
         private spinner: NgxSpinnerService,
         private uploadService: UploadService,
@@ -482,7 +483,7 @@ export class LoginComponent {
         this.userServive.saveOrgCode(app.orgCode);
         this.userServive.saveAppName(app?.appName);
         this.userServive.saveUserName(this.frmLogin.value["username"]);
-       let shortUrl = this.route.snapshot.queryParamMap.get('redirectURL') || ''
+       let shortUrl = this.activatedRoute.snapshot.queryParamMap.get('redirectURL') || ''
         setTimeout(() => {
             if(shortUrl) {
                 window.location.href = `${shortUrl}?token=${window.sessionStorage.getItem(CommonConstant.token)}&code=${app.orgCode}&appName=${app.appName}&employeeId=${app.userUniqueId}&employeeName=${app.employeeName}&schoolName=${app.schoolName}&userName=${this.frmLogin.value["username"]}`;
