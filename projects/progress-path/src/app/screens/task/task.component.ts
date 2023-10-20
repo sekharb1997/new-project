@@ -6,6 +6,7 @@ import { ProgressPathService } from "../../core/service/progress-path.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { ProtrackService } from "../../core/service/protrack.service";
 import { HttpClient } from "@angular/common/http";
+import { environment } from "projects/public/src/environments/environment";
 
 @Component({
     selector: 'app-task',
@@ -37,7 +38,8 @@ export class TaskComponent implements OnInit {
         if (!token) {
             localStorage.clear();
             sessionStorage.clear();
-            this.router.navigate(['login']);
+            // this.router.navigate(['login']);
+            window.location.href = environment.apiPath.split('/')[1] + '/login?redirectURL=' + encodeURIComponent(window.location.origin);
         } else {
             window.sessionStorage.setItem('token', token);
             window.sessionStorage.setItem('orgCode', urlParams.get('code'));

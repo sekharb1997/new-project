@@ -482,8 +482,13 @@ export class LoginComponent {
         this.userServive.saveOrgCode(app.orgCode);
         this.userServive.saveAppName(app?.appName);
         this.userServive.saveUserName(this.frmLogin.value["username"]);
+       let shortUrl = this.route.snapshot.queryParamMap.get('redirectURL') || ''
         setTimeout(() => {
-            window.location.href = `${app?.route}/validate?token=${window.sessionStorage.getItem(CommonConstant.token)}&code=${app.orgCode}&appName=${app.appName}&employeeId=${app.userUniqueId}&employeeName=${app.employeeName}&schoolName=${app.schoolName}&userName=${this.frmLogin.value["username"]}`;
+            if(shortUrl) {
+                window.location.href = `${shortUrl}?token=${window.sessionStorage.getItem(CommonConstant.token)}&code=${app.orgCode}&appName=${app.appName}&employeeId=${app.userUniqueId}&employeeName=${app.employeeName}&schoolName=${app.schoolName}&userName=${this.frmLogin.value["username"]}`;
+            } else {
+                window.location.href = `${app?.route}/validate?token=${window.sessionStorage.getItem(CommonConstant.token)}&code=${app.orgCode}&appName=${app.appName}&employeeId=${app.userUniqueId}&employeeName=${app.employeeName}&schoolName=${app.schoolName}&userName=${this.frmLogin.value["username"]}`;
+            }
         }, 500);
     }
 
