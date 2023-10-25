@@ -16,8 +16,8 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit() {
-    // this.getToken();
-    this.getSecurityGroups();
+    this.getToken();
+    // this.getSecurityGroups();
     this.getColumnConfig();
   }
 
