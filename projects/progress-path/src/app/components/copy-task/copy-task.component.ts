@@ -139,6 +139,7 @@ export class CopyTaskComponent implements OnInit {
         if (this.taskForm.invalid) {
             return;
         }
+        this.spinner.show();
         let participant1: any = [];
         this.taskForm.value.participants.forEach(element => {
             const participant = {
@@ -155,6 +156,7 @@ export class CopyTaskComponent implements OnInit {
             }
         })
         this.progressService.addTask(this.taskForm.value).subscribe((response: any) => {
+            this.spinner.hide();
             this.uploadeFiles.forEach(file => {
                 this.UploadFilesForAssignment(response.taskId, file);
             })

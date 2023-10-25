@@ -19,7 +19,6 @@ export class ValidateComponent implements OnInit {
     ngOnInit() {
         this.getToken();
         this.getAllEmployeeImages();
-        this.getSecurityGroups();
         this.getColumnConfig()
     }
 
@@ -33,6 +32,7 @@ export class ValidateComponent implements OnInit {
             window.sessionStorage.setItem('employeeName', urlParams.get('employeeName'));
             window.sessionStorage.setItem('school', urlParams.get('schoolName'));
             window.sessionStorage.setItem('userName', urlParams.get('userName'));
+            this.getSecurityGroups();
             setTimeout(() => {
                 this.router.navigateByUrl('/', { preserveQueryParams: false });
             }, 900);
