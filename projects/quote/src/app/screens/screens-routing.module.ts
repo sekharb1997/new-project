@@ -43,7 +43,7 @@ const routes: Routes = [
         canActivate: [AuthGuard],
         component: ScreensComponent,
         children: [
-            { path: '', redirectTo: 'onboarding', pathMatch: 'full', },
+            { path: '', redirectTo: 'publisher-preferences', pathMatch: 'full', },
             {
                 path: "onboarding",
                 loadChildren: () => import("./onboarding/onboarding.module").then(m => m.OnBoardingModule),
