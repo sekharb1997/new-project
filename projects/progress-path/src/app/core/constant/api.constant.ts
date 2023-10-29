@@ -49,6 +49,12 @@ export const APIConstant = {
     searchData:`${apiPath}/progresspath/taskdefinition/search-by/completed-tasks`,
     changeStatusOrder:`${apiPath}/progresspath/statusdefinition/display-order`,
     getTask:`${apiPath}/progresspath/taskdefinition`,
+    searchSprintPlanningBacklogString: `${apiPath}/progresspath/taskdefinition/search/backlog-tasks`,
+    searchSprintPlanningCurrentString: `${apiPath}/progresspath/taskdefinition/search/CurrentSprint-tasks`,
+    advanceSearchSprintPlanningCurrent: `${apiPath}/progresspath/taskdefinition/searchV2/CurrentSprint-tasks`,
+    advanceSearchSprintPlanningBacklog: `${apiPath}/progresspath/taskdefinition/searchV2/backlog-tasks`,
+    moveTaskToBacklog: `${apiPath}/progresspath/taskdefinition/move-to-backlog`,
+    moveTaskToSprint: `${apiPath}/progresspath/taskdefinition/move-to-sprint`,
 };
 
 export const PublicAPI = [];

@@ -29,7 +29,7 @@ export class ProgressPathService extends CRUDService<any> {
     }
 
     getAllFilesInFolder(taskId): Observable<any> {
-        return this.baseService.get<any>(`${APIConstant.basePath}/documents/allFilesInFolder?module=ProgressPath&folderName=`+taskId);
+        return this.baseService.get<any>(`${APIConstant.basePath}/documents/allFilesInFolder?module=ProgressPath&folderName=` + taskId);
     }
 
     getDepartments() {
@@ -73,11 +73,11 @@ export class ProgressPathService extends CRUDService<any> {
     }
 
     getAllTasksByEmployeeProfileIdForDashboard(employeeProfileId) {
-        return this.baseService.get(`${APIConstant.getAllTasks}?assignedEmpId=${employeeProfileId}`+'&isDashboard=true');
+        return this.baseService.get(`${APIConstant.getAllTasks}?assignedEmpId=${employeeProfileId}` + '&isDashboard=true');
     }
 
     getAllTasksByDepartmentName(departmentName) {
-        return this.baseService.get(`${APIConstant.getAllTasksByDepartmentName}?responsibleTeam=${departmentName}`+'&isDashboard=true');
+        return this.baseService.get(`${APIConstant.getAllTasksByDepartmentName}?responsibleTeam=${departmentName}` + '&isDashboard=true');
     }
     getAgingReport(employeeProfileId) {
         return this.baseService.get(`${APIConstant.getAgingReport}?assignedEmpId=${employeeProfileId}`);
@@ -165,21 +165,21 @@ export class ProgressPathService extends CRUDService<any> {
     }
 
     getALlTaskBySprint(data: number) {
-           return this.baseService.get(`${APIConstant.taskBySprint}?sprintId=${data}`)
+        return this.baseService.get(`${APIConstant.taskBySprint}?sprintId=${data}`)
     }
 
     statisticdata(data: any) {
-          return this.baseService.post(`${APIConstant.taskReport}`,data)
+        return this.baseService.post(`${APIConstant.taskReport}`, data)
     }
     allDueandOverDue() {
-          return this.baseService.get(`${APIConstant.taskDueAndOverDue}`)
+        return this.baseService.get(`${APIConstant.taskDueAndOverDue}`)
     }
 
-    postOverDue(data: any, index:number) {
-        return this.http.post(`${APIConstant.overDueData}?overDueDays=`+index,data);
+    postOverDue(data: any, index: number) {
+        return this.http.post(`${APIConstant.overDueData}?overDueDays=` + index, data);
 
     }
-    
+
     changeStatusOrder(departmentName, fromOrder, toOrder) {
         return this.http.put(`${APIConstant.changeStatusOrder}?fromOrder=${fromOrder}&toOrder=${toOrder}&departmentName=${departmentName}`, null);
     }
@@ -189,20 +189,51 @@ export class ProgressPathService extends CRUDService<any> {
     }
 
     searchPopup(data: any) {
-        return this.baseService.post(`${APIConstant.searchNewData}`,data)
+        return this.baseService.post(`${APIConstant.searchNewData}`, data)
     }
 
     addHolidays(data: any) {
         return this.baseService.post(`${APIConstant.addHolidays}`, data);
     }
 
-    getAllocationReport(sprintId,department)
-    {
-        return this.baseService.get(`${APIConstant.allocationReport}?sprintId=`+sprintId+"&departmentName="+department);
+    getAllocationReport(sprintId, department) {
+        return this.baseService.get(`${APIConstant.allocationReport}?sprintId=` + sprintId + "&departmentName=" + department);
     }
 
     getTaskByTaskId(taskId) {
         return this.baseService.get(`${APIConstant.getTask}?taskId=${taskId}`);
+    }
+
+    advanceSprintPlanningBacklogSearchFilter(params: any, data: any): Observable<any> {
+        return this.baseService.post(`${APIConstant.advanceSearchSprintPlanningBacklog}?teamName=${params}`, data);
+    }
+
+    advanceSprintPlanningCurrentSearchFilter(params: any, data: any): Observable<any> {
+        return this.baseService.post(`${APIConstant.advanceSearchSprintPlanningCurrent}?teamName=${params}`, data);
+    }
+
+    searchSprintPlanningBacklog(seach: string, department: any): Observable<any> {
+        const params = CommonUtility.convertObjectToParams({
+            searchString: seach,
+            teamName: department
+        });
+        return this.baseService.get<any>(`${APIConstant.searchSprintPlanningBacklogString}?${params}`);
+    }
+
+    searchSprintPlanningCurrent(seach: string, department: any): Observable<any> {
+        const params = CommonUtility.convertObjectToParams({
+            searchString: seach,
+            teamName: department
+        });
+        return this.baseService.get<any>(`${APIConstant.searchSprintPlanningCurrentString}?${params}`);
+    }
+
+    moveTaskToBacklog(data) {
+        return this.baseService.put(`${APIConstant.moveTaskToBacklog}?teamName=${data.department}&sprintId=${data.sprintId}`, null);
+    }
+
+    moveTaskToSprint(data) {
+        return this.baseService.put(`${APIConstant.moveTaskToSprint}?teamName=${data.department}&currentSprintId=${data.currentSprintId}&toSprintId=${data.toSprintId}`, null);
     }
 }
 

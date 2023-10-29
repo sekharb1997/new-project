@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { RoleService, UploadService } from 'projects/common/src/lib';
 import { ProgressPathService } from '../../core/service/progress-path.service';
@@ -26,13 +26,20 @@ export class SprintsPlanningComponent implements OnInit {
   totalBackLogs: number;
   sprintModalRef: BsModalRef;
 
+  searchString: string;
+  total: number;
+  searchDataList: any = [];
+  searchInput: any;
+  isSearch = false;
+
   constructor(
     private progressPathService: ProgressPathService,
     private roleService: RoleService,
     private spinner: NgxSpinnerService,
     private uploadService: UploadService,
     private toaster: ToastrService,
-    private modalService: BsModalService) { }
+    private modalService: BsModalService,
+    private cd: ChangeDetectorRef) { }
 
 
   ngOnInit(): void {
@@ -67,7 +74,7 @@ export class SprintsPlanningComponent implements OnInit {
           this.backlogSprintData.forEach((ele) => {
             if (ele.title && ele.title.length > 30) {
               ele.sliced = true;
-            } 
+            }
             const params = {
               module: 'Employees',
               fileName: ele.assignedEmpId
@@ -106,7 +113,7 @@ export class SprintsPlanningComponent implements OnInit {
             item.tasksBySprint.forEach(ele => {
               if (ele.title && ele.title.length > 30) {
                 ele.sliced = true;
-              } 
+              }
               const params = {
                 module: 'Employees',
                 fileName: ele.assignedEmpId
@@ -227,4 +234,181 @@ export class SprintsPlanningComponent implements OnInit {
     this.AddTaskModal = this.modalService.show(ViewTaskInfoComponent, { initialState, class: "modal-xl", backdrop: 'static', });
   }
 
+  getSearchString(event) {
+    this.searchString = event;
+    if (this.searchString) {
+      this.spinner.show();
+      this.progressPathService.getEmployeeInfo(window.sessionStorage.getItem(CommonConstant.employeeId)).subscribe(res1 => {
+        if (res1) {
+          this.progressPathService.searchSprintPlanningBacklog(this.searchString, res1['department']).subscribe(result => {
+            this.spinner.hide();
+            if (result) {
+              this.backlogSprintData = result;
+              this.totalBackLogs = this.backlogSprintData.length;
+              if (this.backlogSprintData && this.backlogSprintData.length > 0) {
+                this.backlogSprintData.forEach((ele) => {
+                  if (ele.title && ele.title.length > 30) {
+                    ele.sliced = true;
+                  }
+                  const params = {
+                    module: 'Employees',
+                    fileName: ele.assignedEmpId
+                  };
+                  this.uploadService.getDocument(params).subscribe(res => {
+                    if (res && res.URL) {
+                      ele['assignedToImage'] = res.URL;
+                    } else {
+                      ele['assignedToImage'] = Images.user;
+                    }
+                  }, err => {
+                    ele['assignedToImage'] = Images.user;
+                  });
+                });
+              }
+              this.cd.detectChanges();
+            } else {
+              this.backlogSprintData = [];
+            }
+          }, (error) => {
+            this.spinner.hide();
+            if (error['error'].status == '406') {
+              this.searchDataList = [];
+              this.total = 0;
+            }
+          });
+
+          this.progressPathService.searchSprintPlanningCurrent(this.searchString, res1['department']).subscribe(result1 => {
+            this.spinner.hide();
+            if (result1) {
+              this.sprintData = result1;
+              if (this.sprintData && this.sprintData.length > 0) {
+                this.sprintData.forEach((item) => {
+                  for (let t of item.tasksBySprint) {
+                    this.connectedTo.push(t.taskId);
+                  };
+                  item.tasksBySprint.forEach(ele => {
+                    if (ele.title && ele.title.length > 30) {
+                      ele.sliced = true;
+                    }
+                    const params = {
+                      module: 'Employees',
+                      fileName: ele.assignedEmpId
+                    };
+                    this.uploadService.getDocument(params).subscribe(res => {
+                      if (res && res.URL) {
+                        ele['assignedToImage'] = res.URL;
+                      } else {
+                        ele['assignedToImage'] = Images.user;
+                      }
+                    }, err => {
+                      ele['assignedToImage'] = Images.user;
+                    });
+                  })
+                });
+              }
+              this.cd.detectChanges();
+            } else {
+              this.sprintData = [];
+            }
+          }, (error) => {
+            this.spinner.hide();
+            if (error['error'].status == '406') {
+              this.searchDataList = [];
+              this.total = 0;
+            }
+          });
+        }
+      });
+    }
+  }
+
+  searchData(event, triggerOrigin?: string) {
+    this.searchInput = event;
+    this.isSearch = true;
+    // this.loading = true;
+    this.spinner.show();
+    this.progressPathService.getEmployeeInfo(window.sessionStorage.getItem(CommonConstant.employeeId)).subscribe(res1 => {
+      if (res1) {
+        this.progressPathService.advanceSprintPlanningBacklogSearchFilter(res1['department'], this.searchInput).subscribe((result) => {
+          this.spinner.hide();
+          if (result) {
+            this.backlogSprintData = result;
+            this.totalBackLogs = this.backlogSprintData.length;
+            if (this.backlogSprintData && this.backlogSprintData.length > 0) {
+              this.backlogSprintData.forEach((ele) => {
+                if (ele.title && ele.title.length > 30) {
+                  ele.sliced = true;
+                }
+                const params = {
+                  module: 'Employees',
+                  fileName: ele.assignedEmpId
+                };
+                this.uploadService.getDocument(params).subscribe(res => {
+                  if (res && res.URL) {
+                    ele['assignedToImage'] = res.URL;
+                  } else {
+                    ele['assignedToImage'] = Images.user;
+                  }
+                }, err => {
+                  ele['assignedToImage'] = Images.user;
+                });
+              });
+            }
+            this.cd.detectChanges();
+          } else {
+            this.backlogSprintData = [];
+          }
+        }, (error) => {
+          // this.loading = false;
+          this.spinner.hide();
+          if (error['error'].status == '404') {
+            this.searchDataList = [];
+            this.total = 0;
+          }
+        });
+
+        this.progressPathService.advanceSprintPlanningCurrentSearchFilter(res1['department'], this.searchInput).subscribe((result1) => {
+          this.spinner.hide();
+          if (result1) {
+            this.sprintData = result1;
+            if (this.sprintData && this.sprintData.length > 0) {
+              this.sprintData.forEach((item) => {
+                for (let t of item.tasksBySprint) {
+                  this.connectedTo.push(t.taskId);
+                };
+                item.tasksBySprint.forEach(ele => {
+                  if (ele.title && ele.title.length > 30) {
+                    ele.sliced = true;
+                  }
+                  const params = {
+                    module: 'Employees',
+                    fileName: ele.assignedEmpId
+                  };
+                  this.uploadService.getDocument(params).subscribe(res => {
+                    if (res && res.URL) {
+                      ele['assignedToImage'] = res.URL;
+                    } else {
+                      ele['assignedToImage'] = Images.user;
+                    }
+                  }, err => {
+                    ele['assignedToImage'] = Images.user;
+                  });
+                })
+              });
+            }
+            this.cd.detectChanges();
+          } else {
+            this.sprintData = [];
+          }
+        }, (error) => {
+          // this.loading = false;
+          this.spinner.hide();
+          if (error['error'].status == '404') {
+            this.searchDataList = [];
+            this.total = 0;
+          }
+        });
+      }
+    });
+  }
 }

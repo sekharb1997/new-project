@@ -2,12 +2,17 @@
     <div class="container-fluid">
         <div class="app-box filter-panel">
             <!-- <div class="row"> -->
-            <div class="col-sm-3">
+            <div class="col-sm-5">
+                <progress-path-sprint-planning-search-box (search)="searchData($event, 'html')"
+                    (searchString)="getSearchString($event)">
+                </progress-path-sprint-planning-search-box>
+            </div>
+            <div class="col-sm-3" *ngIf="securityRights('DASHBOARD_VIEW')">
                 <ng-select [items]="departmentOptions" [(ngModel)]="department" placeholder="Select Department"
                     bindLabel="value" bindValue="value">
                 </ng-select>
             </div>
-            <div class="col-sm-2">
+            <div class="col-sm-2" *ngIf="securityRights('DASHBOARD_VIEW')">
                 <button class="app-btn outline" (click)="submit()">Submit</button>
             </div>
             <div class="col-sm-7"></div>
