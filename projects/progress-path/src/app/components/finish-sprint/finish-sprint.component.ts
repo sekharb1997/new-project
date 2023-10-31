@@ -30,7 +30,7 @@ export class FinishSprintComponent implements OnInit {
     sprintForm: FormGroup;
     isFormSubmitted: boolean;
     error: string;
-    statusList: any = ['Backlog'];
+    statusList: any = [];
 
     constructor(
         private progressPathService: ProgressPathService,
@@ -45,6 +45,7 @@ export class FinishSprintComponent implements OnInit {
 
     ngOnInit() {
         if (this.sprintData) {
+            this.getSprintList();
             this.getIncompletedTasks();
             this.setFormData();
         }
@@ -127,8 +128,84 @@ export class FinishSprintComponent implements OnInit {
         this.spinner.show();
         this.progressPathService.updateSprint(formValue).subscribe(
             () => {
+                if (this.sprintForm.value['moveTo'] == 'Backlog') {
+                    this.moveTaskToBacklog();
+                } else {
+                    this.moveTaskToSprint();
+                }
                 this.spinner.hide();
                 modal.fire();
+            },
+            (error) => {
+                this.spinner.hide();
+                if (error.status === 400) {
+                    this.error = error['error'].message;
+                } else if (error.status === 406) {
+                    this.error = error['error'].message;
+                } else {
+                    this.error = 'Error while finishing sprint';
+                }
+            }
+        );
+    }
+
+    getSprintList() {
+        this.spinner.show();
+        this.progressPathService.getAllSprintTasks(this.sprintData.deptName).subscribe(
+            (res) => {
+                this.spinner.hide();
+                if (res) {
+                    this.statusList = res;
+                    this.statusList.push({
+                        sprintId: 'Backlog',
+                        sprintName: 'Backlog'
+                    })
+                }
+            },
+            (error) => {
+                this.spinner.hide();
+                if (error.status === 400) {
+                    this.error = error['error'].message;
+                } else if (error.status === 406) {
+                    this.error = error['error'].message;
+                }
+            }
+        );
+    }
+
+    moveTaskToBacklog() {
+        let formValue = {
+            department: this.sprintData.deptName,
+            sprintId: this.sprintData.sprintId
+        }
+        this.spinner.show();
+        this.progressPathService.moveTaskToBacklog(formValue).subscribe(
+            () => {
+                this.spinner.hide();
+            },
+            (error) => {
+                this.spinner.hide();
+                if (error.status === 400) {
+                    this.error = error['error'].message;
+                } else if (error.status === 406) {
+                    this.error = error['error'].message;
+                } else {
+                    this.error = 'Error while finishing sprint';
+                }
+            }
+        );
+    }
+
+    moveTaskToSprint() {
+        let formValue = {
+            department: this.sprintData.deptName,
+            currentSprintId: this.sprintData.sprintId,
+            toSprintId: this.sprintForm.value['moveTo']
+        }
+        this.spinner.show();
+        this.progressPathService.moveTaskToSprint(formValue).subscribe(
+            () => {
+                this.spinner.hide();
             },
             (error) => {
                 this.spinner.hide();
