@@ -123,8 +123,23 @@ export class CreateScheduleComponent implements OnInit {
   }
 
   deleteSchedule(schedule) {
-    this.predictedSchedules.splice(this.predictedSchedules.findIndex(ele => ele['subjectId'] == schedule['subjectId']), 1);
-    this.calculateDate();
+    this.predictedSchedules.forEach(array1Ttem => {
+      if (array1Ttem.date == schedule.date) {
+        this.predictedSchedules.splice(this.predictedSchedules.findIndex(ele => ele['subjectId'] == schedule['subjectId']), 1);
+        const remaining = this.predictedSchedules.filter(ele => ele['date'] >= array1Ttem.date)
+        remaining.forEach(rec => {
+          let date = rec['date'].split('-');
+          let day: any = parseInt(date[2]) - 1;
+          day = day.toString();
+          if (day.toString().length === 1) {
+            day = '0' + day.toString();
+          }
+          rec['date'] = date[0] + '-' + date[1] + '-' + day.toString();
+        });
+      }
+    });
+    // this.calculateDate();
+    this.predictedSchedules = [...this.predictedSchedules];
     this.cd.detectChanges();
   }
 
@@ -143,7 +158,7 @@ export class CreateScheduleComponent implements OnInit {
             rec['date'] = date[0] + '-' + date[1] + '-' + day.toString();
           });
         }
-      })
+      });
     });
     this.predictedSchedules = [...this.predictedSchedules];
     console.log(this.predictedSchedules)
@@ -177,6 +192,8 @@ export class CreateScheduleComponent implements OnInit {
         if (result.isConfirmed) {
           this.bsModalRef.hide();
           this.copyExamSchedule();
+        } else if (result.isDismissed) {
+          this.bsModalRef.hide();
         }
       });
       // modal.fire();
