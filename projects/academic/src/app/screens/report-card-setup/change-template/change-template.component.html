@@ -56,6 +56,8 @@
     </div>
 </div>
 <div class="modal-footer">
+    <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i
+            class="fa fa-times"></i>&nbsp;Cancel</button>
     <button type="button" class="app-btn pull-right save-btn" *ngIf="isStepOne"
         (click)="isStepTwo = true; isStepOne = false" [disabled]="!selectedTemplate">Next
     </button>
@@ -64,8 +66,6 @@
     </button>
     <button type="submit" class="app-btn pull-right mr-2 save-btn" *ngIf="isStepTwo" (click)="chooseTemplate(issueSwal)"
         [disabled]="!selectedTemplate">Submit </button>
-    <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i
-            class="fa fa-times"></i>&nbsp;Cancel</button>
 </div>
 
 <swal #issueSwal title="" [allowOutsideClick]="false" text="Template has been selected successfully." icon="success"
