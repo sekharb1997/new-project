@@ -6,6 +6,7 @@ import { DomSanitizer } from "@angular/platform-browser";
 import { DocumentTemplateSetup } from "models";
 import { NguCarouselConfig } from "@ngu/carousel";
 import { AppService } from "projects/common/src/public-api";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./change-template.component.html",
@@ -45,7 +46,8 @@ export class ChangeTemplateComponent implements OnInit {
         private _libService: AppService,
         private bsModalRef: BsModalRef,
         private spinner: NgxSpinnerService,
-        private domSanitizer: DomSanitizer
+        private domSanitizer: DomSanitizer,
+        private toastr: ToastrService
     ) {
     }
 
@@ -111,6 +113,7 @@ export class ChangeTemplateComponent implements OnInit {
             modal.fire();
         }, err => {
             this.spinner.hide();
+            this.toastr.error('Error while choosing template', 'Error');
             console.log(err);
         });
     }

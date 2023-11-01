@@ -1,7 +1,7 @@
 <div class="card text-center justify-content-center shaodw-lg card-1 border-0 bg-white px-sm-2" *ngIf="templateData">
-    <div class="card-body show">
+    <div class="card-body show" [ngClass]="templateData.active ? 'selected' : ''">
         <div class="justify-content-between px-3 text-center a">
-            <div class="col-auto mr-sm-2 mx-1 py-0 text-center" [ngClass]="templateData.active ? 'selected' : ''"
+            <div class="col-auto mr-sm-2 mx-1 py-0 text-center" 
                 (click)="onCardClick()">
                 <div class="flex-row">
                     <div class="col">
