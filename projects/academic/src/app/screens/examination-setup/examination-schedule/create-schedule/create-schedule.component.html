@@ -46,9 +46,9 @@
                             <tr>
                                 <th class="col-xs" scope="col">S.No</th>
                                 <th class="col-md" scope="col">Subject Name</th>
-                                <th class="col-lg" scope="col">Exam Date</th>
-                                <th class="col-sm" scope="col">Start Time</th>
-                                <th class="col-sm" scope="col">End Time</th>
+                                <th class="col-md" scope="col">Exam Date</th>
+                                <th class="col-md" scope="col">Start Time</th>
+                                <th class="col-md" scope="col">End Time</th>
                                 <th class="col-xs" scope="col">Duration</th>
                                 <th class="col-sm" scope="col">Actions</th>
                             </tr>
@@ -57,7 +57,7 @@
                             <tr *ngFor="let schedule of predictedSchedules; let i = index">
                                 <td class="col-xs">{{ i + 1 }}</td>
                                 <td class="col-md">{{ schedule?.subjectName }}</td>
-                                <td class="col-lg">{{ schedule?.date | date: 'dd-MMM-yyyy' }}</td>
+                                <td class="col-md">{{ schedule?.date | date: 'dd-MMM-yyyy' }}</td>
                                 <td class="col-md">{{ schedule?.startTime }}</td>
                                 <td class="col-md">{{ schedule?.endTime }}</td>
                                 <td class="col-xs">{{ schedule?.duration }}</td>
