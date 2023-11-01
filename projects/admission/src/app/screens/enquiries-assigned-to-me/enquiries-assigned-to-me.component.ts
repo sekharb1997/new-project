@@ -28,7 +28,7 @@ export class EnquiriesAssignedToMeComponent implements OnInit {
   enquiryStatus: string[] = [];
   filterForm = this.formBuilder.group({
     academicYear: [null, [Validators.required]],
-    status: [null, Validators.required],
+    enquiryStatus: [null, Validators.required],
   })
   enquiryModalRef: BsModalRef;
   pageSizes = [10, 20, 50, 100];
@@ -47,23 +47,17 @@ export class EnquiriesAssignedToMeComponent implements OnInit {
 
   ngOnInit() {
     this.getAcademicData();
-    this.getEnquiryStatus();
+    // this.getEnquiryStatus();
   }
 
-  selectedPageChange = (): void => {
-    this.enquiries = [];
-    this.search = { ...this.search, size: this.selectedPageSize ?? 10, page: 0 };
-    this.getAllEnquiryData();
-  }
-
-  private getAllEnquiryData() {
+  getAllEnquiryData(status) {
     this.loading = true;
     this.spinner.show();
-    let searchParams = Object.assign(this.search, this.filterForm.value);
-    this.enquiryService.getEnquiries(searchParams).subscribe((result: any) => {
-      this.total = result.totalElements;
-      this.enquiries = result.content;
-      const responseLength = result.content.length;
+    this.filterForm.get('enquiryStatus').setValue(status)
+    this.enquiryService.getStatuswiseEnquiries(this.filterForm.value).subscribe((result: any) => {
+      this.total = result.length;
+      this.enquiries = result;
+      const responseLength = result.length;
       if (responseLength === (this.selectedPageSize ?? 10)) {
         this.pageSizes = [10, 20, 50, 100];
         this.selectedPageSize = responseLength;
@@ -90,6 +84,7 @@ export class EnquiriesAssignedToMeComponent implements OnInit {
         this.academicYears = result;
         if (this.academicYears && this.academicYears.length > 0) {
           this.filterForm.get('academicYear').setValue(this.academicYears[0]);
+          this.getEnquiryStatus();
         }
       },
       (error) => {
@@ -98,12 +93,22 @@ export class EnquiriesAssignedToMeComponent implements OnInit {
     );
   }
 
-  private getEnquiryStatus() {
-    this.lookupService.getEnquiryStatus().subscribe((x) => {
-      this.enquiryStatus = x;
-      if (this.enquiryStatus && this.enquiryStatus.length > 0) {
-        this.filterForm.get('status').setValue(this.enquiryStatus[0]['value']);
+  getEnquiryStatus() {
+    this.enquiryService.getEnquiryStatusNeedsToFollow(this.filterForm.value['academicYear']).subscribe((x) => {
+      if (x) {
+        this.enquiryStatus = x;
+        this.enquiryStatus?.length && this.enquiryStatus.forEach(item => {
+          let color = Math.floor(0x1000000 * Math.random()).toString(16);
+          item['color'] = '#' + ('000000' + color).slice(-6);
+        });
+        if (this.enquiryStatus && this.enquiryStatus?.length > 0) {
+          this.getAllEnquiryData(this.enquiryStatus[0]['status']);
+        }
+      } else {
+        this.enquiryStatus = [];
       }
+    }, err => {
+      this.enquiryStatus = [];
     });
   }
 
@@ -113,7 +118,7 @@ export class EnquiriesAssignedToMeComponent implements OnInit {
 
   setPage(pageInfo) {
     this.search.page = pageInfo.offset;
-    this.getAllEnquiryData();
+    this.getEnquiryStatus();
   }
 
   onSort(event) {
@@ -124,14 +129,14 @@ export class EnquiriesAssignedToMeComponent implements OnInit {
   }
 
   filterChanged() {
-    this.getAllEnquiryData();
+    this.getEnquiryStatus();
     this.setPage({ offset: 0 });
   }
 
   viewDetails(enquiry: Enquiry) {
     const initialState = {
       enquiryId: enquiry?.enquiryId,
-      enquiryStatus: this.enquiryStatus
+      // enquiryStatus: this.enquiryStatus
     };
     this.enquiryModalRef = this.modalService.show(EnquiryDetailsComponent, { initialState, class: "modal-xl", keyboard: false, backdrop: true });
     this.enquiryModalRef.content.statusUpdated.subscribe(result => {

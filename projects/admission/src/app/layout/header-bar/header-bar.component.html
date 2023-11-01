@@ -58,9 +58,9 @@
               <li (click)="clearnavBars()" *ngIf="securityRights('MY_ENQUIRIES_VIEW')">
                 <a [routerLink]="['/enquiry-assigned-to-me']" routerLinkActive="active">
                     <i class="fa fa-pencil-square-o active" aria-hidden="true"></i>
-                  <span class="link_name">My Enquiries</span>
+                  <span class="link_name">Followup Enquiries</span>
                 </a>
-                <span class="tooltip">My Enquiries</span>
+                <span class="tooltip">Followup Enquiries</span>
               </li>
     
               <li (click)="clearnavBars()" *ngIf="securityRights('BULK_ASSIGNMENT_VIEW')">
