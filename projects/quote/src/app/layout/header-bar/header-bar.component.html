@@ -4,7 +4,7 @@
         <div class="container-fluid wrapper_services">
             <div class="tabs">
                 <ul>
-                    <li>
+                    <li *ngIf="securityRights('ONBOARD_SCHOOLS')">
                         <a [routerLink]="['/onboarding']" routerLinkActive="active">                            
                             <i class="fas fa-table active"></i>
                             <i class="fas fa-table inactive"></i>
@@ -74,7 +74,8 @@
                         <span>Gradewise Academic Kit Report</span>
                     </a>
                 </ng-container> -->
-                <ng-container>
+                <ng-container *ngIf="securityRights('GRADE_BUNDLE_SKU_VIEW') || 
+                securityRights('SA_MILESTONE_SETUP_VIEW')">
                 
                     <a  href="javascript:void(0);" 
                     (click)="openSetting.emit()">

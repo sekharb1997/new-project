@@ -1,16 +1,6 @@
 <div class="modal-header">
     <h4 class="title">Change Template</h4>
     <div>
-        <button type="button" class="app-btn pull-right save-btn" *ngIf="isStepOne"
-            (click)="isStepTwo = true; isStepOne = false" [disabled]="!selectedTemplate">Next
-        </button>
-        <button type="button" class="app-btn pull-right save-btn" *ngIf="isStepTwo"
-            (click)="isStepOne = true; isStepTwo = false" [disabled]="!selectedTemplate">Prev
-        </button>
-        <button type="submit" class="app-btn pull-right mr-2 save-btn" *ngIf="isStepTwo"
-            (click)="chooseTemplate(issueSwal)" [disabled]="!selectedTemplate">Submit </button>
-        <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i
-                class="fa fa-times"></i>&nbsp;Cancel</button>
     </div>
 </div>
 <div class="modal-body form-body">
@@ -55,20 +45,29 @@
         <div class="row justify-content-center" *ngIf="changeTemp === 'Y'">
             <div class="col-12">
                 <label>Classroom</label>
-                <app-report-card-multiple-classroom [(examType)]="examType" [(templateName)]="selectedTemplate.templateName"
-                    [(value)]="classroomIdList" (valueChange)="classroomChangedMultiple($event)">
+                <app-report-card-multiple-classroom [(examType)]="examType"
+                    [(templateName)]="selectedTemplate.templateName" [(value)]="classroomIdList"
+                    (valueChange)="classroomChangedMultiple($event)">
                 </app-report-card-multiple-classroom>
                 <div class="app-text-danger" *ngIf="isFormSubmitted && !classroomIdList">Classroom is required
                 </div>
             </div>
         </div>
     </div>
-    <div class="row justify-content-center">
-        <div class="col-12">
-
-        </div>
-    </div>
 </div>
+<div class="modal-footer">
+    <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i
+            class="fa fa-times"></i>&nbsp;Cancel</button>
+    <button type="button" class="app-btn pull-right save-btn" *ngIf="isStepOne"
+        (click)="isStepTwo = true; isStepOne = false" [disabled]="!selectedTemplate">Next
+    </button>
+    <button type="button" class="app-btn pull-right save-btn" *ngIf="isStepTwo"
+        (click)="isStepOne = true; isStepTwo = false" [disabled]="!selectedTemplate">Prev
+    </button>
+    <button type="submit" class="app-btn pull-right mr-2 save-btn" *ngIf="isStepTwo" (click)="chooseTemplate(issueSwal)"
+        [disabled]="!selectedTemplate">Submit </button>
+</div>
+
 <swal #issueSwal title="" [allowOutsideClick]="false" text="Template has been selected successfully." icon="success"
     (close)="saveClose()">
 </swal>

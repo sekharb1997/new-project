@@ -7,7 +7,9 @@
     </p>
     <p class="text-15 issue-text" style="display:inline-flex;color: #797979;">
       
-      <span>#<b>Due:</b> {{ issue.dueDate }} #<b>Estimate:</b> {{ issue.timeEstimateHours}}h</span>
+      <span>#<b>Due:</b> {{ issue.dueDate }} #
+        <b>Estd:</b> {{ issue.timeEstimateHours}}h
+        #<b>Remaining:</b> {{ issue.remainingHours}}h</span>
       <span class="col-sm-2"></span>
       <span><ng-container *ngIf="this.issue.showOverDueFlag">
         <img src="/assets/red flag.jpg" class="img icon-img" />&nbsp;&nbsp;

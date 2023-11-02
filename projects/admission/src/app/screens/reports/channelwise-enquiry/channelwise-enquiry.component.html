@@ -23,8 +23,8 @@
                                 <h5 class="card-title">{{stat.key}}</h5>
                                 <div class="tiles-data" *ngIf="stat.value;">
                                     <div class="tiles-data-item" *ngFor="let s of stat.value">
-                                        <h6 class="card-text">{{s?.count}}</h6>
-                                        <p class="card-text">{{ s?.status }}</p>
+                                        <h6 class="card-text" style="display: flex; justify-content: center;">{{s?.count}}</h6>
+                                        <span class="card-text" style="font-size: 10px;">{{s?.status}}</span>
                                     </div>
                                 </div>
                                 <!-- <ng-template #elseStudentCount>

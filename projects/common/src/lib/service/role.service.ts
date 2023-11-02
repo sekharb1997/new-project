@@ -23,7 +23,8 @@ export class RoleService {
             sessionStorage.setItem('security', JSON.stringify(this.securityGroups));
         }, error => {
             this.securityGroups = [];
-            if (error.status === 400) {
+            console.log(window.location.origin);
+            if (error.status === 400 && (window.location.href.includes('https://pph.schooladminportal.com') || window.location.href.includes('https://pph.spectrum.myakshar.com'))) {
                 sessionStorage.clear();
                 window.location.href = environment.loginAPIPath + '/login?redirectURL=' + encodeURIComponent(window.location.href);
             }

@@ -87,4 +87,7 @@ export class EnquiryService {
     const params = CommonUtility.convertObjectToParams(query);
     return this.baseService.get<any[]>(`${APIConstant.channelwiseEnquiries}?${params}`);
   }
+  getEnquiryStatusNeedsToFollow(param: any) {
+    return this.baseService.get<any[]>(`${APIConstant.enquiryStatusesNeedsToFollow}?academicYear=${param}`);
+  }
 }
