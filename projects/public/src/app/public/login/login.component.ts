@@ -486,7 +486,16 @@ export class LoginComponent {
        let shortUrl = this.activatedRoute.snapshot.queryParamMap.get('redirectURL') || ''
         setTimeout(() => {
             if(shortUrl) {
-                window.location.href = `${shortUrl}?token=${window.sessionStorage.getItem(CommonConstant.token)}&code=${app.orgCode}&appName=${app.appName}&employeeId=${app.userUniqueId}&employeeName=${app.employeeName}&schoolName=${app.schoolName}&userName=${this.frmLogin.value["username"]}`;
+                const qparams = btoa(JSON.stringify({
+                    token: window.sessionStorage.getItem(CommonConstant.token),
+                    code:app.orgCode,
+                    appName:app.appName,
+                    employeeId: app.userUniqueId,
+                    employeeName: app.employeeName,
+                    schoolName: app.schoolName,
+                    userName: this.frmLogin.value["username"],
+                }));
+                window.location.href = `${shortUrl}?query=${qparams}`;
             } else {
                 window.location.href = `${app?.route}/validate?token=${window.sessionStorage.getItem(CommonConstant.token)}&code=${app.orgCode}&appName=${app.appName}&employeeId=${app.userUniqueId}&employeeName=${app.employeeName}&schoolName=${app.schoolName}&userName=${this.frmLogin.value["username"]}`;
             }

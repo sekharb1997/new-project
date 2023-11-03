@@ -34,18 +34,19 @@ export class TaskComponent implements OnInit {
         private router: Router,
         private http: HttpClient) {
         const urlParams = new URLSearchParams(window.location.search);
-        const token = urlParams.get("token");
+        let query = JSON.parse(atob(urlParams.get("query")));
+        const token = query["token"];
         if (!token) {
             localStorage.clear();
             sessionStorage.clear();
             window.location.href = environment.loginAPIPath + '/login?redirectURL=' + encodeURIComponent(window.location.href);
         } else {
             window.sessionStorage.setItem('token', token);
-            window.sessionStorage.setItem('orgCode', urlParams.get('code'));
-            window.sessionStorage.setItem('employeeId', urlParams.get('employeeId'));
-            window.sessionStorage.setItem('employeeName', urlParams.get('employeeName'));
-            window.sessionStorage.setItem('school', urlParams.get('schoolName'));
-            window.sessionStorage.setItem('userName', urlParams.get('userName'));
+            window.sessionStorage.setItem('orgCode', query['code']);
+            window.sessionStorage.setItem('employeeId', query['employeeId']);
+            window.sessionStorage.setItem('employeeName', query['employeeName']);
+            window.sessionStorage.setItem('school', query['schoolName']);
+            window.sessionStorage.setItem('userName', query['userName']);
         }
         this.taskId = this.route.snapshot.paramMap.get('taskId');
         if (this.taskId) {

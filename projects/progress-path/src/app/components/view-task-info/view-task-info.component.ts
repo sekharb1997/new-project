@@ -245,8 +245,17 @@ export class ViewTaskInfoComponent implements OnInit {
     }
 
     redirectToTask(taskId) {
-        let link = `/task/${taskId}?token=${this.authService.getToken()}&code=${this.authService.getOrgCodes()}&appName=${this.authService.getAppName()}&employeeId=${this.authService.getEmployeeId()}&employeeName=${this.authService.getEmployeeName()}&schoolName=${this.authService.getSchoolName()}&userName=${window.sessionStorage.getItem('userName')}`
-        this.router.navigate([]).then(result => {  window.open(link, '_blank'); });
-       }
+        const qparams = btoa(JSON.stringify({
+            token: this.authService.getToken(),
+            code:this.authService.getOrgCodes(),
+            appName:this.authService.getAppName(),
+            employeeId: this.authService.getEmployeeId(),
+            employeeName: this.authService.getEmployeeName(),
+            schoolName: this.authService.getSchoolName(),
+            userName: window.sessionStorage.getItem('userName'),
+        }));
+        let link = `/task/${taskId}?query=${qparams}`
+        this.router.navigate([]).then(result => { window.open(link, '_blank'); });
+    }
 
 }
