@@ -11,6 +11,8 @@ import { EnquiryDetailService } from 'projects/admission/src/app/core/service/en
 import { DateUtility, DefaultDateOption, Genders, LookupService, RoleService, UploadService } from 'projects/common/src/lib';
 import { Subject, Observable } from 'rxjs';
 import Swal from 'sweetalert2';
+import { AdmissionMakePaymentComponent } from '../make-payment/make-payment.component';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
     templateUrl: "./enquiry-details.component.html",
@@ -72,6 +74,7 @@ export class AdmissionEnquiryDetailsComponent {
     otherRow1Data: any = [];
     otherRow2Data: any = [];
     set1 = [1, 2, 3, 4, 5];
+    feeModalRef: BsModalRef;
 
     constructor(
         private activatedRoute: ActivatedRoute,
@@ -84,7 +87,8 @@ export class AdmissionEnquiryDetailsComponent {
         private enquiryDetailService: EnquiryDetailService,
         private employeeService: EmployeeService,
         private admissionService: AdmissionService,
-        private roleService: RoleService) {
+        private roleService: RoleService,
+        private modalService: BsModalService) {
         this.createForm();
         this.getEnquiryFormSetting();
     }
@@ -362,6 +366,26 @@ export class AdmissionEnquiryDetailsComponent {
             this.profileForm.get('dropDate').setValue('');
             this.profileForm.get('dropOutReason').setValue('');
         }
+    }
+
+    onStatusChange(event) {
+        if (event.value == 'Admitted') {
+            this.openMakePayment();
+        }
+    }
+
+    openMakePayment() {
+        console.log(this.classroomId)
+        const initialState = {
+            studentProfileId: this.profileForm.value['studentProfileId'],
+            // studentFees: this.studentFees,
+            selectedAcademicYear: this.profileForm.value['academicYear'],
+            classroomId: this.classroomId
+        };
+        this.feeModalRef = this.modalService.show(AdmissionMakePaymentComponent, { initialState, class: "modal-xl" });
+        // this.feeModalRef.content.onClose.subscribe(invoice => {
+        //     window.open(invoice, '_blank');
+        // });
     }
 
     cancel() {

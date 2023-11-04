@@ -148,7 +148,8 @@
                                     <label>Enquiry Status<span class="required">*</span></label>
                                     <ng-select [ngClass]="{'disabled-div' : isAdd || isEditButton}"
                                         [items]="enquiryStatuses" formControlName="enquiryStatus" bindLabel="value"
-                                        bindValue="value" placeholder="Select Enquiry Status">
+                                        bindValue="value" placeholder="Select Enquiry Status"
+                                        (change)="onStatusChange($event)">
                                     </ng-select>
                                     <validation-message [control]="profileForm.controls.enquiryStatus"
                                         message="Enquiry Status" [isFormSubmitted]="isFormSubmitted">

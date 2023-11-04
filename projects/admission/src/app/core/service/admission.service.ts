@@ -55,4 +55,16 @@ export class AdmissionService extends CRUDService<any> {
     updateList(list: any) {
         return this.baseService.put<any>(`${APIConstant.enquiryForms}/list`, list);
     }
+
+    getApplicationFeeSetting(id: any) {
+        return this.baseService.get<any>(`${APIConstant.applicationFeeSetting}?id=${id}`);
+    }
+
+    addApplicationFeeSetting(data: any) {
+        return this.baseService.post<any>(`${APIConstant.applicationFeeSetting}/addAdmissionFeeSetting`, data);
+    }
+
+    updateApplicationFeeSetting(data: any) {
+        return this.baseService.put<any>(`${APIConstant.applicationFeeSetting}/updateAdmissionFeeSetting`, data);
+    }
 }
