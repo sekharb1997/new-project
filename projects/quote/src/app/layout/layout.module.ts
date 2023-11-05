@@ -4,6 +4,7 @@ import { SharedModule } from '../shared/shared.module';
 import { AccordionModule } from 'ngx-bootstrap/accordion';
 import { ReportSideBarComponent } from './report-sidebar';
 import { SettingsSideBarComponent } from './setting-sidebar';
+import { CommonModule } from '@angular/common';
 
 const shared = [HeaderBarComponent, ReportSideBarComponent, SettingsSideBarComponent];
 
@@ -12,6 +13,7 @@ const shared = [HeaderBarComponent, ReportSideBarComponent, SettingsSideBarCompo
         ...shared
     ],
     imports: [
+        CommonModule,
         SharedModule,
         AccordionModule.forRoot(),
     ],

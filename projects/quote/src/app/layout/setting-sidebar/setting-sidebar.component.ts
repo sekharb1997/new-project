@@ -3,7 +3,8 @@ import { Router } from '@angular/router';
 import { RoleService } from 'projects/common/src/lib';
 enum Reports {
     GradeSetup = 'grade-sku-setup',
-    milestone= 'milestone-setup'
+    milestone = 'milestone-setup',
+    AcadenicYearSetup = 'academic-year-setup'
 }
 @Component({
     selector: 'setting-sidebar',
@@ -16,10 +17,10 @@ export class SettingsSideBarComponent {
     @Output()
     close: EventEmitter<void> = new EventEmitter();
 
-    
+
     reports = Reports;
 
-    
+
 
     constructor(private router: Router, private roleService: RoleService) {
     }
