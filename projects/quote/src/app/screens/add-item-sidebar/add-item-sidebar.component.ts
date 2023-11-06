@@ -91,7 +91,7 @@ export class AddItemSidebar implements OnInit {
             publisherName: [null, [Validators.required]],
             textbookName: [null, [Validators.required]],
             mrp: [null, [Validators.required]],
-            sellingPrice: [null, [Validators.required]],
+            studentDiscount: [null, [Validators.required]],
             aksharProposedDiscount: [0,],
             notebookType: [this.notebookType, [Validators.required]],
             brand: [null, [Validators.required]],
@@ -129,7 +129,7 @@ export class AddItemSidebar implements OnInit {
         }
         if (this.productType == "Stationery") {
             this.addItemForm.get('mrp').setValue(this.selectedItem?.mrp);
-            this.addItemForm.get('sellingPrice').setValue(this.selectedItem?.mrp);
+            this.addItemForm.get('studentDiscount').setValue(this.selectedItem?.mrp);
             this.selectedStationeryProduct['sku'] = this.selectedItem?.sku;
             this.selectedStationeryProduct['maxSchoolDiscount'] = this.selectedItem?.maxSchoolDiscount;
             this.selectedStationeryProduct['aksharDiscount'] = this.selectedItem?.aksharDiscount;
@@ -170,7 +170,7 @@ export class AddItemSidebar implements OnInit {
                 if (error.status == 406) {
                     this.textbookDetails = [];
                     this.addItemForm.get('mrp').setValue('');
-                    this.addItemForm.get('sellingPrice').setValue('');
+                    this.addItemForm.get('studentDiscount').setValue('');
                     this.maxSchoolDiscount = '';
                     this.addItemForm.get('textbookName').setValue('');
                 }
@@ -195,7 +195,7 @@ export class AddItemSidebar implements OnInit {
         this.selectedTextBook = textbook;
 
         this.addItemForm.get('mrp').setValue(this.selectedTextBook['mrp']);
-        this.addItemForm.get('sellingPrice').setValue(this.selectedTextBook['mrp']);
+        this.addItemForm.get('studentDiscount').setValue(this.selectedTextBook['mrp']);
         this.maxSchoolDiscount = this.selectedTextBook['maxSchoolDiscount'];
     }
 
@@ -206,7 +206,7 @@ export class AddItemSidebar implements OnInit {
         if (this.productType === 'Textbooks') {
             this.validateDiscount();
             if (!this.addItemForm.value.subjectId || !this.addItemForm.value.publisherName ||
-                !this.addItemForm.value.textbookName || !this.addItemForm.value.mrp || !this.addItemForm.value.sellingPrice
+                !this.addItemForm.value.textbookName || !this.addItemForm.value.mrp || !this.addItemForm.value.studentDiscount
                 ){
 
                 this.isSubmitted = false;
@@ -233,7 +233,7 @@ export class AddItemSidebar implements OnInit {
                     quoteStatus: this.selectedTextBook['quoteStatus'],
                     //textBookName: this.selectedTextBook['textBookName'],
                     aksharProposedDiscount: this.addItemForm.get('aksharProposedDiscount').value,
-                    sellingPrice: this.addItemForm.get('sellingPrice').value,
+                    studentDiscount: this.addItemForm.get('studentDiscount').value,
                     mrp: this.addItemForm.get('mrp').value,
                 };
 
@@ -259,7 +259,7 @@ export class AddItemSidebar implements OnInit {
             this.validateDiscount();
             if (!this.addItemForm.value.notebookType || !this.addItemForm.value.brand || !this.addItemForm.value.notebookName ||
                 !this.addItemForm.value.size || !this.addItemForm.value.pages || !this.addItemForm.value.mrp ||
-                !this.addItemForm.value.quantity || !this.addItemForm.value.sellingPrice 
+                !this.addItemForm.value.quantity || !this.addItemForm.value.studentDiscount 
                 ){
                     console.log(" -- > false  "); 
                 this.isSubmitted = false;
@@ -274,7 +274,7 @@ export class AddItemSidebar implements OnInit {
                     maxSchoolDiscount: this.notebookDetails['maxSchoolDiscount'],
                     aksharDiscount: this.notebookDetails['aksharDiscount'],
                     aksharProposedDiscount: this.addItemForm.get('aksharProposedDiscount').value,
-                    sellingPrice: this.addItemForm.get('sellingPrice').value,
+                    studentDiscount: this.addItemForm.get('studentDiscount').value,
                     size: this.addItemForm.get('size').value,
                     mrp: this.addItemForm.get('mrp').value,
                     pages: this.addItemForm.get('pages').value,
@@ -303,7 +303,7 @@ export class AddItemSidebar implements OnInit {
             this.validateDiscount();
             if (!this.addItemForm.value.itemType || !this.addItemForm.value.brand ||
                 !this.addItemForm.value.productName ||
-                !this.addItemForm.value.quantity || !this.addItemForm.value.sellingPrice 
+                !this.addItemForm.value.quantity || !this.addItemForm.value.studentDiscount 
                 ){
 
                 this.isSubmitted = false;
@@ -320,7 +320,7 @@ export class AddItemSidebar implements OnInit {
                     maxSchoolDiscount: this.selectedStationeryProduct['maxSchoolDiscount'],
                     aksharDiscount: this.selectedStationeryProduct['aksharDiscount'],
                     aksharProposedDiscount: this.addItemForm.get('aksharProposedDiscount').value,
-                    sellingPrice: this.addItemForm.get('sellingPrice').value,
+                    studentDiscount: this.addItemForm.get('studentDiscount').value,
                     mrp: this.addItemForm.get('mrp').value,
                     itemType: this.addItemForm.get('itemType').value,
                     quantity: this.addItemForm.get('quantity').value,
@@ -423,7 +423,7 @@ export class AddItemSidebar implements OnInit {
                     this.notebookDetails = [];
                     this.selectedItem = {};
                     this.addItemForm.get('mrp').setValue('');
-                    this.addItemForm.get('sellingPrice').setValue('');
+                    this.addItemForm.get('studentDiscount').setValue('');
                     this.maxSchoolDiscount = '';
                    // this.addItemForm.get('sku').setValue('');
                 }
@@ -444,7 +444,7 @@ export class AddItemSidebar implements OnInit {
                 this.stationeryItems = [];
                 this.selectedItem = {};
                 this.addItemForm.get('mrp').setValue('');
-                this.addItemForm.get('sellingPrice').setValue('');
+                this.addItemForm.get('studentDiscount').setValue('');
                 this.maxSchoolDiscount = '';
                 this.addItemForm.get('sku').setValue('');
             }
@@ -473,7 +473,7 @@ export class AddItemSidebar implements OnInit {
                 this.stationeryProductDetails = [];
                 this.selectedItem = {};
                 this.addItemForm.get('mrp').setValue('');
-                this.addItemForm.get('sellingPrice').setValue('');
+                this.addItemForm.get('studentDiscount').setValue('');
                 this.maxSchoolDiscount = '';
                 this.addItemForm.get('sku').setValue('');
             }
@@ -484,7 +484,7 @@ export class AddItemSidebar implements OnInit {
         this.selectedStationeryProduct = product;
         const mrp = product.mrp;
         this.addItemForm.get('mrp').setValue(mrp);
-        this.addItemForm.get('sellingPrice').setValue(mrp);
+        this.addItemForm.get('studentDiscount').setValue(mrp);
 
     }
 
@@ -492,7 +492,7 @@ export class AddItemSidebar implements OnInit {
         this.notebookDetails = notebook;
         const mrp = notebook.mrp;
         this.addItemForm.get('mrp').setValue(mrp);
-        this.addItemForm.get('sellingPrice').setValue(mrp);
+        this.addItemForm.get('studentDiscount').setValue(mrp);
 
     }
 
@@ -546,11 +546,11 @@ export class AddItemSidebar implements OnInit {
             this.showExceedError = false;
         }
 
-        const sellingPrice = this.addItemForm.get('sellingPrice').value;
+        const studentDiscount = this.addItemForm.get('studentDiscount').value;
         const mrp = this.addItemForm.get('mrp').value;
 
 
-        if (sellingPrice > mrp) {
+        if (studentDiscount > mrp) {
             this.showSpError = true;
             this.isSubmitted = false;
         }

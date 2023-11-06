@@ -1,0 +1,76 @@
+<form novalidate [formGroup]="frmacademicYearSetup" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEditMode ? "Edit" : "Add New" }} Academic Year Setup</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Academic Year</label>
+                <input type="text" class="form-control" formControlName="academicYear"
+                    aria-describedby="Academic Year" />
+                <validation-message [control]="frmacademicYearSetup.controls.academicYear" message="Academic Year"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Start Date</label>
+                <input type="text" class="form-control" formControlName="startDate" [bsConfig]="bsConfig"
+                    placeholder="Start Date" [dateCustomClasses]="dateCustomClasses" #dp="bsDatepicker" bsDatepicker />
+                <validation-message [control]="frmacademicYearSetup.controls.startDate" message="Start Date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">End Date</label>
+                <!-- <input type="date" class="form-control" formControlName="endDate" aria-describedby="End Date" /> -->
+                <input type="text" class="form-control" formControlName="endDate" [bsConfig]="bsConfig"
+                    placeholder="End Date" [dateCustomClasses]="dateCustomClasses" #dp="bsDatepicker" bsDatepicker>
+                <validation-message [control]="frmacademicYearSetup.controls.endDate" message="End Date"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group" *ngIf="isEditMode">
+                <label class="required">Status</label>
+                <select class="form-control" formControlName="recordStatus" aria-describedby="Status">
+                    <option value="">Select Status</option>
+                    <option value="PREVIOUS">PREVIOUS</option>
+                    <option value="CURRENT">CURRENT</option>
+                    <option value="FUTURE">FUTURE</option>
+                </select>
+                <validation-message [control]="frmacademicYearSetup.controls.recordStatus" message="Status"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+
+            <div class="col-12 form-group" *ngIf="!isEditMode">
+                <label class="required">Status</label>
+                <select class="form-control" formControlName="recordStatus" aria-describedby="Status">
+                    <option value="">Select Status</option>
+                    <option value="PREVIOUS">PREVIOUS</option>
+                    <!-- <option value="CURRENT">CURRENT</option> -->
+                    <option value="FUTURE">FUTURE</option>
+                </select>
+                <validation-message [control]="frmacademicYearSetup.controls.recordStatus" message="Status"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="row" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+    </div>
+</form>
+
+<swal #issueSwal title="" text="Request has been {{ isEditMode ? 'edited' : 'added' }} successfully." icon="success"
+    (close)="saveClose()">
+</swal>

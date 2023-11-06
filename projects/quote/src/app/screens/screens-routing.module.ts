@@ -36,6 +36,9 @@ import { SystemAdminCustomerDetailedReport } from "./sa-customer-detailed-report
 import { MilestoneSetupComponent } from "./milestone-setup/milestone-setup.component";
 import { OnBoardingComponent } from "./onboarding/onboarding.component";
 import { AddEditOnBoardingComponent } from "./onboarding/add-edit/add-edit.component";
+import { AcademicYearSetupListComponent } from "./academic-year-setup/list/list.component";
+import { AddEditAcademicYearSetupComponent } from "./academic-year-setup/academic-year-add-edit-popup/academic-year-add-edit-popup.component";
+import { AddEditChangeCurrentYearComponent } from "./academic-year-setup/change-current-year-popup/change-current-year-add-edit-popup.component";
 
 const routes: Routes = [
     {
@@ -66,6 +69,7 @@ const routes: Routes = [
             { path: "sa-order-report", component: SystemAdminOrderSummaryReport},
             { path: "sa-customerwise-summary-report", component: SystemAdminCustomerSummaryReport},
             { path: "sa-customerwise-detailed-report", component: SystemAdminCustomerDetailedReport},
+            { path: "academic-year-setup", component: AcademicYearSetupListComponent },
             {
                 path: "system-admin",
                 loadChildren: () => import("./system-admin-orders/system-admin-order.module").then(m => m.SystemAdminOrdersModule),
@@ -112,7 +116,10 @@ export const ScreensComponents = [
     AddEditGradeSetupComponent,
     SystemAdminOrderSummaryReport,
     SystemAdminCustomerSummaryReport,
-    SystemAdminCustomerDetailedReport
+    SystemAdminCustomerDetailedReport,
+    AddEditAcademicYearSetupComponent,
+    AddEditChangeCurrentYearComponent,
+    AcademicYearSetupListComponent
 ];
 
 export const ScreensEntryComponents = [];
