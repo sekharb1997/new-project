@@ -1,0 +1,58 @@
+<section>
+    <div class="container-fluid  ">
+        <!-- <div class="app-box filter-panel">
+            <div class="col-sm-9"></div>
+            <div class="col-sm-2"></div>
+            <div class="col-sm-3">
+                <button class="btn app-btn" (click)="addEditOnBoarding(null)">
+                    <i class="fa fa-plus" aria-hidden="true"></i>
+                    <span>Add</span>
+                </button>
+            </div>
+        </div> -->
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="title">
+                    Publisher Work List
+                </span>
+                <div class="col-3 d-flex">
+                </div>
+            </div>
+            <div>
+                <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+                    [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="pubworkData"
+                    selectionType="single" (select)="onSelect($event)" [count]="total">
+                    <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="schoolId">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ rowIndex + 1 }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="2" name="Piblisher Name" prop="name"></ngx-datatable-column>
+                    
+                    <ngx-datatable-column [flexGrow]="1.2" name="Actions" prop="id" [sortable]="false">
+                        <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                            <button class="app-icon-button outline" (click)="addEditOnBoarding(rowIndex)">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                            <button type="button" [swal]="deleteSwal"
+                                (confirm)="deleteOnBoarding(deleteConfirmSwal, rowIndex, row.id)"
+                                class="app-icon-button danger">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </ng-template>
+                    </ngx-datatable-column>
+                    
+                </ngx-datatable>
+            </div>
+        </div>
+    </div>
+</section>
+
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Onboarding Institute has been deleted."
+    icon="success">
+</swal>

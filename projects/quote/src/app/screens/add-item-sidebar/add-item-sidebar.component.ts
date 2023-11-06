@@ -5,6 +5,7 @@ import { BsModalRef } from 'ngx-bootstrap/modal';
 import { Subject } from 'rxjs/internal/Subject';
 import { Catergory, QuoteService } from '../../core';
 import { ToastrService } from 'ngx-toastr';
+import { LookupCategory } from 'models';
 
 @Component({
     selector: 'add-item-sidebar',
@@ -50,7 +51,7 @@ export class AddItemSidebar implements OnInit {
     showDiscountError: boolean = false;
     showQuantityError: boolean = false;
     showDiscountValueError: boolean = false;
-
+    lookupCategory: any = LookupCategory;
 
     constructor(private formBuilder: FormBuilder,
         private quoteService: QuoteService,
