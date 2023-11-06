@@ -9,7 +9,7 @@
       
       <span>#<b>Due:</b> {{ issue.dueDate }} #
         <b>Estd:</b> {{ issue.timeEstimateHours}}h
-        #<b>Remaining:</b> {{ issue.remainingHours}}h</span>
+        #<b>Remaining:</b> {{ issue?.remainingHours || 0}}h</span>
       <span class="col-sm-2"></span>
       <span><ng-container *ngIf="this.issue.showOverDueFlag">
         <img src="/assets/red flag.jpg" class="img icon-img" />&nbsp;&nbsp;
