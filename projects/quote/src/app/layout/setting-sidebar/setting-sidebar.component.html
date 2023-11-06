@@ -18,6 +18,14 @@
                 
             </accordion-group> 
 
+            <accordion-group *ngIf="securityRights('OS_ACADEMIC_YEAR_SETUP_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix"
+                    (click)="reportClick(reports.AcadenicYearSetup, {})" accordion-heading type="button">
+                    <div class="pull-left float-left">Academic Year Setup</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+            </accordion-group>
+
             <accordion-group *ngIf="securityRights('SA_MILESTONE_SETUP_VIEW')">
                 <button class="btn btn-link btn-block report-header  clearfix" 
                 accordion-heading type="button" (click)="reportClick(reports.milestone, $event)">
