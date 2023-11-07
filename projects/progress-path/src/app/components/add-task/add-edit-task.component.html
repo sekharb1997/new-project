@@ -46,11 +46,21 @@
 
                     <label class="required">Responsible Team</label>
                     <ng-select [items]="departments" formControlName="responsibleTeam" placeholder="" bindLabel="name"
-                        bindValue="name">
+                        bindValue="name" (change)="getTaskStatuses($event)">
                     </ng-select>
                     <validation-message [control]="taskForm.controls.responsibleTeam" message="Responsible Team"
                         [isFormSubmitted]="isFormSubmitted"></validation-message>
 
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="required">Task Status</label>
+                    <ng-select [items]="taskStatuses" formControlName="taskStatus" placeholder="Select Task Status" bindLabel="statusCd"
+                        bindValue="statusCd">
+                    </ng-select>
+                    <validation-message [control]="taskForm.controls.taskStatus" message="Task Status"
+                        [isFormSubmitted]="isFormSubmitted"></validation-message>
                 </div>
             </div>
         </div>
@@ -88,7 +98,7 @@
                     <label>Start Date</label>
                     <div style="position: relative;">
                         <input type="text" class="form-control" placeholder="Start Date" [bsConfig]="bsConfig"
-                            bsDatepicker role="button">
+                            bsDatepicker role="button" formControlName="startDate" >
                         <div class="icon-box caledar-icon">
                             <i class="fa fa-calendar-o" aria-hidden="true"></i>
                         </div>
@@ -113,7 +123,7 @@
                     <label>Due Date</label>
                     <div style="position: relative;">
                         <input type="text" class="form-control" placeholder="Due Date" [bsConfig]="bsConfig"
-                            bsDatepicker role="button">
+                            bsDatepicker role="button" formControlName="dueDate">
                         <div class="icon-box caledar-icon">
                             <i class="fa fa-calendar-o" aria-hidden="true"></i>
                         </div>
@@ -129,6 +139,7 @@
                         <input type="number" class="form-control" formControlName="timeEstimateHours"
                             placeholder="Estimated Hours" />
                     </div>
+                    <div class="app-text-danger" *ngIf="isEstimated">Estimated Hours is required</div>
                     <!-- <app-date-time-picker formControlName="dueDate" name="dueDate"></app-date-time-picker>   -->
                 </div>
             </div>

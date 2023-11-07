@@ -58,11 +58,11 @@ export class ReportCardMultipleClassroomComponent implements OnInit, OnChanges {
         });
     }
 
-    private structureTree(result: Tree[]): TreeviewItem[] {
+    private structureTree(result: Tree[], textBy: string = 'courseName', valueBy: string = 'courseId'): TreeviewItem[] {
         return result.map(item => {
             const parent = new TreeviewItem({
-                text: item['classroomName'],
-                value: item['classroomId'],
+                text: item[textBy],
+                value: item[valueBy],
                 children: [],
                 checked: false
             });
@@ -74,8 +74,8 @@ export class ReportCardMultipleClassroomComponent implements OnInit, OnChanges {
                     }
                 }
             }
-            if (item.children) {
-                parent.children = this.structureTree(item.children);
+            if (item['classroomsList'] && item['classroomsList'].length > 0) {
+                parent.children = this.structureTree(item['classroomsList'], 'classroomName', 'classroomId');
             }
 
             return parent;

@@ -19,8 +19,16 @@
             <div class="col-sm-3" *ngFor="let stat of enquiryStatus;" (click)="getAllEnquiryData(stat.status)">
                 <div class="card text-white mb-3" [ngStyle]="{'background-color' : stat.color}" role="button">
                     <div class="card-body">
-                        <h6 class="card-title">{{stat?.status}}</h6>
-                        <p class="card-text">{{stat?.count}}</p>
+                        <h5 class="card-title">{{stat.key}}</h5>
+                        <div class="tiles-data">
+                            <div class="tiles-data-item">
+                                <h6 class="card-text" style="display: flex; justify-content: center;">{{stat?.count}}
+                                </h6>
+                                <span class="card-text" style="font-size: 10px;">{{stat?.status}}</span>
+                            </div>
+                        </div>
+                        <!-- <h6 class="card-text" style="display: flex; justify-content: center;">{{stat?.count}}</h6>
+                        <span class="card-text" style="font-size: 10px;">{{stat?.status}}</span> -->
                     </div>
                 </div>
             </div>

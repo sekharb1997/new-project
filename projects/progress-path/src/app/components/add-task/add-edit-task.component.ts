@@ -17,25 +17,24 @@ import Swal from "sweetalert2";
 
 
 export class AddEditTaskComponent implements OnInit {
-
-    
-
     taskForm: FormGroup;
     imageUrl: any;
     uploadedFile: File;
-    taskInfo:any;
+    taskInfo: any;
     uploadeFiles: File[] = [];
     onClose: Subject<boolean> = new Subject();
     isFormSubmitted: boolean;
     error: string;
     isEdit: boolean;
-    employees:any = [];
-    defaultSkill:any =[];
+    employees: any = [];
+    defaultSkill: any = [];
     employeeData: any = [];
-    departments :any = [];
+    departments: any = [];
     bsConfig: Partial<BsDatepickerConfig> = {
         ...DefaultDateOption,
     };
+    taskStatuses: any = [];
+    isEstimated: boolean = false;
 
     config: AngularEditorConfig = {
         editable: true,
@@ -46,69 +45,73 @@ export class AddEditTaskComponent implements OnInit {
         translate: 'no',
         defaultParagraphSeparator: 'p',
         defaultFontName: 'Arial',
-        showToolbar:false,
+        showToolbar: false,
         toolbarHiddenButtons: [
-          ['bold']
+            ['bold']
         ],
         customClasses: [
-          {
-            name: "titleText",
-            class: "titleText",
-            tag: "h1",
-          }
+            {
+                name: "titleText",
+                class: "titleText",
+                tag: "h1",
+            }
         ]
-      };
-    
-    
+    };
+
+
     constructor(private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
         private spinner: NgxSpinnerService,
-        private employeeService : EmployeeService,
-        private progressService : ProgressPathService,
-        private uploadService : UploadService) {
+        private employeeService: EmployeeService,
+        private progressService: ProgressPathService,
+        private uploadService: UploadService) {
         this.createForm();
-        
+
     }
 
     ngOnInit() {
         this.allEmployees();
         this.getDepartments();
-        if(this.isEdit)
-        {
+        if (this.isEdit) {
             this.setFormData();
         }
     }
 
     private createForm() {
         this.taskForm = this.formBuilder.group({
-            title:["", Validators.required],
-            description:["", Validators.required],
-            assignedEmpId:[null, Validators.required],
-            participants:[[]],
-            responsibleTeam:["", Validators.required],
-            dueDate:[new Date()],
-            startDate:[new Date()],
-            timeEstimateHours:[1, Validators.required],
-            actualTimeSpentHours:[0, Validators.required],
-            remainingHours: [0, Validators.required]
+            title: ["", Validators.required],
+            description: ["", Validators.required],
+            assignedEmpId: [null, Validators.required],
+            participants: [[]],
+            responsibleTeam: ["", Validators.required],
+            dueDate: [new Date()],
+            startDate: [new Date()],
+            timeEstimateHours: [1],
+            actualTimeSpentHours: [0, Validators.required],
+            remainingHours: [0, Validators.required],
+            taskStatus: [null, Validators.required]
         });
     }
     private setFormData() {
-        console.log(' taskInfo '+JSON.stringify(this.taskInfo))
+        console.log(' taskInfo ' + JSON.stringify(this.taskInfo))
         const taskInfo: any = { ...this.taskInfo };
         const data = {
             dueDate: taskInfo?.dueDate ? DateUtility.stringToDate(taskInfo?.dueDate) : new Date(),
             startDate: taskInfo?.dueDate ? DateUtility.stringToDate(taskInfo?.startDate) : new Date(),
-            title:taskInfo?.title,
+            title: taskInfo?.title,
             description: taskInfo?.description,
             assignedEmpId: taskInfo?.assignedEmpId,
             participants: taskInfo?.participants,
             responsibleTeam: taskInfo?.responsibleTeam,
-            timeEstimateHours:taskInfo?.timeEstimateHours,
-            actualTimeSpentHours:taskInfo?.actualTimeSpentHours,
+            timeEstimateHours: taskInfo?.timeEstimateHours,
+            actualTimeSpentHours: taskInfo?.actualTimeSpentHours,
             remainingHours: taskInfo?.remainingHours,
-            taskId:taskInfo?.taskId,
+            taskId: taskInfo?.taskId,
+            taskStatus: taskInfo?.taskStatus
         };
+        if (taskInfo?.responsibleTeam) {
+            this.getTaskStatuses(taskInfo?.responsibleTeam);
+        }
         this.taskForm.patchValue(data);
     }
 
@@ -118,24 +121,32 @@ export class AddEditTaskComponent implements OnInit {
     }
 
     @HostListener('document:keydown.escape', ['$event']) onKeydownHandler(event: KeyboardEvent) {
-        if(event.keyCode==27){
-                Swal.fire({
-            title: 'Warning',
-            icon: 'warning',
-            html: `
+        if (event.keyCode == 27) {
+            Swal.fire({
+                title: 'Warning',
+                icon: 'warning',
+                html: `
             <span style="font-size: medium;">
             "All unsaved changes will be lost. Are you sure to close the window?"
             </span> <br>
             `,
-            showCancelButton: true,
-            focusConfirm: false,
-            confirmButtonText: 'Ok',
-        }).then((result) => {
-            if (result.isConfirmed) {
-             this.bsModalRef.hide();
-            }
-          });
+                showCancelButton: true,
+                focusConfirm: false,
+                confirmButtonText: 'Ok',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.bsModalRef.hide();
+                }
+            });
+        }
     }
+
+    onStatusChanges(event) {
+        if (event !== 'New' && (this.taskForm.value['timeEstimateHours'] == null || this.taskForm.value['timeEstimateHours'] == '')) {
+            this.isEstimated = true;
+        } else {
+            this.isEstimated = false;
+        }
     }
 
     saveClose() {
@@ -145,58 +156,73 @@ export class AddEditTaskComponent implements OnInit {
 
     save(modal: any) {
         this.isFormSubmitted = true;
-        if(this.taskForm.invalid)
-        {
+        if (this.taskForm.invalid) {
             return;
         }
-        console.log("value "+this.uploadeFiles.length);
-        let participant1:any = [];
-            this.taskForm.value.participants.forEach(element => {
-                const participant = {
-                assignedEmpId : element.value,
-                assignedTo : element.display
-                }
-                participant1.push(participant) ;
-            });
-        
+        if (this.taskForm.value['taskStatus'] !== 'New' && (this.taskForm.value['timeEstimateHours'] == null || this.taskForm.value['timeEstimateHours'] == '')) {
+            this.isEstimated = true;
+            return;
+        } else {
+            this.isEstimated = false;
+        }
+        console.log("value " + this.uploadeFiles.length);
+        let participant1: any = [];
+        this.taskForm.value.participants.forEach(element => {
+            const participant = {
+                assignedEmpId: element.value,
+                assignedTo: element.display
+            }
+            participant1.push(participant);
+        });
+
         this.taskForm.get('participants').setValue(participant1)
-        this.employees.forEach( emp => {
-            if(emp.employeeProfileId == this.taskForm.value.assignedEmpId)
-            {
-                this.taskForm.value['assignedTo']=emp.fullName;
+        this.employees.forEach(emp => {
+            if (emp.employeeProfileId == this.taskForm.value.assignedEmpId) {
+                this.taskForm.value['assignedTo'] = emp.fullName;
             }
         })
         console.log(this.taskForm.value);
-        if(this.isEdit)
-        {
+        if (this.isEdit) {
             this.taskForm.value['statusId'] = this.taskInfo.statusId;
-            const request =  Object.assign({}, this.taskInfo, this.taskForm.value);
+            const request = Object.assign({}, this.taskInfo, this.taskForm.value);
             //request['taskId'] = this.taskInfo.taskId;
-            this.progressService.updateTask(request).subscribe((response:any) => {
+            this.progressService.updateTask(request).subscribe((response: any) => {
                 console.log(response);
                 this.taskInfo = response;
                 this.onClose.next(response);
                 this.uploadeFiles.forEach(file => {
-                    this.UploadFilesForAssignment(response.taskId,file);
+                    this.UploadFilesForAssignment(response.taskId, file);
                 })
             })
         }
-        else
-        {
-            this.progressService.addTask(this.taskForm.value).subscribe((response:any) => {
+        else {
+            this.progressService.addTask(this.taskForm.value).subscribe((response: any) => {
                 console.log(response);
                 this.uploadeFiles.forEach(file => {
-                    this.UploadFilesForAssignment(response.taskId,file);
+                    this.UploadFilesForAssignment(response.taskId, file);
                 })
             })
         }
-        
+
         this.bsModalRef.hide();
-    }  
-    
-    
-    allEmployees()
-    {
+    }
+
+    getTaskStatuses(event) {
+        if (event) {
+            this.progressService.getStatusByDepatment(event).subscribe(res => {
+                if (res) {
+                    this.taskStatuses = res;
+                } else {
+                    this.taskStatuses = [];
+                }
+            }, err => {
+                this.taskStatuses = [];
+            })
+        }
+    }
+
+
+    allEmployees() {
         this.employeeService.getAllEmployees().subscribe((response) => {
 
             this.employees = response;
@@ -204,8 +230,7 @@ export class AddEditTaskComponent implements OnInit {
         })
     }
 
-    getDepartments()
-    {
+    getDepartments() {
         this.progressService.getDepartments().subscribe((response) => {
             this.departments = response;
         });
@@ -218,14 +243,14 @@ export class AddEditTaskComponent implements OnInit {
         }
     }
 
-    UploadFilesForAssignment(taskId: string, uploadfile: File ) {
+    UploadFilesForAssignment(taskId: string, uploadfile: File) {
         this.spinner.show();
         this.error = '';
         if (uploadfile && taskId) {
-            
-        console.log('upload files '+uploadfile.name)
-        const fileName = uploadfile.name.split('.')[0];
-            this.uploadService.uploadDocument('ProgressPath', taskId+"/"+fileName, '', uploadfile).subscribe(() => {
+
+            console.log('upload files ' + uploadfile.name)
+            const fileName = uploadfile.name.split('.')[0];
+            this.uploadService.uploadDocument('ProgressPath', taskId + "/" + fileName, '', uploadfile).subscribe(() => {
                 this.spinner.hide();
             }, (error) => {
                 this.spinner.hide();
