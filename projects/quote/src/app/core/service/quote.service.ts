@@ -45,6 +45,18 @@ export class QuoteService extends CRUDService<any> {
         return this.baseService.get(`${APIConstant.allPreferences}` + "?category=" + catergory);
     }
 
+    getPendingPublishersSchool() {
+        return this.baseService.get(`${APIConstant.pendingPublishersSchool}`);
+    }
+
+    updatePublisherAcceptReject(pendingObj) {
+        return this.baseService.put(`${APIConstant.actionPublisherAcceptReject}`,pendingObj);
+    }
+
+    getPendingPublishers(schools) {
+        return this.baseService.post(`${APIConstant.pendingPublishers}`,schools);
+    }
+
     getTextbookDetails(courseName, subjectName, selectedPublisher) {
         const request = {
             className: courseName,

@@ -6,7 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { ActivatedRoute, Router } from '@angular/router';
 import { QuoteService } from '../../core';
-import { AddEditOnBoardingComponent } from '../onboarding/add-edit/add-edit.component';
+import { ApprovePublisherComponent } from './approve-publisher/approve-publisher.component';
 
 @Component({
   selector: 'app-publisherworklist',
@@ -29,7 +29,7 @@ export class PublisherWorkListComponent implements OnInit {
     private modalService: BsModalService,
     private router: Router,
     private activatedRoute: ActivatedRoute
-    ) { }
+  ) { }
 
 
   ngOnInit(): void {
@@ -37,13 +37,14 @@ export class PublisherWorkListComponent implements OnInit {
   }
 
   submit() {
-    
-      this.spinner.show();
-      this.quoteService.getPreferedPublishers(`Publisher`).subscribe(res => {
+
+    this.spinner.show();
+    this.quoteService.getPendingPublishersSchool().subscribe(res => {
+
+      this.quoteService.getPendingPublishers(Object.keys(res)).subscribe(res => {
         this.spinner.hide();
         if (res) {
           this.pubworkData = res;
-          console.log(this.pubworkData)
           this.total = this.pubworkData.length;
         } else {
           this.pubworkData = [];
@@ -52,22 +53,20 @@ export class PublisherWorkListComponent implements OnInit {
         this.spinner.hide();
         this.pubworkData = [];
       });
-    
+    }, err => {
+      this.spinner.hide();
+      this.pubworkData = [];
+    });
+
   }
 
-  addEditOnBoarding(rowIndex?: any) {
-    let initialState;
-    if (rowIndex !== undefined && rowIndex !== null) {
-      const pubworkData = this.pubworkData[rowIndex];
-      initialState = {
-        pubworkData: { ...pubworkData }
-      };
-    } else {
-      initialState = {
-        pubworkData: null
-      };
-    }
-    this.modalRef = this.modalService.show(AddEditOnBoardingComponent, { initialState, class: "modal-lg" });
+  approvePublisher(obj){
+
+    const initialState = {
+      pubData : obj
+    };
+
+    this.modalRef = this.modalService.show(ApprovePublisherComponent, { initialState, class: "modal-lg" });
     this.modalRef.content.onClose.subscribe((result) => {
       if (result) {
         this.submit();
@@ -75,14 +74,13 @@ export class PublisherWorkListComponent implements OnInit {
     });
   }
 
-  onSelect({ selected }) {
-    this.goToDashboard(selected[0]);
-  }
+  deletePublisher(modal, obj) {
+    
+    obj.status = "Rejected";
 
-  goToDashboard(item: any) {
-    this.router.navigate(["..", "school-dashboard"], {
-      relativeTo: this.activatedRoute,
-      queryParams: { id: item.schoolCd }
+    this.quoteService.updatePublisherAcceptReject(obj).subscribe((res) => {
+      this.submit();
+      modal.fire();
     });
   }
 
