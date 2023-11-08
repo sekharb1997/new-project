@@ -4,34 +4,46 @@
         <div class="app-box mb-5">
             <div class="title-row">
                 <span class="title">
-                    Publisher Work List
+                    Textbook Work List
                 </span>
                 <div class="col-3 d-flex">
                 </div>
             </div>
             <div>
                 <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
-                    [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="pubworkData"
-                    selectionType="single" (select)="onSelect($event)" [count]="total">
+                    [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="textbookworkData"
+                    selectionType="single" [count]="total">
                     <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="schoolId">
                         <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
                             {{ rowIndex + 1 }}
                         </ng-template>
                     </ngx-datatable-column>
-                    <ngx-datatable-column [flexGrow]="2" name="Piblisher Name" prop="name"></ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1.5" name="Subject" prop="subjectName"></ngx-datatable-column>
                     
-                    <!-- <ngx-datatable-column [flexGrow]="1.2" name="Actions" prop="id" [sortable]="false">
+                    <ngx-datatable-column [flexGrow]="1.5" name="Grade" prop="courseName"></ngx-datatable-column>
+                    
+                    <ngx-datatable-column [flexGrow]="3" name="School Name" prop="schoolName"></ngx-datatable-column>
+
+                    <ngx-datatable-column [flexGrow]="3" name="Publisher" prop="publisherName"></ngx-datatable-column>
+
+                    <ngx-datatable-column [flexGrow]="4" name="Title" prop="textbookName"></ngx-datatable-column>
+
+                    <ngx-datatable-column [flexGrow]="1.5" name="MRP" prop="mrp"></ngx-datatable-column>
+
+                    <ngx-datatable-column [flexGrow]="1.8" name="Student Discount" prop="studentDiscount"></ngx-datatable-column>
+                    
+                    <ngx-datatable-column [flexGrow]="3" name="Actions" prop="id" [sortable]="false">
                         <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
-                            <button class="app-icon-button outline" (click)="addEditOnBoarding(rowIndex)">
-                                <i class="fa fa-pencil"></i>
+                            <button class="app-icon-button outline" (click)="approveTextbook(row)">
+                                <i class="fa fa-check"></i>Approve
                             </button>
                             <button type="button" [swal]="deleteSwal"
-                                (confirm)="deleteOnBoarding(deleteConfirmSwal, rowIndex, row.id)"
+                                (confirm)="deleteTextbook(deleteConfirmSwal, row)"
                                 class="app-icon-button danger">
-                                <i class="fa fa-trash"></i>
+                                <i class="fa fa-close"></i>Reject
                             </button>
                         </ng-template>
-                    </ngx-datatable-column> -->
+                    </ngx-datatable-column>
                     
                 </ngx-datatable>
             </div>
@@ -41,9 +53,9 @@
 
 <swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
     [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
-    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+    confirmButtonText="Yes, Reject it!" [allowOutsideClick]="false">
 </swal>
 
-<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Onboarding Institute has been deleted."
+<swal #deleteConfirmSwal title="Rejected!" [allowOutsideClick]="false" text="Pending Textbook has been rejected."
     icon="success">
 </swal>

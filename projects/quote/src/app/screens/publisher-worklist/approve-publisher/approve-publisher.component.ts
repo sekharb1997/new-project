@@ -31,7 +31,6 @@ export class ApprovePublisherComponent implements OnInit {
         private toastr: ToastrService,
         private lookupService: LookupService
     ) {
-        console.log(this.pubData);
         this.createForm();
     }
 

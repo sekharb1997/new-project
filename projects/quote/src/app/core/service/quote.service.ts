@@ -57,6 +57,22 @@ export class QuoteService extends CRUDService<any> {
         return this.baseService.post(`${APIConstant.pendingPublishers}`,schools);
     }
 
+    getPendingTextBooksSchool() {
+        return this.baseService.get(`${APIConstant.pendingTextbooksSchool}`);
+    }
+
+    updateTextBooksAccept(textbookFollowupId,pendingObj) {
+        return this.baseService.put(`${APIConstant.actionTextbookAccept}?textbookFollowupId=${textbookFollowupId}`,pendingObj);
+    }
+
+    updateTextBooksReject(textbookFollowupId) {
+        return this.baseService.put(`${APIConstant.actionTextbookReject}?textbookFollowupId=${textbookFollowupId}`,null);
+    }
+
+    getPendingTextBooks(schools) {
+        return this.baseService.post(`${APIConstant.pendingTextbooks}`,schools);
+    }
+
     getTextbookDetails(courseName, subjectName, selectedPublisher) {
         const request = {
             className: courseName,

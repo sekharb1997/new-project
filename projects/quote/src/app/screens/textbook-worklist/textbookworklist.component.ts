@@ -6,7 +6,8 @@ import { ToastrService } from 'ngx-toastr';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { ActivatedRoute, Router } from '@angular/router';
 import { QuoteService } from '../../core';
-import { AddEditOnBoardingComponent } from '../onboarding/add-edit/add-edit.component';
+import { ApproveTextbookComponent } from './approve-textbook/approve-textbook.component';
+//import { AddEditOnBoardingComponent } from '../onboarding/add-edit/add-edit.component';
 
 @Component({
   selector: 'app-textbookworklist',
@@ -14,9 +15,8 @@ import { AddEditOnBoardingComponent } from '../onboarding/add-edit/add-edit.comp
   styleUrls: ['./textbookworklist.component.scss']
 })
 export class TextbookworkListComponent implements OnInit {
-  departmentOptions: any = [];
-  department: any;
-  pubworkData: any = [];
+  
+  textbookworkData: any = [];
   total: number;
   modalRef: BsModalRef;
   searchStr: any;
@@ -29,45 +29,43 @@ export class TextbookworkListComponent implements OnInit {
     private modalService: BsModalService,
     private router: Router,
     private activatedRoute: ActivatedRoute
-    ) { }
-
+  ) { }
 
   ngOnInit(): void {
     this.submit();
   }
 
   submit() {
-    
-      this.spinner.show();
-      this.quoteService.getPreferedPublishers(`Publisher`).subscribe(res => {
+
+    this.spinner.show();
+    this.quoteService.getPendingTextBooksSchool().subscribe(res => {
+
+      this.quoteService.getPendingTextBooks(Object.keys(res)).subscribe(res => {
         this.spinner.hide();
         if (res) {
-          this.pubworkData = res;
-          console.log(this.pubworkData)
-          this.total = this.pubworkData.length;
+          this.textbookworkData = res;
+          this.total = this.textbookworkData.length;
         } else {
-          this.pubworkData = [];
+          this.textbookworkData = [];
         }
       }, err => {
         this.spinner.hide();
-        this.pubworkData = [];
+        this.textbookworkData = [];
       });
-    
+    }, err => {
+      this.spinner.hide();
+      this.textbookworkData = [];
+    });
+
   }
 
-  addEditOnBoarding(rowIndex?: any) {
-    let initialState;
-    if (rowIndex !== undefined && rowIndex !== null) {
-      const pubworkData = this.pubworkData[rowIndex];
-      initialState = {
-        pubworkData: { ...pubworkData }
-      };
-    } else {
-      initialState = {
-        pubworkData: null
-      };
-    }
-    this.modalRef = this.modalService.show(AddEditOnBoardingComponent, { initialState, class: "modal-lg" });
+  approveTextbook(obj) {
+
+    const initialState = {
+      textbookData: obj
+    };
+
+    this.modalRef = this.modalService.show(ApproveTextbookComponent, { initialState, class: "modal-lg" });
     this.modalRef.content.onClose.subscribe((result) => {
       if (result) {
         this.submit();
@@ -75,14 +73,11 @@ export class TextbookworkListComponent implements OnInit {
     });
   }
 
-  onSelect({ selected }) {
-    this.goToDashboard(selected[0]);
-  }
+  deleteTextbook(modal, obj) {
 
-  goToDashboard(item: any) {
-    this.router.navigate(["..", "school-dashboard"], {
-      relativeTo: this.activatedRoute,
-      queryParams: { id: item.schoolCd }
+    this.quoteService.updateTextBooksReject(obj.id).subscribe((res) => {
+      this.submit();
+      modal.fire();
     });
   }
 

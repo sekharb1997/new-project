@@ -39,6 +39,7 @@ import { AddEditOnBoardingComponent } from "./onboarding/add-edit/add-edit.compo
 import { PublisherWorkListComponent } from "./publisher-worklist/publisherworklist.component";
 import { TextbookworkListComponent } from "./textbook-worklist/textbookworklist.component";
 import { ApprovePublisherComponent } from "./publisher-worklist/approve-publisher/approve-publisher.component";
+import { ApproveTextbookComponent } from "./textbook-worklist/approve-textbook/approve-textbook.component";
 
 const routes: Routes = [
     {
@@ -120,7 +121,8 @@ export const ScreensComponents = [
     SystemAdminCustomerDetailedReport,
     PublisherWorkListComponent,
     TextbookworkListComponent,
-    ApprovePublisherComponent
+    ApprovePublisherComponent,
+    ApproveTextbookComponent
 ];
 
 export const ScreensEntryComponents = [];
