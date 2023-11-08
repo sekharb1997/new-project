@@ -163,17 +163,18 @@
 
             <span (click)="toggleComments()">{{ showComments ? 'Hide pings' : 'Show previous pings'}}
                 ({{comments.length}})</span>
-            <ul *ngIf="showComments">
+            <ul>
                 <div class="comment">
                     <div class="t-comments-box">
                         <ul *ngIf="comments && comments.length > 0">
-                            <li *ngFor=" let elements of comments">
+                            <li *ngFor=" let elements of (showComments ? comments : comments.slice(0, 5))">
                                 <div class="comment comment-level-1">
                                     <div class="d-flex flex-row align-items-start">
                                         <div class="comment-flow">
                                             <div class="comment-label">
                                                 <span class="comment-name">{{elements.createdByName}} <span
-                                                        style="font-size: 10px; color: #9e9d9d;">{{elements.createdTs |
+                                                        style="font-size: 10px; color: #9e9d9d; margin-left: 5px;">{{elements.createdTs
+                                                        |
                                                         date: 'dd-MMM-yyyy hh:mm:ss'}}</span></span>
                                             </div>
                                             <div class="comment-content" [innerHTML]="elements.comment">
@@ -210,7 +211,7 @@
                     </div>
                 </div> -->
             </ul>
-            <div *ngIf="comments.length > 0">
+            <!-- <div *ngIf="comments.length > 0">
                 <div>
                     <div class="comment comment-level-1">
                         <div class="d-flex flex-row align-items-start">
@@ -219,9 +220,14 @@
                                 <div class="comment-flow">
                                     <div class="comment-label">
                                         <span class="comment-name">{{ comments[comments.length - 1].createdByName
-                                            }}</span>
+                                            }}
+                                            <span
+                                                style="font-size: 10px; color: #9e9d9d; margin-left: 5px;">{{comments[comments.length
+                                                - 1].createdTs |
+                                                date: 'dd-MMM-yyyy hh:mm:ss'}}</span>
+                                        </span>
                                     </div>
-                                    <div class="comment-content"  [innerHTML]="comments[comments.length - 1].comment">
+                                    <div class="comment-content" [innerHTML]="comments[comments.length - 1].comment">
                                     </div>
                                 </div>
                             </div>
@@ -229,7 +235,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
             <div class="add-comment">
 
                 <div class="comment-input">
