@@ -1,0 +1,94 @@
+<form novalidate [formGroup]="textbookForm" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">Add Title</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <div class="modal-body form-body">
+
+        <div class="row">
+
+            <div class="col-6 form-group">
+                <label for="required">Subject</label>
+                <span class="has-float-label">
+                    <input type="text" class="form-control" formControlName="subjectName">
+                </span>
+                <validation-message [control]="textbookForm.controls.subjectName" message="Subject Name">
+                </validation-message>
+            </div>
+
+            <div class="col-6 form-group">
+                <label for="required">Grade</label>
+                <span class="has-float-label">
+                    <input type="text" class="form-control" formControlName="courseName">
+                </span>
+                <validation-message [control]="textbookForm.controls.courseName" message="Grade">
+                </validation-message>
+            </div>
+        </div>
+        <div class="row">
+
+
+            <div class="col-6 form-group">
+                <label for="required">Publisher</label>
+                <span class="has-float-label">
+                    <ng-select [items]="pubworkData" formControlName="publisherId" placeholder="Select Publisher" bindLabel="name" bindValue="id">
+                    </ng-select>
+                    <!-- <label for="subject">Publisher Name</label> -->
+                </span>
+                <validation-message [control]="textbookForm.controls.publisherId" message="Publisher">
+                </validation-message>
+            </div>
+
+            <div class="col-6 form-group">
+                <label for="required">Title</label>
+                <span class="has-float-label">
+                    <input type="text" class="form-control" formControlName="textbookName">
+                </span>
+                <validation-message [control]="textbookForm.controls.textbookName" message="Title">
+                </validation-message>
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-6 form-group">
+                <label for="required">Subject</label>
+                <span class="has-float-label">
+                    <input type="text" class="form-control" formControlName="subjectName">
+                </span>
+                <validation-message [control]="textbookForm.controls.subjectName" message="Subject Name">
+                </validation-message>
+            </div>
+
+
+            <div class="col-6 form-group">
+                <label for="required">School Discount</label>
+                <span class="has-float-label">
+                    <input type="text" class="form-control" formControlName="aksharProposedDiscount">
+                </span>
+                <validation-message [control]="textbookForm.controls.aksharProposedDiscount" message="School Discount">
+                </validation-message>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 form-group">
+                <label for="required">Student Discount</label>
+                <span class="has-float-label">
+                    <input type="text" class="form-control" formControlName="studentDiscount">
+                </span>
+                <validation-message [control]="textbookForm.controls.studentDiscount" message="Student Discount">
+                </validation-message>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn pull-right save-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save </button>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been submitted successfully." icon="success" (close)="saveClose()">
+</swal>

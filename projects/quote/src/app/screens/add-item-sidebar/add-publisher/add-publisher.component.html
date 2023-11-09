@@ -1,0 +1,53 @@
+<form novalidate [formGroup]="pubForm" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">Add Publisher</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <div class="modal-body form-body">
+
+        <div class="row">
+
+            <div class="col-6 form-group">
+                <label for="required">Publisher Name</label>
+                <span class="has-float-label">
+                    <input type="text" class="form-control" formControlName="publisherName">
+                </span>
+                <validation-message [control]="pubForm.controls.publisherName" message="Publisher Name">
+                </validation-message>
+            </div>
+
+            <div class="col-6 form-group">
+                <label for="required">Publisher's Sales Executive Name</label>
+                <span class="has-float-label">
+                    <input type="text" class="form-control" formControlName="executiveName">
+                </span>
+                <validation-message [control]="pubForm.controls.executiveName" message="Executive Name">
+                </validation-message>
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-6 form-group">
+                <label for="required">Publisher's Sales Mobile Number</label>
+                <span class="has-float-label">
+                    <input type="text" class="form-control" formControlName="executiveContact">
+                </span>
+                <validation-message [control]="pubForm.controls.executiveContact" message="Executive Name">
+                </validation-message>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn pull-right save-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save </button>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been submitted successfully." icon="success" (close)="saveClose()">
+</swal>

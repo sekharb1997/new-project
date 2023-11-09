@@ -6,6 +6,8 @@ import { Subject } from 'rxjs/internal/Subject';
 import { Catergory, QuoteService } from '../../core';
 import { ToastrService } from 'ngx-toastr';
 import { LookupCategory } from 'models';
+import { AddTextbookComponent } from './add-textbook/add-textbook.component';
+import { AddPublisherComponent } from './add-publisher/add-publisher.component';
 
 @Component({
     selector: 'add-item-sidebar',
@@ -52,16 +54,18 @@ export class AddItemSidebar implements OnInit {
     showQuantityError: boolean = false;
     showDiscountValueError: boolean = false;
     lookupCategory: any = LookupCategory;
+    AddTextbookComponent = AddTextbookComponent;
+    AddPublisherComponent = AddPublisherComponent;
 
     constructor(private formBuilder: FormBuilder,
         private quoteService: QuoteService,
         private bsModalRef: BsModalRef,
         private toaster: ToastrService) {
-
+            this.createForm();
     }
 
     ngOnInit(): void {
-        this.createForm();
+        
         if (this.productType == "Textbooks") {
             if (this.productType == 'Textbooks') {
                 this.quoteService.getPreferencesByCategory(this.selectedCourse?.courseName).subscribe((response) => {
@@ -140,8 +144,10 @@ export class AddItemSidebar implements OnInit {
         this.addItemForm.patchValue(this.selectedItem);
     }
 
-    private getPreferedPublishers() {
-        this.quoteService.getPreferedPublishers(Catergory.Publisher).subscribe((response) => {
+    getPreferedPublishers() {
+        this.quoteService.getPreferedPublishers(Catergory.Publisher).subscribe((response:any) => {
+
+            response = response.map(e=>({...e,key:e.id,value:e.name}));
 
             this.publisherPreferenesList = response;
         }, (error) => {
@@ -164,7 +170,10 @@ export class AddItemSidebar implements OnInit {
         const courseName = this.selectedCourse.courseName;
 
         if (selectedPublisher && subjectName && courseName) {
-            this.quoteService.getTextbookDetails(courseName, subjectName, selectedPublisher).subscribe((response) => {
+            this.quoteService.getTextbookDetails(courseName, subjectName, selectedPublisher).subscribe((response:any) => {
+                
+                response = response.map(e=>({...e,key:e.id,value:e.textbookName}));
+
                 this.textbookDetails = response;
 
             }, (error) => {

@@ -18,6 +18,8 @@ export * from './progress/progress.component';
 // Select Box
 export * from "./select-box/select-box.component";
 
+export * from "./select-add-box/select-add-box.component";
+
 // Lookup Modal
 export * from "./lookup/lookup.component";
 

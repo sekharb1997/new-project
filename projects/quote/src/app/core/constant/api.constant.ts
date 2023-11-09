@@ -16,6 +16,7 @@ export const APIConstant = {
     actionPublisherAcceptReject:`${apiPath}/quoteapp/publisherfollowup`,
     pendingTextbooksSchool:`${apiPath}/quoteapp/textbookfollowup/schools`,
     pendingTextbooks:`${apiPath}/quoteapp/textbookfollowup/pending-selected`,
+    actionTextbookAcceptReject:`${apiPath}/quoteapp/textbookfollowup`,
     actionTextbookAccept:`${apiPath}/quoteapp/textbookfollowup/approve-action`,
     actionTextbookReject:`${apiPath}/quoteapp/textbookfollowup/reject-action`,
     stationerypreferences: `${apiPath}/quoteapp/preferences/items`,

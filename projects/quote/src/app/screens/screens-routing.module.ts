@@ -43,6 +43,8 @@ import { ApproveTextbookComponent } from "./textbook-worklist/approve-textbook/a
 import { AcademicYearSetupListComponent } from "./academic-year-setup/list/list.component";
 import { AddEditAcademicYearSetupComponent } from "./academic-year-setup/academic-year-add-edit-popup/academic-year-add-edit-popup.component";
 import { AddEditChangeCurrentYearComponent } from "./academic-year-setup/change-current-year-popup/change-current-year-add-edit-popup.component";
+import { AddTextbookComponent } from "./add-item-sidebar/add-textbook/add-textbook.component";
+import { AddPublisherComponent } from "./add-item-sidebar/add-publisher/add-publisher.component";
 
 const routes: Routes = [
     {
@@ -130,6 +132,8 @@ export const ScreensComponents = [
     AddEditAcademicYearSetupComponent,
     AddEditChangeCurrentYearComponent,
     AcademicYearSetupListComponent,
+    AddTextbookComponent,
+    AddPublisherComponent,
 ];
 
 export const ScreensEntryComponents = [];

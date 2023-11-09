@@ -31,11 +31,15 @@
                             {{item.isPrefered ? 'PREFERENCE':'OTHER'}}
                         </ng-template>
                     </ng-select> -->
-                    <app-select-box module="ONLINE_STORE"
-                                        customFields="" controlName="publisherName" [group]="addItemForm"
-                                        displayName="Publisher" [isFormSubmitted]="isFormSubmitted"
-                                        [categoryName]="lookupCategory.Publisher" [allowAdd]="true">
-                                    </app-select-box>
+                    <app-select-add-box module="ONLINE_STORE" customFields="" controlName="publisherName" 
+                        [group]="addItemForm" 
+                        displayName="Publisher"
+                        [isFormSubmitted]="isFormSubmitted" 
+                        [items]="publisherPreferenesList"
+                        [modalOpen]="AddPublisherComponent"
+                        (fireFunc)="getPreferedPublishers()"
+                        [allowAdd]="false">
+                    </app-select-add-box>
                     <label for="publisher">Publisher</label>
                 </span>
                 <!-- <validation-message [control]="addItemForm.controls.publisherName" message="Publisher" [isFormSubmitted]="isFormSubmitted">
@@ -43,13 +47,24 @@
             </div><br />
             <div class="form-group" style="position: relative;">
                 <span class="has-float-label">
-                    <ng-select [items]="textbookDetails" formControlName="textbookName" placeholder="Select Title" bindLabel="textbookName" bindValue="textbookName"
+                    <!-- <ng-select [items]="textbookDetails" formControlName="textbookName" placeholder="Select Title" bindLabel="textbookName" bindValue="textbookName"
                         (change)="selectedTextBooks($event)">
                     </ng-select>
-                    <label for="date">Title</label>
+                    <label for="date">Title</label> -->
+
+                    <app-select-add-box module="ONLINE_STORE" customFields="" controlName="textbookName" 
+                        [group]="addItemForm" 
+                        displayName="Textbook"
+                        [isFormSubmitted]="isFormSubmitted" 
+                        [items]="textbookDetails"
+                        [modalOpen]="AddTextbookComponent"
+                        (fireFunc])="getTextBooksDetails()"
+                        [allowAdd]="false">
+                    </app-select-add-box>
+                    <label for="publisher">Title</label>
                 </span>
-                <validation-message [control]="addItemForm.controls.textbookName" message="Textbook" [isFormSubmitted]="isFormSubmitted">
-                </validation-message>
+                <!-- <validation-message [control]="addItemForm.controls.textbookName" message="Textbook" [isFormSubmitted]="isFormSubmitted">
+                </validation-message> -->
             </div><br />
         </ng-container>
         <ng-container *ngIf="productType == 'Notebooks'">
@@ -169,10 +184,9 @@
                 <input type="text" class="form-control" formControlName="mrp" disabled style="background: #fafaff;">
                 <label for="date">MRP</label>
             </span>
-            <validation-message [control]="addItemForm.controls.mrp"
-                                        message="MRP" [isFormSubmitted]="isFormSubmitted">
-                                    </validation-message>
-        </div><br/>
+            <validation-message [control]="addItemForm.controls.mrp" message="MRP" [isFormSubmitted]="isFormSubmitted">
+            </validation-message>
+        </div><br />
         <!-- <div class="form-group" style="position: relative;">
             <span class="has-float-label">
                 <input type="text" class="form-control" formControlName="sellingPrice" (input)="validateDiscount()">
@@ -185,14 +199,13 @@
         </div><br/> -->
         <div class="form-group" style="position: relative;">
             <span class="has-float-label">
-                <input type="text" class="form-control" formControlName="studentDiscount" (input) = "validateDiscount()">
+                <input type="text" class="form-control" formControlName="studentDiscount" (input)="validateDiscount()">
                 <label for="date">Student Discount</label>
                 <div class="app-text-danger" *ngIf="showSpError">Student Discount cannot be greater than MRP.</div>
             </span>
-            <validation-message [control]="addItemForm.controls.studentDiscount"
-                                        message="Student Discount" [isFormSubmitted]="isFormSubmitted">
-                                    </validation-message>
-        </div><br/>
+            <validation-message [control]="addItemForm.controls.studentDiscount" message="Student Discount" [isFormSubmitted]="isFormSubmitted">
+            </validation-message>
+        </div><br />
         <div class="form-group" style="position: relative;">
             <span class="has-float-label">
                 <input type="text" class="form-control" formControlName="aksharProposedDiscount" (input)="validateDiscount()" />
