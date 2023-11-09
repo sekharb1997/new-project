@@ -9,7 +9,7 @@
                 <div class="col-3 d-flex">
                 </div>
             </div>
-            <div *ngIf="securityRights('SA_TEXTBOOK_WORKLIST_VIEW')">
+            <div>
                 <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
                     [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="textbookworkData"
                     selectionType="single" [count]="total">
@@ -34,12 +34,12 @@
                     
                     <ngx-datatable-column [flexGrow]="3" name="Actions" prop="id" [sortable]="false">
                         <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
-                            <button class="app-icon-button outline" (click)="approveTextbook(row)" *ngIf="securityRights('SA_TEXTBOOK_WORKLIST_APPROVE')">
+                            <button class="app-icon-button outline" (click)="approveTextbook(row)">
                                 <i class="fa fa-check"></i>Approve
                             </button>
                             <button type="button" [swal]="deleteSwal"
                                 (confirm)="deleteTextbook(deleteConfirmSwal, row)"
-                                class="app-icon-button danger" *ngIf="securityRights('SA_TEXTBOOK_WORKLIST_REJECT')">
+                                class="app-icon-button danger">
                                 <i class="fa fa-close"></i>Reject
                             </button>
                         </ng-template>

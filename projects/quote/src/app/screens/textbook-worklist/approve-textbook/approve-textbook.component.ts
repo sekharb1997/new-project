@@ -22,6 +22,9 @@ export class ApproveTextbookComponent implements OnInit {
     approveTextbookForm: FormGroup;
     onClose: Subject<boolean> = new Subject();
     pubworkData:any[]=[];
+    courses:any[]=[];
+    subjects:any[]=[];
+    textbooks:any[]=[];
 
     constructor(
         private quoteService: QuoteService,
@@ -36,7 +39,10 @@ export class ApproveTextbookComponent implements OnInit {
 
     ngOnInit() {
         this.setFormData();
+        this.getSubjects();
+        this.getGrade();
         this.getPreferedTextbooks();
+        this.getTextbooks();
     }
 
     private setFormData() {
@@ -50,9 +56,9 @@ export class ApproveTextbookComponent implements OnInit {
             textbookName: ["", Validators.required],
             mrp: ["", Validators.required],
             studentDiscount: ["", Validators.required],
-            courseName: ["", Validators.required],
+            courseId: ["", Validators.required],
             aksharProposedDiscount: ["", Validators.required],
-            subjectName: ["", Validators.required],
+            subjectId: ["", Validators.required],
         });
 
     }
@@ -60,6 +66,27 @@ export class ApproveTextbookComponent implements OnInit {
     getPreferedTextbooks(){
         this.quoteService.getPreferedPublishers("Publisher").subscribe((res:any[]) => {
             this.pubworkData = res;
+        })
+    }
+
+    getTextbooks(){
+
+        const { courseName,subjectName,publisherName } = this.textbookData;
+
+        this.quoteService.getTextbookDetails(courseName,subjectName,publisherName).subscribe((res:any[]) => {
+            this.textbooks = res;
+        })
+    }
+
+    getSubjects(){
+        this.quoteService.getPreferedPublishers(this.textbookData.courseName).subscribe((res:any[]) => {
+            this.subjects = res;
+        })
+    }
+
+    getGrade(){
+        this.quoteService.getCourses().subscribe((res:any[]) => {
+            this.courses = res;
         })
     }
 
@@ -84,7 +111,13 @@ export class ApproveTextbookComponent implements OnInit {
         this.spinner.show();
         this.textbookData.status = "Approved";
         this.textbookData.publisherId = this.approveTextbookForm.controls.publisherId.value;
-        this.quoteService.updateTextBooksAccept(this.textbookData.id,this.textbookData).subscribe((res:any[]) => {
+
+        const approveTextbookForm = {...this.approveTextbookForm.value};
+        approveTextbookForm.courseName = this.courses.find(e=>e.courseId === this.approveTextbookForm.controls.courseId.value).courseName;
+        approveTextbookForm.subjectName = this.subjects.find(e=>e.id === this.approveTextbookForm.controls.subjectId.value).name;
+        approveTextbookForm.publisherName = this.pubworkData.find(e=>e.id === this.approveTextbookForm.controls.publisherId.value).name;
+
+        this.quoteService.updateTextBooksAccept(this.textbookData.id,approveTextbookForm).subscribe((res:any[]) => {
             this.spinner.hide();
             modal.fire();
         },err=>{
