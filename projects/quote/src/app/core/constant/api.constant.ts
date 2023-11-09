@@ -6,6 +6,9 @@ export const APIConstant = {
     basePath: apiPath,
 
     quote: `${apiPath}/quoteapp`,
+    academicYearSetup: `${apiPath}/quoteapp/academicyear/all`,
+    futureAcademicYears: `${apiPath}/quoteapp/academicyear`,
+    changeCurrentYear: `${apiPath}/quoteapp/academicyear`,
     publisherpreferences: `${apiPath}/quoteapp/preferences/publishers`,
     notebookprefereences: `${apiPath}/quoteapp/preferences/notebooks`,
     pendingPublishersSchool:`${apiPath}/quoteapp/publisherfollowup/schools`,

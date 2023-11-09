@@ -1,7 +1,7 @@
 <div>
     <!-- Modal header start -->
     <div class="modal-header">
-        <h4 class="title">Enqury details</h4>
+        <h4 class="title">Enquiry Details</h4>
         <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
             <span aria-hidden="true">&times;</span>
         </button>
@@ -10,15 +10,41 @@
     <!-- Modal body start -->
     <div class="modal-body form-body" *ngIf="enquiry; else elseEnquiry">
         <div class="app-box app-box-enquiry mb-4">
-            <div class="row title-row">
-                <div class="col-sm-3">
-                    <span class="title">Student Details</span>
-                </div>
+            <div class="title-row">
+                <!-- <div class="col-sm-3"> -->
+                <span class="title">Student Details</span>
+                <!-- </div>
                 <div class="col">
-                </div>
+                </div> -->
             </div>
-            <div class="col body-section">
-                <div class="form-row">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">Student Name</th>
+                        <th scope="col">Class Of Admission</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" *ngIf="showAdmittedSection">Admitted Section</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{ enquiry?.studentFirstName }} {{ enquiry?.studentLastName }}</td>
+                        <td>{{ enquiry?.admittedClass }}</td>
+                        <td><ng-select [items]="enquiryStatus" [(ngModel)]="enquiry.enquiryStatus"
+                                placeholder="Select Enquiry status" bindLabel="value" bindValue="value"
+                                (change)="enquiryChangeEvent()">
+                            </ng-select>
+                        </td>
+                        <td *ngIf="showAdmittedSection">
+                            <app-single-classroom [(value)]="classroomId" (valueChange)="enquiryChangeEvent()">
+                            </app-single-classroom>
+                            <div class="app-text-danger" *ngIf="isAdmittedSection">*Admitted Section is required</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <!-- <div class="col body-section"> -->
+                <!-- <div class="form-row">
                     <div class="col-md-4 mb-3">
                         <label for="validationServer01">Student Name</label><br />
                         <b>{{ enquiry?.studentFirstName }} {{ enquiry?.studentLastName }}</b>
@@ -29,7 +55,8 @@
                     </div>
                     <div class="col-md-4 mb-3">
                         <label for="validationServer01">Status</label>
-                        <ng-select [items]="enquiryStatus" [(ngModel)]="enquiry.enquiryStatus" placeholder="Select Enquiry status" bindLabel="value" bindValue="value"
+                        <ng-select [items]="enquiryStatus" [(ngModel)]="enquiry.enquiryStatus"
+                            placeholder="Select Enquiry status" bindLabel="value" bindValue="value"
                             (change)="enquiryChangeEvent()">
                         </ng-select>
                     </div>
@@ -39,7 +66,7 @@
                         </app-single-classroom>
                         <div class="app-text-danger" *ngIf="isAdmittedSection">*Admitted Section is required</div>
                     </div>
-                </div>
+                </div> -->
                 <!-- <div class="form-row">
                     <div class="col-md-4 mb-3">
                         <label for="validationServer01">Next Followup Date</label>
@@ -47,15 +74,15 @@
                             [bsConfig]="bsConfig" bsDatepicker (bsValueChange)="nextFollowupDateChangeEvent($event)" />
                     </div>
                 </div> -->
-            </div>
+            <!-- </div> -->
         </div>
         <div class="app-box app-box-enquiry mb-4">
-            <div class="row title-row">
-                <div class="col-sm-3">
-                    <span class="title">Contact Details</span>
-                </div>
-                <div class="col">
-                </div>
+            <div class="title-row">
+                <!-- <div class="col-sm-3"> -->
+                <span class="title">Contact Details</span>
+                <!-- </div> -->
+                <!-- <div class="col">
+                </div> -->
             </div>
             <table *ngIf="enquiry?.contactDTO; else elseContact" class="table">
                 <thead>
@@ -92,12 +119,12 @@
             </ng-template>
         </div>
         <div class="app-box app-box-enquiry mb-4">
-            <div class="row title-row">
-                <div class="col-sm-3">
-                    <span class="title">Notes</span>
-                </div>
+            <div class="title-row">
+                <!-- <div class="col-sm-3"> -->
+                <span class="title">Notes</span>
+                <!-- </div>
                 <div class="col">
-                </div>
+                </div> -->
 
             </div>
             <table class="table">
@@ -125,13 +152,14 @@
                             <textarea class="form-control" rows="3" [(ngModel)]="noteDescription"></textarea>
                         </td>
                         <td colspan="1" class="date-field">
-                            <input type="text" class="form-control cursor-pointer" [(ngModel)]="nextFollowUpDate" aria-describedby="From Date" [bsConfig]="bsConfig" bsDatepicker
-                                #dp="bsDatepicker" />
+                            <input type="text" class="form-control cursor-pointer" [(ngModel)]="nextFollowUpDate"
+                                aria-describedby="From Date" [bsConfig]="bsConfig" bsDatepicker #dp="bsDatepicker" />
                             <span class="icon-box cursor-pointer" aria-hidden="true">
                                 <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
                             </span>
                         </td>
-                        <td *ngIf="securityRights('MY_ENQUIRIES_ADD_NOTE')"><button class="app-btn float-right" (click)="addEnquriesNotes()"><i class="fa fa-plus"></i>Add Note</button></td>
+                        <td *ngIf="securityRights('MY_ENQUIRIES_ADD_NOTE')"><button class="app-btn float-right"
+                                (click)="addEnquriesNotes()"><i class="fa fa-plus"></i>Add Note</button></td>
                     </tr>
                 </tbody>
             </table>
@@ -146,7 +174,8 @@
     <!-- Modal body end -->
     <!-- Modal footer start -->
     <div class="modal-footer">
-        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="button" (click)="close()" class="app-btn  outline"><i
+                class="fa fa-times"></i>&nbsp;Cancel</button>
     </div>
     <!-- Modal footer end -->
 </div>

@@ -14,6 +14,30 @@ export class QuoteService extends CRUDService<any> {
         super(baseService, APIConstant.quote + "/");
     }
 
+    getAcademicYear(): Observable<any[]>{
+        return this.baseService.get(`${APIConstant.academicYearSetup}`);
+    }
+
+    getFutureAcademicYears(): Observable<any[]>{
+        return this.baseService.get(`${APIConstant.academicYearSetup}`);
+    }
+
+    changeCurrentYear(data:any): Observable<any[]>{
+        return this.baseService.put(`${APIConstant.changeCurrentYear}`,data);
+    }
+
+    add(data: any): Observable<any> {
+        return this.baseService.post<any>(APIConstant.futureAcademicYears, data);
+    }
+
+    update(id: number, data: any): Observable<any> {
+        let url: string = APIConstant.futureAcademicYears;
+        if (id) {
+            url += `${id}`;
+        }
+        return this.baseService.put<any>(url, data);
+    }
+
     getPublishers(): Observable<any[]> {
         return this.baseService.get(`${APIConstant.publisherpreferences}`);
     }

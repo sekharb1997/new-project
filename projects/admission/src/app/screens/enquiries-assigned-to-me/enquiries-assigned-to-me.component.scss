@@ -1,15 +1,27 @@
 .filter-panel {
-    justify-content: unset;
+    margin-bottom: 18px !important;
 }
-
-.class1{
-    margin-left: 38px;
-}
-
 .stat-box {
     border-radius: 10px;
     padding: 25px;
     color: white;
+}
+.stat-box-new {
+    border: 1px solid cornflowerblue;
+    background-color: cornflowerblue;
+}
+.stat-box-inprogress {
+    border: 1px solid orange;
+    background-color: orange;
+}
+.stat-box-admitted {
+    border: 1px solid mediumpurple;
+    background-color: mediumpurple;
+}
+
+.stat-box-dropped {
+    border: 1px solid indianred;
+    background-color: indianred;
 }
 
 .count {
@@ -23,6 +35,20 @@
 }
 
 .stats {
-    padding-bottom: 20px;
-    margin: 10px;
+    // padding-bottom: 20px;
+    margin-left: 2%;
+    max-width: 98%;
+}
+
+.tiles-data {
+    // justify-content: space-evenly;
+    display: flex;
+    width: auto;
+}
+.tiles-data-item {
+    display: grid;
+    // width: 13%;
+}
+.card-body {
+    padding: 0.75rem;
 }

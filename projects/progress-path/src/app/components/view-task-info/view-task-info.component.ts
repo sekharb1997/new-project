@@ -61,6 +61,52 @@ export class ViewTaskInfoComponent implements OnInit {
         ]
     };
 
+    config1: AngularEditorConfig = {
+        editable: true,
+        spellcheck: true,
+        height: '15rem',
+        minHeight: '5rem',
+        placeholder: 'Enter description here...',
+        translate: 'no',
+        defaultParagraphSeparator: 'p',
+        defaultFontName: 'Arial',
+        showToolbar: true,
+        toolbarHiddenButtons: [
+            ['undo',
+            'redo',
+            'bold',
+            'italic',
+            'underline',
+            'strikeThrough',
+            'subscript',
+            'superscript',
+            'indent',
+            'outdent',
+            'heading',
+            'fontName'],
+            [
+                'fontSize',
+                'textColor',
+                'backgroundColor',
+                'customClasses',
+                'link',
+                'unlink',
+                'insertImage',
+                'insertVideo',
+                'insertHorizontalRule',
+                'removeFormat',
+                'toggleEditorMode'
+              ]
+        ],
+        customClasses: [
+            {
+                name: "titleText",
+                class: "titleText",
+                tag: "h1",
+            }
+        ]
+    };
+
 
 
     constructor(private bsModalRef: BsModalRef,

@@ -104,6 +104,12 @@
                     <p style="font-weight: 500;font-size: 13px;"> {{this.taskInfo.responsibleTeam}} </p>
                 </div>
             </div>
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label style="font-weight: 400;font-size: 12px;">Task Status</label>
+                    <p style="font-weight: 500;font-size: 13px;"> {{this.taskInfo.taskStatus}} </p>
+                </div>
+            </div>
         </div>
         <div class="row">
             <div class="col-sm-3">
@@ -157,9 +163,33 @@
 
             <span (click)="toggleComments()">{{ showComments ? 'Hide pings' : 'Show previous pings'}}
                 ({{comments.length}})</span>
-            <ul *ngIf="showComments">
-
-                <div *ngFor=" let elements of comments">
+            <ul>
+                <div class="comment">
+                    <div class="t-comments-box">
+                        <ul *ngIf="comments && comments.length > 0">
+                            <li *ngFor=" let elements of (showComments ? comments : comments.slice(0, 5))">
+                                <div class="comment comment-level-1">
+                                    <div class="d-flex flex-row align-items-start">
+                                        <div class="comment-flow">
+                                            <div class="comment-label">
+                                                <span class="comment-name">{{elements.createdByName}} <span
+                                                        style="font-size: 10px; color: #9e9d9d; margin-left: 5px;">{{elements.createdTs
+                                                        |
+                                                        date: 'dd-MMM-yyyy hh:mm:ss'}}</span></span>
+                                            </div>
+                                            <div class="comment-content" [innerHTML]="elements.comment">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div *ngIf="comments?.length == 0">
+                            No comments found for this task
+                        </div>
+                    </div>
+                </div>
+                <!-- <div *ngFor=" let elements of comments">
                     <div>
                         <div class="comment comment-level-1">
                             <div class="d-flex flex-row align-items-start">
@@ -179,9 +209,9 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> -->
             </ul>
-            <div *ngIf="comments.length > 0">
+            <!-- <div *ngIf="comments.length > 0">
                 <div>
                     <div class="comment comment-level-1">
                         <div class="d-flex flex-row align-items-start">
@@ -190,10 +220,14 @@
                                 <div class="comment-flow">
                                     <div class="comment-label">
                                         <span class="comment-name">{{ comments[comments.length - 1].createdByName
-                                            }}</span>
+                                            }}
+                                            <span
+                                                style="font-size: 10px; color: #9e9d9d; margin-left: 5px;">{{comments[comments.length
+                                                - 1].createdTs |
+                                                date: 'dd-MMM-yyyy hh:mm:ss'}}</span>
+                                        </span>
                                     </div>
-                                    <div class="comment-content">
-                                        {{ comments[comments.length - 1].comment }}
+                                    <div class="comment-content" [innerHTML]="comments[comments.length - 1].comment">
                                     </div>
                                 </div>
                             </div>
@@ -201,15 +235,18 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
             <div class="add-comment">
 
                 <div class="comment-input">
                     <form (ngSubmit)="postcomments()" #commentForm="ngForm">
-                        <textarea class="form-control message-text" rows="3" [(ngModel)]="newComment.comment"
-                            name="text" required></textarea>
+                        <!-- <textarea class="form-control message-text" rows="3" [(ngModel)]="newComment.comment"
+                            name="text" required></textarea> -->
+                        <angular-editor [(ngModel)]="newComment.comment" [ngModelOptions]="{standalone: true}"
+                            placeholder="Comment" [config]="config1">
+                        </angular-editor>
                         <div class="modal-footer">
-                            <button type="submit" class="app-btn" [disabled]="!commentForm.valid">Send</button>
+                            <button type="submit" class="app-btn">Send</button>
                         </div>
                     </form>
                 </div>

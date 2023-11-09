@@ -4,7 +4,7 @@
         <div class="container-fluid wrapper_services">
             <div class="tabs">
                 <ul>
-                    <li *ngIf="securityRights('ONBOARD_SCHOOLS')">
+                    <li *ngIf="securityRights('SA_ONBOARD_VIEW')">
                         <a [routerLink]="['/onboarding']" routerLinkActive="active">                            
                             <i class="fas fa-table active"></i>
                             <i class="fas fa-table inactive"></i>
