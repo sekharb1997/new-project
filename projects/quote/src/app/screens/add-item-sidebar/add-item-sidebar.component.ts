@@ -97,7 +97,7 @@ export class AddItemSidebar implements OnInit {
             textbookName: [null, [Validators.required]],
             mrp: [null, [Validators.required]],
             studentDiscount: [null, [Validators.required]],
-            aksharProposedDiscount: [0,],
+            aksharProposedDiscount: [0,[Validators.min(1), Validators.required]],
             notebookType: [this.notebookType, [Validators.required]],
             brand: [null, [Validators.required]],
             pages: [null, [Validators.required]],

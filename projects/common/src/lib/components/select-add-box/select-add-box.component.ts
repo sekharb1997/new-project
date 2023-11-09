@@ -93,6 +93,7 @@ export class SelectAddBoxComponent implements OnInit {
         };
         this.lookupModalRef = this.modalService.show(this.modalOpen, {
             initialState,
+            class : "add-items modal-sm"
         });
         this.lookupModalRef.content.onClose.subscribe((result) => {
             this.fireFunc.emit();

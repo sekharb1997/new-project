@@ -199,22 +199,22 @@
         </div><br/> -->
         <div class="form-group" style="position: relative;">
             <span class="has-float-label">
-                <input type="text" class="form-control" formControlName="studentDiscount" (input)="validateDiscount()">
-                <label for="date">Student Discount</label>
-                <div class="app-text-danger" *ngIf="showSpError">Student Discount cannot be greater than MRP.</div>
-            </span>
-            <validation-message [control]="addItemForm.controls.studentDiscount" message="Student Discount" [isFormSubmitted]="isFormSubmitted">
-            </validation-message>
-        </div><br />
-        <div class="form-group" style="position: relative;">
-            <span class="has-float-label">
                 <input type="text" class="form-control" formControlName="aksharProposedDiscount" (input)="validateDiscount()" />
-                <label for="date">Discount</label>
+                <label for="date">School Discount</label>
                 <div class="app-text-danger" *ngIf="showExceedError">Enter lesser Discount Value</div>
                 <div class="app-text-danger" *ngIf="showDiscountError">Discount is required.</div>
                 <div class="app-text-danger" *ngIf="showDiscountValueError">Minimum Value is 0.</div>
             </span>
             <validation-message [control]="addItemForm.controls.aksharProposedDiscount" message="Discount" [isFormSubmitted]="isFormSubmitted">
+            </validation-message>
+        </div><br />
+        <div class="form-group" style="position: relative;">
+            <span class="has-float-label">
+                <input type="text" class="form-control" formControlName="studentDiscount" (input)="validateDiscount()">
+                <label for="date">Student Discount</label>
+                <div class="app-text-danger" *ngIf="showSpError">Student Discount cannot be greater than MRP.</div>
+            </span>
+            <validation-message [control]="addItemForm.controls.studentDiscount" message="Student Discount" [isFormSubmitted]="isFormSubmitted">
             </validation-message>
         </div><br />
         <div class="modal-footer">
