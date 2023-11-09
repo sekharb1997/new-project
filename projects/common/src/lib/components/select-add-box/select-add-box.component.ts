@@ -87,10 +87,13 @@ export class SelectAddBoxComponent implements OnInit {
     }
 
     manage() {
-        console.log(this);
+        
         const initialState = {
-            
+            textbookData:{
+                courseName : this.customFields
+            }
         };
+        console.log(this.customFields);
         this.lookupModalRef = this.modalService.show(this.modalOpen, {
             initialState,
             class : "add-items modal-sm"

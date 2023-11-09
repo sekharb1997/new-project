@@ -13,18 +13,22 @@
             <div class="col-6 form-group">
                 <label for="required">Subject</label>
                 <span class="has-float-label">
-                    <input type="text" class="form-control" formControlName="subjectName">
+                    <ng-select [items]="subjects" formControlName="subjectId" placeholder="Select Subject" bindLabel="name" bindValue="id"
+                    (change)="getTextbooks()">
+                    </ng-select>
                 </span>
-                <validation-message [control]="textbookForm.controls.subjectName" message="Subject Name">
+                <validation-message [control]="textbookForm.controls.subjectId" message="Subject Name">
                 </validation-message>
             </div>
 
             <div class="col-6 form-group">
                 <label for="required">Grade</label>
                 <span class="has-float-label">
-                    <input type="text" class="form-control" formControlName="courseName">
+                    <ng-select [items]="courses" formControlName="courseId" placeholder="Select Grade" bindLabel="courseName" bindValue="courseId"
+                    (change)="getTextbooks()">
+                    </ng-select>
                 </span>
-                <validation-message [control]="textbookForm.controls.courseName" message="Grade">
+                <validation-message [control]="textbookForm.controls.courseId" message="Grade">
                 </validation-message>
             </div>
         </div>
@@ -34,7 +38,8 @@
             <div class="col-6 form-group">
                 <label for="required">Publisher</label>
                 <span class="has-float-label">
-                    <ng-select [items]="pubworkData" formControlName="publisherId" placeholder="Select Publisher" bindLabel="name" bindValue="id">
+                    <ng-select [items]="pubworkData" formControlName="publisherId" placeholder="Select Publisher" bindLabel="name" bindValue="id"
+                    (change)="getTextbooks()">
                     </ng-select>
                     <!-- <label for="subject">Publisher Name</label> -->
                 </span>
@@ -45,7 +50,8 @@
             <div class="col-6 form-group">
                 <label for="required">Title</label>
                 <span class="has-float-label">
-                    <input type="text" class="form-control" formControlName="textbookName" #userinput>
+                    <ng-select [items]="textbooks" formControlName="textbookName" placeholder="Select TextBook" bindLabel="name" bindValue="id">
+                    </ng-select>
                 </span>
                 <validation-message [control]="textbookForm.controls.textbookName" message="Title">
                 </validation-message>
@@ -54,11 +60,11 @@
         <div class="row">
 
             <div class="col-6 form-group">
-                <label for="required">Subject</label>
+                <label for="required">MRP</label>
                 <span class="has-float-label">
-                    <input type="text" class="form-control" formControlName="subjectName">
+                    <input type="text" class="form-control" formControlName="mrp">
                 </span>
-                <validation-message [control]="textbookForm.controls.subjectName" message="Subject Name">
+                <validation-message [control]="textbookForm.controls.mrp" message="Subject Name">
                 </validation-message>
             </div>
 

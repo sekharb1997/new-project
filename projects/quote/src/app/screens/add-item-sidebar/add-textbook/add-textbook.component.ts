@@ -22,6 +22,9 @@ export class AddTextbookComponent implements OnInit {
     textbookForm: FormGroup;
     onClose: Subject<boolean> = new Subject();
     pubworkData:any[]=[];
+    courses:any[]=[];
+    subjects:any[]=[];
+    textbooks:any[]=[];
 
     constructor(
         private quoteService: QuoteService,
@@ -32,11 +35,14 @@ export class AddTextbookComponent implements OnInit {
         private lookupService: LookupService
     ) {
         this.createForm();
+        this.setFormData();
     }
 
     ngOnInit() {
-        this.setFormData();
+        this.getSubjects();
+        this.getGrade();
         this.getPreferedTextbooks();
+        this.getTextbooks();
     }
 
     private setFormData() {
@@ -50,9 +56,9 @@ export class AddTextbookComponent implements OnInit {
             textbookName: ["", Validators.required],
             mrp: ["", Validators.required],
             studentDiscount: ["", Validators.required],
-            courseName: ["", Validators.required],
+            courseId: ["", Validators.required],
             aksharProposedDiscount: ["", Validators.required],
-            subjectName: ["", Validators.required],
+            subjectId: ["", Validators.required],
         });
 
     }
@@ -60,6 +66,33 @@ export class AddTextbookComponent implements OnInit {
     getPreferedTextbooks(){
         this.quoteService.getPreferedPublishers("Publisher").subscribe((res:any[]) => {
             this.pubworkData = res;
+        })
+    }
+
+    getTextbooks(){
+
+        const courseName = this.courses.find(e=>e.courseId === this.textbookForm.controls.courseId.value)?.courseName;
+        const subjectName = this.subjects.find(e=>e.id === this.textbookForm.controls.subjectId.value)?.name;
+        const publisherName = this.pubworkData.find(e=>e.id === this.textbookForm.controls.publisherId.value)?.name;
+
+        if(!courseName || !subjectName || !publisherName){
+            return;
+        }
+
+        this.quoteService.getTextbookDetails(courseName,subjectName,publisherName).subscribe((res:any[]) => {
+            this.textbooks = res;
+        })
+    }
+
+    getSubjects(){
+        this.quoteService.getPreferedPublishers(this.textbookData.courseName).subscribe((res:any[]) => {
+            this.subjects = res;
+        })
+    }
+
+    getGrade(){
+        this.quoteService.getCourses().subscribe((res:any[]) => {
+            this.courses = res;
         })
     }
 
@@ -90,8 +123,15 @@ export class AddTextbookComponent implements OnInit {
         // }
 
         this.spinner.show();
+
+        this.textbookData.publisherId = this.textbookForm.controls.publisherId.value;
+
+        const approveTextbookForm = {...this.textbookForm.value};
+        approveTextbookForm.courseName = this.courses.find(e=>e.courseId === this.textbookForm.controls.courseId.value).courseName;
+        approveTextbookForm.subjectName = this.subjects.find(e=>e.id === this.textbookForm.controls.subjectId.value).name;
+        approveTextbookForm.publisherName = this.pubworkData.find(e=>e.id === this.textbookForm.controls.publisherId.value).name;
         
-        this.quoteService.addTextBooksAccept(this.textbookForm.value).subscribe((res:any[]) => {
+        this.quoteService.addTextBooksAccept(approveTextbookForm).subscribe((res:any[]) => {
             this.spinner.hide();
             modal.fire();
         },err=>{

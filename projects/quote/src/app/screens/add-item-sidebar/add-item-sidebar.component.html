@@ -31,7 +31,7 @@
                             {{item.isPrefered ? 'PREFERENCE':'OTHER'}}
                         </ng-template>
                     </ng-select> -->
-                    <app-select-add-box module="ONLINE_STORE" customFields="" controlName="publisherName" 
+                    <app-select-add-box module="ONLINE_STORE" [customFields]="selectedCourse?.courseName" controlName="publisherName" 
                         [group]="addItemForm" 
                         displayName="Publisher"
                         [isFormSubmitted]="isFormSubmitted" 
@@ -52,7 +52,7 @@
                     </ng-select>
                     <label for="date">Title</label> -->
 
-                    <app-select-add-box module="ONLINE_STORE" customFields="" controlName="textbookName" 
+                    <app-select-add-box module="ONLINE_STORE" [customFields]="selectedCourse?.courseName" controlName="textbookName" 
                         [group]="addItemForm" 
                         displayName="Textbook"
                         [isFormSubmitted]="isFormSubmitted" 
