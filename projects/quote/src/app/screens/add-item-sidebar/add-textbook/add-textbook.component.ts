@@ -63,6 +63,14 @@ export class AddTextbookComponent implements OnInit {
         })
     }
 
+    copy(inputElement){
+        inputElement.select();
+        document.execCommand('copy');
+        inputElement.setSelectionRange(0, 0);
+
+        this.toastr.success('Title has been copied');
+    }
+
     close() {
         this.bsModalRef.hide();
     }

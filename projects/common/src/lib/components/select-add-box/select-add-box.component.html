@@ -1,5 +1,5 @@
 <div class="form-group mb-0 mbl-admission" [formGroup]="group">
-  <label [ngClass]="{'required' : addAsterisk}">{{ label }} </label>
+  <span class="has-float-label">
   <ng-select #select [addTag]="allowAdd ? onAdd : false" [formControlName]="controlName" 
   (change)="onChange($event)" 
   [loading]="loading" 
@@ -17,7 +17,9 @@
       <b>Add</b> {{ search }}
     </ng-template>
   </ng-select>
-  
+  <label [ngClass]="{'required' : addAsterisk}">{{ label }} </label>
+</span>
+
   <validation-message [control]="group.controls[controlName]" [message]="displayName" [isFormSubmitted]="isFormSubmitted">
   </validation-message>
 </div>
