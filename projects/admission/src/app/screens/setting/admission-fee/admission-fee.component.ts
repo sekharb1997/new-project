@@ -3,6 +3,7 @@ import { AdmissionService } from '../../../core/service';
 import { Subject } from 'rxjs';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
+import { LookupService } from 'projects/common/src/public-api';
 
 @Component({
   selector: 'app-admission-fee',
@@ -16,46 +17,50 @@ export class AdmissionFeeComponent implements OnInit {
   isFeeHead = false;
   feeHeadId: any;
   feeHeadName: any;
+  feeHeadList: any = [];
   onClose: Subject<boolean> = new Subject();
 
   constructor(
     private admissionService: AdmissionService,
     private spinner: NgxSpinnerService,
-    private toastr: ToastrService) { }
+    private toastr: ToastrService,
+    private lookupService: LookupService) { }
 
   ngOnInit(): void {
+    this.getFeeHeadList();
     this.getApplicationFeeSetting();
   }
 
   getApplicationFeeSetting() {
-    if (this.id) {
+    // if (this.id) {
       this.spinner.show();
-      this.admissionService.getApplicationFeeSetting(this.id).subscribe(res => {
+      this.admissionService.getApplicationFeeSetting().subscribe(res => {
         this.spinner.hide();
         if (res) {
-          this.appFeeSetup = res;
+          this.appFeeSetup = res[0];
+          this.feeHeadId = this.appFeeSetup.feeHeadId;
+          this.id = this.appFeeSetup.id;
         } else {
           this.appFeeSetup = {};
         }
       }, err => {
         this.spinner.hide();
       })
-    } else {
-      this.appFeeSetup = {};
-    }
+    // } else {
+    //   this.appFeeSetup = {};
+    // }
+  }
+
+  getFeeHeadList() {
+    this.lookupService.getFeeHeadsDropdown(null).subscribe(result => {
+      if(result) {
+        this.feeHeadList = result;
+      }
+    });
   }
 
   headChangeEvent(event: any) {
-    console.log(event);
-    if (event?.parentValue) {
-      this.feeHeadId = event?.parentValue;
-      this.feeHeadName = event?.parent;
-    } else {
-      this.feeHeadId = null;
-      this.feeHeadName = '';
-    }
-
-    if (event?.parentValue == null || event?.parentValue == '') {
+    if (event == null || event == '') {
       this.isFeeHead = true;
       return false;
     } else {
@@ -102,10 +107,6 @@ export class AdmissionFeeComponent implements OnInit {
           this.toastr.error(error?.error?.message, 'Error');
         });
     }
-  }
-
-  edit() {
-
   }
 
   cancel() {

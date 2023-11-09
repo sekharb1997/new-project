@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { AdmissionService } from '@admission-core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { FeeReceiptTemplateService, FinanceService } from '@finance-core';
 import { EmployeeService } from '@hr-core';
@@ -63,6 +64,8 @@ export class AdmissionMakePaymentComponent implements OnInit {
   feePayment: FeePayment;
   classroomId: any;
   selectedAcademicYear: any;
+  appFeeSetup: any = {};
+  feeHeadSetupId: any;
 
   constructor(
     private bsModalRef: BsModalRef,
@@ -72,7 +75,11 @@ export class AdmissionMakePaymentComponent implements OnInit {
     private messageService: MessageService,
     private lookupService: LookupService,
     private feeReceiptTemplateService: FeeReceiptTemplateService,
-  ) { }
+    private admissionService: AdmissionService,
+    private cd: ChangeDetectorRef
+  ) { 
+    this.getApplicationFeeSetting();
+  }
 
   ngOnInit(): void {
     this.loadEmployee();
@@ -107,6 +114,22 @@ export class AdmissionMakePaymentComponent implements OnInit {
         },
       });
     }
+  }
+
+  getApplicationFeeSetting() {
+      this.spinner.show();
+      this.admissionService.getApplicationFeeSetting().subscribe(res => {
+        this.spinner.hide();
+        if (res) {
+          this.appFeeSetup = res[1];
+          this.feeHeadSetupId = 291;
+          this.cd.detectChanges();
+        } else {
+          this.appFeeSetup = {};
+        }
+      }, err => {
+        this.spinner.hide();
+      });
   }
 
   addNewRow() {

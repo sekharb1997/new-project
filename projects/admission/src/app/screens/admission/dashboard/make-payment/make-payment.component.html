@@ -33,10 +33,10 @@
                                             {{ payment?.value?.feeHead }} - {{ payment?.value?.feeTerm }}
                                         </ng-container>
                                         <ng-template #elseheadInputBlock>
-                                            <app-single-year-head (valueChange)="headChangeEvent($event, i)"
-                                                [studentProfileId]="studentProfileId" [classroomId]="classroomId"
-                                                [academicYear]="selectedAcademicYear">
-                                            </app-single-year-head>
+                                            {{feeHeadSetupId}} {{'asdadada'}}
+                                            <app-enquiry-single-head (valueChange)="headChangeEvent($event, i)"
+                                                [feeHeadSetupId]="feeHeadSetupId">
+                                            </app-enquiry-single-head>
                                             <div class="error" *ngIf="paymentsList.controls[i]?.errors?.isDuplicate">
                                                 Selected term is
                                                 already present</div>

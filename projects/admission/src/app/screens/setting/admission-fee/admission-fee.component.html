@@ -5,12 +5,12 @@
             <div class="title-row">
                 <span class="title">Application Fee Settings</span>
                 <div class="d-inline-flex">
-                    <button type="button" class="app-btn class2" (click)="edit()"><i
-                            class="fa fa-pencil"></i>&nbsp;Edit</button>
+                    <!-- <button type="button" class="app-btn class2" (click)="edit()"><i
+                            class="fa fa-pencil"></i>&nbsp;Edit</button> -->
                     <button type="button" class="app-btn" (click)="save(issueSwal)"><i class="fa fa-floppy-o"
                             aria-hidden="true"></i>&nbsp;Save</button>
-                    <button type="button" (click)="cancel()" class="app-btn outline"><i
-                            class="fa fa-times"></i>&nbsp;Cancel</button>
+                    <!-- <button type="button" (click)="cancel()" class="app-btn outline"><i
+                            class="fa fa-times"></i>&nbsp;Cancel</button> -->
                 </div>
             </div>
             <div class="shift-body">
@@ -19,12 +19,10 @@
                         <label>Select the Fee Head for Admission fee</label>
                     </div>
                     <div class="col-3" *ngIf="isEdit">
-                        <app-single-head (valueChange)="headChangeEvent($event)">
-                        </app-single-head>
+                        <ng-select [items]="feeHeadList" [(ngModel)]="feeHeadId" placeholder="Select Fee Head"
+                            bindLabel="text" bindValue="value" (change)="headChangeEvent($event)">
+                        </ng-select>
                         <div class="app-text-danger" *ngIf="isFeeHead">* Fee Head-Term is required.</div>
-                    </div>
-                    <div class="col-3" *ngIf="!isEdit">
-                        <!-- <label>{{config.value}}</label> -->
                     </div>
                 </div>
             </div>
