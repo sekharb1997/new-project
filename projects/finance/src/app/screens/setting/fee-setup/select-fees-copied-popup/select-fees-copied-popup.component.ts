@@ -18,7 +18,7 @@ export class SelectFeesCopiedPopupComponent implements OnInit {
   selection: string;
   list: FeeSetup[];
   sourceAcademicYear: string;
-  destinationType: DestinationType;
+  destinationType: DestinationType;s
   feeCategory: string;
   sourceClassroomId: string;
   sourceFeeSetupIdList: number[];
