@@ -1,11 +1,11 @@
-import { Component, OnInit } from "@angular/core";
+import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
 import { BsModalRef } from "ngx-bootstrap/modal";
 import { Subject } from "rxjs";
 import { NgxSpinnerService } from 'ngx-spinner';
 import { DomSanitizer } from "@angular/platform-browser";
 import { DocumentTemplateSetup } from "models";
 import { NguCarouselConfig } from "@ngu/carousel";
-import { AppService } from "projects/common/src/public-api";
+import { AppService, LookupService } from "projects/common/src/public-api";
 import { ToastrService } from "ngx-toastr";
 
 @Component({
@@ -47,7 +47,9 @@ export class ChangeTemplateComponent implements OnInit {
         private bsModalRef: BsModalRef,
         private spinner: NgxSpinnerService,
         private domSanitizer: DomSanitizer,
-        private toastr: ToastrService
+        private toastr: ToastrService,
+        private lookupService: LookupService,
+        private cd: ChangeDetectorRef
     ) {
     }
 
@@ -118,6 +120,16 @@ export class ChangeTemplateComponent implements OnInit {
         });
     }
 
+    getClassroomData() {
+        this.lookupService.getClassroomByTemplateAndExamType(this.selectedTemplate?.templateName, this.examType).subscribe(result => {
+            if (result && result.length > 0) {
+                this.isStepTwo = true;
+                this.isStepOne = false;
+                this.cd.detectChanges();
+            }
+        });
+    }
+
     saveClose() {
         this.onClose.next(true);
         this.bsModalRef.hide();
@@ -133,5 +145,6 @@ export class ChangeTemplateComponent implements OnInit {
 
     onCardClick(selectedTemplate) {
         this.selectedTemplate = selectedTemplate;
+        this.getClassroomData();
     }
 }
