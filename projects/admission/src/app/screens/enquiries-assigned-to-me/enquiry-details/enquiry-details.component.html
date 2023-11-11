@@ -30,10 +30,12 @@
                     <tr>
                         <td>{{ enquiry?.studentFirstName }} {{ enquiry?.studentLastName }}</td>
                         <td>{{ enquiry?.admittedClass }}</td>
-                        <td><ng-select [items]="enquiryStatus" [(ngModel)]="enquiry.enquiryStatus"
+                        <td>
+                            {{enquiry?.enquiryStatus}}
+                            <!-- <ng-select [items]="enquiryStatus" [(ngModel)]=""
                                 placeholder="Select Enquiry status" bindLabel="value" bindValue="value"
                                 (change)="enquiryChangeEvent()">
-                            </ng-select>
+                            </ng-select> -->
                         </td>
                         <td *ngIf="showAdmittedSection">
                             <app-single-classroom [(value)]="classroomId" (valueChange)="enquiryChangeEvent()">
