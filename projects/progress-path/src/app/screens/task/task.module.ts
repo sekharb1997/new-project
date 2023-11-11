@@ -4,6 +4,8 @@ import { SharedModule } from '../../shared';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { ModalModule } from 'ngx-bootstrap/modal';
 import { TabsModule } from 'ngx-bootstrap/tabs';
+import { AngularEditorModule } from '@kolkov/angular-editor';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [TaskRoutingComponents],
@@ -13,6 +15,8 @@ import { TabsModule } from 'ngx-bootstrap/tabs';
     BsDatepickerModule.forRoot(),
     ModalModule.forRoot(),
     TabsModule.forRoot(),
+    ReactiveFormsModule,
+    AngularEditorModule
   ]
 })
 export class TaskModule { }
