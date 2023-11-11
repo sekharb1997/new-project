@@ -15,15 +15,15 @@
         <div class="row stats">
             <div class="col-md-12">
                 <ngu-carousel #myCarouselLine [inputs]="carouselTileLine" [dataSource]="stats">
-                    <ngu-tile *nguCarouselDef="let stat of stats | keyvalue;  let i = index"
-                        (click)="onStatClicked(stat.key)">
+                    <ngu-tile *nguCarouselDef="let stat of stats;  let i = index"
+                        (click)="onStatClicked(stat.status)">
                         <div class="card text-white mb-3" [ngStyle]="{'background-color' : stat.color }">
                             <div class="card-body">
-                                <h5 class="card-title">{{stat.key}}</h5>
-                                <div class="tiles-data" *ngIf="stat.value;">
-                                    <div class="tiles-data-item" *ngFor="let s of stat.value">
-                                        <h6 class="card-text" style="display: flex; justify-content: center;">{{s?.count}}</h6>
-                                        <span class="card-text" style="font-size: 10px;">{{s?.status}}</span>
+                                <!-- <h5 class="card-title">{{stat.key}}</h5> -->
+                                <div class="tiles-data">
+                                    <div class="tiles-data-item">
+                                        <h6 class="card-text" style="display: flex; justify-content: center;">{{stat?.count}}</h6>
+                                        <span class="card-text" style="font-size: 10px;">{{stat?.status}}</span>
                                     </div>
                                 </div>
                             </div>
