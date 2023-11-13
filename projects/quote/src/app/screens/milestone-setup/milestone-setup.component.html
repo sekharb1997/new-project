@@ -69,8 +69,7 @@
                         <div class="form-body right_sec_body--border mx-0 my-0">
                             <div class="row">
                                 <div class="col-4">
-                                    <a 
-                                        [ngClass]="{'disabled-div' : showInactive == true}"
+                                    <a [ngClass]="{'disabled-div' : showInactive == true}"
                                         class="btn btn-block btn-add-school mb-3" (click)="addNotification()">
                                         <i class="fa fa-plus"></i> Add Notification
                                     </a>
@@ -94,8 +93,8 @@
                                                     </li>
                                                     <li>
                                                         <button type="button" [swal]="deleteSwal"
-                                                            
-                                                            class="dropdown-item app-icon-button danger" (click)="deletNotification(deleteConfirmSwal,item)">
+                                                            class="dropdown-item app-icon-button danger"
+                                                            (click)="deletNotification(deleteNotificationSwal,item)">
                                                             <i class="fa fa-trash"></i> Delete
                                                         </button>
                                                     </li>
@@ -105,8 +104,7 @@
                                     </ul>
                                 </div>
                                 <div class="col-4">
-                                    <a 
-                                        [ngClass]="{'disabled-div' : showInactive == true}"
+                                    <a [ngClass]="{'disabled-div' : showInactive == true}"
                                         class="btn btn-block btn-add-school mb-3" (click)="addTask()">
                                         <i class="fa fa-plus"></i> Add Task Setup
                                     </a>
@@ -130,8 +128,8 @@
                                                     </li>
                                                     <li>
                                                         <button type="button" [swal]="deleteSwal"
-                                                            
-                                                            class="dropdown-item app-icon-button danger" (click)="deletTask(deleteConfirmSwal,item)">
+                                                            class="dropdown-item app-icon-button danger"
+                                                            (click)="deletTask(deleteConfirmSwal,item)">
                                                             <i class="fa fa-trash"></i> Delete
                                                         </button>
                                                     </li>
@@ -165,6 +163,11 @@
 <swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
     [showCancelButton]="true" [allowOutsideClick]="false" [focusCancel]="true" confirmButtonColor="#3085d6"
     cancelButtonColor="#d33" confirmButtonText="Yes, delete it!">
+</swal>
+
+<swal #deleteNotificationSwal title="Are you sure?" text="Deleting notification will delete all corresponding tasks"
+    icon="warning" [showCancelButton]="true" [allowOutsideClick]="false" [focusCancel]="true"
+    confirmButtonColor="#3085d6" cancelButtonColor="#d33" confirmButtonText="Yes, delete it!">
 </swal>
 
 <swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Data has been deleted." icon="success">

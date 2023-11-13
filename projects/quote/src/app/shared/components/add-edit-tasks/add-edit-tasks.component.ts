@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { BsModalRef, ModalOptions} from "ngx-bootstrap/modal";
-import { FormGroup,FormBuilder, FormControl, Validators } from '@angular/forms';
+import { BsModalRef, ModalOptions } from "ngx-bootstrap/modal";
+import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
 import { mileTasks } from 'projects/model/mileTask';
 import { QuoteService } from '../../../core/service/quote.service';
 import { NgxSpinnerService } from "ngx-spinner";
 import { DefaultDateOption, MessageService, ThemeHelpersService } from "projects/common/src/public-api";
 import { Subject } from 'rxjs/internal/Subject';
+import { ProgressPathService } from 'projects/progress-path/src/app/core/service/progress-path.service';
 
 @Component({
   selector: 'app-add-edit-tasks',
@@ -17,10 +18,10 @@ export class AddEditTasksComponent implements OnInit {
   onClose: Subject<boolean> = new Subject();
   isEdit: boolean
   error: string
-  milestoneId:any;
+  milestoneId: any;
   taskForm: FormGroup
-  groupByList:any;
-  receipent=[{
+  groupByList: any;
+  receipent = [{
     value: 'SCHOOL',
     label: 'SCHOOL'
   }, {
@@ -28,58 +29,72 @@ export class AddEditTasksComponent implements OnInit {
     label: 'PRONTED'
   },
   ];
+  isFormSubmitted: boolean;
+  departmentOptions: any = [];
 
   constructor(private bsModalRef: BsModalRef,
     private formBuilder: FormBuilder,
     private quoteService: QuoteService,
     private spinner: NgxSpinnerService,
     public themeHelper: ThemeHelpersService,
-    ) { }
+    private progressPathService: ProgressPathService
+  ) { }
 
   ngOnInit(): void {
+    this.getDepartmentOptions();
     this.isEdit = this.mileTasks.id ? true : false;
-     this.createForm()
-     this.setFormData()
-     console.log(this.milestoneId)
-     console.log(this.mileTasks)
+    this.createForm()
+    this.setFormData()
+    console.log(this.milestoneId)
+    console.log(this.mileTasks)
   }
-  private createForm(){
+  private createForm() {
     this.taskForm = this.formBuilder.group({
       title: [null, [Validators.required]],
       description: [null, [Validators.required]],
       departmentName: [null, [Validators.required]],
       responsibleParty: [null, [Validators.required]],
       deadlineInDays: [null, [Validators.required]],
-  });
+    });
   }
 
-  private setFormData(){
+  private setFormData() {
     this.taskForm.patchValue(this.mileTasks);
-    
+
   }
-  
+
+  getDepartmentOptions() {
+    this.progressPathService.getDepartments().subscribe((x) => {
+      this.departmentOptions = x;
+    });
+  }
+
   close() {
     this.bsModalRef.hide();
-}
+  }
 
-  variableChanged(){
+  variableChanged() {
 
   }
 
-//   save(){
-//    this.taskForm.value.milestoneId= this.milestoneId
-//    this.quoteService.addTask(this.taskForm.value).subscribe((res:any)=>{
-//     console.log(res)
-//    })
+  //   save(){
+  //    this.taskForm.value.milestoneId= this.milestoneId
+  //    this.quoteService.addTask(this.taskForm.value).subscribe((res:any)=>{
+  //     console.log(res)
+  //    })
 
-// }
+  // }
 
-save(modal: any){
-  this.taskForm.value.milestoneId=this.milestoneId
-  this.taskForm.value.id=this.mileTasks.id
-  const classroomCall = this.isEdit ? this.quoteService.updateTask(this.taskForm.value) : this.quoteService.addTask(this.taskForm.value);
-  classroomCall.subscribe(
-    () => {
+  save(modal: any) {
+    this.isFormSubmitted = true;
+    if (this.taskForm.invalid) {
+      return;
+    }
+    this.taskForm.value.milestoneId = this.milestoneId
+    this.taskForm.value.id = this.mileTasks.id
+    const classroomCall = this.isEdit ? this.quoteService.updateTask(this.taskForm.value) : this.quoteService.addTask(this.taskForm.value);
+    classroomCall.subscribe(
+      () => {
         this.spinner.hide();
         modal.fire();
         this.themeHelper.updateListener('updategetTask', this.mileTasks);
@@ -87,21 +102,21 @@ save(modal: any){
         //     console.log('in if');
         //     this.themeHelper.updateListener('update:class', this.mileTasks);
         // }
-    },
-    (error) => {
+      },
+      (error) => {
         this.spinner.hide();
         if (error.status === 400) {
-            this.error = error?.error?.message;
+          this.error = error?.error?.message;
         }
-    }
-);
-}
-saveClose() {
-  this.onClose.next(true);
-  this.bsModalRef.hide();
-}
+      }
+    );
+  }
+  saveClose() {
+    this.onClose.next(true);
+    this.bsModalRef.hide();
+  }
 
-  onGroupChange(data:any){
+  onGroupChange(data: any) {
 
   }
 }

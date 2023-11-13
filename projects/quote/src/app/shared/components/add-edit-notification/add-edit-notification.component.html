@@ -9,53 +9,79 @@
     <div class="modal-body form-body">
         <div class="form-row">
             <div class="row col-12 mb-3">
-                <label for="templateName">Notification Type</label>
-                    <ng-select [items]="groupByList" class="class1" bindLabel="label" bindValue="value" formControlName="notificationType"
-                      placeholder="Select notification type"></ng-select>
+                <label for="templateName">Notification Type <span class="required"></span></label>
+                <ng-select [items]="groupByList" class="class1" bindLabel="label" bindValue="value"
+                    formControlName="notificationType" placeholder="Select Notification Type"></ng-select>
+                <validation-message [control]="notificationForm.controls.notificationType" message="Notification Type"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
             </div>
             <div class="row col-12 mb-3">
-                <label for="templateName">Receipent_type</label>
-                    <ng-select [items]="receipent" class="class1" formControlName="receipent_party"
-                      placeholder="Select Receipent party"></ng-select>
+                <label for="templateName">Receipent Type <span class="required"></span></label>
+                <ng-select [items]="receipent" class="class1" formControlName="receipent_party"
+                    placeholder="Select Receipent Type"></ng-select>
+                <validation-message [control]="notificationForm.controls.receipent_party" message="Receipent Type"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+            <div class="row col-12 mb-3" *ngIf="notificationForm.value.notificationType === 'SMS'">
+                <label for="templateName">DLT Template ID <span class="required"></span></label>
+                <input id="templateName" type="text" class="form-control" placeholder="DLT Template ID"
+                    formControlName="dltTemplateId">
+                <validation-message [control]="notificationForm.controls.dltTemplateId" message="DLT Template ID"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
             </div>
             <div class="row col-12 mb-3">
-                <label for="templateName">DLT Template ID</label>
-                <input id="templateName" type="text" class="form-control" placeholder="Template Name" formControlName="dltTemplateId">
+                <label for="templateName">Template Name <span class="required"></span></label>
+                <input id="templateName" type="text" class="form-control" placeholder="Template Name"
+                    formControlName="templateName">
                 <validation-message [control]="notificationForm.controls.templateName" message="Template"
-                                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
             </div>
-            <div class="row col-12 mb-3">
-                <label for="templateName">Template Name</label>
-                <input id="templateName" type="text" class="form-control" placeholder="Template Name" formControlName="templateName">
-                <validation-message [control]="notificationForm.controls.templateName" message="Template"
-                                    [isFormSubmitted]="isFormSubmitted"></validation-message>
-            </div>
-            <ng-container *ngIf="notificationForm.value.notificationType === 'EMAIL' || notificationForm.value.notificationType === 'Whatsapp'">
+            <ng-container
+                *ngIf="notificationForm.value.notificationType === 'EMAIL' || notificationForm.value.notificationType === 'Whatsapp'">
                 <div class="row col-12 mb-3">
-                    <label for="subject">Subject</label>
-                    <input id="subject" type="text" class="form-control" formControlName="subject" placeholder="Subject">
+                    <label for="subject">Subject <span class="required"></span></label>
+                    <input id="subject" type="text" class="form-control" formControlName="subject"
+                        placeholder="Subject">
                     <validation-message [control]="notificationForm.controls.subject" message="Subject"
-                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                        [isFormSubmitted]="isFormSubmitted"></validation-message>
                 </div>
             </ng-container>
             <ng-container *ngIf="notificationForm.value.notificationType === 'SMS'">
                 <div class="row col-12 mb-3">
-                    <label for="body">Message Content&nbsp;</label>
+                    <label for="body">Variable</label>
+                    <select class="form-control" (change)="variableChanged()" formControlName="selectedVariable">
+                        <option value="">Select field</option>
+                        <option *ngFor="let variable of variables" [value]="variable">{{ variable }}
+                        </option>
+                    </select>
+                </div>
+                <div class="row col-12 mb-3">
+                    <label for="body">Message Content <span class="required"></span></label>
                     <div class="col-6"></div>
-                    <br/><br/>
-                    <textarea id="body" style="width: 100%" class="form-control"
-                              placeholder="Message Content" formControlName="messageBody"></textarea>
-                    <validation-message [control]="notificationForm.controls.desciption" message="Content"
-                                        [isFormSubmitted]="isFormSubmitted"></validation-message>
+                    <br /><br />
+                    <textarea id="body" style="width: 100%" class="form-control" placeholder="Message Content"
+                        formControlName="messageBody"></textarea>
+                    <validation-message [control]="notificationForm.controls.messageBody" message="Content"
+                        [isFormSubmitted]="isFormSubmitted"></validation-message>
                 </div>
             </ng-container>
 
-            <ng-container *ngIf="notificationForm.value.notificationType === 'EMAIL' || notificationForm.value.notificationType === 'Whatsapp'">
+            <ng-container
+                *ngIf="notificationForm.value.notificationType === 'EMAIL' || notificationForm.value.notificationType === 'Whatsapp'">
+                <div class="row col-12 mb-3">
+                    <label for="body">Variable</label>
+                    <select class="form-control" (change)="variableChanged()" formControlName="selectedVariable">
+                        <option value="">Select field</option>
+                        <option *ngFor="let variable of variables" [value]="variable">{{ variable }}
+                        </option>
+                    </select>
+                </div>
                 <div class="row col-12 mb-3">
                     <label for="body">Message Content&nbsp;</label>
                     <div class="col-6"></div>
-                    <br/><br/>
-                   <angular-editor style="width: 100%" id="body" formControlName="messageBody" [config]="config"></angular-editor>
+                    <br /><br />
+                    <angular-editor style="width: 100%" id="body" formControlName="messageBody"
+                        [config]="config"></angular-editor>
                 </div>
             </ng-container>
         </div>
@@ -64,10 +90,12 @@
     </div>
 
     <div class="modal-footer">
-        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="button" (click)="close()" class="app-btn  outline"><i
+                class="fa fa-times"></i>&nbsp;Cancel</button>
         <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
     </div>
 </form>
 
-<swal #issueSwal title="" [allowOutsideClick]="false" text="Notification has been {{isEdit ? 'updated': 'added' }} successfully." icon="success" (close)="saveClose()">
+<swal #issueSwal title="" [allowOutsideClick]="false"
+    text="Notification has been {{isEdit ? 'updated': 'added' }} successfully." icon="success" (close)="saveClose()">
 </swal>

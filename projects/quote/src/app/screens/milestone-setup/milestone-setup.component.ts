@@ -208,8 +208,9 @@ export class MilestoneSetupComponent implements OnInit {
   }
   
   deletTask(modal: any, data: any) {
+    modal.fire();
     this.quoteService.deleteTask(data.id).subscribe((deleteRes) => {
-        modal.fire();
+      modal.fire();
         this.spinner.hide();
         this.getTasks(this.selectedCourse)
     }, error => {
