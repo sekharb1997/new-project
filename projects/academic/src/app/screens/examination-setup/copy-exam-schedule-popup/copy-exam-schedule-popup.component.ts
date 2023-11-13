@@ -3,6 +3,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { Test } from 'models';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { ExaminationService } from 'projects/academic/src/app/core/service/examination.service';
 import { MessageService } from 'projects/common/src/lib';
 import { Subject } from 'rxjs';
@@ -24,7 +25,7 @@ export class CopyExamSchedulePopupComponent implements OnInit {
     private bsModalRef: BsModalRef,
     private examinationService: ExaminationService,
     private spinner: NgxSpinnerService,
-    private messageService: MessageService) { }
+    private toastr: ToastrService) { }
 
   ngOnInit(): void {
   }
@@ -42,7 +43,7 @@ export class CopyExamSchedulePopupComponent implements OnInit {
     this.close();
   }
 
-  save(modal: any) {
+  save() {
     this.isFormSubmitted = true;
     if (this.classroomIdList && this.classroomIdList.length > 0) {
       let classroom = '';
@@ -59,7 +60,9 @@ export class CopyExamSchedulePopupComponent implements OnInit {
       this.examinationService.copyExamScheduleSetup(params).subscribe(
         () => {
           this.spinner.hide();
-          modal.fire();
+          this.bsModalRef.hide();
+          this.toastr.success('Exam Schedule has been copied successfully');
+          // modal.fire();
         },
         (error) => {
           this.spinner.hide();
