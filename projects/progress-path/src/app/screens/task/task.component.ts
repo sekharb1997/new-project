@@ -7,7 +7,8 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { ProtrackService } from "../../core/service/protrack.service";
 import { HttpClient } from "@angular/common/http";
 import { environment } from "projects/public/src/environments/environment";
-
+import { Comment } from "./commentModel";
+import { AngularEditorConfig } from "@kolkov/angular-editor";
 @Component({
     selector: 'app-task',
     templateUrl: './task.component.html',
@@ -19,7 +20,52 @@ export class TaskComponent implements OnInit {
     historyData: any = [];
     comments: any = [];
     files: any = [];
-
+    newComment: Comment;
+    config1: AngularEditorConfig = {
+        editable: true,
+        spellcheck: true,
+        height: '15rem',
+        minHeight: '5rem',
+        placeholder: 'Enter description here...',
+        translate: 'no',
+        defaultParagraphSeparator: 'p',
+        defaultFontName: 'Arial',
+        showToolbar: true,
+        toolbarHiddenButtons: [
+            ['undo',
+            'redo',
+            'bold',
+            'italic',
+            'underline',
+            'strikeThrough',
+            'subscript',
+            'superscript',
+            'indent',
+            'outdent',
+            'heading',
+            'fontName'],
+            [
+                'fontSize',
+                'textColor',
+                'backgroundColor',
+                'customClasses',
+                'link',
+                'unlink',
+                'insertImage',
+                'insertVideo',
+                'insertHorizontalRule',
+                'removeFormat',
+                'toggleEditorMode'
+              ]
+        ],
+        customClasses: [
+            {
+                name: "titleText",
+                class: "titleText",
+                tag: "h1",
+            }
+        ]
+    };
     ngOnInit(): void {
         console.log('init', window.sessionStorage.getItem('token'));
     }
@@ -63,6 +109,10 @@ export class TaskComponent implements OnInit {
             this.spinner.hide();
             if (res) {
                 this.task = res;
+                this.newComment =  {
+                    taskId: this.taskId,
+                    comment: ''
+                };
             }
         }, err => {
             this.spinner.hide();
@@ -115,6 +165,18 @@ export class TaskComponent implements OnInit {
                 a.click();
                 a.remove();
             });
+    }
+
+    postcomments() {
+        this.newComment.taskId = this.task.taskId;
+        if (this.newComment.comment.trim() !== '') {
+            this.protrackService.PostCommentS(this.newComment).subscribe(res => {
+                console.log(this.comments, 'postcomments');
+                this.getComments();
+                this.newComment.comment = "";
+
+            })
+        }
     }
 
     securityRights(group: string) {

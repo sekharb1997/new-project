@@ -53,8 +53,7 @@
                                                 <div class="comment-label">
                                                     <span class="comment-name">{{elements.createdByName}}</span>
                                                 </div>
-                                                <div class="comment-content">
-                                                    {{elements.comment}}
+                                                <div class="comment-content" [innerHTML]="elements.comment">
                                                 </div>
                                             </div>
                                         </div>
@@ -65,6 +64,17 @@
                                 No comments found for this task
                             </div>
                         </div>
+                    </div>
+                    <div class="add-comment">
+                        <div class="comment-input">
+                            <angular-editor [(ngModel)]="newComment.comment" [ngModelOptions]="{standalone: true}"
+                                placeholder="Comment" [config]="config1">
+                            </angular-editor>
+                            <div class="modal-footer">
+                                <button type="submit" class="app-btn" (click)="postcomments()">Send</button>
+                            </div>
+                        </div>
+
                     </div>
                 </tab>
                 <tab heading="History">
