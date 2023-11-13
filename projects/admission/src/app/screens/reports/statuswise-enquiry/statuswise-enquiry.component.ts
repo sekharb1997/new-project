@@ -112,26 +112,19 @@ export class StatuswiseEnquiryComponent implements OnInit {
 
   private getEnquiryStatsByChannel() {
     let searchParams = {
-      reportType: 'EnquiryStatus',
+      reportType: 'Status',
       academicYear: this.filterForm?.value?.academicYear,
     }
     this.spinner.show();
     this.enquiryService.getEnquiryStats(searchParams).subscribe((result: any) => {
-      this.stats = [];
-      let maps = new Map(Object.entries(result));
-      for (let [key, value] of maps) {
+      this.stats = result;
+      this.stats.forEach(ele => {
         let color = Math.floor(0x1000000 * Math.random()).toString(16);
-        let mapKey = key;
-        let mapValue = value;
-        this.stats.push({
-          key: mapKey,
-          color: '#' + ('000000' + color).slice(-6),
-          value: mapValue
-        })
-      }
+        ele['color'] = '#' + ('000000' + color).slice(-6)
+      })
       if (this.stats && this.stats.length > 0) {
         this.getAllEnquiryData(this.stats[0]);
-        this.getAllEnquiryData(this.stats[0].key);
+        this.getAllEnquiryData(this.stats[0].status);
       }
       this.spinner.hide();
     }, (error) => {
