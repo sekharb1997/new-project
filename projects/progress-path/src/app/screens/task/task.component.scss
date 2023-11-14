@@ -1,4 +1,7 @@
 @import "variables";
+::ng-deep .angular-editor-textarea {
+    height: 10rem !important;
+}
 
 .app-box {
     margin-left: 3% !important;

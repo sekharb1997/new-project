@@ -1,3 +1,8 @@
 .class1{
     width: 150%;
 } 
+
+.required:before {
+    content:" *";
+    color: red;
+  }

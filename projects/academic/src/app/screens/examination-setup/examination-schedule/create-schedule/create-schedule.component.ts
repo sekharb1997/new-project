@@ -179,23 +179,25 @@ export class CreateScheduleComponent implements OnInit {
   private createSchedule(formValue, modal: any) {
     this.examinationService.createSchedule(formValue).subscribe((schedule: ExamScheduleList) => {
       this.spinner.hide();
-      Swal.fire({
-        title: `Schedule has been created successfully.`,
-        text: "Would you like to copy this schedule to other classrooms?",
-        icon: 'success',
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Copy Exam Schedule',
-        allowOutsideClick: false
-      }).then((result) => {
-        if (result.isConfirmed) {
-          this.bsModalRef.hide();
-          this.copyExamSchedule();
-        } else if (result.isDismissed) {
-          this.bsModalRef.hide();
-        }
-      });
+      this.bsModalRef.hide();
+      this.copyExamSchedule();
+      // Swal.fire({
+      //   title: `Schedule has been created successfully.`,
+      //   text: "Would you like to copy this schedule to other classrooms?",
+      //   icon: 'success',
+      //   showCancelButton: true,
+      //   confirmButtonColor: '#3085d6',
+      //   cancelButtonColor: '#d33',
+      //   confirmButtonText: 'Copy Exam Schedule',
+      //   allowOutsideClick: false
+      // }).then((result) => {
+      //   if (result.isConfirmed) {
+      //     this.bsModalRef.hide();
+      //     this.copyExamSchedule();
+      //   } else if (result.isDismissed) {
+      //     this.bsModalRef.hide();
+      //   }
+      // });
       // modal.fire();
     },
       error => {

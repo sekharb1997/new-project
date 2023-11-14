@@ -5,6 +5,7 @@ import { catchError, tap } from 'rxjs/operators';
 import { Router } from "@angular/router";
 import { MessageService } from '../service';
 import { NgxSpinnerService } from "ngx-spinner";
+import { environment } from "projects/public/src/environments/environment";
 
 @Injectable({
     providedIn: "root"
@@ -22,7 +23,7 @@ export class ResponseInterceptor implements HttpInterceptor {
                         this.spinner.hide();
                     } else if (err.status === 401) {
                         this.router.navigate(['/login']);
-                    }else if (err.status === 408) {
+                    } else if (err.status === 408) {
                         this.handle408();
                     } else if (err.status === 500) {
                         // this.messageService.error(500, 'Error', 'Please contact technical support team.')
@@ -43,9 +44,14 @@ export class ResponseInterceptor implements HttpInterceptor {
     }
 
     handle408 = () => {
-        localStorage.clear();
-        sessionStorage.clear();
-        this.router.navigate(['/login']);
-        this.messageService.error(408, 'Error', 'Your session has been expired. Please login again.')
+        if (window.location.href.includes('https://pph.schooladminportal.com') || window.location.href.includes('https://pph.spectrum.myakshar.com')) {
+            sessionStorage.clear();
+            window.location.href = environment.loginAPIPath + '/login?redirectURL=' + encodeURIComponent(window.location.href);
+        } else {
+            localStorage.clear();
+            sessionStorage.clear();
+            this.router.navigate(['/login']);
+            this.messageService.error(408, 'Error', 'Your session has been expired. Please login again.')
+        }
     }
 }
