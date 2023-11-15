@@ -30,9 +30,25 @@
 .date-field .icon-box{
     position: relative;
     top: -2rem;
-    left: 19rem;
+    left: 18rem;
   }
   .app-text-danger{
     width: 100%;
     margin-top: 0.25rem;
 }
+
+td, th {
+    text-align: left;
+    padding: 8px;
+    font-size: 12px;
+    font-weight:400;
+  }
+  
+  tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+  
+  thead{
+    background-color: #dddddd;
+  }
+  
