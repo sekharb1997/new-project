@@ -41,6 +41,7 @@ export class ChangeTemplateComponent implements OnInit {
     isStepOne: boolean = true;
     classroomIdList: any;
     isFormSubmitted: boolean;
+    isClassroom = true;
 
     constructor(
         private _libService: AppService,
@@ -123,8 +124,13 @@ export class ChangeTemplateComponent implements OnInit {
     getClassroomData() {
         this.lookupService.getClassroomByTemplateAndExamType(this.selectedTemplate?.templateName, this.examType).subscribe(result => {
             if (result && result.length > 0) {
-                this.isStepTwo = true;
-                this.isStepOne = false;
+                this.isClassroom = false;
+                // this.isStepOne = false;
+                this.cd.detectChanges();
+            }
+        }, err=> {
+            if(err.status === 406) {
+                this.isClassroom = true;
                 this.cd.detectChanges();
             }
         });
