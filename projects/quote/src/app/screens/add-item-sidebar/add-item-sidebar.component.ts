@@ -134,7 +134,7 @@ export class AddItemSidebar implements OnInit {
         }
         if (this.productType == "Stationery") {
             this.addItemForm.get('mrp').setValue(this.selectedItem?.mrp);
-            this.addItemForm.get('studentDiscount').setValue(this.selectedItem?.mrp);
+            //this.addItemForm.get('studentDiscount').setValue(this.selectedItem?.mrp);
             this.selectedStationeryProduct['sku'] = this.selectedItem?.sku;
             this.selectedStationeryProduct['maxSchoolDiscount'] = this.selectedItem?.maxSchoolDiscount;
             this.selectedStationeryProduct['aksharDiscount'] = this.selectedItem?.aksharDiscount;
@@ -205,7 +205,7 @@ export class AddItemSidebar implements OnInit {
         this.selectedTextBook = textbook;
 
         this.addItemForm.get('mrp').setValue(this.selectedTextBook['mrp']);
-        this.addItemForm.get('studentDiscount').setValue(this.selectedTextBook['mrp']);
+        //this.addItemForm.get('studentDiscount').setValue(this.selectedTextBook['mrp']);
         this.maxSchoolDiscount = this.selectedTextBook['maxSchoolDiscount'];
     }
 
@@ -494,7 +494,7 @@ export class AddItemSidebar implements OnInit {
         this.selectedStationeryProduct = product;
         const mrp = product.mrp;
         this.addItemForm.get('mrp').setValue(mrp);
-        this.addItemForm.get('studentDiscount').setValue(mrp);
+        //this.addItemForm.get('studentDiscount').setValue(mrp);
 
     }
 
@@ -502,7 +502,7 @@ export class AddItemSidebar implements OnInit {
         this.notebookDetails = notebook;
         const mrp = notebook.mrp;
         this.addItemForm.get('mrp').setValue(mrp);
-        this.addItemForm.get('studentDiscount').setValue(mrp);
+        //this.addItemForm.get('studentDiscount').setValue(mrp);
 
     }
 

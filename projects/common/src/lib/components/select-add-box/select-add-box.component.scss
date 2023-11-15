@@ -1,4 +1,13 @@
 .required:before {
-    content:" *";
-    color: red;
-  }
+  content: " *";
+  color: red;
+}
+
+ng-select,
+input {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  color: #0E3E69;
+}
