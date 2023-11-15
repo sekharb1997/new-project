@@ -1,11 +1,11 @@
-import { ChangeDetectorRef,Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
-import { LookupService, UploadService,ExcelExportService,CommonUtility } from 'projects/common/src/lib';
+import { LookupService, UploadService, ExcelExportService, CommonUtility } from 'projects/common/src/lib';
 import Swal from 'sweetalert2';
 import { ExaminationService } from '../../../core/service/examination.service';
 
@@ -17,20 +17,20 @@ import { ExaminationService } from '../../../core/service/examination.service';
 })
 export class StudentsMarksSummaryComponent implements OnInit {
 
-  studentMarksReport:any[]=[]
+  studentMarksReport: any[] = []
   // columnMetaInfo:any;
-  total:number;
-  getRowClass:any;
+  total: number;
+  getRowClass: any;
 
   progressForm: FormGroup
-  columnMetaInfo: any[]=[];
+  columnMetaInfo: any[] = [];
   studentReport: any;
   academicYears: any = [];
   exams: any[] = [];
   selectedExam: any;
   reportTemplates: any[] = [];
   url: any;
-  subjects:any;
+  subjects: any;
 
 
   constructor(
@@ -64,42 +64,52 @@ export class StudentsMarksSummaryComponent implements OnInit {
     });
   }
 
-  getStudentMark(){
-    this.examinationService.getStudentMarks(this.progressForm.value.examId,this.progressForm.value.classroomId).subscribe((res:any)=>{
-      this.studentMarksReport=res
-      this.subjects=res[0].examMarksReport.scholasticMarksList
-     })
+  getStudentMark() {
+    this.spinner.show();
+    this.examinationService.getStudentMarks(this.progressForm.value.examId, this.progressForm.value.classroomId).subscribe((res: any) => {
+      this.spinner.hide();
+      this.studentMarksReport = res
+      if (res && res.length > 0) {
+        this.subjects = res[0].examMarksReport.scholasticMarksList
+      }
+    }, err => {
+      this.spinner.hide();
+      this.studentMarksReport = [];
+    })
   }
 
-  download(){
+  download() {
     const data = CommonUtility.exportExcelDataGenerator(this.studentMarksReport, this.columnMetaInfo);
-  this.exportService.exportAsExcelFile(data, "Student-Marks Summary");
+    this.exportService.exportAsExcelFile(data, "Student Marks Summary");
   }
- 
+
 
   getQueryParams = () => {
     // get classroomId and examinationId from activated route
-    this.studentReport=[];
-      this.route.queryParams.subscribe(params => {
-        this.progressForm.patchValue({
-          academicYear: params.academicYear,
-          classroomId: params.classroomId,
-         });
-        this.classroomChange(params.classroomId, 'getQueryParams', params.examId);
-         this.getProgressReport();
-         this.examinationService.getStudentMarks(params.examId,params.classroomId).subscribe((res:any)=>{
-          this.studentMarksReport=res
-          this.subjects=res[0].examMarksReport.scholasticMarksList
-         })
+    this.studentReport = [];
+    this.route.queryParams.subscribe(params => {
+      this.progressForm.patchValue({
+        academicYear: params.academicYear,
+        classroomId: params.classroomId,
       });
-     }
-  
-  
+      this.classroomChange(params.classroomId, 'getQueryParams', params.examId);
+      this.getProgressReport();
+      this.examinationService.getStudentMarks(params.examId, params.classroomId).subscribe((res: any) => {
+        this.studentMarksReport = res
+        if (res && res.length > 0) {
+          this.subjects = res[0].examMarksReport.scholasticMarksList
+        }
+      })
+    });
+  }
+
+
   /* This function is used to set the classroom value in the form. */
   classroomChange = (id: number, triggerOrigin: string, examId?) => {
-    this.progressForm.get('classroomId').setValue(id);
-    this.progressForm.get('exam').setValue(null);
     this.exams = [];
+    this.progressForm.get('examId').setValue(null);
+    this.progressForm.get('exam').setValue(null);
+    this.progressForm.get('classroomId').setValue(id);
     this.spinner.show();
     this.examinationService.getExamByClassroomAcademicYear({ classroomId: id, academicYear: this.progressForm.value.academicYear }).subscribe((exams: any) => {
       this.exams = exams;
@@ -120,7 +130,7 @@ export class StudentsMarksSummaryComponent implements OnInit {
   }
 
 
-   getProgressReport = () => {
+  getProgressReport = () => {
     const formValue = this.progressForm.value;
     const exaMId = formValue.exam?.examId ?? this.selectedExam?.examId;
     const data = {
@@ -153,7 +163,7 @@ export class StudentsMarksSummaryComponent implements OnInit {
     this.exams = [];
   }
 
-  
+
   getAcademicData() {
     const params = {
       includeFutureYears: false
@@ -176,11 +186,11 @@ export class StudentsMarksSummaryComponent implements OnInit {
     this.url = '';
   }
 
-  
+
   setColumnConfig(column) {
     this.columnMetaInfo = column;
-}
+  }
 
- 
+
 
 }
