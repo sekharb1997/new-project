@@ -31,7 +31,8 @@ export class StudentsMarksSummaryComponent implements OnInit {
   reportTemplates: any[] = [];
   url: any;
   subjects: any;
-
+  examId: any;
+  subjectArr: any = [];
 
   constructor(
     private formBuilder: FormBuilder,
@@ -68,9 +69,22 @@ export class StudentsMarksSummaryComponent implements OnInit {
     this.spinner.show();
     this.examinationService.getStudentMarks(this.progressForm.value.examId, this.progressForm.value.classroomId).subscribe((res: any) => {
       this.spinner.hide();
-      this.studentMarksReport = res
       if (res && res.length > 0) {
-        this.subjects = res[0].examMarksReport.scholasticMarksList
+        this.subjects = [];
+        res.forEach((ele, index) => {
+          if (ele.examMarksReport?.scholasticMarksList) {
+            this.subjects[index] = [];
+            ele.examMarksReport?.scholasticMarksList.forEach(item => {
+              this.subjects[index].push({
+                subjectName: item.subjectName,
+                marksScored: item.marksScored
+              })
+            })
+          }
+        })
+        this.studentMarksReport = res;
+        console.log('efeafasdfsdf asfad', this.studentMarksReport)
+        this.subjectArr = res[0].examMarksReport.scholasticMarksList
       }
     }, err => {
       this.spinner.hide();
@@ -79,8 +93,26 @@ export class StudentsMarksSummaryComponent implements OnInit {
   }
 
   download() {
-    const data = CommonUtility.exportExcelDataGenerator(this.studentMarksReport, this.columnMetaInfo);
-    this.exportService.exportAsExcelFile(data, "Student Marks Summary");
+    this.examinationService.getStudentMarks(this.progressForm.value.examId, this.progressForm.value.classroomId).subscribe((res: any) => {
+      this.spinner.hide();
+      const data: any[] = res.map((x, index) => {
+        let temp = {
+          "S.No": index + 1,
+          "Roll Number": x['studentResultDTO'].rollNbr,
+          "Admission Number": x["studentResultDTO"].admissionNumber,
+          "Student Name": x["studentName"],
+        };
+        x['examMarksReport'].scholasticMarksList.forEach(ele => {
+          temp[ele.subjectName] = ele['marksScored']
+        })
+        temp['Teacher Remark'] = x['teacherRemarks'];
+        temp['Result'] = x['studentResultDTO'].result;
+        return temp;
+      });
+      this.exportService.exportAsExcelFile(data, "Student Marks Summary");
+    });
+    // const data = CommonUtility.exportExcelDataGenerator(this.studentMarksReport, this.columnMetaInfo);
+    // this.exportService.exportAsExcelFile(data, "Student Marks Summary");
   }
 
 
@@ -91,13 +123,29 @@ export class StudentsMarksSummaryComponent implements OnInit {
       this.progressForm.patchValue({
         academicYear: params.academicYear,
         classroomId: params.classroomId,
+        examId: params.examId
       });
       this.classroomChange(params.classroomId, 'getQueryParams', params.examId);
+      this.examId = params.examId;
       this.getProgressReport();
       this.examinationService.getStudentMarks(params.examId, params.classroomId).subscribe((res: any) => {
-        this.studentMarksReport = res
+        // this.studentMarksReport = res
         if (res && res.length > 0) {
-          this.subjects = res[0].examMarksReport.scholasticMarksList
+          this.subjects = [];
+          res.forEach((ele, index) => {
+            if (ele.examMarksReport?.scholasticMarksList) {
+              this.subjects[index] = [];
+              ele.examMarksReport?.scholasticMarksList.forEach(item => {
+                this.subjects[index].push({
+                  subjectName: item.subjectName,
+                  marksScored: item.marksScored
+                })
+              })
+            }
+          })
+          this.studentMarksReport = res;
+          console.log('efeafasdfsdf asfad', this.studentMarksReport)
+          this.subjectArr = res[0].examMarksReport.scholasticMarksList
         }
       })
     });
@@ -113,6 +161,9 @@ export class StudentsMarksSummaryComponent implements OnInit {
     this.spinner.show();
     this.examinationService.getExamByClassroomAcademicYear({ classroomId: id, academicYear: this.progressForm.value.academicYear }).subscribe((exams: any) => {
       this.exams = exams;
+      if (this.examId) {
+        this.progressForm.get('examId').setValue(parseInt(this.examId, 10));
+      }
       if (examId) {
         this.progressForm.patchValue({ examId: parseInt(examId, 10) });
         this.selectedExam = exams.find(exam => exam.examId === parseInt(examId, 10));
