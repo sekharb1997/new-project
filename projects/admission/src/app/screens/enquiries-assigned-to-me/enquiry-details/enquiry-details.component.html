@@ -149,22 +149,20 @@
                             <td>{{ note?.auditFields?.createdBy }}</td>
                         </tr>
                     </ng-container>
-                    <tr>
-                        <td colspan="3">
-                            <textarea class="form-control" rows="3" [(ngModel)]="noteDescription"></textarea>
-                        </td>
-                        <td colspan="1" class="date-field">
-                            <input type="text" class="form-control cursor-pointer" [(ngModel)]="nextFollowUpDate"
-                                aria-describedby="From Date" [bsConfig]="bsConfig" bsDatepicker #dp="bsDatepicker" />
-                            <span class="icon-box cursor-pointer" aria-hidden="true">
-                                <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
-                            </span>
-                        </td>
-                        <td *ngIf="securityRights('MY_ENQUIRIES_ADD_NOTE')"><button class="app-btn float-right"
-                                (click)="addEnquriesNotes()"><i class="fa fa-plus"></i>Add Note</button></td>
-                    </tr>
                 </tbody>
             </table>
+            <div class="row" style="display: flex; justify-content: space-evenly;padding: 10px;">
+               <div class="col-6"><textarea class="form-control" rows="3" [(ngModel)]="noteDescription"></textarea></div> 
+                <div class="col-4 date-field">
+                    <input type="text" class="form-control cursor-pointer" [(ngModel)]="nextFollowUpDate"
+                        aria-describedby="From Date" [bsConfig]="bsConfig" bsDatepicker #dp="bsDatepicker" />
+                    <span class="icon-box cursor-pointer" aria-hidden="true">
+                        <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                    </span>
+                </div>
+                <div class="col-2" *ngIf="securityRights('MY_ENQUIRIES_ADD_NOTE')"><button class="app-btn float-right"
+                        (click)="addEnquriesNotes()"><i class="fa fa-plus"></i>Add Note</button></div>
+            </div>
         </div>
     </div>
     <ng-template #elseEnquiry>
