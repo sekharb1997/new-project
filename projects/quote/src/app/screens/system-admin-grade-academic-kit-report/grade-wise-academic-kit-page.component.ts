@@ -91,7 +91,7 @@ export class SystemAdminGradewiseAcademicKitReport implements OnInit {
         console.log("schoolChanged "+this.schoolName)
         const request = [];
         request[0] = this.schoolName;
-        this.getAcademicYrData();
+        //this.getAcademicYrData();
         this.quoteService.getAcademicReportForSysAdmin(request).subscribe((response:any) => {
             this.academicData = response[0]?.academicKitList;
             this.spinner.hide();
