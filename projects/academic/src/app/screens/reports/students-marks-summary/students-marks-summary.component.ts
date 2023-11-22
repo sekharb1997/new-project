@@ -33,6 +33,7 @@ export class StudentsMarksSummaryComponent implements OnInit {
   subjects: any;
   examId: any;
   subjectArr: any = [];
+  totalMaxMarks:any = 0;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -66,6 +67,7 @@ export class StudentsMarksSummaryComponent implements OnInit {
   }
 
   getStudentMark() {
+    this.totalMaxMarks = 0;
     this.spinner.show();
     this.examinationService.getStudentMarks(this.progressForm.value.examId, this.progressForm.value.classroomId).subscribe((res: any) => {
       this.spinner.hide();
@@ -74,17 +76,21 @@ export class StudentsMarksSummaryComponent implements OnInit {
         res.forEach((ele, index) => {
           if (ele.examMarksReport?.scholasticMarksList) {
             this.subjects[index] = [];
+            ele['totalMarks'] = 0;
             ele.examMarksReport?.scholasticMarksList.forEach(item => {
               this.subjects[index].push({
                 subjectName: item.subjectName,
-                marksScored: item.marksScored
-              })
+                marksScored: item.marksScored,
+                maxMarks: item.maxMarks
+              });
+              this.totalMaxMarks += item.maxMarks;
+              ele['totalMarks'] += item.marksScored;
             })
           }
         })
         this.studentMarksReport = res;
         console.log('efeafasdfsdf asfad', this.studentMarksReport)
-        this.subjectArr = res[0].examMarksReport.scholasticMarksList
+        this.subjectArr = res[0].examMarksReport.scholasticMarksList;
       }
     }, err => {
       this.spinner.hide();
@@ -135,11 +141,16 @@ export class StudentsMarksSummaryComponent implements OnInit {
           res.forEach((ele, index) => {
             if (ele.examMarksReport?.scholasticMarksList) {
               this.subjects[index] = [];
+              ele['totalMarks'] = 0;
+              this.totalMaxMarks = 0;
               ele.examMarksReport?.scholasticMarksList.forEach(item => {
                 this.subjects[index].push({
                   subjectName: item.subjectName,
-                  marksScored: item.marksScored
-                })
+                  marksScored: item.marksScored,
+                  maxMarks: item.maxMarks
+                });
+                this.totalMaxMarks += item.maxMarks;
+                ele['totalMarks'] += item.marksScored;
               })
             }
           })

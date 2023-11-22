@@ -46,8 +46,15 @@
                         <th rowspan="2">Admission Number</th>
                         <th rowspan="2">Student Name</th>
                         <ng-container *ngFor="let col of subjectArr; let i = index">
-                            <th rowspan="2">{{ col?.subjectName }}</th>
+                            <th rowspan="2">
+                                <span>{{ col?.subjectName }}</span>
+                                <span> ( {{col?.maxMarks}} ) </span>
+                            </th>
                         </ng-container>
+                        <th colspan="1">
+                            <span>Total Marks</span>
+                            <span> ( {{totalMaxMarks}} ) </span>
+                        </th>
                         <th colspan="1">Teacher Remarks</th>
                         <th colspan="2">Result</th>
                     </tr>
@@ -62,6 +69,7 @@
                         <ng-container *ngFor="let col of subjects[i]; let i = index">
                             <td class="col-xs">{{col.marksScored}}</td>
                         </ng-container>
+                        <td class="col-xs">{{ row?.totalMarks }}</td>
                         <td class="col-xs">{{ row?.teacherRemarks }}</td>
                         <td class="col-xs">{{ row?.studentResultDTO?.result }}</td>
                     </tr>
