@@ -53,6 +53,7 @@ export const APIConstant = {
     placeOrder:`${apiPath}/quoteapp/ordermanagement/place-order`,
     resync:`${apiPath}/quoteapp/resync`,
     academicKitData:`${apiPath}/quoteapp/academickit`,
+    academicKitDataSA:`${apiPath}/quoteapp/systemadmin/academic-years`,
     strengthVersions:`${apiPath}/quoteapp/strength/version`,
     versionDetails:`${apiPath}/quoteapp/strength/date`,
     studentsByClassroomId:`${apiPath}/quoteapp/restrictioncodes`,

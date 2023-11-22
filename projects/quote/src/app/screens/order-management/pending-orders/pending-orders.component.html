@@ -1,89 +1,82 @@
 <div class="row">
     <div class="col-sm-12">
         <accordion style="margin: 10px;" *ngIf="suppliers.length > 0;" [closeOthers]="true">
-            <accordion-group *ngFor="let supplier of suppliers; let i = index"
-            panelClass="panel-accordion-{{ (i + 1) % 9 }}" (isOpenChange)="onAccordianClick($event, supplier, i)">
+            <accordion-group *ngFor="let supplier of suppliers; let i = index" panelClass="panel-accordion-{{ (i + 1) % 9 }}"
+                (isOpenChange)="onAccordianClick($event, supplier, i)">
                 <div accordion-heading>
                     <div class="row" style="justify-content: space-between;">
                         <ng-container *ngIf="productType == 'Textbooks'">
-                            <div class="col-sm-4">                            
+                            <div class="col-sm-4">
                                 <p class="text-left text-uppercase mb-0">
                                     SUPPLIER:&nbsp;&nbsp;&nbsp;&nbsp;{{ supplier.supplierName }}</p>
-                            </div>  
+                            </div>
                             <div class="col-sm-4">
-                                
+
                                 <p class="text-left text-uppercase mb-0">
                                     PUBLISHER:&nbsp;&nbsp;&nbsp;&nbsp;{{ supplier.publisherName }}</p>
-                            </div> 
+                            </div>
                             <div class="col-sm-1">
                                 <div style="float: right;">
-                                    <i class="fa"
-                                    [ngClass]="!supplier.isOpen ? 'fa-chevron-right' : 'fa-chevron-down'"></i>
+                                    <i class="fa" [ngClass]="!supplier.isOpen ? 'fa-chevron-right' : 'fa-chevron-down'"></i>
                                 </div>
                             </div>
-                        </ng-container> 
+                        </ng-container>
                         <ng-container *ngIf="!(productType == 'Textbooks')">
                             <div class="col-sm-6">
                                 <p class="text-left text-uppercase mb-0">
                                     {{ supplier.supplierName }}</p>
-                            </div>  
+                            </div>
                             <div class="col-sm-2">
                                 <p class="text-left text-uppercase mb-0">
                                     PENDING</p>
                             </div>
                             <div class="col-sm-1">
                                 <div style="float: right;">
-                                    <i class="fa"
-                                    [ngClass]="!supplier.isOpen ? 'fa-chevron-right' : 'fa-chevron-down'"></i>
+                                    <i class="fa" [ngClass]="!supplier.isOpen ? 'fa-chevron-right' : 'fa-chevron-down'"></i>
                                 </div>
                             </div>
 
-                        </ng-container>  
-                    </div>                    
+                        </ng-container>
+                    </div>
                 </div>
 
                 <div class="row">
                     <ng-container *ngIf="!errorExist">
-                    <div class="col-sm-12" style="display:grid;justify-content: flex-end;">
-                        <button type="submit" class="app-btn" (click)="placeOrder(supplierDetails)">
-                            <i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Place Order
-                        </button><br/>
-                    </div>
-                    <br/><br/>
-                    <div class="col-sm-12">
-                        
-                        <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex"
-                            [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
-                            [rows]="supplierDetails">
-                            <ngx-datatable-column [flexGrow]="0.4" name="S.No" prop="id">
-                                <ng-template let-row="row" ngx-datatable-cell-template
-                                    let-rowIndex="rowIndex">
-                                    {{ rowIndex + 1 }}
-                                </ng-template>
-                            </ngx-datatable-column>
-                            <ngx-datatable-column [flexGrow]="1.5" name="SKU"
-                                prop="sku">
-                            </ngx-datatable-column>
-                            <ngx-datatable-column [flexGrow]="1" name="MRP"
-                                prop="mrp">
-                            </ngx-datatable-column>                                    
-                            <ngx-datatable-column [flexGrow]="1" name="QUANTITY"
-                                prop="quantity">
-                            </ngx-datatable-column>
-                        </ngx-datatable>
-                        
-                    </div>
-                </ng-container>
-                <ng-container *ngIf="errorExist">
-                   
+                        <div class="col-sm-12" style="display:grid;justify-content: flex-end;">
+                            <button type="submit" class="app-btn" (click)="placeOrder(supplierDetails)">
+                                <i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Place Order
+                            </button><br />
+                        </div>
+                        <br /><br />
+                        <div class="col-sm-12">
+
+                            <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                                [rows]="supplierDetails">
+                                <ngx-datatable-column [flexGrow]="0.4" name="S.No" prop="id">
+                                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                                        {{ rowIndex + 1 }}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="1.5" name="SKU" prop="sku">
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="1" name="MRP" prop="mrp">
+                                </ngx-datatable-column>
+                                <ngx-datatable-column [flexGrow]="1" name="QUANTITY" prop="quantity">
+                                </ngx-datatable-column>
+                            </ngx-datatable>
+
+                        </div>
+                    </ng-container>
+                    <ng-container *ngIf="errorExist">
+
                         {{this.errorMessage}}
-                        
-                </ng-container>
-                    
+
+                    </ng-container>
+
                 </div>
-                
-            </accordion-group> 
-            
+
+            </accordion-group>
+
         </accordion>
     </div>
-</div>              
+</div>

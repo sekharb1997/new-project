@@ -1,9 +1,19 @@
 <div class="body">
-  <br />
-  <div class="app-box filter-panel">
-    <ng-select [items]="schools" [(ngModel)]="schoolName" 
-          bindLabel="name" bindValue="id" placeholder="Select School" (change)="schoolChanged()">
-    </ng-select>
+  <br/>
+  <div class="app-box mt-2 mb-2 pt-4 pb-4 row">
+    <div class="col-sm-3">
+      <ng-select [items]="academicYears" [(ngModel)]="academicYear" bindLabel="academicYear" bindValue="academicYearId" placeholder="Academic Year">
+      </ng-select>
+    </div>
+    <div class="col-sm-3">
+      <ng-select [items]="schools" [(ngModel)]="schoolCd" bindLabel="name" bindValue="id" placeholder="Select School">
+      </ng-select>
+    </div>
+    <div class="col-sm-3">
+      <button class="btn app-btn" type="button" (click)="changeAcYr()">
+        Submit
+      </button>
+    </div>
   </div>
   <div class="app-box mb-5 page">
     <div class="title-row" style="border:none;">
