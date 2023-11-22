@@ -38,6 +38,7 @@
                         [items]="publisherPreferenesList"
                         [modalOpen]="AddPublisherComponent"
                         (fireFunc)="getPreferedPublishers()"
+                        (change)="getTextBooksDetails()"
                         [allowAdd]="false">
                     </app-select-add-box>
                     <label for="publisher">Publisher</label>
@@ -59,6 +60,7 @@
                         [items]="textbookDetails"
                         [modalOpen]="AddTextbookComponent"
                         (fireFunc])="getTextBooksDetails()"
+                        (change)="selectedTextBooks($event)"
                         [allowAdd]="false">
                     </app-select-add-box>
                     <label for="publisher">Title</label>

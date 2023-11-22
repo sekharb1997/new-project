@@ -28,6 +28,7 @@ export class SelectAddBoxComponent implements OnInit {
     @Input() items: any;
     @Input() modalOpen: any;
     @Output("fireFunc") fireFunc: EventEmitter<any> = new EventEmitter();
+    //@Output("getTextBooksDetails") getTextBooksDetails: EventEmitter<any> = new EventEmitter();
 
     @Output() change: EventEmitter<any> = new EventEmitter();
 
