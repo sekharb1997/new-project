@@ -1,22 +1,20 @@
-
-    <div class="body">
-        <div class="app-box mb-5 page">
-            <br/>            
-            <div class="row"> 
-                <div class="col-sm-3">
-                    <ng-select [items]="products" bindLabel="name" bindValue="name"
-                    placeholder="Select Product" [(ngModel)]="productType" (change) ="selectedProduct()"></ng-select>
-                </div>                  
+<div class="body">
+    <div class="app-box mb-5 page">
+        <br />
+        <div class="row">
+            <div class="col-sm-3">
+                <ng-select [items]="products" bindLabel="name" bindValue="name" placeholder="Select Product" [(ngModel)]="productType" (change)="selectedProduct()"></ng-select>
             </div>
-            <br/>
-            <tabset type="pills" class="app-tab" #tabs>                
-                    <tab heading="Pending Orders">
-                        <pending-orders [productType] ="productType" (setTab)="setTab($event)" (placedOrder)="placedOrder()"></pending-orders>
-                    </tab>
-                    <tab heading="Processed Orders">
-                        <processed-orders [productType] ="productType" (setTab)="setTab($event)"></processed-orders>
-                    </tab>
-            </tabset>
+        </div>
+        <br />
+        <tabset type="pills" class="app-tab" #tabs>
+            <tab heading="Pending Orders">
+                <pending-orders [productType]="productType" (setTab)="setTab($event)" (placedOrder)="placedOrder()"></pending-orders>
+            </tab>
+            <tab heading="Processed Orders">
+                <processed-orders [productType]="productType" (setTab)="setTab($event)"></processed-orders>
+            </tab>
+        </tabset>
 
-                    </div>
     </div>
+</div>

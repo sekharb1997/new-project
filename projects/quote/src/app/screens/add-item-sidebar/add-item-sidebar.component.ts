@@ -201,8 +201,8 @@ export class AddItemSidebar implements OnInit {
         this.bsModalRef.hide();
     }
     selectedTextBooks(textbook) {
-
-        this.selectedTextBook = textbook;
+        //console.log('textbook',textbook)
+        this.selectedTextBook = this.textbookDetails.find(e=>e.textbookName == textbook)//textbook;
 
         this.addItemForm.get('mrp').setValue(this.selectedTextBook['mrp']);
         //this.addItemForm.get('studentDiscount').setValue(this.selectedTextBook['mrp']);
@@ -229,6 +229,7 @@ export class AddItemSidebar implements OnInit {
                 const subjectName = subject[0]?.preferenceName;
                 const publisherId = this.getPublisherId();
                 const textbookQuotation = {
+                    productId:this.selectedTextBook.id,
                     publisherName: this.addItemForm.get('publisherName').value,
                     publisherId: publisherId,
                     sku: this.selectedTextBook['sku'],

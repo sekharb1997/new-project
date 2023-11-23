@@ -79,8 +79,12 @@ export class AddPublisherComponent implements OnInit {
         }
 
         this.spinner.show();
+
+        const pubForm = {...this.pubForm.value};
+        pubForm.schoolCode = window.sessionStorage.getItem('orgCode');
+        pubForm.schoolName = window.sessionStorage.getItem('school');
  
-        this.quoteService.addPublisher(this.pubForm.value).subscribe((res:any[]) => {
+        this.quoteService.addPublisher(pubForm).subscribe((res:any[]) => {
             this.spinner.hide();
             modal.fire();
         },err=>{

@@ -127,6 +127,8 @@ export class AddTextbookComponent implements OnInit {
         this.textbookData.publisherId = this.textbookForm.controls.publisherId.value;
 
         const approveTextbookForm = {...this.textbookForm.value};
+        approveTextbookForm.schoolCode = window.sessionStorage.getItem('orgCode');
+        approveTextbookForm.schoolName = window.sessionStorage.getItem('school');
         approveTextbookForm.courseName = this.courses.find(e=>e.courseId === this.textbookForm.controls.courseId.value).courseName;
         approveTextbookForm.subjectName = this.subjects.find(e=>e.id === this.textbookForm.controls.subjectId.value).name;
         approveTextbookForm.publisherName = this.pubworkData.find(e=>e.id === this.textbookForm.controls.publisherId.value).name;

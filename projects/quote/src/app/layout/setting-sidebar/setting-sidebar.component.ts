@@ -4,7 +4,8 @@ import { RoleService } from 'projects/common/src/lib';
 enum Reports {
     GradeSetup = 'grade-sku-setup',
     milestone = 'milestone-setup',
-    AcadenicYearSetup = 'academic-year-setup'
+    AcadenicYearSetup = 'academic-year-setup',
+    StudentStrength = 'course-strength'
 }
 @Component({
     selector: 'setting-sidebar',
