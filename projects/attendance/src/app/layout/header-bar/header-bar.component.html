@@ -1,7 +1,7 @@
 <header class="header-menu">
-    <top-header-bar [apps]="apps"></top-header-bar>
-    <div class="bottom-header">
-        <!-- <div class="container-fluid wrapper_services">
+  <top-header-bar [apps]="apps"></top-header-bar>
+  <div class="bottom-header">
+    <!-- <div class="container-fluid wrapper_services">
             <div class="tabs">
                 <ul>
                     <li *ngIf="securityRights('EMPLOYEE_ATTENDANCE_ENTRY_VIEW') || securityRights('STUDENT_ATTENDANCE_ENTRY_VIEW')">
@@ -27,46 +27,54 @@
                 </a>
             </div>
         </div> -->
-        
-        <div class="sidebar" id="sidebar_menu">
-            <div class="logo_details" style="text-align: center;">
-              <div class="logo_name">Expand Menu</div>
-              <img style="width: 18px; height: 18px; margin-left:20px;" src="assets/icons/Vector.png" id="btn"/>
-            </div>
-            <hr style="background-color: #5A50FF; margin-top: 0px;">
-            <ul class="nav-list" *ngIf="securityRights('EMPLOYEE_ATTENDANCE_ENTRY_VIEW') || securityRights('STUDENT_ATTENDANCE_ENTRY_VIEW')">
-              <li (click)="clearnavBars()">
-                <a [routerLink]="['/dashboard']" routerLinkActive="active">
-                    <i class="fa fa-calendar-check-o active" aria-hidden="true"></i>
-                  <span class="link_name">Attendance Entry</span>
-                </a>
-                <span class="tooltip">Attendance Entry</span>
-             </li>
-    
-              <li class="profile">
-                <hr style="background-color: #5A50FF; margin-top: 0px;">
-                <div class="profile_details">
-                  <div class="profile_content">
-                    
-                    <li>
-                   <a *ngIf="securityRights('STUDENT_ATTENDANCE_REPORT') || securityRights('EMPLOYEE_ATTENDANCE_REPORT') || securityRights('BIOMETRIC_PUNCH_REPORT')"
-                      href="javascript:void(0);" (click)="openCloseSettings()">
-                        <i class="fa fa-cog" aria-hidden="true"></i>
-                          <span class="link_name" >Settings</span>
-                          </a>
-                        </li>
-            
-                      <li>
-                        <a *ngIf="securityRights('STUDENT_ATTENDANCE_REPORT') || securityRights('EMPLOYEE_ATTENDANCE_REPORT') || securityRights('BIOMETRIC_PUNCH_REPORT')"
-                        href="javascript:void(0);" (click)="openReports()">
-                         <i class="fa fa-bar-chart" aria-hidden="true"></i>
-                         <span class="link_name">Reports</span>
-                            </a>
-                      </li>
-                  </div>
-                </div>
-              </li>
-            </ul>
-          </div>
+
+    <div class="sidebar" id="sidebar_menu">
+      <div class="logo_details" style="text-align: center;">
+        <div class="logo_name">Expand Menu</div>
+        <img style="width: 18px; height: 18px; margin-left:20px;" src="assets/icons/Vector.png" id="btn" />
+      </div>
+      <hr style="background-color: #5A50FF; margin-top: 0px;">
+      <ul class="nav-list"
+        *ngIf="securityRights('EMPLOYEE_ATTENDANCE_ENTRY_VIEW') || securityRights('STUDENT_ATTENDANCE_ENTRY_VIEW')">
+        <li (click)="clearnavBars()">
+          <a [routerLink]="['/dashboard']" routerLinkActive="active">
+            <i class="fa fa-calendar-check-o active" aria-hidden="true"></i>
+            <span class="link_name">Attendance Entry</span>
+          </a>
+          <span class="tooltip">Attendance Entry</span>
+        </li>
+        <li *ngIf="securityRights('STUDENT_ATTENDANCE_SUMMARY_VIEW')" (click)="clearnavBars()">
+          <a [routerLink]="['/student-attendance-summary']" routerLinkActive="active">
+            <i class="fas fa-book-reader active" aria-hidden="true"></i>
+            <span class="link_name">Student Attendance Summary</span>
+          </a>
+          <span class="tooltip">Student Attendance Summary</span>
+        </li>
+
+        <li class="profile">
+          <hr style="background-color: #5A50FF; margin-top: 0px;">
+          <div class="profile_details">
+            <div class="profile_content">
+
+        <li>
+          <a *ngIf="securityRights('STUDENT_ATTENDANCE_REPORT') || securityRights('EMPLOYEE_ATTENDANCE_REPORT') || securityRights('BIOMETRIC_PUNCH_REPORT')"
+            href="javascript:void(0);" (click)="openCloseSettings()">
+            <i class="fa fa-cog" aria-hidden="true"></i>
+            <span class="link_name">Settings</span>
+          </a>
+        </li>
+
+        <li>
+          <a *ngIf="securityRights('STUDENT_ATTENDANCE_REPORT') || securityRights('EMPLOYEE_ATTENDANCE_REPORT') || securityRights('BIOMETRIC_PUNCH_REPORT')"
+            href="javascript:void(0);" (click)="openReports()">
+            <i class="fa fa-bar-chart" aria-hidden="true"></i>
+            <span class="link_name">Reports</span>
+          </a>
+        </li>
     </div>
+  </div>
+  </li>
+  </ul>
+  </div>
+  </div>
 </header>

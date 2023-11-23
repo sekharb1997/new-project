@@ -3,17 +3,17 @@ import { Observable } from 'rxjs';
 import { BaseService, CommonUtility } from 'projects/common/src/public-api';
 import { APIConstant } from '../constant';
 import {
-    Attendance,
-    AttendanceReport,
-    AttendanceReportRequest,
-    BiometricConfig,
-    ClassroomMapping,
-    ClassroomRequest,
-    Course,
-    EmployeeMapping,
-    MappedUnMappedResponse,
-    Shift,
-    StudentMapping
+  Attendance,
+  AttendanceReport,
+  AttendanceReportRequest,
+  BiometricConfig,
+  ClassroomMapping,
+  ClassroomRequest,
+  Course,
+  EmployeeMapping,
+  MappedUnMappedResponse,
+  Shift,
+  StudentMapping
 } from 'models';
 
 @Injectable({
@@ -118,14 +118,26 @@ export class AttendanceService {
     return this.baseService.post(APIConstant.punchReport, data);
   }
 
-    getBiometricSetup(profileType: string): Observable<BiometricConfig[]> {
-        const params = CommonUtility.convertObjectToParams({profileType});
-        return this.baseService.get<BiometricConfig[]>(`${APIConstant.biometricSetup}?${params}`);
-    }
+  getBiometricSetup(profileType: string): Observable<BiometricConfig[]> {
+    const params = CommonUtility.convertObjectToParams({ profileType });
+    return this.baseService.get<BiometricConfig[]>(`${APIConstant.biometricSetup}?${params}`);
+  }
 
-    updateBiometricSetup(profileType: string, configs: BiometricConfig[]): Observable<BiometricConfig[]> {
-        const params = CommonUtility.convertObjectToParams({profileType});
-        return this.baseService.put<BiometricConfig[]>(`${APIConstant.biometricSetup}?${params}`, configs);
-    }
+  updateBiometricSetup(profileType: string, configs: BiometricConfig[]): Observable<BiometricConfig[]> {
+    const params = CommonUtility.convertObjectToParams({ profileType });
+    return this.baseService.put<BiometricConfig[]>(`${APIConstant.biometricSetup}?${params}`, configs);
+  }
 
+  getStudentAttendanceSummary(classroomId) {
+    return this.baseService.post<any>(`${APIConstant.studentSummary}`, classroomId);
+  }
+
+  autoCalculateAttendance(data, classroom) {
+    const params = CommonUtility.convertObjectToParams({ data });
+    return this.baseService.post<any>(`${APIConstant.autoCalculate}?${params}`, classroom);
+  }
+
+  saveAttendanceSummary(data) {
+    return this.baseService.post<any>(`${APIConstant.saveAttedanceSummary}`, data);
+  }
 }

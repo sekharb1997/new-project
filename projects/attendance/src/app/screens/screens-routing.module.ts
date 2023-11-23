@@ -12,6 +12,8 @@ import { StudentMappingComponent } from './dashboard/student-mapping/student-map
 import { ShiftDetailComponent } from './dashboard/shift-detail/shift-detail.component';
 import { BiometricComponent } from './biometric/biometric.component';
 import {BiometricConfigComponent, BiometricUserMappingComponent} from "../layout/setting-sidebar";
+import { StudentAttendanceSummaryComponent } from "./student-attendance-summary/student-attendance-summary.component";
+import { AutoCalculateAttendanceComponent } from "./auto-calculate-attendance/auto-calculate-attendance.component";
 
 const routes: Routes = [
     {
@@ -22,6 +24,7 @@ const routes: Routes = [
             { path: "", redirectTo: "dashboard", pathMatch: "full" },
             { path: "shift", component: DashboardComponent },
             { path: "dashboard", component: ListComponent },
+            { path: "student-attendance-summary", component: StudentAttendanceSummaryComponent },
             { path: "device", component: BiometricComponent },
             { path: "biometric-config", component: BiometricConfigComponent },
             { path: "biometric-user-mapping", component: BiometricUserMappingComponent },
@@ -38,6 +41,6 @@ const routes: Routes = [
 })
 export class ScreensRoutingModule { }
 
-export const ScreensComponents = [ScreensComponent, DashboardComponent, ListComponent, AddEditShiftComponent, TeacherPopupComponent, StudentPopupComponent, EmployeeMappingComponent, StudentMappingComponent, ShiftDetailComponent];
+export const ScreensComponents = [ScreensComponent, DashboardComponent, ListComponent, AddEditShiftComponent, TeacherPopupComponent, StudentPopupComponent, EmployeeMappingComponent, StudentMappingComponent, ShiftDetailComponent, StudentAttendanceSummaryComponent, AutoCalculateAttendanceComponent];
 
 export const ScreensEntryComponents = [];

@@ -1,0 +1,83 @@
+<section *ngIf="securityRights('STUDENT_ATTENDANCE_SUMMARY_VIEW')">
+    <div class="container-fluid  ">
+        <!-- Filter box start -->
+        <div class="app-box filter-panel">
+            <div class="col-3">
+                <app-single-classroom [(value)]="classroomId" (valueChange)="classroomChanged($event)">
+                </app-single-classroom>
+            </div>
+            <div class="col-2">
+                <button class="app-btn outline" (click)="filter()"><i class="fa fa-arrow-right"
+                        aria-hidden="true"></i>&nbsp;Submit</button>
+            </div>
+            <div class="col-7"></div>
+        </div>
+        <!-- Filter box end -->
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-sm-3">
+                    <span class="title">Student Attendance Summary</span>
+                </div>
+                <div *ngIf="list?.length" style="width: 35%;" class="d-inline-flex">
+                    <span *ngIf="!isEdit" style="margin-top: 0.5rem; margin-right: 0.4rem;"> Total working days:
+                        {{list?.length > 0 ? list[0].workingDays : 0}}
+                    </span>
+                    <input style="width: 40%; margin-right: 0.3rem;" *ngIf="isEdit" type="text" class="form-control"
+                        [(ngModel)]="workingDays" placeholder="Total working days">
+                    <button *ngIf="!isEdit && securityRights('STUDENT_ATTENDANCE_SUMMARY_EDIT')" type="button"
+                        class="btn app-btn" (click)="openInput()">
+                        <!-- <i class="fa fa-pencil mr-1"></i> -->
+                        Edit</button>
+                    <button type="button" class="btn app-btn" *ngIf="isEdit" (click)="save()">
+                        <!-- <i class="fa fa-pencil mr-1"></i> -->
+                        Save</button>
+                    <button type="button" *ngIf="securityRights('STUDENT_ATTENDANCE_SUMMARY_AUTOCAL')"
+                        class="btn app-btn" (click)="autoCalculate()">
+                        Auto Calculated</button>
+                </div>
+            </div>
+            <!-- Data table start -->
+            <ngx-datatable *ngIf="list?.length; else elseBlock" class="material" [virtualization]="false"
+                [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                [rows]="list" [loadingIndicator]="loading">
+                <ngx-datatable-column [flexGrow]="1" [sortable]="false" name="S No." prop="attendaceId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Roll No">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ row.studentBasicInfoDTO?.rollNbr }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Student Name">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ row.studentBasicInfoDTO?.firstName }} {{ row.studentBasicInfoDTO?.lastName }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="2" name="Attendance">
+                    <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex" let-value="value" let-row="row">
+                        <span *ngIf="!editing['-value']">
+                            {{ row.presentDays ? row.presentDays : '-NA-' }}
+                        </span>
+                        <input autofocus class="form-control" (blur)="updateValue($event, 'presentDays', rowIndex);"
+                            *ngIf="editing['-value']" type="text" [value]="row.presentDays"
+                            oninput="this.value=this.value.replace(/[^0-9]/g,'');" />
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="2" name="Percentage" prop="percentage">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ row.percentage | number }}
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+            <ng-template #elseBlock>
+                <div class="empty-punch">
+                    <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+                    <p class="empty-message">Attendance Summary doesn't exist or you have not filtered data yet.</p>
+                </div>
+            </ng-template>
+            <!-- Data table end -->
+        </div>
+    </div>
+</section>
