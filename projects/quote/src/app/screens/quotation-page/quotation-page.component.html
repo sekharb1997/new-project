@@ -134,7 +134,7 @@
                                     </h6>
                                     <div style="display:inline-flex;"><img [src]="item.publisherIconUrl" (error)="handleImageSrc(i)" class="img img-thumbnail card-icon-img" />&nbsp;<div class="card-text" style="margin-top: 3px;">{{item.publisherName}}</div></div>
                                     <div class="card-text">{{item.textbookName}}</div>
-                                    <div class="card-text">MRP:<b>&nbsp;&nbsp;{{item.mrp | currency:'INR':'symbol-narrow':'.0'}}</b>&nbsp;&nbsp;Student Discount:<b>&nbsp;&nbsp;{{item.studentDiscount  | currency:'INR':'symbol-narrow':'.0'}}</b>&nbsp;&nbsp;Discount:<b>{{item.aksharProposedDiscount}}%</b></div>
+                                    <div class="card-text">MRP:<b>&nbsp;&nbsp;{{item.mrp | currency:'INR':'symbol-narrow':'.0'}}</b>&nbsp;&nbsp;Student Discount:<b>&nbsp;&nbsp;{{item.studentDiscount  | currency:'INR':'symbol-narrow':'.0'}}</b>&nbsp;&nbsp;School Discount:<b>{{item.aksharProposedDiscount}}%</b></div>
                                 </div>
                             </div>
                             
