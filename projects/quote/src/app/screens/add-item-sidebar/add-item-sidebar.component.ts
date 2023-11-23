@@ -216,7 +216,9 @@ export class AddItemSidebar implements OnInit {
         if (this.productType === 'Textbooks') {
             this.validateDiscount();
             if (!this.addItemForm.value.subjectId || !this.addItemForm.value.publisherName ||
-                !this.addItemForm.value.textbookName || !this.addItemForm.value.mrp || !this.addItemForm.value.studentDiscount
+                !this.addItemForm.value.textbookName || !this.addItemForm.value.mrp || 
+                !this.addItemForm.value.studentDiscount || !this.addItemForm.value.aksharProposedDiscount
+                
                 ){
 
                 this.isSubmitted = false;
@@ -270,7 +272,7 @@ export class AddItemSidebar implements OnInit {
             this.validateDiscount();
             if (!this.addItemForm.value.notebookType || !this.addItemForm.value.brand || !this.addItemForm.value.notebookName ||
                 !this.addItemForm.value.size || !this.addItemForm.value.pages || !this.addItemForm.value.mrp ||
-                !this.addItemForm.value.quantity || !this.addItemForm.value.studentDiscount 
+                !this.addItemForm.value.quantity || !this.addItemForm.value.studentDiscount || !this.addItemForm.value.aksharProposedDiscount
                 ){
                     console.log(" -- > false  "); 
                 this.isSubmitted = false;
@@ -314,7 +316,7 @@ export class AddItemSidebar implements OnInit {
             this.validateDiscount();
             if (!this.addItemForm.value.itemType || !this.addItemForm.value.brand ||
                 !this.addItemForm.value.productName ||
-                !this.addItemForm.value.quantity || !this.addItemForm.value.studentDiscount 
+                !this.addItemForm.value.quantity || !this.addItemForm.value.studentDiscount  || !this.addItemForm.value.aksharProposedDiscount
                 ){
 
                 this.isSubmitted = false;
