@@ -41,6 +41,11 @@
                 {{ row.classroomName }}
             </ng-template>
           </ngx-datatable-column>
+          <ngx-datatable-column [flexGrow]="1" name="Course Name" >
+            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                {{ row.courseName }}
+            </ng-template>
+          </ngx-datatable-column>
           <ngx-datatable-column [flexGrow]="1" name="Dropped" >
             <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
                 {{ row.enquiryStatus.Dropped }}
