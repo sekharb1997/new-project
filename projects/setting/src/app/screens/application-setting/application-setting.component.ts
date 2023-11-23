@@ -23,6 +23,7 @@ export class ApplicationSettingComponent implements OnInit {
     roles: any;
     restrictTeacher: any;
     syncStudent: any;
+    salaryCalc: any;
     autoCreateParentAccount: any;
 
     constructor(private settingService: SettingService,
@@ -85,6 +86,14 @@ export class ApplicationSettingComponent implements OnInit {
                         item['value'].push('N');
                     }
                 }
+                if(item['name'] === 'LOP_SALARY_CALCULATION') {
+                    item['value'] = [];
+                    if (this.salaryCalc === 'Yes') {
+                        item['value'].push('Y');
+                    } else {
+                        item['value'].push('N');
+                    }
+                }
                 if (item['name'] === 'AUTO_CREATE_PARENT_ACCOUNT') {
                     item['value'] = [];
                     if (this.autoCreateParentAccount === 'AutoYes') {
@@ -129,6 +138,8 @@ export class ApplicationSettingComponent implements OnInit {
                         this.restrictTeacher = item['value'] && item['value'][0] === 'Y' ? 'Yes' : 'No';
                     }  else if (item['name'] === 'SYNC_STUDENTS_WITH_ONLINE_STORE') {
                         this.syncStudent = item['value'] && item['value'][0] === 'Y' ? 'Yes' : 'No';
+                    } else if (item['name'] === 'LOP_SALARY_CALCULATION') {
+                        this.salaryCalc = item['value'] && item['value'][0] === 'Y' ? 'Yes' : 'No';
                     } else if (item['name'] === 'AUTO_CREATE_PARENT_ACCOUNT') {
                         this.autoCreateParentAccount = item['value'] && item['value'][0] === 'Y' ? 'AutoYes' : 'AutoNo';
                     } else if (item['name'] === 'DATATABLE_SETUP_ROLL_ADMN') {

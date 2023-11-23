@@ -89,6 +89,23 @@
                                         <label class="custom-control-label" for="radioNo">No</label>
                                     </div>
                                 </div>
+                                <div class="col-5" *ngIf="config.name === 'LOP_SALARY_CALCULATION' && !isEdit">
+                                    <ng-container *ngIf="config.value">
+                                        <span *ngFor="let l of config.value">{{l == 'Y' ? 'Yes' : 'No'}} </span>
+                                    </ng-container>
+                                </div>
+                                <div class="col-5" *ngIf="config.name === 'LOP_SALARY_CALCULATION' && isEdit">
+                                    <div class="custom-control custom-radio custom-control-inline ml-3">
+                                        <input type="radio" name="salary" id="radioSalaryYes" [(ngModel)]="salaryCalc"
+                                            class="custom-control-input" [value]="'Yes'" />
+                                        <label class="custom-control-label" for="radioSalaryYes">Yes</label>
+                                    </div>
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                        <input type="radio" name="salary" id="radioSalaryNo" [(ngModel)]="salaryCalc"
+                                            class="custom-control-input" [value]="'No'" />
+                                        <label class="custom-control-label" for="radioSalaryNo">No</label>
+                                    </div>
+                                </div>
                                 <div class="col-5" *ngIf="config.name === 'SYNC_STUDENTS_WITH_ONLINE_STORE' && !isEdit">
                                     <ng-container *ngIf="config.value">
                                         <span *ngFor="let l of config.value">{{l == 'Y' ? 'Yes' : 'No'}} </span>
