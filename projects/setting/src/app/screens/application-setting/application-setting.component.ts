@@ -25,6 +25,8 @@ export class ApplicationSettingComponent implements OnInit {
     syncStudent: any;
     salaryCalc: any;
     autoCreateParentAccount: any;
+    payrollCutoff:any;
+    days: any;
 
     constructor(private settingService: SettingService,
         private roleService: RoleService,
@@ -88,10 +90,18 @@ export class ApplicationSettingComponent implements OnInit {
                 }
                 if(item['name'] === 'LOP_SALARY_CALCULATION') {
                     item['value'] = [];
-                    if (this.salaryCalc === 'Yes') {
-                        item['value'].push('Y');
+                    if (this.salaryCalc === 'Calendar Days') {
+                        item['value'].push('Calendar Days');
                     } else {
-                        item['value'].push('N');
+                        item['value'].push('Working Days');
+                    }
+                }
+                if(item['name'] === 'PAYROLL_CUTOFF_DATE') {
+                    item['value'] = [];
+                    if (this.payrollCutoff === 'Last day of Month') {
+                        item['value'].push('Last day of Month');
+                    } else {
+                        item['value'].push('Choose a days');
                     }
                 }
                 if (item['name'] === 'AUTO_CREATE_PARENT_ACCOUNT') {
@@ -139,7 +149,9 @@ export class ApplicationSettingComponent implements OnInit {
                     }  else if (item['name'] === 'SYNC_STUDENTS_WITH_ONLINE_STORE') {
                         this.syncStudent = item['value'] && item['value'][0] === 'Y' ? 'Yes' : 'No';
                     } else if (item['name'] === 'LOP_SALARY_CALCULATION') {
-                        this.salaryCalc = item['value'] && item['value'][0] === 'Y' ? 'Yes' : 'No';
+                        this.salaryCalc = item['value'] && item['value'][0] === 'Calendar Days' ? 'Calendar Days' : 'Working Days';
+                    } else if (item['name'] === 'PAYROLL_CUTOFF_DATE') {
+                        this.payrollCutoff = item['value'] && item['value'][0] === 'Last day of Month' ? 'Last day of Month' : item['value'][0];
                     } else if (item['name'] === 'AUTO_CREATE_PARENT_ACCOUNT') {
                         this.autoCreateParentAccount = item['value'] && item['value'][0] === 'Y' ? 'AutoYes' : 'AutoNo';
                     } else if (item['name'] === 'DATATABLE_SETUP_ROLL_ADMN') {
