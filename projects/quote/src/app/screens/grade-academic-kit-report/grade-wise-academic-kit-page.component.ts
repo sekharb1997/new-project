@@ -11,6 +11,8 @@ import { QuoteService } from "../../core";
 export class GradewiseAcademicKitReport implements OnInit {
 
     academicData: any = [];
+    academicYears: any = [];
+    academicYear:any;
     @ViewChild('myTable') table: any;
 
     constructor(private quoteService: QuoteService,
@@ -19,7 +21,22 @@ export class GradewiseAcademicKitReport implements OnInit {
 
     }
     ngOnInit(): void {
-        this.getAcademicKitData();
+        this.getAcademicYrData();
+    }
+
+    getAcademicYrData() {
+        this.spinner.show();
+        this.quoteService.getAcademicKitDataForSa(window.sessionStorage.getItem('orgCode')).subscribe((response:any) => {
+            this.academicYears = response;
+            this.academicYear = response.find(e=>e.recordStatus=="CURRENT");
+            this.getAcademicKitData();
+            this.spinner.hide();
+        }, (error) => {
+            this.spinner.hide();
+            if (error.status == 406) {
+                this.academicData = [];
+            }
+        });
     }
 
     getAcademicKitData() {
@@ -33,6 +50,10 @@ export class GradewiseAcademicKitReport implements OnInit {
                 this.academicData = [];
             }
         });
+    }
+
+    changeAcYr(){
+        this.getAcademicKitData();
     }
 
     download() {

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup,FormBuilder, Validators } from '@angular/forms';
-import { DefaultDateOption, LookupService } from 'projects/common/src/lib';
+import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { CommonUtility, DefaultDateOption, ExcelExportService, LookupService } from 'projects/common/src/lib';
 import { EmployeeService } from 'projects/hr/src/app/core/service/employee.service';
 import { LookupCategory } from 'models';
 import { ActivatedRoute } from '@angular/router';
@@ -17,26 +17,25 @@ export class EnquiryReportComponent implements OnInit {
   admittedClass: string
   academicYears: string[] = [];
   lookupCategory: any = LookupCategory;
-  columnMetaInfo:any;
-  classList:any[]=[];
-  classroomId:number;
+  columnMetaInfo: any;
+  classList: any[] = [];
+  classroomId: number;
   elseBlock: boolean = false;
   isEditButton: boolean = true;
   isFormSubmitted: boolean;
-
-
-  enquiryReport:any;
-  getRowClass:any;
-  loading:boolean;
-  search:any;
-  total:number;
-  newSprints:any[]=[]
+  enquiryReport: any;
+  getRowClass: any;
+  loading: boolean;
+  search: any;
+  total: number;
+  newSprints: any[] = []
 
   constructor(
     private formBuilder: FormBuilder,
     private employeeService: EmployeeService,
     private lookupService: LookupService,
-    private activatedRoute : ActivatedRoute,
+    private activatedRoute: ActivatedRoute,
+    private exportService: ExcelExportService
   ) { }
 
   ngOnInit(): void {
@@ -47,25 +46,29 @@ export class EnquiryReportComponent implements OnInit {
 
   private createForm() {
     this.enquiryForm = this.formBuilder.group({
-      academicYear:null,
-      admittedClass:null
+      academicYear: null,
+      admittedClass: null
     });
   }
-  private getQueryData(){
+
+  private getQueryData() {
     this.activatedRoute.queryParams.subscribe(result => {
-      this.academicYear=result.academicYear;
-      this.admittedClass=result.admittedClass
+      this.academicYear = result.academicYear;
+      this.admittedClass = result.admittedClass
+      if (this.academicYear) {
+        this.sendData(this.academicYear);
+      }
       this.enquiryForm.patchValue({
         academicYear: result.academicYear,
-        admittedClass:result.admittedClass
+        admittedClass: result.admittedClass
       })
-      this.employeeService.getEnquiryData(this.academicYear,this.admittedClass).subscribe((res:any)=>{
-        this.enquiryReport=res
+      this.employeeService.getEnquiryData(this.academicYear, this.admittedClass).subscribe((res: any) => {
+        this.enquiryReport = res
       })
-  })
-   }
-  
-   private getAcademicData() {
+    })
+  }
+
+  private getAcademicData() {
     const params = {
       includeFutureYears: true
     };
@@ -78,21 +81,37 @@ export class EnquiryReportComponent implements OnInit {
       }
     );
   }
-  
+
   setColumnConfig(column) {
     this.columnMetaInfo = column;
   }
-  download(){
 
+  download() {
+    const data: any[] = this.enquiryReport.map((x, index) => {
+      const temp = {
+        "S.No": index + 1,
+        "Student Name": x['studentFullName'],
+        "Admitted/Enquired Class": x["admittedClass"],
+        'Enquiry Date': x["enquiryDate"],
+        "Status": x["enquiryStatus"],
+        "Next Followup Date": x["nextFollowUpDate"],
+        "Primary Contact Name": x["contactDTO"]?.primaryName,
+        "Primary Contact Mobile": x["contactDTO"]?.primaryMobile,
+      };
+      return temp;
+    });
+    this.exportService.exportAsExcelFile(data, "Year and Class Wise Enquiry Report");
   }
-  sendEnquiryReport(){
-    this.employeeService.getEnquiryData(this.enquiryForm.value.academicYear,this.enquiryForm.value.admittedClass).subscribe((res:any)=>{
-      this.enquiryReport=res
+
+  sendEnquiryReport() {
+    this.employeeService.getEnquiryData(this.enquiryForm.value.academicYear, this.enquiryForm.value.admittedClass).subscribe((res: any) => {
+      this.enquiryReport = res
     })
   }
-  sendData(data:any){
+
+  sendData(data: any) {
     this.employeeService.getClassroomId(data).subscribe((res) => {
-        this.classList=res
+      this.classList = res
     })
   }
 }

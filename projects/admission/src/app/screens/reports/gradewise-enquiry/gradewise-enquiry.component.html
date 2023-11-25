@@ -2,80 +2,84 @@
   <div class="container-fluid">
     <div class="app-box filter-panel">
       <div class="col-sm-2">
-          <ng-select [items]="academicYears" [(ngModel)]="academicYear" placeholder="Select Academic Year"
-              [multiple]="false">
-          </ng-select>
+        <ng-select [items]="academicYears" [(ngModel)]="academicYear" placeholder="Select Academic Year"
+          [multiple]="false">
+        </ng-select>
       </div>
       <div class="col-sm-2">
-          <button class="app-btn outline" (click)="filterChanged()"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+        <button class="app-btn outline" (click)="filterChanged()"><i class="fa fa-arrow-right"
+            aria-hidden="true"></i>&nbsp;Submit</button>
       </div>
       <div class="col-sm-8"></div>
-  </div>
-  <div class="app-box mb-5"  *ngIf="gradewiseReport && gradewiseReport.length > 0; else elseBlock">
-    <div class="row title-row">
-      <div class="col-m-2">
-        <span class="title">Grade Wise Enquiry Report</span>
-      </div>
- 
-      <div class="col">
-        <div class="row filter-inputs justify-content-end">
-          <div class="mr-3">
-          </div>
-          <div class="mr-3">
-            <button class=" app-btn float-right" type="button" (click)="download()">
-              <i class="fa fa-download" aria-hidden="true"></i>&nbsp;Download</button>
+    </div>
+    <div class="app-box mb-5" *ngIf="gradewiseReport && gradewiseReport.length > 0; else elseBlock">
+      <div class="row title-row">
+        <div class="col-m-2">
+          <span class="title">Grade Wise Enquiry Report</span>
+        </div>
+
+        <div class="col">
+          <div class="row filter-inputs justify-content-end">
+            <div class="mr-3">
+            </div>
+            <div class="mr-3">
+              <button class=" app-btn float-right" type="button" (click)="download()">
+                <i class="fa fa-download" aria-hidden="true"></i>&nbsp;Download</button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    <ngx-datatable id="allocation_report_1" #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
-    [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="gradewiseReport"
-    [externalPaging]="false" >
-    <ngx-datatable-column [flexGrow]="0.4" name="S.No">
-        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+      <ngx-datatable id="allocation_report_1" #aksharTable class="material" [virtualization]="false" [scrollbarH]="true"
+        columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="gradewiseReport"
+        [externalPaging]="false">
+        <ngx-datatable-column [flexGrow]="0.4" name="S.No">
+          <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
             {{ rowIndex + 1 }}
-        </ng-template>
-    </ngx-datatable-column>
-          <ngx-datatable-column [flexGrow]="1" name="Classroom Name" >
-            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
-                {{ row.classroomName }}
-            </ng-template>
-          </ngx-datatable-column>
-          <ngx-datatable-column [flexGrow]="1" name="Dropped" >
-            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
-                {{ row.enquiryStatus.Dropped }}
-            </ng-template>
-          </ngx-datatable-column>
-          <ngx-datatable-column [flexGrow]="1" name="Followup" >
-            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
-                {{ row.enquiryStatus.Followup }}
-            </ng-template>
-          </ngx-datatable-column>
-          <ngx-datatable-column [flexGrow]="1" name="InProgress" >
-            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
-                {{ row.enquiryStatus.InProgress }}
-            </ng-template>
-          </ngx-datatable-column>
-          <ngx-datatable-column [flexGrow]="1" name="Admitted" >
-            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
-                {{ row.enquiryStatus.Admitted }}
-            </ng-template>
-          </ngx-datatable-column>
-          <ngx-datatable-column [flexGrow]="1" name="New" >
-            <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
-                {{ row.enquiryStatus.New }}
-            </ng-template>
-          </ngx-datatable-column>
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column [flexGrow]="1" name="Grade">
+          <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+            {{ row.courseName }}
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column [flexGrow]="1" name="Section">
+          <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+            {{ row.classroomName }}
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column [flexGrow]="1" name="Dropped">
+          <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+            {{ row.enquiryStatus.Dropped }}
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column [flexGrow]="1" name="Followup">
+          <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+            {{ row.enquiryStatus.Followup }}
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column [flexGrow]="1" name="InProgress">
+          <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+            {{ row.enquiryStatus.InProgress }}
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column [flexGrow]="1" name="Admitted">
+          <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+            {{ row.enquiryStatus.Admitted }}
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column [flexGrow]="1" name="New">
+          <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+            {{ row.enquiryStatus.New }}
+          </ng-template>
+        </ngx-datatable-column>
       </ngx-datatable>
- </div>      
-<ng-template #elseBlock>
+    </div>
+    <ng-template #elseBlock>
       <div class="app-box mb-5 empty-punch">
-          <img src="assets/images/empty-punch.png" alt="Empty Punch" />
-          <p class="empty-message">Please enter filter to view the records.</p>
+        <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+        <p class="empty-message">Please enter filter to view the records.</p>
       </div>
-  </ng-template>
+    </ng-template>
   </div>
- 
+
 </section>
-
-

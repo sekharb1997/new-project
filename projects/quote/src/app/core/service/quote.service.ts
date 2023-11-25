@@ -69,6 +69,42 @@ export class QuoteService extends CRUDService<any> {
         return this.baseService.get(`${APIConstant.allPreferences}` + "?category=" + catergory);
     }
 
+    getPendingPublishersSchool() {
+        return this.baseService.get(`${APIConstant.pendingPublishersSchool}`);
+    }
+
+    addPublisher(pendingObj) {
+        return this.baseService.post(`${APIConstant.actionPublisherAcceptReject}`,pendingObj);
+    }
+
+    updatePublisherAcceptReject(pendingObj) {
+        return this.baseService.put(`${APIConstant.actionPublisherAcceptReject}`,pendingObj);
+    }
+
+    getPendingPublishers(schools) {
+        return this.baseService.post(`${APIConstant.pendingPublishers}`,schools);
+    }
+
+    getPendingTextBooksSchool() {
+        return this.baseService.get(`${APIConstant.pendingTextbooksSchool}`);
+    }
+
+    addTextBooksAccept(pendingObj) {
+        return this.baseService.post(`${APIConstant.actionTextbookAcceptReject}`,pendingObj);
+    }
+
+    updateTextBooksAccept(textbookFollowupId,pendingObj) {
+        return this.baseService.put(`${APIConstant.actionTextbookAccept}?textbookFollowupId=${textbookFollowupId}`,pendingObj);
+    }
+
+    updateTextBooksReject(textbookFollowupId) {
+        return this.baseService.put(`${APIConstant.actionTextbookReject}?textbookFollowupId=${textbookFollowupId}`,null);
+    }
+
+    getPendingTextBooks(schools) {
+        return this.baseService.post(`${APIConstant.pendingTextbooks}`,schools);
+    }
+
     getTextbookDetails(courseName, subjectName, selectedPublisher) {
         const request = {
             className: courseName,
@@ -263,6 +299,9 @@ export class QuoteService extends CRUDService<any> {
 
     getAcademicKitData() {
         return this.baseService.get(`${APIConstant.academicKitData}`);
+    }
+    getAcademicKitDataForSa(schoolCd) {
+        return this.baseService.get(`${APIConstant.academicKitDataSA}?schoolCd=${schoolCd}`);
     }
 
     getStrengthVersions() {

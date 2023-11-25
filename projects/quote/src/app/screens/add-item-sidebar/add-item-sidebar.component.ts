@@ -5,6 +5,9 @@ import { BsModalRef } from 'ngx-bootstrap/modal';
 import { Subject } from 'rxjs/internal/Subject';
 import { Catergory, QuoteService } from '../../core';
 import { ToastrService } from 'ngx-toastr';
+import { LookupCategory } from 'models';
+import { AddTextbookComponent } from './add-textbook/add-textbook.component';
+import { AddPublisherComponent } from './add-publisher/add-publisher.component';
 
 @Component({
     selector: 'add-item-sidebar',
@@ -50,17 +53,19 @@ export class AddItemSidebar implements OnInit {
     showDiscountError: boolean = false;
     showQuantityError: boolean = false;
     showDiscountValueError: boolean = false;
-
+    lookupCategory: any = LookupCategory;
+    AddTextbookComponent = AddTextbookComponent;
+    AddPublisherComponent = AddPublisherComponent;
 
     constructor(private formBuilder: FormBuilder,
         private quoteService: QuoteService,
         private bsModalRef: BsModalRef,
         private toaster: ToastrService) {
-
+            this.createForm();
     }
 
     ngOnInit(): void {
-        this.createForm();
+        
         if (this.productType == "Textbooks") {
             if (this.productType == 'Textbooks') {
                 this.quoteService.getPreferencesByCategory(this.selectedCourse?.courseName).subscribe((response) => {
@@ -92,7 +97,7 @@ export class AddItemSidebar implements OnInit {
             textbookName: [null, [Validators.required]],
             mrp: [null, [Validators.required]],
             studentDiscount: [null, [Validators.required]],
-            aksharProposedDiscount: [0,],
+            aksharProposedDiscount: [0,[Validators.min(1), Validators.required]],
             notebookType: [this.notebookType, [Validators.required]],
             brand: [null, [Validators.required]],
             pages: [null, [Validators.required]],
@@ -129,7 +134,7 @@ export class AddItemSidebar implements OnInit {
         }
         if (this.productType == "Stationery") {
             this.addItemForm.get('mrp').setValue(this.selectedItem?.mrp);
-            this.addItemForm.get('studentDiscount').setValue(this.selectedItem?.mrp);
+            //this.addItemForm.get('studentDiscount').setValue(this.selectedItem?.mrp);
             this.selectedStationeryProduct['sku'] = this.selectedItem?.sku;
             this.selectedStationeryProduct['maxSchoolDiscount'] = this.selectedItem?.maxSchoolDiscount;
             this.selectedStationeryProduct['aksharDiscount'] = this.selectedItem?.aksharDiscount;
@@ -139,8 +144,10 @@ export class AddItemSidebar implements OnInit {
         this.addItemForm.patchValue(this.selectedItem);
     }
 
-    private getPreferedPublishers() {
-        this.quoteService.getPreferedPublishers(Catergory.Publisher).subscribe((response) => {
+    getPreferedPublishers() {
+        this.quoteService.getPreferedPublishers(Catergory.Publisher).subscribe((response:any) => {
+
+            response = response.map(e=>({...e,key:e.id,value:e.name}));
 
             this.publisherPreferenesList = response;
         }, (error) => {
@@ -163,7 +170,10 @@ export class AddItemSidebar implements OnInit {
         const courseName = this.selectedCourse.courseName;
 
         if (selectedPublisher && subjectName && courseName) {
-            this.quoteService.getTextbookDetails(courseName, subjectName, selectedPublisher).subscribe((response) => {
+            this.quoteService.getTextbookDetails(courseName, subjectName, selectedPublisher).subscribe((response:any) => {
+                
+                response = response.map(e=>({...e,key:e.id,value:e.textbookName}));
+
                 this.textbookDetails = response;
 
             }, (error) => {
@@ -191,11 +201,11 @@ export class AddItemSidebar implements OnInit {
         this.bsModalRef.hide();
     }
     selectedTextBooks(textbook) {
-
-        this.selectedTextBook = textbook;
+        //console.log('textbook',textbook)
+        this.selectedTextBook = this.textbookDetails.find(e=>e.textbookName == textbook)//textbook;
 
         this.addItemForm.get('mrp').setValue(this.selectedTextBook['mrp']);
-        this.addItemForm.get('studentDiscount').setValue(this.selectedTextBook['mrp']);
+        //this.addItemForm.get('studentDiscount').setValue(this.selectedTextBook['mrp']);
         this.maxSchoolDiscount = this.selectedTextBook['maxSchoolDiscount'];
     }
 
@@ -206,7 +216,9 @@ export class AddItemSidebar implements OnInit {
         if (this.productType === 'Textbooks') {
             this.validateDiscount();
             if (!this.addItemForm.value.subjectId || !this.addItemForm.value.publisherName ||
-                !this.addItemForm.value.textbookName || !this.addItemForm.value.mrp || !this.addItemForm.value.studentDiscount
+                !this.addItemForm.value.textbookName || !this.addItemForm.value.mrp || 
+                !this.addItemForm.value.studentDiscount || !this.addItemForm.value.aksharProposedDiscount
+                
                 ){
 
                 this.isSubmitted = false;
@@ -219,6 +231,7 @@ export class AddItemSidebar implements OnInit {
                 const subjectName = subject[0]?.preferenceName;
                 const publisherId = this.getPublisherId();
                 const textbookQuotation = {
+                    productId:this.selectedTextBook.id,
                     publisherName: this.addItemForm.get('publisherName').value,
                     publisherId: publisherId,
                     sku: this.selectedTextBook['sku'],
@@ -259,7 +272,7 @@ export class AddItemSidebar implements OnInit {
             this.validateDiscount();
             if (!this.addItemForm.value.notebookType || !this.addItemForm.value.brand || !this.addItemForm.value.notebookName ||
                 !this.addItemForm.value.size || !this.addItemForm.value.pages || !this.addItemForm.value.mrp ||
-                !this.addItemForm.value.quantity || !this.addItemForm.value.studentDiscount 
+                !this.addItemForm.value.quantity || !this.addItemForm.value.studentDiscount || !this.addItemForm.value.aksharProposedDiscount
                 ){
                     console.log(" -- > false  "); 
                 this.isSubmitted = false;
@@ -303,7 +316,7 @@ export class AddItemSidebar implements OnInit {
             this.validateDiscount();
             if (!this.addItemForm.value.itemType || !this.addItemForm.value.brand ||
                 !this.addItemForm.value.productName ||
-                !this.addItemForm.value.quantity || !this.addItemForm.value.studentDiscount 
+                !this.addItemForm.value.quantity || !this.addItemForm.value.studentDiscount  || !this.addItemForm.value.aksharProposedDiscount
                 ){
 
                 this.isSubmitted = false;
@@ -484,7 +497,7 @@ export class AddItemSidebar implements OnInit {
         this.selectedStationeryProduct = product;
         const mrp = product.mrp;
         this.addItemForm.get('mrp').setValue(mrp);
-        this.addItemForm.get('studentDiscount').setValue(mrp);
+        //this.addItemForm.get('studentDiscount').setValue(mrp);
 
     }
 
@@ -492,7 +505,7 @@ export class AddItemSidebar implements OnInit {
         this.notebookDetails = notebook;
         const mrp = notebook.mrp;
         this.addItemForm.get('mrp').setValue(mrp);
-        this.addItemForm.get('studentDiscount').setValue(mrp);
+        //this.addItemForm.get('studentDiscount').setValue(mrp);
 
     }
 
@@ -528,15 +541,15 @@ export class AddItemSidebar implements OnInit {
         {
             this.showDiscountError = false;
         }
-        if(inputDiscount <0)
-        {
-            this.isSubmitted = false; 
-            this.showDiscountValueError = true;
-        }
-        else
-        {
-            this.showDiscountValueError = false;
-        }
+        // if(inputDiscount <0)
+        // {
+        //     this.isSubmitted = false; 
+        //     this.showDiscountValueError = true;
+        // }
+        // else
+        // {
+        //     this.showDiscountValueError = false;
+        // }
 
         if (inputDiscount > maxSchoolDiscount) {
             this.showExceedError = true;

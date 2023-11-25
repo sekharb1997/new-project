@@ -35,6 +35,15 @@
                 
             </accordion-group> 
 
+            <accordion-group *ngIf="securityRights('CURRENT_STRENGTH_VIEW')">
+                <button class="btn btn-link btn-block report-header  clearfix" 
+                accordion-heading type="button" (click)="reportClick(reports.StudentStrength, $event)">
+                    <div class="pull-left float-left">Student Strength</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                
+            </accordion-group> 
+
          </accordion>
     </div>
 </div>

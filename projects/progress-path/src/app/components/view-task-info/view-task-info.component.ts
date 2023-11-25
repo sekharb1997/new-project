@@ -72,7 +72,31 @@ export class ViewTaskInfoComponent implements OnInit {
         defaultFontName: 'Arial',
         showToolbar: true,
         toolbarHiddenButtons: [
-            ['bold']
+            ['undo',
+            'redo',
+            'bold',
+            'italic',
+            'underline',
+            'strikeThrough',
+            'subscript',
+            'superscript',
+            'indent',
+            'outdent',
+            'heading',
+            'fontName'],
+            [
+                'fontSize',
+                'textColor',
+                'backgroundColor',
+                'customClasses',
+                'link',
+                'unlink',
+                'insertImage',
+                'insertVideo',
+                'insertHorizontalRule',
+                'removeFormat',
+                'toggleEditorMode'
+              ]
         ],
         customClasses: [
             {

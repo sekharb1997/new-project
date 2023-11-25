@@ -1,0 +1,53 @@
+<section>
+    <div class="container-fluid  ">
+        
+        <div class="app-box mb-5">
+            <div class="title-row">
+                <span class="title">
+                    Publisher Work List
+                </span>
+                <div class="col-3 d-flex">
+                </div>
+            </div>
+            <div *ngIf="securityRights('SA_PUBLISHER_WORKLIST_VIEW')">
+                <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+                    [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="pubworkData"
+                    selectionType="single" [count]="total">
+                    <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="schoolId">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ rowIndex + 1 }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="2" name="Publisher Name" prop="publisherName"></ngx-datatable-column>
+                    
+                    <ngx-datatable-column [flexGrow]="2" name="School Name" prop="schoolName"></ngx-datatable-column>
+                    
+                    <ngx-datatable-column [flexGrow]="2" name="Status" prop="status"></ngx-datatable-column>
+                    
+                    <ngx-datatable-column [flexGrow]="1.2" name="Actions" prop="id" [sortable]="false">
+                        <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                            <button class="app-icon-button outline" (click)="approvePublisher(row)" *ngIf="securityRights('SA_PUBLISHER_WORKLIST_APPROVE')">
+                                <i class="fa fa-check"></i>Approve
+                            </button>
+                            <button type="button" [swal]="deleteSwal"
+                                (confirm)="deletePublisher(deleteConfirmSwal, row)"
+                                class="app-icon-button danger" *ngIf="securityRights('SA_PUBLISHER_WORKLIST_REJECT')">
+                                <i class="fa fa-close"></i>Reject
+                            </button>
+                        </ng-template>
+                    </ngx-datatable-column>
+                    
+                </ngx-datatable>
+            </div>
+        </div>
+    </div>
+</section>
+
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, Reject it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Rejected!" [allowOutsideClick]="false" text="Pending Publisher has been rejected."
+    icon="success">
+</swal>

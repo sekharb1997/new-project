@@ -22,7 +22,7 @@
             </div>
             <div class="col-sm-5"></div>
         </div>
-        <div class="row stats" *ngIf="stats?.length > 0">
+        <div class="row stats" style="margin-left: 2rem; margin-right: 2rem;" *ngIf="stats?.length > 0">
             <div class="col-sm-3" *ngFor="let stat of stats;">
                 <div class="card text-white mb-3" [ngStyle]="{'background-color' : stat.color}" role="button">
                     <div class="card-body">

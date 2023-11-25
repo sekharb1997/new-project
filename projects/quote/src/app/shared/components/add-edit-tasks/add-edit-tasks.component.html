@@ -9,41 +9,60 @@
     <div class="modal-body form-body">
         <div class="form-row">
             <div class="row col-12 mb-3">
-                <label for="templateName">Task Title</label>
-                <input id="templateName" type="text" class="form-control" placeholder="Template Name" formControlName="title">
+                <label for="templateName">Task Title <span class="required"></span></label>
+                <input id="templateName" type="text" class="form-control" placeholder="Template Name"
+                    formControlName="title">
+                <validation-message [control]="taskForm.controls.title" message="Title"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
             </div>
             <div class="row col-12 mb-3">
-                <label for="templateName">Description</label>
-                <input id="templateName" type="text" class="form-control" placeholder="Template Name" formControlName="description">
+                <label for="templateName">Description <span class="required"></span></label>
+                <input id="templateName" type="text" class="form-control" placeholder="Description"
+                    formControlName="description">
+                <validation-message [control]="taskForm.controls.description" message="Description"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
             </div>
             <div class="row col-12 mb-3">
-                <label for="templateName">Responsbile Department</label>
+                <label for="templateName">Responsbile Department <span class="required"></span></label>
                 <!-- <ng-select [items]="groupByList" class="class1" bindLabel="label" bindValue="value" formControlName="departmentName"
                 placeholder="Select notification type" (change)="onGroupChange($event)"></ng-select> -->
-                <input id="templateName" type="text" class="form-control" placeholder="Department Name" formControlName="departmentName">
+                <!-- <input id="templateName" type="text" class="form-control" placeholder="Department Name"
+                    formControlName="departmentName"> -->
+                <ng-select id="templateName" class="class1" [items]="departmentOptions" formControlName="departmentName" placeholder="Select Department"
+                    bindLabel="value" bindValue="value">
+                </ng-select>
+                <validation-message [control]="taskForm.controls.departmentName" message="Department Name"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
             </div>
             <div class="row col-12 mb-3">
-                <label for="templateName">Responsbile Party</label>
+                <label for="templateName">Responsbile Party <span class="required"></span></label>
                 <!-- <ng-select [items]="groupByList" class="class1" bindLabel="label" bindValue="value" formControlName="responsibleParty"
                 placeholder="Select notification type" (change)="onGroupChange($event)"></ng-select> -->
-                <ng-select [items]="receipent" class="class1" bindLabel="label" bindValue="value" formControlName="responsibleParty"
-                      placeholder="Select Receipent party"></ng-select>
+                <ng-select [items]="receipent" class="class1" bindLabel="label" bindValue="value"
+                    formControlName="responsibleParty" placeholder="Select Receipent party"></ng-select>
+                <validation-message [control]="taskForm.controls.responsibleParty" message="Responsbile Party"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
             </div>
             <div class="row col-12 mb-3">
-                <label for="templateName">Deadline</label>
-                <input id="templateName" type="text" class="form-control" placeholder="Deadline" formControlName="deadlineInDays">
+                <label for="templateName">Deadline <span class="required"></span></label>
+                <input id="templateName" type="number" class="form-control" placeholder="Deadline"
+                    formControlName="deadlineInDays">
+                <validation-message [control]="taskForm.controls.deadlineInDays" message="Deadline"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
             </div>
-         </div>
+        </div>
         <div>
         </div>
     </div>
 
     <div class="modal-footer">
-        <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="button" (click)="close()" class="app-btn  outline"><i
+                class="fa fa-times"></i>&nbsp;Cancel</button>
         <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
     </div>
     <!-- Modal footer end -->
 </form>
 
-<swal #issueSwal title="" [allowOutsideClick]="false" text="Task has been {{isEdit ? 'updated': 'added' }} successfully." icon="success" (close)="saveClose()">
+<swal #issueSwal title="" [allowOutsideClick]="false"
+    text="Task has been {{isEdit ? 'updated': 'added' }} successfully." icon="success" (close)="saveClose()">
 </swal>

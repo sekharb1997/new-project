@@ -249,9 +249,9 @@ ngx-datatable {
 .app-box {
     box-shadow: 0px 0px 16px rgba(91, 80, 255, 0.2);
     background: white;
-    
-        margin-left: 3%;
-        max-width: 97%;
+
+    margin-left: 3%;
+    max-width: 97%;
 
     .title-row {
         padding: 1em;
@@ -391,6 +391,16 @@ ngx-datatable {
         height: 120px;
         width: auto;
         max-width: 100%;
+    }
+}
+
+.form-body-normal {
+    .form-group {
+        .ng-select {
+            .ng-select-container {
+                border: 1px solid rgba(0, 0, 0, 0.2)
+            }
+        }
     }
 }
 
@@ -647,7 +657,7 @@ button+button {
             top: 11px;
         }
 
-        .fa.fa-search{
+        .fa.fa-search {
             position: absolute;
             top: 11px;
             left: 20px;
@@ -917,6 +927,7 @@ ngx-datatable {
             &:before {
                 content: none;
             }
+
             &:after {
                 content: none;
             }
@@ -931,6 +942,7 @@ ngx-dropdown-treeview {
         }
     }
 }
+
 .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
     font-size: 14px;
     line-height: 17px;
@@ -939,14 +951,17 @@ ngx-dropdown-treeview {
 .today-class {
     background-color: lightgrey;
 }
+
 .cursor-pointer {
     cursor: pointer;
 }
+
 .lock-screen {
     box-shadow: 0px 0px 16px rgb(91 80 255 / 20%);
     background: white;
     margin: 0px 20px;
 }
+
 .empty-punch {
     min-height: 300px;
     display: flex;
@@ -973,21 +988,23 @@ ngx-dropdown-treeview {
 
 .fa {
     cursor: pointer;
-    &.fa-times,&.fa-search{
+
+    &.fa-times,
+    &.fa-search {
         padding: 0px 7px;
         font-size: 16px;
         margin-left: -10px;
     }
 
-    &.fa-plus{
+    &.fa-plus {
         // color: #fff !important;
         // don't target any class directly, have a main class then apply styles to it
         margin-right: 5px;
     }
 }
 
-.btn-add-school{
-    .fa{
+.btn-add-school {
+    .fa {
         color: #5B50FF !important;
     }
 }

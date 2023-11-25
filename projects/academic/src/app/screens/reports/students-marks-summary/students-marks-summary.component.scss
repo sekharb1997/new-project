@@ -79,3 +79,21 @@
 .class1{
     margin-left: 38px;
 }
+.table-scroll {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    font-size: 12px;
+}
+tr {
+    text-align: center;
+}
+.column {
+    margin: 5px 0px;
+}
+thead {
+    background-color: #f2f2f2
+}
+.even-row {
+    background-color: #f9f9f9;
+}

@@ -36,9 +36,15 @@ import { SystemAdminCustomerDetailedReport } from "./sa-customer-detailed-report
 import { MilestoneSetupComponent } from "./milestone-setup/milestone-setup.component";
 import { OnBoardingComponent } from "./onboarding/onboarding.component";
 import { AddEditOnBoardingComponent } from "./onboarding/add-edit/add-edit.component";
+import { PublisherWorkListComponent } from "./publisher-worklist/publisherworklist.component";
+import { TextbookworkListComponent } from "./textbook-worklist/textbookworklist.component";
+import { ApprovePublisherComponent } from "./publisher-worklist/approve-publisher/approve-publisher.component";
+import { ApproveTextbookComponent } from "./textbook-worklist/approve-textbook/approve-textbook.component";
 import { AcademicYearSetupListComponent } from "./academic-year-setup/list/list.component";
 import { AddEditAcademicYearSetupComponent } from "./academic-year-setup/academic-year-add-edit-popup/academic-year-add-edit-popup.component";
 import { AddEditChangeCurrentYearComponent } from "./academic-year-setup/change-current-year-popup/change-current-year-add-edit-popup.component";
+import { AddTextbookComponent } from "./add-item-sidebar/add-textbook/add-textbook.component";
+import { AddPublisherComponent } from "./add-item-sidebar/add-publisher/add-publisher.component";
 
 const routes: Routes = [
     {
@@ -51,6 +57,8 @@ const routes: Routes = [
                 path: "onboarding",
                 loadChildren: () => import("./onboarding/onboarding.module").then(m => m.OnBoardingModule),
             },
+            { path: "publisherwork/list", component: PublisherWorkListComponent},
+            { path: "textbookwork/list", component: TextbookworkListComponent},
             // { path: "onboarding", component: OnBoardingComponent },
             { path: "publisher-preferences", component: PublisherPreferenceComponent ,canActivate:[QuotationGuard]},
             { path: "notebook-preferences", component: NoteBookPreferenceComponent },
@@ -117,9 +125,15 @@ export const ScreensComponents = [
     SystemAdminOrderSummaryReport,
     SystemAdminCustomerSummaryReport,
     SystemAdminCustomerDetailedReport,
+    PublisherWorkListComponent,
+    TextbookworkListComponent,
+    ApprovePublisherComponent,
+    ApproveTextbookComponent,
     AddEditAcademicYearSetupComponent,
     AddEditChangeCurrentYearComponent,
-    AcademicYearSetupListComponent
+    AcademicYearSetupListComponent,
+    AddTextbookComponent,
+    AddPublisherComponent,
 ];
 
 export const ScreensEntryComponents = [];
