@@ -26,6 +26,10 @@ export class QuoteService extends CRUDService<any> {
         return this.baseService.put(`${APIConstant.changeCurrentYear}`,data);
     }
 
+    copyFromPrevYear(academicYear:any): Observable<any[]>{
+        return this.baseService.post(`${APIConstant.copyFromPrevYear}?academicYear=${academicYear}`,{});
+    }
+
     add(data: any): Observable<any> {
         return this.baseService.post<any>(APIConstant.futureAcademicYears, data);
     }
@@ -87,6 +91,10 @@ export class QuoteService extends CRUDService<any> {
 
     getPendingTextBooksSchool() {
         return this.baseService.get(`${APIConstant.pendingTextbooksSchool}`);
+    }
+
+    addPendingTextBooksSchool(pendingObj) {
+        return this.baseService.post(`${APIConstant.pendingTextbooksList}`,pendingObj);
     }
 
     addTextBooksAccept(pendingObj) {

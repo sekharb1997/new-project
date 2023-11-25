@@ -1,0 +1,11 @@
+<form class="row form-body" novalidate [formGroup]="group" (submit)="submit()">
+    <div class="col-12 form-group">
+        <ng-select [items]="academicYearData" formControlName="academicYear" 
+                    placeholder="Select Previous Academic Year"
+                    bindLabel="academicYear" bindValue="academicYear">
+        </ng-select>
+    </div>
+    <div class="col-12 my-2 ">
+        <button class="app-btn float-right" [disabled]="group.invalid" type="submit"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+    </div>
+</form>

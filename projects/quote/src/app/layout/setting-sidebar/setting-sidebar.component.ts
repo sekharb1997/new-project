@@ -5,7 +5,8 @@ enum Reports {
     GradeSetup = 'grade-sku-setup',
     milestone = 'milestone-setup',
     AcadenicYearSetup = 'academic-year-setup',
-    StudentStrength = 'course-strength'
+    StudentStrength = 'course-strength',
+    copyFromPreviousYear = 'copy-from-previous-year'
 }
 @Component({
     selector: 'setting-sidebar',

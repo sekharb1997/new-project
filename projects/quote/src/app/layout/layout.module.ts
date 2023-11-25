@@ -5,12 +5,14 @@ import { AccordionModule } from 'ngx-bootstrap/accordion';
 import { ReportSideBarComponent } from './report-sidebar';
 import { SettingsSideBarComponent } from './setting-sidebar';
 import { CommonModule } from '@angular/common';
+import { CopyFromPreviousYearComponent } from './setting-sidebar/copy-from-previous-year/copy-from-previous-year.component';
 
 const shared = [HeaderBarComponent, ReportSideBarComponent, SettingsSideBarComponent];
 
 @NgModule({
     declarations: [
-        ...shared
+        ...shared,
+        CopyFromPreviousYearComponent
     ],
     imports: [
         CommonModule,
