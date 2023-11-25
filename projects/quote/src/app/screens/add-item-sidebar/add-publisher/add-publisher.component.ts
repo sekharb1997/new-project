@@ -128,24 +128,32 @@ export class AddPublisherComponent implements OnInit {
         const pubForm = { ...this.pubForm.value };
         pubForm.schoolCode = window.sessionStorage.getItem('orgCode');
         pubForm.schoolName = window.sessionStorage.getItem('school');
-        
+
         const textbookfollowup = [];
-        pubForm.textbookFormArray.forEach(e=>{
-            const obj = {...e};
+        pubForm.textbookFormArray.forEach(e => {
+            const obj = { ...e };
             obj.executiveContact = pubForm.executiveContact;
             obj.executiveName = pubForm.executiveName;
             obj.publisherName = pubForm.publisherName;
             obj.supplierName = pubForm.publisherName;
+            obj.schoolCode = window.sessionStorage.getItem('orgCode');
+            obj.schoolName = window.sessionStorage.getItem('school');
+            obj.courseName = this.courses.find(f => e.courseId === f.courseId).courseName;
+            obj.subjectName = this.subjects.find(f => e.id === f.subjectId).name;
 
-            obj.courseName = this.courses.find(f=>e.courseId === f.courseId).courseName;
-            obj.subjectName = this.subjects.find(f=>e.id === f.subjectId).name;
-            
             textbookfollowup.push(obj);
         })
 
-        this.quoteService.addPendingTextBooksSchool(textbookfollowup).subscribe((res: any[]) => {
-            this.spinner.hide();
-            modal.fire();
+        delete pubForm.textbookFormArray;
+
+        this.quoteService.addPublisher(pubForm).subscribe((res: any[]) => {
+            this.quoteService.addPendingTextBooksSchool(textbookfollowup).subscribe((res: any[]) => {
+                this.spinner.hide();
+                modal.fire();
+            }, err => {
+                this.toastr.error(err.error.message, err?.error?.status);
+                this.spinner.hide();
+            })
         }, err => {
             this.toastr.error(err.error.message, err?.error?.status);
             this.spinner.hide();
