@@ -111,8 +111,8 @@ export class ExaminationService extends CRUDService<Exam> {
     return this.baseService.post(`${APIConstant.predictedSchedule}`, data);
   }
 
-  getHolidays(date) {
-    return this.baseService.get<any>(`${APIConstant.getHolidays}?date=${date}`);
+  getHolidays(date, classroomId) {
+    return this.baseService.get<any>(`${APIConstant.getHolidays}?classroomId=${classroomId}&date=${date}`);
   }
 
   getStudentMarks(examId: any, classroomId: number) {
