@@ -541,15 +541,15 @@ export class AddItemSidebar implements OnInit {
         {
             this.showDiscountError = false;
         }
-        if(inputDiscount <0)
-        {
-            this.isSubmitted = false; 
-            this.showDiscountValueError = true;
-        }
-        else
-        {
-            this.showDiscountValueError = false;
-        }
+        // if(inputDiscount <0)
+        // {
+        //     this.isSubmitted = false; 
+        //     this.showDiscountValueError = true;
+        // }
+        // else
+        // {
+        //     this.showDiscountValueError = false;
+        // }
 
         if (inputDiscount > maxSchoolDiscount) {
             this.showExceedError = true;
