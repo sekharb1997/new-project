@@ -27,6 +27,7 @@ export class ApplicationSettingComponent implements OnInit {
     autoCreateParentAccount: any;
     payrollCutoff:any;
     days: any;
+    isDay = false;
 
     constructor(private settingService: SettingService,
         private roleService: RoleService,
@@ -101,7 +102,13 @@ export class ApplicationSettingComponent implements OnInit {
                     if (this.payrollCutoff === 'Last day of Month') {
                         item['value'].push('Last day of Month');
                     } else {
-                        item['value'].push('Choose a days');
+                        if(this.days == null || this.days == '') {
+                            this.isDay = true;
+                            return;
+                        } else {
+                            this.isDay = false;
+                        }
+                        item['value'].push('Choose a days' + this.days);
                     }
                 }
                 if (item['name'] === 'AUTO_CREATE_PARENT_ACCOUNT') {
@@ -152,6 +159,11 @@ export class ApplicationSettingComponent implements OnInit {
                         this.salaryCalc = item['value'] && item['value'][0] === 'Calendar Days' ? 'Calendar Days' : 'Working Days';
                     } else if (item['name'] === 'PAYROLL_CUTOFF_DATE') {
                         this.payrollCutoff = item['value'] && item['value'][0] === 'Last day of Month' ? 'Last day of Month' : item['value'][0];
+                        if(item['value'] && item['value'][0] !== 'Last day of Month') {
+                            let day = item['value'][0].split(' ')[2];
+                            this.days = day.substring(4, day.length);
+                            this.payrollCutoff = item['value'][0].substring(0, item['value'][0].length - this.days.length)
+                        }
                     } else if (item['name'] === 'AUTO_CREATE_PARENT_ACCOUNT') {
                         this.autoCreateParentAccount = item['value'] && item['value'][0] === 'Y' ? 'AutoYes' : 'AutoNo';
                     } else if (item['name'] === 'DATATABLE_SETUP_ROLL_ADMN') {
