@@ -255,29 +255,29 @@ export class AdmissionMakePaymentComponent implements OnInit {
   }
 
   headChangeEvent(term: any, i: number) {
-    if (term?.studentFeeId) {
-      if (this.paymentsList?.value?.length > 0) {
-        let isExist = false;
-        for (const payment of this.paymentsList?.value) {
-          if (payment?.studentFeeId === term?.studentFeeId) {
-            isExist = true;
-          }
-        }
-        if (isExist) {
-          this.paymentsList.controls[i].patchValue({
-            studentFeeId: null,
-            paymentAmount: null,
-            dueAmount: null,
-            feeHead: null,
-            feeTerm: null
-          })
-          this.paymentsList.controls[i].setErrors({ isDuplicate: true })
-          return;
-        }
-      }
-    } else {
-      return;
-    }
+    // if (term?.studentFeeId) {
+    //   if (this.paymentsList?.value?.length > 0) {
+    //     let isExist = false;
+    //     for (const payment of this.paymentsList?.value) {
+    //       if (payment?.studentFeeId === term?.studentFeeId) {
+    //         isExist = true;
+    //       }
+    //     }
+    //     if (isExist) {
+    //       this.paymentsList.controls[i].patchValue({
+    //         studentFeeId: null,
+    //         paymentAmount: null,
+    //         dueAmount: null,
+    //         feeHead: null,
+    //         feeTerm: null
+    //       })
+    //       this.paymentsList.controls[i].setErrors({ isDuplicate: true })
+    //       return;
+    //     }
+    //   }
+    // } else {
+    //   return;
+    // }
     this.paymentsList.controls[i].patchValue({
       studentFeeId: term?.studentFeeId,
       paymentAmount: null,

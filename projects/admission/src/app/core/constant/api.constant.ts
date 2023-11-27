@@ -28,7 +28,7 @@ export const APIConstant = {
     enquiryStatusesNeedsToFollow: `${apiPath}/admissions/enquiries/enquiryStatistics/needToFollow`,
     admissionFeeSetting: `${apiPath}/admissions/feeSettings`,
     admissionFeeBySchoolCode: `${apiPath}/admissions/feeSettings/bySchoolCode`,
-    feeHeadsForPayment: `${apiPath}/finance/fee-setup/terms`
+    feeHeadsForPayment: `${apiPath}/finance/fee-setup/admissionFeeHead/dropdown`
 };
 
 export const PublicAPI = [];

@@ -5,6 +5,7 @@ import { TreeviewConfig, TreeviewItem, TreeviewHelper, DropdownTreeviewComponent
 import { DropdownTreeviewSelectI18n } from './dropdown-treeview-select-i18n';
 import { CommonUtility, LookupService } from 'projects/common/src/public-api';
 import { AdmissionService } from '@admission-core';
+import { Tree } from 'models';
 
 @Component({
     selector: 'app-enquiry-single-head',
@@ -82,22 +83,15 @@ export class EnquirySingleHeadComponent implements OnInit, OnChanges {
         }
     }
 
-    private structureTree(result: any[], textBy: string = 'feeHead', valueBy: string = 'academicYear'): TreeviewItem[] {
+    private structureTree(result: Tree[]): TreeviewItem[] {
         return result.map(item => {
             const parent = new TreeviewItem({
-                text: '',
-                value: item,
+                text: item.text ? item.text : '',
+                value: item.value,
                 children: []
             });
-            if (textBy === 'termName') {
-                parent.text = item.feeTerm.termName
-            } else {
-                parent.text = item[textBy]
-            }
-            if (item && item.feeHeadList && item.feeHeadList.length > 0) {
-                parent.children = this.structureTree(item.feeHeadList, 'feeHead', 'feeHead');
-            } else if (item && item.feeItemList && item.feeItemList.length > 0) {
-                parent.children = this.structureTree(item.feeItemList, 'termName', 'feeTermSetupId');
+            if (item.children) {
+                parent.children = this.structureTree(item.children);
             }
 
             return parent;
