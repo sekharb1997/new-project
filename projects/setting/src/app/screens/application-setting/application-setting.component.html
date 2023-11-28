@@ -89,6 +89,46 @@
                                         <label class="custom-control-label" for="radioNo">No</label>
                                     </div>
                                 </div>
+                                <div class="col-5" *ngIf="config.name === 'LOP_SALARY_CALCULATION' && !isEdit">
+                                    <ng-container *ngIf="config.value">
+                                        <span *ngFor="let l of config.value">{{l == 'Calendar Days' ? 'Calendar Days' :
+                                            'Working Days'}} </span>
+                                    </ng-container>
+                                </div>
+                                <div class="col-5" *ngIf="config.name === 'LOP_SALARY_CALCULATION' && isEdit">
+                                    <div class="custom-control custom-radio custom-control-inline ml-3">
+                                        <input type="radio" name="salary" id="radioSalaryYes" [(ngModel)]="salaryCalc"
+                                            class="custom-control-input" [value]="'Calendar Days'" />
+                                        <label class="custom-control-label" for="radioSalaryYes">Calendar Days</label>
+                                    </div>
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                        <input type="radio" name="salary" id="radioSalaryNo" [(ngModel)]="salaryCalc"
+                                            class="custom-control-input" [value]="'Working Days'" />
+                                        <label class="custom-control-label" for="radioSalaryNo">Working Days</label>
+                                    </div>
+                                </div>
+                                <div class="col-5" *ngIf="config.name === 'PAYROLL_CUTOFF_DATE' && !isEdit">
+                                    <ng-container *ngIf="config.value">
+                                        <span *ngFor="let l of config.value">{{l}} </span>
+                                    </ng-container>
+                                </div>
+                                <div class="col-5" *ngIf="config.name === 'PAYROLL_CUTOFF_DATE' && isEdit">
+                                    <div class="custom-control custom-radio custom-control-inline ml-3">
+                                        <input type="radio" name="payroll" id="radioPayrollYes"
+                                            [(ngModel)]="payrollCutoff" class="custom-control-input"
+                                            [value]="'Last day of Month'" />
+                                        <label class="custom-control-label" for="radioPayrollYes">Last day of
+                                            Month</label>
+                                    </div>
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                        <input type="radio" name="payroll" id="radioPayrollNo"
+                                            [(ngModel)]="payrollCutoff" class="custom-control-input"
+                                            [value]="'Choose a days'" />
+                                        <label class="custom-control-label" for="radioPayrollNo">Choose a days</label>
+                                    </div>
+                                    <input type="text" [(ngModel)]="days" />
+                                    <div class="app-text-danger" *ngIf="isDay">Day is required</div>
+                                </div>
                                 <div class="col-5" *ngIf="config.name === 'SYNC_STUDENTS_WITH_ONLINE_STORE' && !isEdit">
                                     <ng-container *ngIf="config.value">
                                         <span *ngFor="let l of config.value">{{l == 'Y' ? 'Yes' : 'No'}} </span>
