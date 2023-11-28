@@ -89,7 +89,7 @@ export class CreateScheduleComponent implements OnInit {
       this.spinner.show();
       this.examinationService.getPredictedScheduleByExamId(params).subscribe(res => {
         if (res) {
-          this.examinationService.getHolidays(params.startDate).subscribe(data => {
+          this.examinationService.getHolidays(params.startDate, this.classroomId).subscribe(data => {
             this.holidays = [];
             if (data && data.length > 0) {
               data.forEach(ele => {
