@@ -1,7 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { BsModalRef } from "ngx-bootstrap/modal";
 import { Subject } from "rxjs";
-import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { FormGroup, FormBuilder, Validators, FormArray } from "@angular/forms";
 import { NgxSpinnerService } from 'ngx-spinner';
 import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
 import { DateUtility, LookupService, ValidationService } from "projects/common/src/lib";
@@ -17,11 +17,15 @@ import { Input } from "hammerjs";
 })
 export class AddPublisherComponent implements OnInit {
 
-    textbookData:any;
+    textbookData: any;
 
     pubForm: FormGroup;
     onClose: Subject<boolean> = new Subject();
-    pubworkData:any[]=[];
+    pubworkData: any[] = [];
+
+    courses: any[] = [];
+    subjects: any[] = [];
+    textbooks: any[] = [];
 
     constructor(
         private quoteService: QuoteService,
@@ -35,7 +39,26 @@ export class AddPublisherComponent implements OnInit {
     }
 
     ngOnInit() {
+        this.getSubjects();
+        this.getGrade();
         this.setFormData();
+    }
+
+    get textbookFormArray() {
+        return this.pubForm.get("textbookFormArray") as FormArray;
+    }
+
+    addTextbookFormArray() {
+        this.textbookFormArray.push(
+            this.formBuilder.group({
+                courseId: ["", Validators.required],
+                textbookName: ["", Validators.required],
+                mrp: ["", Validators.required],
+                aksharProposedDiscount: ["", Validators.required],
+                studentDiscount: ["", Validators.required],
+                subjectId: ["", Validators.required],
+            }),
+        );
     }
 
     private setFormData() {
@@ -47,12 +70,34 @@ export class AddPublisherComponent implements OnInit {
         this.pubForm = this.formBuilder.group({
             publisherName: ["", Validators.required],
             executiveName: ["", Validators.required],
-            executiveContact: ["", Validators.required]
+            executiveContact: ["", Validators.required],
+            textbookFormArray: this.formBuilder.array([
+                this.formBuilder.group({
+                    courseId: ["", Validators.required],
+                    textbookName: ["", Validators.required],
+                    mrp: ["", Validators.required],
+                    aksharProposedDiscount: ["", Validators.required],
+                    studentDiscount: ["", Validators.required],
+                    subjectId: ["", Validators.required],
+                })
+            ])
         });
 
     }
 
-    copy(inputElement){
+    getSubjects() {
+        this.quoteService.getPreferedPublishers(this.textbookData.courseName).subscribe((res: any[]) => {
+            this.subjects = res;
+        })
+    }
+
+    getGrade() {
+        this.quoteService.getCourses().subscribe((res: any[]) => {
+            this.courses = res;
+        })
+    }
+
+    copy(inputElement) {
         inputElement.select();
         document.execCommand('copy');
         inputElement.setSelectionRange(0, 0);
@@ -70,7 +115,7 @@ export class AddPublisherComponent implements OnInit {
     }
 
     save(modal: any) {
-        
+
         if (this.pubForm.controls.publisherName.value == null) {
             return false;
         }
@@ -80,17 +125,39 @@ export class AddPublisherComponent implements OnInit {
 
         this.spinner.show();
 
-        const pubForm = {...this.pubForm.value};
+        const pubForm = { ...this.pubForm.value };
         pubForm.schoolCode = window.sessionStorage.getItem('orgCode');
         pubForm.schoolName = window.sessionStorage.getItem('school');
- 
-        this.quoteService.addPublisher(pubForm).subscribe((res:any[]) => {
-            this.spinner.hide();
-            modal.fire();
-        },err=>{
+
+        const textbookfollowup = [];
+        pubForm.textbookFormArray.forEach(e => {
+            const obj = { ...e };
+            obj.executiveContact = pubForm.executiveContact;
+            obj.executiveName = pubForm.executiveName;
+            obj.publisherName = pubForm.publisherName;
+            obj.supplierName = pubForm.publisherName;
+            obj.schoolCode = window.sessionStorage.getItem('orgCode');
+            obj.schoolName = window.sessionStorage.getItem('school');
+            obj.courseName = this.courses.find(f => e.courseId === f.courseId).courseName;
+            obj.subjectName = this.subjects.find(f => e.id === f.subjectId).name;
+
+            textbookfollowup.push(obj);
+        })
+
+        delete pubForm.textbookFormArray;
+
+        this.quoteService.addPublisher(pubForm).subscribe((res: any[]) => {
+            this.quoteService.addPendingTextBooksSchool(textbookfollowup).subscribe((res: any[]) => {
+                this.spinner.hide();
+                modal.fire();
+            }, err => {
+                this.toastr.error(err.error.message, err?.error?.status);
+                this.spinner.hide();
+            })
+        }, err => {
+            this.toastr.error(err.error.message, err?.error?.status);
             this.spinner.hide();
         })
-       
-        
+
     }
 }

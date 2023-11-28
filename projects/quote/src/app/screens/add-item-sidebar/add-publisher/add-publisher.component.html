@@ -44,7 +44,80 @@
         <div class="row">
             <div class="col-9"></div>
             <div class="col-3">
-                <button type="button" (click)="copy(userinput)" class="app-btn outline pull-right mr-2"><i class="fa fa-copy"></i>&nbsp;Copy</button>
+                <button type="button" (click)="addTextbookFormArray()" class="app-btn outline pull-right mr-2"><i class="fa fa-copy"></i>&nbsp;Copy</button>
+            </div>
+        </div>
+
+        <div formArrayName="textbookFormArray" *ngFor="let component of textbookFormArray.controls; let i = index;">
+            <div [formGroupName]="i">
+                <div class="row">
+                    <hr />
+                </div>
+                <div class="row">
+
+                    <div class="col-6 form-group">
+                        <label for="required">Subject</label>
+                        <span class="has-float-label">
+                            <ng-select [items]="subjects" formControlName="subjectId" placeholder="Select Subject" bindLabel="name" bindValue="id">
+                            </ng-select>
+                        </span>
+                        <validation-message [control]="component.controls.subjectId" message="Subject Name">
+                        </validation-message>
+                    </div>
+
+
+                    <div class="col-6 form-group">
+                        <label for="required">Grade</label>
+                        <span class="has-float-label">
+                            <ng-select [items]="courses" formControlName="courseId" placeholder="Select Grade" bindLabel="courseName" bindValue="courseId">
+                            </ng-select>
+                        </span>
+                        <validation-message [control]="component.controls.courseId" message="Grade">
+                        </validation-message>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6 form-group">
+                        <label for="required">Title</label>
+                        <span class="has-float-label">
+                            <!-- <ng-select [items]="textbooks" formControlName="textbookName" placeholder="Select TextBook" bindLabel="textbookName" bindValue="id">
+                        </ng-select> -->
+                            <input type="text" class="form-control" formControlName="textbookName">
+                        </span>
+                        <validation-message [control]="component.controls.textbookName" message="Title">
+                        </validation-message>
+                    </div>
+
+
+                    <div class="col-6 form-group">
+                        <label for="required">MRP</label>
+                        <span class="has-float-label">
+                            <input type="text" class="form-control" formControlName="mrp">
+                        </span>
+                        <validation-message [control]="component.controls.mrp" message="MRP">
+                        </validation-message>
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="col-6 form-group">
+                        <label for="required">School Discount</label>
+                        <span class="has-float-label">
+                            <input type="text" class="form-control" formControlName="aksharProposedDiscount">
+                        </span>
+                        <validation-message [control]="component.controls.aksharProposedDiscount" message="School Discount">
+                        </validation-message>
+                    </div>
+
+                    <div class="col-6 form-group">
+                        <label for="required">Student Discount</label>
+                        <span class="has-float-label">
+                            <input type="text" class="form-control" formControlName="studentDiscount">
+                        </span>
+                        <validation-message [control]="component.controls.studentDiscount" message="Student Discount">
+                        </validation-message>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

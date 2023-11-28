@@ -26,6 +26,16 @@
                 </button>
             </accordion-group>
 
+            <accordion-group>
+                <button class="btn btn-link btn-block report-header clearfix" accordion-heading type="button">
+                    <div class="pull-left float-left">Copy from Previous Year</div>
+                    <i class="fa fa-angle-down pull-right float-right" aria-hidden="true"></i>
+                </button>
+                <copy-from-previous-year (reportClick)="reportClick(reports.copyFromPreviousYear, $event)">
+                </copy-from-previous-year>
+                
+            </accordion-group> 
+
             <accordion-group *ngIf="securityRights('SA_MILESTONE_SETUP_VIEW')">
                 <button class="btn btn-link btn-block report-header  clearfix" 
                 accordion-heading type="button" (click)="reportClick(reports.milestone, $event)">

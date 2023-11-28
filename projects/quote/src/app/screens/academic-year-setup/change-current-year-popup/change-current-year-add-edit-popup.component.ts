@@ -60,9 +60,9 @@ export class AddEditChangeCurrentYearComponent implements OnInit {
         }
         const formValue = this.frmacademicYearSetup.value;
 
-        const data = this.futureAcademicYears.find(e=>e.academicYearId=formValue.academicYearId);
+        const data = this.futureAcademicYears.find(e=>e.academicYearId==formValue.academicYearId);
+        data.recordStatus = "CURRENT";//hardcode value
         
-        console.log(data);
         const feedbackRequestCall = this.QuoteService.changeCurrentYear(data);
         feedbackRequestCall.subscribe(() => {
             modal.fire();
