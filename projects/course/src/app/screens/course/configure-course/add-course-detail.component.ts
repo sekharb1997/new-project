@@ -62,7 +62,8 @@ export class AddCourseDetailComponent implements OnInit {
             this.isEdit = this.classData.setupId ? true : false;
             this.classroomForm.addControl(this.classData?.value, new FormControl());
             this.classroomForm.addControl('chapterId', new FormControl(this.classData?.chapterId));
-            this.classroomForm.addControl('videoUrl',  new FormControl(this.classData?.videoUrl))
+            this.classroomForm.addControl('videoUrl',  new FormControl(this.classData?.videoUrl));
+            this.classroomForm.addControl('topicDesc',  new FormControl(this.classData?.topicDesc));
         }
         if (this.isEdit) {
             this.setFormData();
