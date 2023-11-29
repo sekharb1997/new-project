@@ -37,13 +37,13 @@ export class StudentService extends CRUDService<Student> {
         return this.baseService.get<Student>(`${APIConstant.studentBasicInfo}?studentProfileId=${studentProfileId}`);
     }
 
-    basicPostInfo(searchStudentProfileId:number){
-        const requestBody = {
-            studentSearchId: {
-              searchStudentProfileId: searchStudentProfileId
-            }
-          };
-          return this.baseService.post(`${APIConstant.postInfo}`,requestBody)
+    basicPostInfo(searchStudentProfileId: number) {
+        // const requestBody = {
+        //     studentSearchId: {
+        //       searchStudentProfileId: searchStudentProfileId
+        //     }
+        //   };
+        return this.baseService.post(`${APIConstant.postInfo}?searchStudentProfileId=${searchStudentProfileId}`, null)
     }
 
     getFeedback(studentProfileId: number, classroomId: number): Observable<APIPagedResponse<FeedBackRequest>> {
