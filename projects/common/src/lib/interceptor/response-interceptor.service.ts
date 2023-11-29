@@ -29,8 +29,6 @@ export class ResponseInterceptor implements HttpInterceptor {
                         // this.messageService.error(500, 'Error', 'Please contact technical support team.')
                     } else if (err.status === 432) {
                         this.handle432();
-                    } else if (err.status === 400) {
-                        this.handle400();
                     }
                 }
                 return throwError(err);
@@ -54,13 +52,6 @@ export class ResponseInterceptor implements HttpInterceptor {
             sessionStorage.clear();
             this.router.navigate(['/login']);
             this.messageService.error(408, 'Error', 'Your session has been expired. Please login again.')
-        }
-    }
-
-    handle400 = () => {
-        if (window.location.href.includes('https://pph.schooladminportal.com') || window.location.href.includes('https://pph.spectrum.myakshar.com')) {
-            sessionStorage.clear();
-            window.location.href = environment.loginAPIPath + '/login?redirectURL=' + encodeURIComponent(window.location.href);
         }
     }
 }
