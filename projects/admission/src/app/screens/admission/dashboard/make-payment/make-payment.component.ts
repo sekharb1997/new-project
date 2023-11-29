@@ -74,10 +74,9 @@ export class AdmissionMakePaymentComponent implements OnInit {
     private employeeService: EmployeeService,
     private messageService: MessageService,
     private lookupService: LookupService,
-    private feeReceiptTemplateService: FeeReceiptTemplateService,
     private admissionService: AdmissionService,
     private cd: ChangeDetectorRef
-  ) { 
+  ) {
     this.getApplicationFeeSetting();
   }
 
@@ -117,19 +116,19 @@ export class AdmissionMakePaymentComponent implements OnInit {
   }
 
   getApplicationFeeSetting() {
-      this.spinner.show();
-      this.admissionService.getApplicationFeeSetting().subscribe(res => {
-        this.spinner.hide();
-        if (res) {
-          this.appFeeSetup = res[1];
-          this.feeHeadSetupId = 291;
-          this.cd.detectChanges();
-        } else {
-          this.appFeeSetup = {};
-        }
-      }, err => {
-        this.spinner.hide();
-      });
+    this.spinner.show();
+    this.admissionService.getApplicationFeeSetting().subscribe(res => {
+      this.spinner.hide();
+      if (res) {
+        this.appFeeSetup = res[1];
+        this.feeHeadSetupId = 291;
+        this.cd.detectChanges();
+      } else {
+        this.appFeeSetup = {};
+      }
+    }, err => {
+      this.spinner.hide();
+    });
   }
 
   addNewRow() {
@@ -140,7 +139,7 @@ export class AdmissionMakePaymentComponent implements OnInit {
       feeHead: new FormControl(null, [Validators.required]),
       feeTerm: new FormControl(null, [Validators.required]),
       isPaymentAmount: new FormControl(false),
-      academicYear : new FormControl(''),
+      academicYear: new FormControl(''),
     });
     this.paymentsList.push(group);
   }
@@ -148,12 +147,12 @@ export class AdmissionMakePaymentComponent implements OnInit {
   addNewFilledRow(payment: Payment) {
     const group = new FormGroup({
       studentFeeId: new FormControl(payment.studentFeeId),
-      paymentAmount: new FormControl(payment.paymentAmount,  [Validators.required]),
+      paymentAmount: new FormControl(payment.paymentAmount, [Validators.required]),
       dueAmount: new FormControl(null),
       feeHead: new FormControl(payment.feeHead),
       feeTerm: new FormControl(payment.feeTerm),
       isPaymentAmount: new FormControl(false),
-      academicYear : new FormControl(''),
+      academicYear: new FormControl(''),
     });
     this.paymentsList.push(group);
   }
@@ -213,34 +212,13 @@ export class AdmissionMakePaymentComponent implements OnInit {
     if (this.paymentForm.invalid || this.paymentsList?.controls?.length === 0) {
       return;
     };
-    if (this.feePayment) {
-      this.updatePayment(modal);
-    } else {
-      this.savePayment(modal);
-    }
+    this.savePayment(modal);
   }
 
   savePayment(modal: any) {
     this.paymentForm.value['paymentDate'] = this.paymentForm.value['paymentDate'] ? moment(this.paymentForm.value['paymentDate']).format('YYYY-MM-DD') : null;
     this.spinner.show();
-    this.financeService.addFeePayment(this.paymentForm?.value, this.sendNotification).subscribe((data: any) => {
-      this.invoice = data?.invoice;
-      modal.fire();
-      // if (this.sendNotification) {
-      //   this.SendPaymentNotification();
-      // }
-      this.spinner.hide();
-    },
-      error => {
-        this.spinner.hide();
-        this.messageService.error(error?.error?.status, error?.error?.message, 'Error');
-      });
-  }
-
-  updatePayment(modal: any) {
-    this.paymentForm.value['paymentDate'] = this.paymentForm.value['paymentDate'] ? moment(this.paymentForm.value['paymentDate']).format('YYYY-MM-DD') : null;
-    this.spinner.show();
-    this.financeService.updateFeePayment(this.paymentForm?.value, this.sendNotification).subscribe((data: any) => {
+    this.admissionService.makeFeePayment(this.paymentForm?.value).subscribe((data: any) => {
       this.invoice = data?.invoice;
       modal.fire();
       // if (this.sendNotification) {
@@ -357,39 +335,6 @@ export class AdmissionMakePaymentComponent implements OnInit {
     this.lookupService.lookup(LookupCategory.PAYMENT_METHOD).subscribe((x: string[]) => {
       this.paymentMethods = x;
     });
-  }
-
-  private getFeeReceiptTemplates() {
-    this.spinner.show();
-    this.feeReceiptTemplateService.get().subscribe((result) => {
-      this.feeReceiptTemplates = result;
-      if (this.feeReceiptTemplates?.length === 1) {
-        this.paymentForm.patchValue({
-          feeReceiptTemplateName: this.feeReceiptTemplates[0].templateName
-        });
-      }
-      this.spinner.hide();
-    }, () => {
-      this.spinner.hide();
-    });
-  }
-
-  private SendPaymentNotification() {
-    const reqBody = {
-      studentProfileId: this.studentProfileId,
-      // invoiceNumber: 0,
-      paymentDate: this.paymentForm.value.paymentDate,
-      notificationType: 'SMS',
-      paymentAmount: this.totalAmount
-    }
-    this.spinner.show();
-    this.financeService.sendPaymentNotification(reqBody).subscribe(() => {
-      this.spinner.hide();
-    },
-      error => {
-        this.spinner.hide();
-        this.messageService.error(error?.error?.status, error?.error?.message, 'Error');
-      });
   }
 
 }

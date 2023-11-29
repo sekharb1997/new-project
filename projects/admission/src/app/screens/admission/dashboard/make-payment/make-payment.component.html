@@ -2,8 +2,8 @@
     <!-- Modal header start -->
     <div class="modal-header">
         <div style="display: inline-flex;">
-        <h4 class="title">Make Payment</h4>
-        <span style="line-height: 19px;">&nbsp;(Configure Fee receipt templates in <a [routerLink]="['/setting/fee-receipt-template']" (click)="close()">Settings->Fee Receipt Templates</a>)</span>
+            <h4 class="title">Make Payment</h4>
+            <!-- <span style="line-height: 19px;">&nbsp;(Configure Fee receipt templates in <a [routerLink]="['/setting/fee-receipt-template']" (click)="close()">Settings->Fee Receipt Templates</a>)</span> -->
         </div>
         <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
             <span aria-hidden="true">&times;</span>
@@ -206,8 +206,8 @@
     <div class="modal-footer" style="display: block;">
         <div style="display: block;">
             <div class="form-group">
-                <input type="checkbox" [(ngModel)]="sendNotification" [ngModelOptions]="{standalone: true}" />&nbsp;
-                <label>Send SMS Notification</label>
+                <!-- <input type="checkbox" [(ngModel)]="sendNotification" [ngModelOptions]="{standalone: true}" />&nbsp; -->
+                <label></label>
             </div>
             <div class="save-button">
                 <button type="button" (click)="close()" class="app-btn  outline"><i

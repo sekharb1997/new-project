@@ -375,10 +375,8 @@ export class AdmissionEnquiryDetailsComponent {
     }
 
     openMakePayment() {
-        console.log(this.classroomId)
         const initialState = {
             studentProfileId: this.profileForm.value['studentProfileId'],
-            // studentFees: this.studentFees,
             selectedAcademicYear: this.profileForm.value['academicYear'],
             classroomId: this.classroomId
         };

@@ -72,4 +72,8 @@ export class AdmissionService extends CRUDService<any> {
         const reqParams = CommonUtility.convertObjectToParams(params);
         return this.baseService.get<any[]>(`${APIConstant.feeHeadsForPayment}?${reqParams}`);
     }
+
+    makeFeePayment(paymentDetails: any): Observable<any> {
+        return this.baseService.post<any>(`${APIConstant.admissionMakePayment}`, paymentDetails);
+    }
 }
