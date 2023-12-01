@@ -5,6 +5,8 @@ import { AdmissionEnquiryDetailsComponent } from "./enquiry-details/enquiry-deta
 import { ContactDetailsComponent } from "./contact-details/contact-details.component";
 import { AdmissionNotesComponent } from './notes/notes.component';
 import { AddEditNoteComponent } from "./notes/add-edit/add-edit.component";
+import { AdmissionMakePaymentComponent } from "./make-payment/make-payment.component";
+import { EnquirySingleHeadComponent } from "./enquiry-single-head/enquiry-single-head.component";
 
 const routes: Routes = [
     {
@@ -33,4 +35,4 @@ export const AdmissionDashboardRoutingComponents = [
 ];
 
 
-export const AdmissionDashboardEntryComponents = [AddEditNoteComponent]
+export const AdmissionDashboardEntryComponents = [AddEditNoteComponent, AdmissionMakePaymentComponent, EnquirySingleHeadComponent]

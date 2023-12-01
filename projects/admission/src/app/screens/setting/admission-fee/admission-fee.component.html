@@ -1,102 +1,36 @@
-<!-- <section>
-    <div class="container-fluid  ">
-       <form>
-            <div class="app-box filter-panel">
-                <div class="col-3">
-                    <ng-select [items]="profileTypeOptions" formControlName="profileType" placeholder="Select Category"
-                               bindLabel="profileType" bindValue="profileType" (change)="profileTypeChanged()">
-                    </ng-select>
-                </div>
-            </div>
-            <div class="app-box mb-5">
-                <div class="title-row">
-                    <span class="title">Application Fee Settings</span>
-                    <div class="d-inline-flex">
-                        <button type="button" class="app-btn class2"
-                                (click)="edit()"><i class="fa fa-pencil"></i>&nbsp;Edit</button>
-                        <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
-                        <button type="button" (click)="cancel()" class="app-btn outline" ><i class="fa fa-times"></i>&nbsp;Cancel</button>
-                    </div>
-                </div>
-               
-                <div class="shift-body">
-                    <div>
-                       
-                        <div>
-                            <div>
-                                <div class="row class-selction-row">
-                                    <div class="col-7">
-                                        <label>Something Text</label>
-                                    </div>
-                                    <div class="col-5">
-                                        <ng-container>
-                                            <div class="custom-control custom-radio custom-control-inline"
-                                                >
-                                                <input type="radio"
-                                                    formControlName="value" class="custom-control-input"/>
-                                                <label class="custom-control-label">
-                                                    {{optionAvailable.name}}
-                                                </label>
-                                            </div>
-                                        </ng-container>
-                                        <ng-container>
-                                            <div class="custom-control custom-radio custom-control-inline"
-                                                *ngFor="let inbetweenGraceAndShiftEndOption of inbetweenGraceAndShiftEndOptions">
-                                                <input type="radio" [id]="inbetweenGraceAndShiftEndOption.name + config.name" [value]="inbetweenGraceAndShiftEndOption.value"
-                                                    formControlName="value" (change)="onValueChange(i)" class="custom-control-input"/>
-                                                <label class="custom-control-label" [for]="inbetweenGraceAndShiftEndOption.name + config.name">
-                                                    {{inbetweenGraceAndShiftEndOption.name}}
-                                                </label>
-                                            </div>
-                                        </ng-container>
-                                    </div>
-                                    <div class="col-5">
-                                        <ng-container>
-                                            <div>
-                                                <label>{{inbetweenGraceAndShiftEndOption.name}}</label>
-                                            </div>
-                                        </ng-container>
-                                        <ng-container >
-                                            <div *ngFor="let optionAvailable of optionsAvailable">
-                                                <label>{{optionAvailable.name}}</label>
-                                            </div>
-                                        </ng-container>
-                                    </div>
-                                    <div class="col-3">
-                                        <input type="text" [id]="config.name" formControlName="value"
-                                               class="form-control" (change)="onValueChange(i)">
-                                    </div>
-                                    <div class="col-3">
-                                        <label>Name</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                     
-                    </div>
-                </div>
-     
-            </div>
-       </form>
-    </div>
-</section>
-
-<swal #issueSwal title="" [allowOutsideClick]="false" text="Biometric configuration has been saved" icon="success" (close)="saveClose()">
-</swal> -->
-
-
 <section>
     <div class="container-fluid">
+        <!-- <form novalidate [formGroup]="configForm" (submit)="save(issueSwal)"> -->
         <div class="app-box mb-5">
             <div class="title-row">
                 <span class="title">Application Fee Settings</span>
                 <div class="d-inline-flex">
-                    <button type="button" class="app-btn class2"
-                            (click)="edit()"><i class="fa fa-pencil"></i>&nbsp;Edit</button>
-                    <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
-                    <button type="button" (click)="cancel()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+                    <!-- <button type="button" class="app-btn class2" (click)="edit()"><i
+                            class="fa fa-pencil"></i>&nbsp;Edit</button> -->
+                    <button type="button" class="app-btn" (click)="save(issueSwal)"><i class="fa fa-floppy-o"
+                            aria-hidden="true"></i>&nbsp;Save</button>
+                    <!-- <button type="button" (click)="cancel()" class="app-btn outline"><i
+                            class="fa fa-times"></i>&nbsp;Cancel</button> -->
+                </div>
+            </div>
+            <div class="shift-body">
+                <div class="row class-selction-row">
+                    <div class="col-7">
+                        <label>Select the Fee Head for Admission fee</label>
+                    </div>
+                    <div class="col-3" *ngIf="isEdit">
+                        <ng-select [items]="feeHeadList" [(ngModel)]="feeHeadId" placeholder="Select Fee Head"
+                            bindLabel="text" bindValue="value" (change)="headChangeEvent($event)">
+                        </ng-select>
+                        <div class="app-text-danger" *ngIf="isFeeHead">* Fee Head-Term is required.</div>
+                    </div>
                 </div>
             </div>
         </div>
+        <!-- </form> -->
     </div>
 </section>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Application fee configuration has been saved" icon="success"
+    (close)="saveClose()">
+</swal>
