@@ -123,7 +123,9 @@ export class OnBoardingDashboardComponent {
         this.modalRef = this.modalService.show(MileStoneStatusBoxComponent, { initialState });
         this.modalRef.content.onClose.subscribe((result) => {
             if (result) {
-                // this.getHouseName();
+                this.getMilestoneStatus;
+                this.getProtendTasks();
+                this.getSchoolTasks();
             }
         });
     }
