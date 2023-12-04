@@ -23,7 +23,11 @@ export class ApplicationSettingComponent implements OnInit {
     roles: any;
     restrictTeacher: any;
     syncStudent: any;
+    salaryCalc: any;
     autoCreateParentAccount: any;
+    payrollCutoff:any;
+    days: any;
+    isDay = false;
 
     constructor(private settingService: SettingService,
         private roleService: RoleService,
@@ -85,6 +89,28 @@ export class ApplicationSettingComponent implements OnInit {
                         item['value'].push('N');
                     }
                 }
+                if(item['name'] === 'LOP_SALARY_CALCULATION') {
+                    item['value'] = [];
+                    if (this.salaryCalc === 'Calendar Days') {
+                        item['value'].push('Calendar Days');
+                    } else {
+                        item['value'].push('Working Days');
+                    }
+                }
+                if(item['name'] === 'PAYROLL_CUTOFF_DATE') {
+                    item['value'] = [];
+                    if (this.payrollCutoff === 'Last day of Month') {
+                        item['value'].push('Last day of Month');
+                    } else {
+                        if(this.days == null || this.days == '') {
+                            this.isDay = true;
+                            return;
+                        } else {
+                            this.isDay = false;
+                        }
+                        item['value'].push('Choose a days' + this.days);
+                    }
+                }
                 if (item['name'] === 'AUTO_CREATE_PARENT_ACCOUNT') {
                     item['value'] = [];
                     if (this.autoCreateParentAccount === 'AutoYes') {
@@ -129,6 +155,15 @@ export class ApplicationSettingComponent implements OnInit {
                         this.restrictTeacher = item['value'] && item['value'][0] === 'Y' ? 'Yes' : 'No';
                     }  else if (item['name'] === 'SYNC_STUDENTS_WITH_ONLINE_STORE') {
                         this.syncStudent = item['value'] && item['value'][0] === 'Y' ? 'Yes' : 'No';
+                    } else if (item['name'] === 'LOP_SALARY_CALCULATION') {
+                        this.salaryCalc = item['value'] && item['value'][0] === 'Calendar Days' ? 'Calendar Days' : 'Working Days';
+                    } else if (item['name'] === 'PAYROLL_CUTOFF_DATE') {
+                        this.payrollCutoff = item['value'] && item['value'][0] === 'Last day of Month' ? 'Last day of Month' : item['value'][0];
+                        if(item['value'] && item['value'][0] !== 'Last day of Month') {
+                            let day = item['value'][0].split(' ')[2];
+                            this.days = day.substring(4, day.length);
+                            this.payrollCutoff = item['value'][0].substring(0, item['value'][0].length - this.days.length)
+                        }
                     } else if (item['name'] === 'AUTO_CREATE_PARENT_ACCOUNT') {
                         this.autoCreateParentAccount = item['value'] && item['value'][0] === 'Y' ? 'AutoYes' : 'AutoNo';
                     } else if (item['name'] === 'DATATABLE_SETUP_ROLL_ADMN') {

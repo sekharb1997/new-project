@@ -8,3 +8,7 @@
     margin: 0;
     padding: 0;
 }
+
+::ng-deep .bs-datepicker {
+    left: -175px !important;
+}

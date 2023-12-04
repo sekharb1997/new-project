@@ -1,0 +1,39 @@
+.add-payment {
+    padding: 10px 0px;
+}
+
+thead {
+    background-color: whitesmoke;
+}
+.error {
+    color: red;
+}
+.invalid-border {
+    border: 1px solid salmon;
+}
+.empty-punch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3em;
+
+    img {
+        width: 120px;
+        height: auto;
+        max-height: 100%;
+    }
+
+    p {
+        text-align: center;
+        margin-top: 2em;
+    }
+}
+.save-button {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    padding-top: -11px;
+    padding-bottom: -12px;
+    margin-top: -50px;
+}

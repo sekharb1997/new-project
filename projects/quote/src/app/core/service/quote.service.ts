@@ -507,7 +507,7 @@ export class QuoteService extends CRUDService<any> {
         return this.baseService.post(`${APIConstant.taskDefinition}`,data)
     }
     updateTask(data:any){
-        return this.baseService.post(`${APIConstant.taskDefinition}`,data)
+        return this.baseService.put(`${APIConstant.taskDefinition}`,data)
     }
     getAllTasks(data:any){
        return this.baseService.get(`${APIConstant.taskDefinition}/milestone?milestoneId=${data}`)

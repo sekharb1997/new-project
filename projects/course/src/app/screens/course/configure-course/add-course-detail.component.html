@@ -13,6 +13,18 @@
                 <div class="app-text-danger" *ngIf="isTopic">Topic is required</div>
             </div>
         </div>
+        <div class="row" *ngIf="classData?.type === 'Topic'">
+            <div class="col-12 form-group">
+                <label>Video Url</label>
+                <input type="text" class="form-control" formControlName="videoUrl" aria-describedby="videoUrl" />
+            </div>
+        </div>
+        <div class="row" *ngIf="classData?.type === 'Topic'">
+            <div class="col-12 form-group">
+                <label>Topic Description</label>
+                <input type="text" class="form-control" formControlName="topicDesc" aria-describedby="topicDesc" />
+            </div>
+        </div>
         <div class="row" *ngIf="classData?.type === 'Chapter'">
             <div class="col-12 form-group">
                 <label>Chapters<span class="required">*</span></label>

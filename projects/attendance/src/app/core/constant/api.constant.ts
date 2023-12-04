@@ -20,6 +20,9 @@ export const APIConstant = {
     punchReport: `${apiPath}/attendance/biometric/punch-report`,
     biometricSetup: `${apiPath}/attendance/biometric/setup`,
     biometricUserMapping: `${apiPath}/attendance/biometric-mapping`,
+    studentSummary: `${apiPath}/attendance/nonBiometricStudents/monthly`,
+    autoCalculate: `${apiPath}/attendance/biometricStudents/monthly`,
+    saveAttedanceSummary : `${apiPath}/attendance/students/monthly`
 };
 
 export const PublicAPI = [];

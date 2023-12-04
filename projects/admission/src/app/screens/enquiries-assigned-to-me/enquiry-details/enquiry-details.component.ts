@@ -139,7 +139,7 @@ export class EnquiryDetailsComponent implements OnInit {
         this.noteDescription = null;
         this.nextFollowUpDate = null;
         this.getEnquriesNotes();
-        this.messageService.success('Enquiry note has been added', 'Success');
+        this.messageService.success('Enquiry note has been added successfully', '');
       },
       (error) => {
         this.spinner.hide();

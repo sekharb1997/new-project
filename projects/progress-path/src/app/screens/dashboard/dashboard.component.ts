@@ -224,6 +224,7 @@ getSuperUserTeamTaskStatus()
             name: key
           });
         }
+        console.log(this.agingReport);
         this.spinner.hide();
       },
       (error) => {
