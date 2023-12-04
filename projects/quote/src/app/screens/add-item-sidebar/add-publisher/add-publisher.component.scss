@@ -1,15 +1,19 @@
 @import "styles/variables";
 
 .required:before {
-    content:" *";
-    color: red;
+  content: " *";
+  color: red;
 }
 
 .save-btn {
   padding: 10px 30px;
 }
 
-.app-text-danger{
-width: 100%;
-margin-top: 0.25rem;
+.app-text-danger {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.separate{
+  border-top: 1px solid #bfbfbf;
 }
