@@ -187,18 +187,24 @@ export class EmployeeAddEditComponent implements OnInit {
 
     save(modal: any) {
         this.isFormSubmitted = true;
+        console.log("Save Inside")
         if (this.employeeForm.invalid) {
+            console.log("Form Invalid");
+            console.log(this.employeeForm);
             return;
         }
         this.isSubmitted = true;
         if (this.isEditMode) {
+            console.log("Edit mode Inside");
             if (this.employeeData.phonePrimary && this.employeeData.phonePrimary != this.employeeForm.value['phonePrimary']) {
+                console.log("Phone Primary Validate");
                 this.employeeService.validateMobile(this.employeeForm.value['phonePrimary']).subscribe(isMobile => {
                     if (isMobile && isMobile['isMobileAlreadyUsed']) {
                         this.toastr.error('Mobile Number already exists', 'Error');
                         this.isSubmitted = false;
                         return;
                     } else {
+                        console.log("Email Validate");
                         if (this.employeeForm.value['email'] && this.employeeData.email && this.employeeData.email != this.employeeForm.value['email']) {
                             this.employeeService.validateEmail(this.employeeForm.value['email']).subscribe(isEmail => {
                                 if (isEmail && isEmail['isEmailAlreadyUsed']) {
@@ -217,6 +223,7 @@ export class EmployeeAddEditComponent implements OnInit {
                     }
                 });
             } else {
+                console.log("else Email validation");
                 if (this.employeeForm.value['email'] && this.employeeData.email && this.employeeData.email != this.employeeForm.value['email']) {
                     this.employeeService.validateEmail(this.employeeForm.value['email']).subscribe(isEmail => {
                         if (isEmail && isEmail['isEmailAlreadyUsed']) {
@@ -234,13 +241,16 @@ export class EmployeeAddEditComponent implements OnInit {
                 }
             }
         } else {
+            console.log("Edit mode else Inside");
             if (this.employeeForm.value['phonePrimary']) {
+                console.log("Phone primary Validation else");
                 this.employeeService.validateMobile(this.employeeForm.value['phonePrimary']).subscribe(isMobile => {
                     if (isMobile && isMobile['isMobileAlreadyUsed']) {
                         this.toastr.error('Mobile Number already exists', 'Error');
                         this.isSubmitted = false;
                         return false;
                     } else {
+                        console.log("Else : Phone primary Validation else");
                         if (this.employeeForm.value['email']) {
                             this.employeeService.validateEmail(this.employeeForm.value['email']).subscribe(isEmail => {
                                 if (isEmail && isEmail['isEmailAlreadyUsed']) {
