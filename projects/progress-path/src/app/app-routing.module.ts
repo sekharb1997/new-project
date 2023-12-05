@@ -10,6 +10,10 @@ const routes: Routes = [
         component: ValidateComponent,
     },
     {
+        path: "validate/task/:id",
+        component: ValidateComponent,
+    },
+    {
         path: "",
         canLoad: [ModuleLoadGuard],
         loadChildren: () => import("./screens/screens.module").then((m) => m.ScreensModule),
