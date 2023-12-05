@@ -300,7 +300,7 @@ export class ViewTaskInfoComponent implements OnInit {
             schoolName: this.authService.getSchoolName(),
             userName: window.sessionStorage.getItem('userName'),
         }));
-        let link = `/task/${taskId}?query=${qparams}`
+        let link = `/validate/task/${taskId}?query=${qparams}`
         this.router.navigate([]).then(result => { window.open(link, '_blank'); });
     }
 

@@ -49,14 +49,16 @@ export class AddPublisherComponent implements OnInit {
     }
 
     addTextbookFormArray() {
+        const prevValues = this.pubForm.get("textbookFormArray").value[0];
+        
         this.textbookFormArray.push(
             this.formBuilder.group({
-                courseId: ["", Validators.required],
-                textbookName: ["", Validators.required],
-                mrp: ["", Validators.required],
-                aksharProposedDiscount: ["", Validators.required],
-                studentDiscount: ["", Validators.required],
-                subjectId: ["", Validators.required],
+                courseId: [prevValues.courseId, Validators.required],
+                textbookName: [prevValues.textbookName, Validators.required],
+                mrp: [prevValues.mrp, Validators.required],
+                aksharProposedDiscount: [prevValues.aksharProposedDiscount, Validators.required],
+                studentDiscount: [prevValues.studentDiscount, Validators.required],
+                subjectId: [prevValues.subjectId, Validators.required],
             }),
         );
     }

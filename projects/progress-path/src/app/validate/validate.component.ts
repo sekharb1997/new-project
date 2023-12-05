@@ -1,6 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { AppService, RoleService, UserAuthService } from 'projects/common/src/public-api';
-import { Router } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { Type } from "../core/constant";
 import { ProgressPathService } from "../core/service/progress-path.service";
 
@@ -10,7 +10,9 @@ import { ProgressPathService } from "../core/service/progress-path.service";
 export class ValidateComponent implements OnInit {
 
     private images: any[] =[];
-    constructor(private authService: UserAuthService,
+    constructor(
+        private activatedRoute: ActivatedRoute,
+        private authService: UserAuthService,
         private router: Router,
         private appService: AppService,
         private roleService: RoleService,
@@ -25,6 +27,24 @@ export class ValidateComponent implements OnInit {
     private async getToken() {
         const urlParams = new URLSearchParams(window.location.search);
         const token = urlParams.get("token");
+        const query = urlParams.get("query");
+
+        if(query){
+            const taskId = this.activatedRoute.snapshot.params.id;
+            let queryAtob = JSON.parse(atob(query));
+            const token = queryAtob["token"];
+            window.sessionStorage.setItem('token', token);
+            window.sessionStorage.setItem('orgCode', queryAtob['code']);
+            window.sessionStorage.setItem('employeeId', queryAtob['employeeId']);
+            window.sessionStorage.setItem('employeeName', queryAtob['employeeName']);
+            window.sessionStorage.setItem('school', queryAtob['schoolName']);
+            window.sessionStorage.setItem('userName', queryAtob['userName']);
+
+            setTimeout(() => {
+                this.router.navigateByUrl(`/task/${taskId}?query=${query}`);
+            }, 900);
+        }
+
         if (token) {
             window.sessionStorage.setItem('token', token);
             window.sessionStorage.setItem('orgCode', urlParams.get('code'));
