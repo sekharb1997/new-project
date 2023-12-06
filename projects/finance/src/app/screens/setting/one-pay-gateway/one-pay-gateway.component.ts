@@ -8,6 +8,8 @@ import { Router } from "@angular/router";
 import { ToastrService } from "ngx-toastr";
 import { AddEditMerchantPopupComponent } from "./add-edit-merchant-popup/add-edit-merchant-popup.component";
 import { AddEditProductIdPopupComponent } from "./add-edit-product-id-popup/add-edit-product-id-popup.component";
+import { FinanceService } from "../../../core/service";
+import { Merchant } from "projects/model/Merchant";
 
 @Component({
     templateUrl: "./one-pay-gateway.component.html",
@@ -15,12 +17,8 @@ import { AddEditProductIdPopupComponent } from "./add-edit-product-id-popup/add-
 })
 export class OnePayGatewayComponent implements OnInit {
     title: string = "class";
-    selectedMerchant: any;
-    merchants: any[] = [{
-        merchantId: 12344
-    }, {
-        merchantId: 54545
-    }];
+    selectedMerchant: Merchant;
+    merchants: Merchant[] = [];
     courseListBack: any[] = [];
     classModalRef: BsModalRef;
     searchClass: string;
@@ -34,6 +32,7 @@ export class OnePayGatewayComponent implements OnInit {
         private roleService: RoleService,
         private themeHelper: ThemeHelpersService,
         private toastr: ToastrService,
+        private financeService: FinanceService,
         private router: Router) {
         this.themeHelper.listen().subscribe(data => {
             if (data[0] === 'school:type') {
@@ -49,33 +48,38 @@ export class OnePayGatewayComponent implements OnInit {
     }
 
     ngOnInit() {
-        // this.spinner.show();
-        this.getCourses();
+        this.getMerchants();
     }
 
-    getCourses() {
-        this.showInActiveSection = false;
-        // this.schoolService.getCourses(this.showInactive).subscribe((response) => {
-        //     this.spinner.hide();
-        //     this.merchants = [...response];
-        //     this.courseListBack = [...response];
-        //     if (this.selectedCourse) {
-        //         this.selectedCourse = this.merchants.find((x) => x.courseId === this.selectedCourse.courseId);
-        //     }
-        // }, err => {
-        //     this.spinner.hide();
-        //     if (err.status === 406) {
-        //         this.merchants = [];
-        //         this.courseListBack = [];
-        //     }
-        // });
+    getMerchants() {
+        this.spinner.show();
+        this.financeService.getAllOnepayConfig().subscribe((response: Merchant[]) => {
+            this.spinner.hide();
+            this.merchants = response;
+        }, err => {
+            this.spinner.hide();
+            this.merchants = [];
+        });
+    }
+
+    getProductConfigById() {
+        if (this.selectedMerchant) {
+            this.spinner.show();
+        this.financeService.getProductConfigById(this.selectedMerchant.id).subscribe((response: any[]) => {
+            this.spinner.hide();
+            this.selectedMerchant.productIdList = response
+        }, err => {
+            this.spinner.hide();
+            this.merchants = [];
+        });
+        }
     }
 
     private addEditMerchant(initialState) {
         this.classModalRef = this.modalService.show(AddEditMerchantPopupComponent, { initialState });
         this.classModalRef.content.onClose.subscribe((result) => {
             if (result) {
-                this.getCourses();
+                this.getMerchants();
                 setTimeout(()=> {
                     // this.getSections(this.selectedCourse);
                 }, 300);
@@ -87,7 +91,7 @@ export class OnePayGatewayComponent implements OnInit {
         this.classModalRef = this.modalService.show(AddEditProductIdPopupComponent, { initialState });
         this.classModalRef.content.onClose.subscribe((result) => {
             if (result) {
-                this.getCourses();
+                this.getMerchants();
                 setTimeout(()=> {
                     // this.getSections(this.selectedCourse);
                 }, 300);
@@ -107,11 +111,7 @@ export class OnePayGatewayComponent implements OnInit {
 
     onMerchantClick(data) {
         this.selectedMerchant = data;
-        this.selectedMerchant.productIdList = [{
-            productId: 1234444
-        }, {
-            productId: 6464646
-        }]
+        this.getProductConfigById();
     }
 
     onProductIdClick(data) {
@@ -205,15 +205,15 @@ export class OnePayGatewayComponent implements OnInit {
     }
 
     productIdDrop(event: CdkDragDrop<string[]>) {
-        const data: Classroom = { ...this.selectedMerchant.classroomsList[event.previousIndex] };
+        // const data: Classroom = { ...this.selectedMerchant.classroomsList[event.previousIndex] };
         // this.schoolService.changeSectionOrder(data.courseId, data.classroomId, event.previousIndex + 1, event.currentIndex + 1).subscribe((res) => {
         //     console.log(res);
         // });
-        moveItemInArray(this.selectedMerchant.classroomsList, event.previousIndex, event.currentIndex);
+        // moveItemInArray(this.selectedMerchant.classroomsList, event.previousIndex, event.currentIndex);
     }
 
     getSections(course: Course) {
-        this.selectedMerchant = course;
+        // this.selectedMerchant = course;
         this.spinner.show();
         // this.schoolService.getSection(this.showInActiveSection, this.selectedMerchant?.courseId).subscribe((response) => {
         //     this.spinner.hide();
