@@ -1,7 +1,5 @@
 <section>
-  <div class="title-row ml-5 pl-3" style="border:none;">
-    <span class="title">Overdue Report</span>
-  </div>
+  
   <div class="container-fluid">
     <form class="app-box filter-panel" [formGroup]="overDueForm">
       <div class="col-md-2">
@@ -57,7 +55,7 @@
     <div class="app-box mb-5" *ngIf="overDueReport && overDueReport.length > 0; else elseBlock">
       <div class="row title-row">
         <div class="col-m-2">
-          <span class="title">Completed Sprint Report</span>
+          <span class="title">Overdue Report</span>
         </div>
 
         <div class="col">

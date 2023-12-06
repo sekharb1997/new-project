@@ -61,11 +61,13 @@ export class AddItemSidebar implements OnInit {
         private quoteService: QuoteService,
         private bsModalRef: BsModalRef,
         private toaster: ToastrService) {
-            this.createForm();
     }
 
     ngOnInit(): void {
         
+        
+        this.createForm();
+
         if (this.productType == "Textbooks") {
             if (this.productType == 'Textbooks') {
                 this.quoteService.getPreferencesByCategory(this.selectedCourse?.courseName).subscribe((response) => {
@@ -91,13 +93,14 @@ export class AddItemSidebar implements OnInit {
     }
 
     private createForm() {
+        console.log(this.selectedSubjectId);
         this.addItemForm = this.formBuilder.group({
             subjectId: [this.selectedSubjectId, [Validators.required]],
             publisherName: [null, [Validators.required]],
             textbookName: [null, [Validators.required]],
             mrp: [null, [Validators.required]],
             studentDiscount: [null, [Validators.required]],
-            aksharProposedDiscount: [0,[Validators.min(1), Validators.required]],
+            aksharProposedDiscount: [0,[Validators.required]],
             notebookType: [this.notebookType, [Validators.required]],
             brand: [null, [Validators.required]],
             pages: [null, [Validators.required]],
@@ -560,10 +563,10 @@ export class AddItemSidebar implements OnInit {
         }
 
         const studentDiscount = this.addItemForm.get('studentDiscount').value;
-        const mrp = this.addItemForm.get('mrp').value;
+        //const mrp = this.addItemForm.get('mrp').value;
 
 
-        if (studentDiscount > mrp) {
+        if (studentDiscount > this.selectedTextBook['aksharDiscount']) {
             this.showSpError = true;
             this.isSubmitted = false;
         }

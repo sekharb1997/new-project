@@ -174,7 +174,7 @@
                                         <div class="card-text">{{item.size}}</div>
                                         <div style="display:inline-flex;"><span class="card-text" style="margin-top: 3px;">{{item.brand}}</span></div>
                                         <div class="card-text">Pages:<b>{{item.pages}}</b>&nbsp;&nbsp;Qty:<b>{{item.quantity}}</b></div>
-                                        <div class="card-text">MRP:<b>&nbsp;{{item.mrp | currency:'INR':'symbol-narrow':'.0'}}</b>&nbsp;&nbsp;Selling Price:<b>&nbsp;{{item.sellingPrice | currency:'INR':'symbol-narrow':'.0'}}</b>&nbsp;&nbsp;Discount:<b>{{item.aksharProposedDiscount}}%</b></div>
+                                        <div class="card-text">MRP:<b>&nbsp;{{item.mrp | currency:'INR':'symbol-narrow':'.0'}}</b>&nbsp;&nbsp;Student Discount:<b>&nbsp;{{item.studentDiscount | currency:'INR':'symbol-narrow':'.0'}}</b>&nbsp;&nbsp;School Discount:<b>{{item.aksharProposedDiscount}}%</b></div>
                                     </div>
                                 </div>
                             
@@ -215,7 +215,7 @@
                                     <div style="display:inline-flex;"><span class="card-text"  style="margin-top: 3px;">{{item.brand}}</span></div>
                                     <div class="card-text">{{item.productName}}</div>
                                     <div class="card-text">MRP:<b>&nbsp;{{item.mrp | currency:'INR':'symbol-narrow':'.0'}}</b>&nbsp;&nbsp;Qty:<b>{{item.quantity}}</b></div>
-                                    <div class="card-text">Selling Price:<b>&nbsp;{{item.sellingPrice | currency:'INR':'symbol-narrow':'.0'}}</b>&nbsp;&nbsp;Discount:<b>{{item.aksharProposedDiscount}}%</b></div>
+                                    <div class="card-text">Student Discount:<b>&nbsp;{{item.studentDiscount | currency:'INR':'symbol-narrow':'.0'}}</b>&nbsp;&nbsp;School Discount:<b>{{item.aksharProposedDiscount}}%</b></div>
                                 </div>
                             </div>                        
                         </div>  

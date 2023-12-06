@@ -103,8 +103,10 @@ export class OrverdueSummeryComponent implements OnInit {
   }
 
   viewSummaryReport() {
+    
     this.api.statisticdata(this.overDueForm.value.department).subscribe((res: any) => {
       this.allTiles = res
+      this.newData = {};
       Object.keys(this.allTiles).forEach((key: any) => {
         Object.keys(this.allTiles[key]).forEach((element: any) => {
           if (this.newData.hasOwnProperty(element)) {

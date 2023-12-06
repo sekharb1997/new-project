@@ -13,8 +13,9 @@
             <div class="col-6 form-group">
                 <label for="required">Subject</label>
                 <span class="has-float-label">
-                    <ng-select [items]="subjects" formControlName="subjectId" placeholder="Select Subject" bindLabel="name" bindValue="id">
-                    </ng-select>
+                    <!-- <ng-select [items]="subjects" formControlName="subjectId" placeholder="Select Subject" bindLabel="name" bindValue="id">
+                    </ng-select> -->
+                    <input type="text" class="form-control" formControlName="subjectName">
                 </span>
                 <validation-message [control]="approveTextbookForm.controls.subjectName" message="Subject Name">
                 </validation-message>
@@ -23,8 +24,9 @@
             <div class="col-6 form-group">
                 <label for="required">Grade</label>
                 <span class="has-float-label">
-                    <ng-select [items]="courses" formControlName="courseId" placeholder="Select Grade" bindLabel="courseName" bindValue="courseId">
-                    </ng-select>
+                    <!-- <ng-select [items]="courses" formControlName="courseId" placeholder="Select Grade" bindLabel="courseName" bindValue="courseId">
+                    </ng-select> -->
+                    <input type="text" class="form-control" formControlName="courseName">
                 </span>
                 <validation-message [control]="approveTextbookForm.controls.courseName" message="Grade">
                 </validation-message>
