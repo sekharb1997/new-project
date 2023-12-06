@@ -319,4 +319,14 @@ export class FinanceService extends CRUDService<Finance> {
     {
         return this.baseService.get(`${APIConstant.allPayuTransactionsByCustId}?custId=${id}`)
     }
+
+    getAllOnepayConfig()
+    {
+        return this.baseService.get(`${APIConstant.allOnepayConfig}`)
+    }
+
+    getProductConfigById(id)
+    {
+        return this.baseService.get(`${APIConstant.productConfigById}?configId=${id}`)
+    }
 }
