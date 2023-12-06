@@ -56,9 +56,11 @@ export class ApproveTextbookComponent implements OnInit {
             textbookName: ["", Validators.required],
             mrp: ["", Validators.required],
             studentDiscount: ["", Validators.required],
-            courseId: ["", Validators.required],
+            //courseId: ["", Validators.required],
+            courseName: ["", Validators.required],
+            subjectName: ["", Validators.required],
             aksharProposedDiscount: ["", Validators.required],
-            subjectId: ["", Validators.required],
+            //subjectId: ["", Validators.required],
         });
 
     }
@@ -71,9 +73,9 @@ export class ApproveTextbookComponent implements OnInit {
 
     getTextbooks(){
 
-        const courseName = this.courses.find(e=>e.courseId === this.approveTextbookForm.controls.courseId.value).courseName;
-        const subjectName = this.subjects.find(e=>e.id === this.approveTextbookForm.controls.subjectId.value).name;
-        const publisherName = this.pubworkData.find(e=>e.id === this.approveTextbookForm.controls.publisherId.value).name;
+        const courseName = this.courses.find(e=>e.courseId === this.approveTextbookForm.controls.courseId.value)?.courseName;
+        const subjectName = this.subjects.find(e=>e.id === this.approveTextbookForm.controls.subjectId.value)?.name;
+        const publisherName = this.pubworkData.find(e=>e.id === this.approveTextbookForm.controls.publisherId.value)?.name;
 
         if(!courseName || !subjectName || !publisherName){
             return;
@@ -119,8 +121,8 @@ export class ApproveTextbookComponent implements OnInit {
         this.textbookData.publisherId = this.approveTextbookForm.controls.publisherId.value;
 
         const approveTextbookForm = {...this.approveTextbookForm.value};
-        approveTextbookForm.courseName = this.courses.find(e=>e.courseId === this.approveTextbookForm.controls.courseId.value).courseName;
-        approveTextbookForm.subjectName = this.subjects.find(e=>e.id === this.approveTextbookForm.controls.subjectId.value).name;
+        //approveTextbookForm.courseName = this.courses.find(e=>e.courseId === this.approveTextbookForm.controls.courseId.value).courseName;
+        //approveTextbookForm.subjectName = this.subjects.find(e=>e.id === this.approveTextbookForm.controls.subjectId.value).name;
         approveTextbookForm.publisherName = this.pubworkData.find(e=>e.id === this.approveTextbookForm.controls.publisherId.value).name;
 
         this.quoteService.updateTextBooksAccept(this.textbookData.id,approveTextbookForm).subscribe((res:any[]) => {

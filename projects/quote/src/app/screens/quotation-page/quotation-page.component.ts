@@ -147,7 +147,7 @@ export class QuatationPageComponent implements OnInit {
         if ("Stationery" == this.productType) {
             initialState['stationeryItemType'] = item.preferenceName;
         }
-
+        
         this.itemModalRef = this.modalService.show(AddItemSidebar, { initialState, class: "add-items modal-sm", backdrop: "static" });
         this.itemModalRef.content.onClose.subscribe((result) => {
 
