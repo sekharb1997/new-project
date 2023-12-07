@@ -48,7 +48,7 @@
             <div class="col-6 form-group">
                 <label for="required">Title</label>
                 <span class="has-float-label">
-                    <ng-select [items]="textbooks" formControlName="textbookName" placeholder="Select TextBook" bindLabel="name" bindValue="id">
+                    <ng-select [items]="textbooks" formControlName="textbookName" placeholder="Select TextBook" bindLabel="textbookName" bindValue="id">
                     </ng-select>
                 </span>
                 <validation-message [control]="approveTextbookForm.controls.textbookName" message="Title">

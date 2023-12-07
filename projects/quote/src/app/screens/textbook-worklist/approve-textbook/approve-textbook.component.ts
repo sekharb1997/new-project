@@ -68,15 +68,15 @@ export class ApproveTextbookComponent implements OnInit {
     getPreferedTextbooks(){
         this.quoteService.getPreferedPublishers("Publisher").subscribe((res:any[]) => {
             this.pubworkData = res;
+            this.getTextbooks();
         })
     }
 
     getTextbooks(){
 
-        const courseName = this.courses.find(e=>e.courseId === this.approveTextbookForm.controls.courseId.value)?.courseName;
-        const subjectName = this.subjects.find(e=>e.id === this.approveTextbookForm.controls.subjectId.value)?.name;
+        const courseName = this.approveTextbookForm.controls.courseName.value;
+        const subjectName = this.approveTextbookForm.controls.subjectName.value;
         const publisherName = this.pubworkData.find(e=>e.id === this.approveTextbookForm.controls.publisherId.value)?.name;
-
         if(!courseName || !subjectName || !publisherName){
             return;
         }
