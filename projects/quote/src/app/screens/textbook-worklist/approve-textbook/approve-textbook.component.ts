@@ -74,9 +74,14 @@ export class ApproveTextbookComponent implements OnInit {
 
     getTextbooks(){
 
+        console.log("get tbs "+this.approveTextbookForm.controls.publisherId.value)
+        console.log("get "+JSON.stringify(this.pubworkData))
         const courseName = this.approveTextbookForm.controls.courseName.value;
         const subjectName = this.approveTextbookForm.controls.subjectName.value;
         const publisherName = this.pubworkData.find(e=>e.id === this.approveTextbookForm.controls.publisherId.value)?.name;
+        console.log(" courseName "+courseName)
+        console.log(" subjectName "+subjectName)
+        console.log(" publisherName "+publisherName)
         if(!courseName || !subjectName || !publisherName){
             return;
         }
