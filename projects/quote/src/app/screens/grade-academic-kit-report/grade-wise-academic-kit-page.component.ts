@@ -28,7 +28,7 @@ export class GradewiseAcademicKitReport implements OnInit {
         this.spinner.show();
         this.quoteService.getAcademicKitDataForSa(window.sessionStorage.getItem('orgCode')).subscribe((response:any) => {
             this.academicYears = response;
-            this.academicYear = response.find(e=>e.recordStatus=="CURRENT");
+            this.academicYear = response.find(e=>e.recordStatus=="CURRENT").academicYear;
             this.getAcademicKitData();
             this.spinner.hide();
         }, (error) => {
@@ -41,7 +41,7 @@ export class GradewiseAcademicKitReport implements OnInit {
 
     getAcademicKitData() {
         this.spinner.show();
-        this.quoteService.getAcademicKitData().subscribe((response) => {
+        this.quoteService.getAcademicKitData(this.academicYear).subscribe((response) => {
             this.academicData = response;
             this.spinner.hide();
         }, (error) => {
