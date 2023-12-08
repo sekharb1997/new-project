@@ -98,6 +98,18 @@ export class OnePayGatewayComponent implements OnInit {
             }
         });
     }
+
+    private addEditFeeHead(initialState) {
+        this.classModalRef = this.modalService.show(AddEditProductIdPopupComponent, { initialState });
+        this.classModalRef.content.onClose.subscribe((result) => {
+            if (result) {
+                this.getMerchants();
+                setTimeout(()=> {
+                    // this.getSections(this.selectedCourse);
+                }, 300);
+            }
+        });
+    }
     
 
     addMerchant() {
@@ -109,9 +121,61 @@ export class OnePayGatewayComponent implements OnInit {
         this.addEditMerchant(initialState);
     }
 
+    addProductId() {
+        const initialState = {
+            classData: {},
+            isSchool: this.isSchool
+        };
+        // this.initialClassModal(initialState);
+        this.addEditProductId(initialState);
+    }
+
+    addFeeHead() {
+        const initialState = {
+            classData: {},
+            isSchool: this.isSchool
+        };
+        // this.initialClassModal(initialState);
+        this.addEditFeeHead(initialState);
+    }
+
+    editMerchant(id) {
+        const initialState = {
+            classData: {},
+            isSchool: this.isSchool
+        };
+        // this.initialClassModal(initialState);
+        this.addEditMerchant(initialState);
+    }
+
+    editProductId(id) {
+        const initialState = {
+            classData: {},
+            isSchool: this.isSchool
+        };
+        // this.initialClassModal(initialState);
+        this.addEditProductId(initialState);
+    }
+
+    editFeeHead(id) {
+        const initialState = {
+            classData: {},
+            isSchool: this.isSchool
+        };
+        // this.initialClassModal(initialState);
+        this.addEditFeeHead(initialState);
+    }
+
     onMerchantClick(data) {
         this.selectedMerchant = data;
-        this.getProductConfigById();
+        this.selectedMerchant.productIdList = [{
+            productId: 323243
+        }, {
+            productId: 8776767
+        }, {
+            productId: 654645645
+        }];
+        // this.getProductConfigById();
     }
 
     onProductIdClick(data) {
@@ -128,14 +192,6 @@ export class OnePayGatewayComponent implements OnInit {
     }
 
     editMerchantFromList(merchant) {
-
-    }
-
-    addProductId() {
-
-    }
-
-    editProductId(productId) {
 
     }
 
@@ -196,8 +252,8 @@ export class OnePayGatewayComponent implements OnInit {
     }
 
     merchantDrop(event: CdkDragDrop<string[]>) {
-        const data: Course = { ...this.merchants[event.previousIndex] };
-        const dataCurrent: Course = { ...this.merchants[event.currentIndex] };
+        // const data: Course = { ...this.merchants[event.previousIndex] };
+        // const dataCurrent: Course = { ...this.merchants[event.currentIndex] };
         // this.schoolService.changeCourseOrder(data.courseId, data.displayOrder, dataCurrent.displayOrder).subscribe((res) => {
         //     console.log(res);
         // });

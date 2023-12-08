@@ -97,8 +97,8 @@
                                 <div class="col-4" *ngIf="selectedMerchant.selectedProductId?.feeHeads">
                                     <a
                                         [ngClass]="{'disabled-div' : showInactive == true}"
-                                        class="btn btn-block btn-add-school mb-3" (click)="addProductId()">
-                                        <i class="fa fa-plus"></i> Add Product ID
+                                        class="btn btn-block btn-add-school mb-3" (click)="addFeeHead()">
+                                        <i class="fa fa-plus"></i> Add Fee Head
                                     </a>
                                     <ul class="list-group app-ul-list" cdkDropList
                                         (cdkDropListDropped)="productIdDrop($event)">
