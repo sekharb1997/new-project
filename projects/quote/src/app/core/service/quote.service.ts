@@ -398,8 +398,8 @@ export class QuoteService extends CRUDService<any> {
         return this.baseService.get(`${APIConstant.distinctSchoolsForAcademicReport}`);
     }
 
-    getAcademicReportForSysAdmin(request) {
-        return this.baseService.post(`${APIConstant.sysAdminAcademicReport}`, request);
+    getAcademicReportForSysAdmin(request,academicYear) {
+        return this.baseService.post(`${APIConstant.sysAdminAcademicReport}` + "?academicYear="+academicYear, request);
     }
 
     sendSMS(request) {

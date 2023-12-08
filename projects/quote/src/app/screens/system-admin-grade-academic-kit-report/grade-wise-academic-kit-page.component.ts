@@ -90,9 +90,9 @@ export class SystemAdminGradewiseAcademicKitReport implements OnInit {
         this.spinner.show();
         console.log("schoolChanged "+this.schoolName)
         const request = [];
-        request[0] = this.schoolName;
+        request[0] = this.schools.find(e=>e.id == this.schoolCd)?.id;
         //this.getAcademicYrData();
-        this.quoteService.getAcademicReportForSysAdmin(request).subscribe((response:any) => {
+        this.quoteService.getAcademicReportForSysAdmin(request,this.academicYear).subscribe((response:any) => {
             this.academicData = response[0]?.academicKitList;
             this.spinner.hide();
         },(error) => {
