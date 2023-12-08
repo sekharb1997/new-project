@@ -61,14 +61,7 @@ export class AddEditNotificationComponent implements OnInit {
   }
   ];
 
-  receipent = [{
-    value: 'SCHOOL',
-    label: 'SCHOOL'
-  }, {
-    value: 'PRONTED',
-    label: 'PRONTED'
-  },
-  ];
+  receipent = ["SCHOOL","PRONTED"];
   displayField: boolean = false
 
   public carouselTile: NguCarouselConfig = {
@@ -119,7 +112,7 @@ export class AddEditNotificationComponent implements OnInit {
     this.notificationForm = this.formBuilder.group({
       // type: new FormControl('', Validators.required),
       notificationType: new FormControl(null, Validators.required),
-      receipent_party: new FormControl(null, Validators.required),
+      recepientType: new FormControl(null, Validators.required),
       dltTemplateId: new FormControl('', Validators.required),
       templateName: new FormControl('', Validators.required),
       messageBody: new FormControl('', Validators.required),
@@ -131,6 +124,8 @@ export class AddEditNotificationComponent implements OnInit {
 
   private setFormData() {
     this.notificationForm.patchValue(this.mileNotification);
+    console.log(this.mileNotification);
+    //this.notificationForm.get('receipent_party').setValue(this.mileNotification['responsibleParty']);
 
   }
 

@@ -17,7 +17,7 @@
             </div>
             <div class="row col-12 mb-3">
                 <label for="templateName">Receipent Type <span class="required"></span></label>
-                <ng-select [items]="receipent" class="class1" formControlName="receipent_party"
+                <ng-select [items]="receipent" class="class1" formControlName="recepientType"
                     placeholder="Select Receipent Type"></ng-select>
                 <validation-message [control]="notificationForm.controls.receipent_party" message="Receipent Type"
                     [isFormSubmitted]="isFormSubmitted"></validation-message>
