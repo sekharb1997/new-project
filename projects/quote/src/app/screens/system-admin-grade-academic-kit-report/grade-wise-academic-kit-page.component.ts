@@ -32,7 +32,7 @@ export class SystemAdminGradewiseAcademicKitReport implements OnInit {
 
     getAcademicYrData() {
         this.spinner.show();
-        this.quoteService.getAcademicKitDataForSa(this.schoolCd).subscribe((response:any) => {
+        this.quoteService.getAcademicKitDataForSa().subscribe((response:any) => {
             this.academicYears = response;
             this.academicYear = response.find(e=>e.recordStatus=="CURRENT");
             this.spinner.hide();

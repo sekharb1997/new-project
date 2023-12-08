@@ -308,7 +308,11 @@ export class QuoteService extends CRUDService<any> {
     getAcademicKitData(academicYear) {
         return this.baseService.get(`${APIConstant.academicKitData}?academicYear=${academicYear}`);
     }
-    getAcademicKitDataForSa(schoolCd) {
+    getAcademicKitDataForSa() {
+        return this.baseService.get(`${APIConstant.academicKitDataSA}`);
+    }
+
+    getAcademicKitDataForSchool(schoolCd) {
         return this.baseService.get(`${APIConstant.academicKitDataSA}?schoolCd=${schoolCd}`);
     }
 
