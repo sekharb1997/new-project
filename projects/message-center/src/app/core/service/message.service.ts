@@ -53,6 +53,10 @@ export class MessageService extends CRUDService<any> {
         return this.baseService.post<any>(`${APIConstant.generalNotifications}`, notificationBody);
     }
 
+    sendGeneralEnquiryNotification(notificationBody): Observable<any> {
+        return this.baseService.post<any>(`${APIConstant.generalNotificationForEnquiries}`, notificationBody);
+    }
+
     getEmployeeDepartments(): Observable<string[]> {
         return this.baseService.get<string[]>(`${APIConstant.employeeDepartments}`);
     }

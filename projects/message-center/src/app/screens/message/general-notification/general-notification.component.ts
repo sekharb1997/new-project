@@ -425,41 +425,60 @@ export class GeneralNotificationComponent implements OnInit {
           subject: this.subject,
           body: this.messageBody,
           recipientList: reclist,
-          classroomIdList: this.classroomIdList,
           employeeProfileIdList: this.employeeProfileIdList,
-          enquiryStatus: this.enquiryStatus,
-          academicYear: this.academicYear,
           dltTemplateId: this.dltTemplateId,
           notificationType: this.notificationType,
           scheduledDateTime,
           category: this.profileType === 'Student' ? 'STUDENT_NOTIFICATION' : this.profileType === 'Employee' ? 'EMPLOYEE_NOTIFICATION' : this.profileType === 'Enquiries' ? 'GENERAL_ENQUIRY_NOTIFICATION' : ReportCategory.GENERAL_NOTIFICATION
         };
         this.spinner.show();
-        this.messageService.sendGeneralNotification(reportBody).subscribe((list: MessageAttendance[]) => {
-          this.spinner.hide();
-          this.toastr.success('Message sent successfully', 'Success');
-          setTimeout(() => {
-            window.location.reload();
-          }, 500);
-          this.spinner.show();
-          this.messageService.getSMSCredits().subscribe((credits: any) => {
-            this.messageService.creditMessages.emit(credits);
-            this.spinner.hide();
+        if (this.profileType === 'Enquiries') {
+          reportBody['templateName'] = "General Enquiry Notification";
+          reportBody['academicYear'] = this.academicYear;
+          reportBody['enquiryStatus'] = this.enquiryStatus;
+          this.messageService.sendGeneralEnquiryNotification(reportBody).subscribe((list: MessageAttendance[]) => {
+            this.handleSuccessResponse();
           },
             error => {
-              this.messageService.creditMessages.emit('0');
-              this.spinner.hide();
+              this.handleFailureResponse(error);
             });
-        },
-          error => {
-            this.spinner.hide();
-            if (error.status == 406) {
-              this.toastr.error(error['error'].message, 'Error');
-            } else {
-              this.toastr.error('There is some error', 'Error');
-            }
-          });
+        } else {
+          reportBody["classroomIdList"] = this.classroomIdList;
+          this.messageService.sendGeneralNotification(reportBody).subscribe((list: MessageAttendance[]) => {
+            this.handleSuccessResponse();
+          },
+            error => {
+              this.handleFailureResponse(error);
+            });
+        }
+        
       }
+    }
+  }
+
+  private handleSuccessResponse() {
+    this.spinner.hide();
+    this.toastr.success('Message sent successfully', 'Success');
+    setTimeout(() => {
+      window.location.reload();
+    }, 500);
+    this.spinner.show();
+    this.messageService.getSMSCredits().subscribe((credits: any) => {
+      this.messageService.creditMessages.emit(credits);
+      this.spinner.hide();
+    },
+      error => {
+        this.messageService.creditMessages.emit('0');
+        this.spinner.hide();
+      });
+  }
+  
+  private handleFailureResponse(error: any) {
+    this.spinner.hide();
+    if (error.status == 406) {
+      this.toastr.error(error['error'].message, 'Error');
+    } else {
+      this.toastr.error('There is some error', 'Error');
     }
   }
 
