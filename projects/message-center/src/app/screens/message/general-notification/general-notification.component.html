@@ -43,7 +43,7 @@
         </div>
         <div class="vertical col-8">
             <div *ngIf="this.isFiltered || reportType === 'General Notification'">
-                <div class="row mb-3" *ngIf="isFiltered && (classroomIdList?.length > 0 || empdepartment?.length > 0)">
+                <div class="row mb-3" *ngIf="isFiltered && (classroomIdList?.length > 0 || empdepartment?.length > 0 || (academicYear && enquiryStatus))">
                     <div class="col-md-9">
                         <div class="btn-group btn-group-toggle" data-toggle="buttons"
                             *ngIf="reportType === 'General Notification'">
@@ -80,7 +80,7 @@
                 </div>
                 <div *ngIf="reportType !== ''; else elseBlock">
                     <ng-container
-                        *ngIf="isFiltered && reportType === 'General Notification' && (classroomIdList?.length > 0 || empdepartment?.length >0)">
+                        *ngIf="isFiltered && reportType === 'General Notification' && (classroomIdList?.length > 0 || empdepartment?.length >0 || (academicYear && enquiryStatus))">
                         <div
                             *ngIf=" !(notificationType === '' || (templates?.length == 0 && !isNoTemplate));else showTemplateFilterMsg">
                             <ng-container *ngIf="!isNoTemplate; else noData">
@@ -91,6 +91,11 @@
                 </div>
                 <div *ngIf="profileType=='Student' && reportType=='General Notification'">
                     <div *ngIf="classroomIdList.length == 0 || !isFiltered">
+                        <ng-template [ngTemplateOutlet]="showTemplateFilterMsg"></ng-template>
+                    </div>
+                </div>
+                <div *ngIf="profileType=='Enquiries' && reportType=='General Notification'">
+                    <div *ngIf="!(academicYear && enquiryStatus) || !isFiltered">
                         <ng-template [ngTemplateOutlet]="showTemplateFilterMsg"></ng-template>
                     </div>
                 </div>

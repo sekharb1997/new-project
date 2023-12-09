@@ -17,7 +17,7 @@ export const APIConstant = {
     studentReport: `${apiPath}/students/report`,
     dueReport: `${apiPath}/finance/fees/due-report`,
     mobileStudents: `${apiPath}/mobile/students`,
-    template: `${apiPath}/message-center/notifications/templates/variables`,
+    template: `${apiPath}/message-center/notifications/templates`,
     categories: `${apiPath}/message-center/notifications/templates/categories`,
     credits: `${apiPath}/message-center/notifications/credits`,
     templateVariable: `${apiPath}/message-center/notifications/templates/variables`,

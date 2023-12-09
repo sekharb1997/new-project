@@ -179,7 +179,6 @@ export class MessageListComponent implements OnInit {
     }
 
     selectNotificationCategory(item) {
-        debugger;
         this.selectedCategory = item;
         this.reportType = item.name;
         this.clearFilter();

@@ -401,6 +401,12 @@ export class GeneralNotificationComponent implements OnInit {
             return;
           }
         }
+        if (this.profileType === 'Enquiries') {
+          if (!this.academicYear || !this.enquiryStatus) {
+            this.toastr.error('Academic year and Enquiry status are required.');
+            return;
+          }
+        }
         if (this.profileType === 'Employee' && this.reportType == 'General Notification') {
           if (!this.empdepartment || this.empdepartment.length == 0) {
             this.toastr.error('Department is required.');
@@ -421,10 +427,12 @@ export class GeneralNotificationComponent implements OnInit {
           recipientList: reclist,
           classroomIdList: this.classroomIdList,
           employeeProfileIdList: this.employeeProfileIdList,
+          enquiryStatus: this.enquiryStatus,
+          academicYear: this.academicYear,
           dltTemplateId: this.dltTemplateId,
           notificationType: this.notificationType,
           scheduledDateTime,
-          category: this.profileType === 'Student' ? 'STUDENT_NOTIFICATION' : this.profileType === 'Employee' ? 'EMPLOYEE_NOTIFICATION' : ReportCategory.GENERAL_NOTIFICATION
+          category: this.profileType === 'Student' ? 'STUDENT_NOTIFICATION' : this.profileType === 'Employee' ? 'EMPLOYEE_NOTIFICATION' : this.profileType === 'Enquiries' ? 'GENERAL_ENQUIRY_NOTIFICATION' : ReportCategory.GENERAL_NOTIFICATION
         };
         this.spinner.show();
         this.messageService.sendGeneralNotification(reportBody).subscribe((list: MessageAttendance[]) => {
