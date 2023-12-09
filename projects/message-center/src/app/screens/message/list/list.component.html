@@ -26,6 +26,14 @@
                                     <span>Employee</span>
                                 </a>
                             </li>
+                            <li>
+                                <a (click)="onProfileClick('Enquiries')"
+                                    [ngClass]="{ active: profileType === 'Enquiries' }">
+                                    <i class="fas fa-user-tie active"></i>
+                                    <i class="fas fa-user-tie inactive"></i>
+                                    <span>Enquiries</span>
+                                </a>
+                            </li>
                             <li *ngIf="securityRights('SEND_GENERAL_NOTIFICATION')">
                                 <a (click)="onProfileClick('Other')" [ngClass]="{ active: profileType === 'Other' }">
                                     <i class="far fa-user active"></i>
@@ -57,6 +65,13 @@
                         </ul>
                         <ul class="list-group app-ul-list" *ngIf="profileType === 'Employee'">
                             <li class="list-group-item" *ngFor="let item of employeeCategory; let i = index"
+                                [ngClass]="{ active: selectedCategory?.id === item.id }"
+                                (click)="selectNotificationCategory(item)">
+                                {{ item.name }}
+                            </li>
+                        </ul>
+                        <ul class="list-group app-ul-list" *ngIf="profileType === 'Enquiries'">
+                            <li class="list-group-item" *ngFor="let item of enquiryCategory; let i = index"
                                 [ngClass]="{ active: selectedCategory?.id === item.id }"
                                 (click)="selectNotificationCategory(item)">
                                 {{ item.name }}

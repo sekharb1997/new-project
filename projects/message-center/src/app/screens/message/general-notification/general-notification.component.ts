@@ -1,8 +1,8 @@
 import { Component, Input, OnInit } from "@angular/core";
-import { MessageAttendance, MessageEmployee, NotificationType, ReportCategory, Shift, Template } from "models";
+import { LookupCategory, MessageAttendance, MessageEmployee, NotificationType, ReportCategory, Shift, Template } from "models";
 import { BsDatepickerConfig, DatepickerDateCustomClasses } from "ngx-bootstrap/datepicker";
 import { NgxSpinnerService } from "ngx-spinner";
-import { CommonUtility, DefaultDateOption, RoleService } from "projects/common/src/public-api";
+import { CommonUtility, DefaultDateOption, LookupService, RoleService } from "projects/common/src/public-api";
 import { MessageService } from "../../../core/service";
 import * as moment from 'moment';
 import { ToastrService } from "ngx-toastr";
@@ -90,11 +90,17 @@ export class GeneralNotificationComponent implements OnInit {
     ]
   };
 
+  academicYears: string[] = [];
+  academicYear: any;
+  enquiryStatuses: string[];
+  enquiryStatus: any;
+
   constructor(
     private spinner: NgxSpinnerService,
     private messageService: MessageService,
     private roleService: RoleService,
     private toastr: ToastrService,
+    private lookupService: LookupService,
     private modalService: BsModalService
   ) {
     this.notificationTypes = Object.keys(NotificationType)
@@ -106,6 +112,10 @@ export class GeneralNotificationComponent implements OnInit {
     this.empdepartment = []; 
     if (this.profileType === 'Employee') {
       this.getDepartments();
+    }
+    if (this.profileType === 'Enquiries') {
+      this.getAcademicData();
+      this.getEnquiryStatuses();
     }
     if (this.profileType === 'Other') {
       this.notificationTypeChanged();
@@ -154,6 +164,10 @@ export class GeneralNotificationComponent implements OnInit {
       return;
     }
     if(this.profileType === 'Employee' && this.empdepartment.length == 0) {
+      this.toastr.error('Please select input filters to view the records.');
+      return;
+    }
+    if(this.profileType === 'Enquiries' && !this.academicYear && !this.enquiryStatus) {
       this.toastr.error('Please select input filters to view the records.');
       return;
     }
@@ -226,11 +240,14 @@ export class GeneralNotificationComponent implements OnInit {
   }
 
   getTemplate(templateName: string) {
-    const category = ReportCategory.GENERAL_NOTIFICATION;
+    let category = ReportCategory.GENERAL_NOTIFICATION;
     if (!category) {
       return;
     }
     this.spinner.show();
+    if(this.profileType === 'Enquiries') {
+      category = ReportCategory.GENERAL_ENQUIRY_NOTIFICATION;
+    }
     let searchData;
     if (CommonUtility.isEmpty(templateName)) {
       searchData = {
@@ -437,4 +454,24 @@ export class GeneralNotificationComponent implements OnInit {
       }
     }
   }
+
+  private getAcademicData() {
+    const params = {
+      includeFutureYears: false
+    };
+    this.lookupService.getAcademicYearsWithParam(params).subscribe(
+      (result) => {
+        this.academicYears = result;
+      },
+      (error) => {
+        this.academicYears = [];
+      }
+    );
+  }
+
+  private getEnquiryStatuses() {
+    this.lookupService.lookup(LookupCategory.ENQUIRY_STATUS).subscribe((res) => {
+        this.enquiryStatuses = res;
+    });
+}
 }

@@ -10,6 +10,23 @@
                 <div class="form-group" *ngIf="profileType=='Student'">
                     <ng-template [ngTemplateOutlet]="classroomIdListRTempl"></ng-template>
                 </div>
+                <ng-container *ngIf="profileType=='Enquiries'">
+                    <div class="form-group">
+                        <span class="has-float-label">
+                            <ng-select [items]="academicYears" [(ngModel)]="academicYear" placeholder="Select Academic Year"
+                                [multiple]="false">
+                            </ng-select>
+                            <label for="academicYear">Academic Year<span class="required">*</span></label>
+                        </span>
+                    </div>
+                    <div class="form-group">
+                        <label>Enquiry Status<span class="required">*</span></label>
+                        <ng-select
+                            [items]="enquiryStatuses" [(ngModel)]="enquiryStatus" bindLabel="value"
+                            bindValue="value" placeholder="Select Enquiry Status">
+                        </ng-select>
+                    </div>
+                </ng-container>
                 <div class="form-group" *ngIf="profileType=='Employee'">
                     <span class="has-float-label">
                         <ng-select [items]="empdepartments" [(ngModel)]="empdepartment" placeholder="Select Department"
