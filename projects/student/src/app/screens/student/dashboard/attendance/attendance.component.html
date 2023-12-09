@@ -35,19 +35,19 @@
         <div class="cal-badge" *ngIf="day.events[i]" [tooltip]="day.events[i]?.meta?.x?.shiftName">
           <h4><span class="badge badge-pill badge-primary"
               [ngClass]="{ 'badge-success': day.events[i]?.meta?.x?.attendanceInd === 'P', 'badge-danger': day.events[i]?.meta?.x?.attendanceInd === 'A', 'badge-warning': day.events[i]?.meta?.x?.attendanceInd === 'L', 'badge-primary': day.events[i]?.meta?.x?.attendanceInd === 'W', 'badge-info': day.events[i]?.meta?.x?.attendanceInd === 'H' }">{{
-              day.events[i]?.meta?.x?.attendanceInd }}</span>
+              day.events[i]?.meta?.x?.attendanceInd }}<span *ngIf="day.events[i]?.meta?.x?.lateEntryFlag === 'Y'">(Late)</span></span>
           </h4>
         </div>
         <div class="cal-badge" *ngIf="day.events[i + 1]" [tooltip]="day.events[i + 1]?.meta?.x?.shiftName">
           <h4><span class="badge badge-pill badge-primary"
               [ngClass]="{ 'badge-success': day.events[i + 1]?.meta?.x?.attendanceInd === 'P', 'badge-danger': day.events[i + 1]?.meta?.x?.attendanceInd === 'A', 'badge-warning': day.events[i + 1]?.meta?.x?.attendanceInd === 'L', 'badge-primary': day.events[i + 1]?.meta?.x?.attendanceInd === 'W', 'badge-info': day.events[i + 1]?.meta?.x?.attendanceInd === 'H' }">{{
-              day.events[i + 1]?.meta?.x?.attendanceInd }}</span>
+              day.events[i + 1]?.meta?.x?.attendanceInd }}<span *ngIf="day.events[i + 1]?.meta?.x?.lateEntryFlag === 'Y'">(Late)</span></span>
           </h4>
         </div>
         <div class="cal-badge" *ngIf="day.events[i + 2]" [tooltip]="day.events[i + 2]?.meta?.x?.shiftName">
           <h4><span class="badge badge-pill badge-primary"
               [ngClass]="{ 'badge-success': day.events[i + 2]?.meta?.x?.attendanceInd === 'P', 'badge-danger': day.events[i + 2]?.meta?.x?.attendanceInd === 'A', 'badge-warning': day.events[i + 2]?.meta?.x?.attendanceInd === 'L', 'badge-primary': day.events[i + 2]?.meta?.x?.attendanceInd === 'W', 'badge-info': day.events[i + 2]?.meta?.x?.attendanceInd === 'H' }">{{
-              day.events[i + 2]?.meta?.x?.attendanceInd }}</span>
+              day.events[i + 2]?.meta?.x?.attendanceInd }}<span *ngIf="day.events[i + 2]?.meta?.x?.lateEntryFlag === 'Y'">(Late)</span></span>
           </h4>
         </div>
       </div>
