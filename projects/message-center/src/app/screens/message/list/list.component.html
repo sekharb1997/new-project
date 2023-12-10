@@ -107,6 +107,9 @@
                         <marks-report-notification *ngIf="reportType === 'Marks Report'"
                             [selectedCategory]="selectedCategory" [reportType]="reportType" [profileType]="profileType"
                             [textToDisplay]="textToDisplay"></marks-report-notification>
+                        <followup-enquiry-notification *ngIf="reportType === 'FollowUp Enquiry Notification'"
+                            [selectedCategory]="selectedCategory" [reportType]="reportType" [profileType]="profileType"
+                            [textToDisplay]="textToDisplay"></followup-enquiry-notification>
                         <general-notification *ngIf="reportType === 'General Notification'"
                             [selectedCategory]="selectedCategory" [reportType]="reportType" [profileType]="profileType"
                             [textToDisplay]="textToDisplay"></general-notification>

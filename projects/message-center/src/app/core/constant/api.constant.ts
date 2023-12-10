@@ -13,6 +13,7 @@ export const APIConstant = {
     studentLateEntryReport: `${apiPath}/attendance/students/lateEntry-report`,
     generalNotifications: `${apiPath}/message-center/notifications/general-notification`,
     generalNotificationForEnquiries: `${apiPath}/message-center/notifications/generalNotificationForEnquiries`,
+    followUpEnquiries: `${apiPath}/message-center/notifications/followUpEnquiries`,
     employeeDepartments: `${apiPath}/employees/departments`,
     employeesByDept: `${apiPath}/employees/byDept`,
     studentReport: `${apiPath}/students/report`,
