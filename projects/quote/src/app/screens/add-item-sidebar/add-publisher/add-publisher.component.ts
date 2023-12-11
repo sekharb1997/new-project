@@ -48,8 +48,12 @@ export class AddPublisherComponent implements OnInit {
         return this.pubForm.get("textbookFormArray") as FormArray;
     }
 
-    addTextbookFormArray() {
-        const prevValues = this.pubForm.get("textbookFormArray").value[0];
+    deleteTextbookFormArray(i:any){
+        this.textbookFormArray.removeAt(i);
+    }
+
+    addTextbookFormArray(i:any) {
+        const prevValues = this.pubForm.get("textbookFormArray").value[i];
         
         this.textbookFormArray.push(
             this.formBuilder.group({
