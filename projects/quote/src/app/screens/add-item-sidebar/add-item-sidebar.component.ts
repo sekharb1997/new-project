@@ -100,7 +100,7 @@ export class AddItemSidebar implements OnInit {
             textbookName: [null, [Validators.required]],
             mrp: [null, [Validators.required]],
             studentDiscount: [null, [Validators.required]],
-            aksharProposedDiscount: [0,[Validators.required]],
+            aksharProposedDiscount: [null,[Validators.required]],
             notebookType: [this.notebookType, [Validators.required]],
             brand: [null, [Validators.required]],
             pages: [null, [Validators.required]],
@@ -516,21 +516,25 @@ export class AddItemSidebar implements OnInit {
     validateDiscount() {
 
         let maxSchoolDiscount;
+        let aksharDiscount;
         if (this.productType === 'Textbooks') {
             if (this.selectedTextBook) {
                 maxSchoolDiscount = this.selectedTextBook['maxSchoolDiscount'];
+                aksharDiscount = this.selectedTextBook['aksharDiscount'];
             }
         }
         if (this.productType === 'Notebooks') {
 
             if (this.notebookDetails) {
                 maxSchoolDiscount = this.notebookDetails['maxSchoolDiscount'];
+                aksharDiscount = this.notebookDetails['aksharDiscount'];
             }
         }
         if (this.productType === 'Stationery') {
 
             if (this.selectedStationeryProduct) {
                 maxSchoolDiscount = this.selectedStationeryProduct['maxSchoolDiscount'];
+                aksharDiscount = this.selectedStationeryProduct['aksharDiscount'];
             }
         }
         const inputDiscount = this.addItemForm.get('aksharProposedDiscount').value;
@@ -566,7 +570,7 @@ export class AddItemSidebar implements OnInit {
         //const mrp = this.addItemForm.get('mrp').value;
 
 
-        if (studentDiscount > this.selectedTextBook['aksharDiscount']) {
+        if (studentDiscount > aksharDiscount) {
             this.showSpError = true;
             this.isSubmitted = false;
         }
