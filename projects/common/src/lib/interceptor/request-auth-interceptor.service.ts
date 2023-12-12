@@ -12,6 +12,7 @@ export class AuthInterceptor implements HttpInterceptor {
 
     intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
         // Ignore Login and Get Token
+        console.log(window.location.href);
         if (this.configService._config.publicAPIs.some((x) => x === req.url) || req.url.indexOf("amazonaws.com") > -1) {
             req = req.clone({ headers: req.headers.set("Accept", "*/*") });
             return next.handle(req);

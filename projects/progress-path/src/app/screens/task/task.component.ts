@@ -33,17 +33,17 @@ export class TaskComponent implements OnInit {
         showToolbar: true,
         toolbarHiddenButtons: [
             ['undo',
-            'redo',
-            'bold',
-            'italic',
-            'underline',
-            'strikeThrough',
-            'subscript',
-            'superscript',
-            'indent',
-            'outdent',
-            'heading',
-            'fontName'],
+                'redo',
+                'bold',
+                'italic',
+                'underline',
+                'strikeThrough',
+                'subscript',
+                'superscript',
+                'indent',
+                'outdent',
+                'heading',
+                'fontName'],
             [
                 'fontSize',
                 'textColor',
@@ -56,7 +56,7 @@ export class TaskComponent implements OnInit {
                 'insertHorizontalRule',
                 'removeFormat',
                 'toggleEditorMode'
-              ]
+            ]
         ],
         customClasses: [
             {
@@ -79,20 +79,27 @@ export class TaskComponent implements OnInit {
         private route: ActivatedRoute,
         private router: Router,
         private http: HttpClient) {
-        const urlParams = new URLSearchParams(window.location.search);
-        let query = JSON.parse(atob(urlParams.get("query")));
-        const token = query["token"];
-        if (!token) {
-            localStorage.clear();
-            sessionStorage.clear();
-            window.location.href = environment.loginAPIPath + '/login?redirectURL=' + encodeURIComponent(window.location.href);
-        } else {
-            window.sessionStorage.setItem('token', token);
-            window.sessionStorage.setItem('orgCode', query['code']);
-            window.sessionStorage.setItem('employeeId', query['employeeId']);
-            window.sessionStorage.setItem('employeeName', query['employeeName']);
-            window.sessionStorage.setItem('school', query['schoolName']);
-            window.sessionStorage.setItem('userName', query['userName']);
+        const urlParams:any = new URLSearchParams(window.location.search);
+        if (urlParams.size > 0) {
+            let query = JSON.parse(atob(urlParams.get("query")));
+            if (query) {
+                const token = query["token"];
+                const tokenSesssionStorage = sessionStorage.getItem('token');
+                if (!token) {
+                    if (!tokenSesssionStorage) {
+                        localStorage.clear();
+                        sessionStorage.clear();
+                        window.location.href = environment.loginAPIPath + '/login?redirectURL=' + encodeURIComponent(window.location.href);
+                    }
+                } else {
+                    window.sessionStorage.setItem('token', token);
+                    window.sessionStorage.setItem('orgCode', query['code']);
+                    window.sessionStorage.setItem('employeeId', query['employeeId']);
+                    window.sessionStorage.setItem('employeeName', query['employeeName']);
+                    window.sessionStorage.setItem('school', query['schoolName']);
+                    window.sessionStorage.setItem('userName', query['userName']);
+                }
+            }
         }
         this.taskId = this.route.snapshot.paramMap.get('taskId');
         if (this.taskId) {
@@ -109,7 +116,7 @@ export class TaskComponent implements OnInit {
             this.spinner.hide();
             if (res) {
                 this.task = res;
-                this.newComment =  {
+                this.newComment = {
                     taskId: this.taskId,
                     comment: ''
                 };

@@ -216,7 +216,7 @@
             <span class="has-float-label">
                 <input type="text" class="form-control" formControlName="studentDiscount" (input)="validateDiscount()">
                 <label for="date">Student Discount</label>
-                <div class="app-text-danger" *ngIf="showSpError">Student Discount cannot be greater than MRP.</div>
+                <div class="app-text-danger" *ngIf="showSpError">*Enter lesser Discount Value.</div>
             </span>
             <validation-message [control]="addItemForm.controls.studentDiscount" message="Student Discount" [isFormSubmitted]="isFormSubmitted">
             </validation-message>

@@ -17,6 +17,8 @@ export class RoleService {
     }
 
     getSecurityGroups(module: string) {
+        let windowLocation = window.location;
+        let href = window.location.href;
         const reqParams = CommonUtility.convertObjectToParams({ module });
         this.baseService.get(`${this.configService._config.apiPath}${CommonAPIConstant.securityGroups}?${reqParams}`).subscribe((response: string[]) => {
             this.securityGroups = response;
@@ -24,9 +26,17 @@ export class RoleService {
         }, error => {
             this.securityGroups = [];
             console.log(window.location.origin);
-            if ((error.status === 400 || error.status === 408) && (window.location.href.includes('https://pph.schooladminportal.com') || window.location.href.includes('https://pph.spectrum.myakshar.com'))) {
-                sessionStorage.clear();
-                window.location.href = environment.loginAPIPath + '/login?redirectURL=' + encodeURIComponent(window.location.href);
+            if ((error.status === 400 || error.status === 408) && 
+                (
+                window.location.href.includes('http://localhost:5021') || 
+                window.location.href.includes('https://pph.schooladminportal.com') || 
+                window.location.href.includes('https://pph.spectrum.myakshar.com'))) {
+                sessionStorage.clear();debugger;
+                if(href.includes('/task/')){
+                    let origin = windowLocation.origin;
+                    href = origin+"/validate"+(new URL(href).pathname);
+                }
+                window.location.href = environment.loginAPIPath + '/login?redirectURL=' + encodeURIComponent(href);
             }
         });
     }
