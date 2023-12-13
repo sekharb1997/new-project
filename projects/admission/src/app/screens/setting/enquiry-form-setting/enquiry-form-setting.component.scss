@@ -21,3 +21,19 @@
 .class1{
     margin-left: 39px;
 }
+:host ::ng-deep .card-header {
+    padding: 0px;
+    padding-top: 10px;
+}
+:host ::ng-deep .card-body {
+    background-color: rgba(0, 0, 0, 0.02)
+}
+:host ::ng-deep .card-header {
+    background-color: rgba(0, 0, 0, 0.06)
+}
+accordion {
+    padding: 10px 0px;
+}
+.btn:focus {
+    box-shadow: none;
+}
