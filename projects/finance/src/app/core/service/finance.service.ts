@@ -327,6 +327,6 @@ export class FinanceService extends CRUDService<Finance> {
 
     getProductConfigById(id)
     {
-        return this.baseService.get(`${APIConstant.productConfigById}?configId=${id}`)
+        return this.baseService.get(`${APIConstant.productConfigById}?merchantId=${id}`)
     }
 }

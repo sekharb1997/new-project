@@ -30,7 +30,7 @@
                             <li cdkDrag class="list-group-item" *ngFor="let item of merchants; let i = index"
                                 (click)="onMerchantClick(item)"
                                 [ngClass]="{ active: selectedMerchant?.merchantId === item.merchantId }">
-                                {{ item.courseName }}
+                                {{ item.merchantId }}
                                 <div class="dropdown" dropdown container="body">
                                     <i id="basic-link" class="fa fa-ellipsis-v" aria-hidden="true" dropdownToggle
                                         placement="bottom right"></i>

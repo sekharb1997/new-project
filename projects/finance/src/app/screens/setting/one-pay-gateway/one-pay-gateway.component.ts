@@ -65,7 +65,7 @@ export class OnePayGatewayComponent implements OnInit {
     getProductConfigById() {
         if (this.selectedMerchant) {
             this.spinner.show();
-        this.financeService.getProductConfigById(this.selectedMerchant.id).subscribe((response: any[]) => {
+        this.financeService.getProductConfigById(this.selectedMerchant.merchantId).subscribe((response: any[]) => {
             this.spinner.hide();
             this.selectedMerchant.productIdList = response
         }, err => {
@@ -168,14 +168,14 @@ export class OnePayGatewayComponent implements OnInit {
 
     onMerchantClick(data) {
         this.selectedMerchant = data;
-        this.selectedMerchant.productIdList = [{
-            productId: 323243
-        }, {
-            productId: 8776767
-        }, {
-            productId: 654645645
-        }];
-        // this.getProductConfigById();
+        // this.selectedMerchant.productIdList = [{
+        //     productId: 323243
+        // }, {
+        //     productId: 8776767
+        // }, {
+        //     productId: 654645645
+        // }];
+        this.getProductConfigById();
     }
 
     onProductIdClick(data) {
