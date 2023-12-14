@@ -52,7 +52,7 @@
                                 <td class=" table-body-td">{{ attendance?.employeeId }}</td>
                                 <td class=" table-body-td">{{ attendance?.fullName }}</td>
                                 <ng-container *ngFor="let day of attendance.dayAttendanceList; index as i;">
-                                    <td scope="col" class="table-body-td" *ngFor="let shift of day.shiftwiseAttendanceList; index as j;">{{ shift?.attendanceInd }}</td>
+                                    <td scope="col" class="table-body-td" *ngFor="let shift of day.shiftwiseAttendanceList; index as j;">{{ shift?.attendanceInd }}<span *ngIf="shift?.lateEntryFlag === 'Y'"> (Late)</span></td>
                                 </ng-container>
                             </tr>
                         </tbody>
