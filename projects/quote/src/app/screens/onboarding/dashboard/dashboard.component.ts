@@ -11,6 +11,7 @@ import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
 import { MileStoneStatusBoxComponent } from "../milestone-status/milestone-status.component";
 import { QuoteService } from "../../../core";
 import { AddEditOnBoardingComponent } from "../add-edit/add-edit.component";
+import { StudentService } from "@student-core";
 
 @Component({
     templateUrl: "./dashboard.component.html",
@@ -35,7 +36,8 @@ export class OnBoardingDashboardComponent {
         private spinner: NgxSpinnerService,
         private toast: ToastrService,
         private modalService: BsModalService,
-        private quoteService: QuoteService
+        private quoteService: QuoteService,
+        private studentService : StudentService,
     ) {
         this.getMilestoneStatus();
     }
@@ -173,5 +175,14 @@ export class OnBoardingDashboardComponent {
             console.log('URL '+res);
             window.open(res.toString(),'_blank');
         })
+    }
+
+    syncWithMagento()
+    {
+        this.studentService.syncDataWithMagento(this.schoolData?.schoolCd).subscribe((res) => {
+                this.toast.success("Student Data Sync with Magento is Successful");
+        }, (error) => {
+            this.toast.error(error.message);
+        });
     }
 }

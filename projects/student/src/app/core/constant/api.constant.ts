@@ -47,6 +47,7 @@ export const APIConstant = {
     studentAssignmentGradeReport: `${apiPath}/lms/assignments/students/grade-report`,
     studentSubjectwiseAssignmentGradeReport: `${apiPath}/lms/assignments/students/subject-wise-grade-report`,
     activateStudent: `${apiPath}/students/activate`,
+    syncDataWithMagento: `${apiPath}/students/data-sync`,
 };
 
 export const PublicAPI = [];

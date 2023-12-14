@@ -240,4 +240,9 @@ export class StudentService extends CRUDService<Student> {
         const query = CommonUtility.convertObjectToParams(params);
         return this.baseService.put(`${APIConstant.activateStudent}?${query}`, {});
     }
+
+    syncDataWithMagento(selectedSchoolCode: String)
+    {
+        return this.baseService.put(`${APIConstant.syncDataWithMagento}?selectedSchoolCode=`+selectedSchoolCode, {});
+    }
 }
