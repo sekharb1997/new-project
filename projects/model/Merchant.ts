@@ -2,5 +2,8 @@ export class Merchant {
     id: number;
     merchantId: string;
     productIdList?: any[];
-    selectedProductId?: any;
+    selectedProduct?: {
+        productId?: any;
+        feeHeads?: any[]
+    };
 }

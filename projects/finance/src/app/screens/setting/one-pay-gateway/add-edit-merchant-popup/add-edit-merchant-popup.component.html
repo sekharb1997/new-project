@@ -1,6 +1,6 @@
 <form novalidate [formGroup]="frmRequest" (submit)="save(issueSwal)">
     <div class="modal-header">
-        <h4 class="title">{{ isEditMode ? "Edit" : "Add" }} Payment Gateway Request</h4>
+        <h4 class="title">{{ isEditMode ? "Edit" : "Add" }} Merchant ID</h4>
         <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
             <span aria-hidden="true">&times;</span>
         </button>
@@ -12,31 +12,6 @@
                 <input type="text" class="form-control" formControlName="merchantId" aria-describedby="merchantId" />
                 <validation-message [control]="frmRequest.controls.merchantId" message="Merchant Id"
                     [isFormSubmitted]="isFormSubmitted"></validation-message>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-12 form-group">
-                <label class="required">Merchant Key</label>
-                <input type="text" class="form-control" formControlName="merchantKey" aria-describedby="merchantKey" />
-                <validation-message [control]="frmRequest.controls.merchantKey" message="Merchant Key"
-                    [isFormSubmitted]="isFormSubmitted"></validation-message>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-12 form-group">
-                <label class="required">Fee Head</label>
-                <ng-select [items]="feeHeadsList" bindLabel="headName" bindValue="headName" 
-                    formControlName="headName" placeholder="Select Fee Head" (change)="fieldChanged($event)">
-                </ng-select>
-                <validation-message [control]="frmRequest.controls.headName" message="Fee Head"
-                    [isFormSubmitted]="isFormSubmitted"></validation-message>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-12 form-group">
-                <div class="app-text-success">
-                    Please contact our Technical Support team to get payment gateway credentials.
-                </div>
             </div>
         </div>
         <div class="row" *ngIf="error">

@@ -4,6 +4,7 @@ import { Subject } from "rxjs";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { PaymentGateway, FeeHead } from "models";
 import { FinanceService } from "@finance-core";
+import { LookupService } from "projects/common/src/public-api";
 
 @Component({
     templateUrl: "./add-edit-product-id-popup.component.html",
@@ -11,7 +12,7 @@ import { FinanceService } from "@finance-core";
 })
 export class AddEditProductIdPopupComponent implements OnInit {
 
-    paymentGatewayRequestData: PaymentGateway;
+    paymentIdData: any;
     onClose: Subject<boolean> = new Subject();
     frmRequest: FormGroup;
     isFormSubmitted: boolean;
@@ -24,49 +25,37 @@ export class AddEditProductIdPopupComponent implements OnInit {
     constructor(
         private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
-        private financeService: FinanceService
+        private financeService: FinanceService,
+        private lookupService: LookupService
     ) {
         this.createForm();
     }
 
     ngOnInit() {
-        this.isEditMode = this.paymentGatewayRequestData.id ? true : false;
+        this.isEditMode = this.paymentIdData?.id ? true : false;
+        this.getFeeHeads();
         if (this.isEditMode) {
             this.setFormData();
+        } else {
+            this.setMerchantId();
         }
     }
 
     private createForm() {
         this.frmRequest = this.formBuilder.group({
-            merchantId: [null, [Validators.required]],
-            headName: [null, [Validators.required]],
-            merchantKey: [null, [Validators.required]],
-            feeHead: this.formBuilder.group({
-                headName: ["", [Validators.required]],
-                feeHeadSetupId: [null]
-            })
+            productId: [null, [Validators.required]],
+            merchantId: [null, [Validators.required]]
         });
     }
 
-    get feeHeadControl() {
-        return this.frmRequest.controls["feeHead"] as FormGroup;
-    }
-
-    fieldChanged($event) {
-        if ($event && $event !== 'undefined') {
-            this.selectedHead = $event; 
-            this.feeHeadControl.get('feeHeadSetupId').setValue($event.feeHeadSetupId);
-            this.feeHeadControl.get('headName').setValue($event.headName);
-        }
+    private setMerchantId() {
+        this.frmRequest.patchValue({
+            merchantId: this.paymentIdData?.merchantId
+        });
     }
 
     private setFormData() {
-        const paymentGatewayRequestData: any = { ...this.paymentGatewayRequestData };
-        if (paymentGatewayRequestData.feeHeadSetupId) {
-            this.feeHeadControl.get('feeHeadSetupId').setValue(paymentGatewayRequestData.feeHeadSetupId);
-            this.feeHeadControl.get('headName').setValue(paymentGatewayRequestData.headName);
-        }
-        this.frmRequest.patchValue(paymentGatewayRequestData);
+        this.frmRequest.patchValue(this.paymentIdData);
     }
 
 
@@ -81,24 +70,31 @@ export class AddEditProductIdPopupComponent implements OnInit {
 
 
     save(modal: any) {
+        debugger;
         this.isFormSubmitted = true;
-        console.log(this.frmRequest)
         if (this.frmRequest.invalid) {
             return;
         }
         const formValue = this.frmRequest.value;
-        const paymentGatewayRequestData: PaymentGateway = Object.assign(this.paymentGatewayRequestData, formValue, {
-            feeHeadSetupId: this.feeHeadControl.value['feeHeadSetupId']
-        });
+        if (this.isEditMode) {
+            formValue.id = this.paymentIdData?.id;
+        }
         const feedbackRequestCall = this.isEditMode
-            ? this.financeService.updatePaymentGateway(paymentGatewayRequestData)
-            : this.financeService.addPaymentGateway(paymentGatewayRequestData);
+            ? this.financeService.updateProductConfig(formValue)
+            : this.financeService.saveProductConfig(formValue);
         feedbackRequestCall.subscribe(() => {
             modal.fire();
         }, (error) => {
             if (error.status === 400) {
                 this.error = error.message;
             }
+        });
+    }
+
+    private getFeeHeads() {
+        this.lookupService.getFeeHeads({}).subscribe((response) => {
+            response.map((x) => (x.isActive = x.isActive === "Y"));
+            this.feeHeadsList = [...response];
         });
     }
 }

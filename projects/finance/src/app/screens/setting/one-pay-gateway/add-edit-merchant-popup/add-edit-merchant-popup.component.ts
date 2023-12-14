@@ -11,15 +11,13 @@ import { FinanceService } from "@finance-core";
 })
 export class AddEditMerchantPopupComponent implements OnInit {
 
-    paymentGatewayRequestData: PaymentGateway;
+    merchantData: any;
     onClose: Subject<boolean> = new Subject();
     frmRequest: FormGroup;
     isFormSubmitted: boolean;
 
     error: string;
-    feeHeadsList: FeeHead[] = [];
     isEditMode: boolean;
-    selectedHead: FeeHead;
 
     constructor(
         private formBuilder: FormBuilder,
@@ -30,7 +28,7 @@ export class AddEditMerchantPopupComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.isEditMode = this.paymentGatewayRequestData.id ? true : false;
+        this.isEditMode = this.merchantData?.id ? true : false;
         if (this.isEditMode) {
             this.setFormData();
         }
@@ -38,35 +36,14 @@ export class AddEditMerchantPopupComponent implements OnInit {
 
     private createForm() {
         this.frmRequest = this.formBuilder.group({
-            merchantId: [null, [Validators.required]],
-            headName: [null, [Validators.required]],
-            merchantKey: [null, [Validators.required]],
-            feeHead: this.formBuilder.group({
-                headName: ["", [Validators.required]],
-                feeHeadSetupId: [null]
-            })
+            merchantId: [null, [Validators.required]]
         });
     }
 
-    get feeHeadControl() {
-        return this.frmRequest.controls["feeHead"] as FormGroup;
-    }
-
-    fieldChanged($event) {
-        if ($event && $event !== 'undefined') {
-            this.selectedHead = $event; 
-            this.feeHeadControl.get('feeHeadSetupId').setValue($event.feeHeadSetupId);
-            this.feeHeadControl.get('headName').setValue($event.headName);
-        }
-    }
-
     private setFormData() {
-        const paymentGatewayRequestData: any = { ...this.paymentGatewayRequestData };
-        if (paymentGatewayRequestData.feeHeadSetupId) {
-            this.feeHeadControl.get('feeHeadSetupId').setValue(paymentGatewayRequestData.feeHeadSetupId);
-            this.feeHeadControl.get('headName').setValue(paymentGatewayRequestData.headName);
-        }
-        this.frmRequest.patchValue(paymentGatewayRequestData);
+        this.frmRequest.patchValue({
+            merchantId: this.merchantData?.merchantId
+        });
     }
 
 
@@ -82,17 +59,16 @@ export class AddEditMerchantPopupComponent implements OnInit {
 
     save(modal: any) {
         this.isFormSubmitted = true;
-        console.log(this.frmRequest)
         if (this.frmRequest.invalid) {
             return;
         }
         const formValue = this.frmRequest.value;
-        const paymentGatewayRequestData: PaymentGateway = Object.assign(this.paymentGatewayRequestData, formValue, {
-            feeHeadSetupId: this.feeHeadControl.value['feeHeadSetupId']
-        });
+        if (this.isEditMode) {
+            formValue.id = this.merchantData.id;
+        }
         const feedbackRequestCall = this.isEditMode
-            ? this.financeService.updatePaymentGateway(paymentGatewayRequestData)
-            : this.financeService.addPaymentGateway(paymentGatewayRequestData);
+            ? this.financeService.updateMerchant(formValue)
+            : this.financeService.saveMerchant(formValue);
         feedbackRequestCall.subscribe(() => {
             modal.fire();
         }, (error) => {

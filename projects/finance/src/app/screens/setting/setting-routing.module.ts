@@ -30,6 +30,7 @@ import { RazorPayConfigComponent } from "./razonpay-config/list/list.component";
 import { OnePayGatewayComponent } from "./one-pay-gateway/one-pay-gateway.component";
 import { AddEditMerchantPopupComponent } from "./one-pay-gateway/add-edit-merchant-popup/add-edit-merchant-popup.component";
 import { AddEditProductIdPopupComponent } from "./one-pay-gateway/add-edit-product-id-popup/add-edit-product-id-popup.component";
+import { AddEditFeeHeadPopupComponent } from "./one-pay-gateway/add-edit-fee-head-popup/add-edit-fee-head-popup.component";
 
 const routes: Routes = [
     {
@@ -79,4 +80,4 @@ export const SettingRoutingComponents = [
     OnePayGatewayComponent
 ];
 
-export const SettingEntryComponents = [AddEditSalaryComponent, AddEditConcessionkPopupComponent, AddEditPayGatewayPopupComponent, AddEditTermComponent, AddEditFeeComponent, AddEditBankAccountComponent, AddEditFeeReceiptTemplateComponent, PreviewTemplateComponent, AddEditCategoryComponent, AddEditSubCategoryComponent, AddEditMerchantPopupComponent, AddEditProductIdPopupComponent];
+export const SettingEntryComponents = [AddEditSalaryComponent, AddEditConcessionkPopupComponent, AddEditPayGatewayPopupComponent, AddEditTermComponent, AddEditFeeComponent, AddEditBankAccountComponent, AddEditFeeReceiptTemplateComponent, PreviewTemplateComponent, AddEditCategoryComponent, AddEditSubCategoryComponent, AddEditMerchantPopupComponent, AddEditProductIdPopupComponent, AddEditFeeHeadPopupComponent];

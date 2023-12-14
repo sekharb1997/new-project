@@ -65,7 +65,11 @@ export const APIConstant = {
     razorPayConfig: `${apiPath}/pg/razorpay/config`,
     allPayuTransactionsByCustId:`${apiPath}/pg/transactions/all`,
     allOnepayConfig:`${apiPath}/pg/onepay-config/all`,
-    productConfigById:`${apiPath}/pg/onepay-productconfig/all`
+    productConfigById:`${apiPath}/pg/onepay-productconfig/all`,
+    feeHeadById:`${apiPath}/pg/onepay-feeheadconfig/all`,
+    onepayConfig:`${apiPath}/pg/onepay-config`,
+    productconfig:`${apiPath}/pg/onepay-productconfig`,
+    feeheadConfig:`${apiPath}/pg/onepay-feeheadconfig`,
 };
 
 export const PublicAPI = [];
