@@ -90,6 +90,7 @@ export class SelectAddBoxComponent implements OnInit {
 
     manage() {
         
+        this.parentModal.emit();
         const initialState = {
             textbookData:{
                 courseName : this.customFields

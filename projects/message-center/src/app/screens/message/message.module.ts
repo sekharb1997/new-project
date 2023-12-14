@@ -19,6 +19,7 @@ import { FeeReminderNotificationComponent } from "./fee-reminder-notification/fe
 import { FeeOverDueNotificationComponent } from "./fee-overdue-notification/fee-overdue-notification.component";
 import { MarksReportNotificationComponent } from "./marks-report-notification/marks-report-notification.component";
 import { GeneralNotificationComponent } from "./general-notification/general-notification.component";
+import { FollowupEnquiryNotificationComponent } from "./followup-enquiry-notification/followup-enquiry-notification.component";
 
 @NgModule({
     declarations: [
@@ -31,7 +32,8 @@ import { GeneralNotificationComponent } from "./general-notification/general-not
         FeeReminderNotificationComponent,
         FeeOverDueNotificationComponent,
         MarksReportNotificationComponent,
-        GeneralNotificationComponent
+        GeneralNotificationComponent,
+        FollowupEnquiryNotificationComponent
     ],
     imports: [
         MessageRoutingModule,

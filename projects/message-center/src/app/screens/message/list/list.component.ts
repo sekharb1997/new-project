@@ -135,6 +135,12 @@ export class MessageListComponent implements OnInit {
     {
         id: 'General Notification', name: 'General Notification', security : 'SEND_EMPLOYEE_GENERAL_NOTIFICATION'
     }];
+    enquiryCategory = [{
+        id: 'Followup Notication', name: 'FollowUp Enquiry Notification', security : 'SEND_ENQUIRY_FOLLOWUP_NOTIFICATION'
+    },
+    {
+        id: 'General Notification', name: 'General Notification', security : 'SEND_ENQUIRY_GENERAL_NOTIFICATION'
+    }];
     otherCategory = [{
         id: 'General Notification', name: 'General Notification', security : 'SEND_GENERAL_NOTIFICATION'
     }];
