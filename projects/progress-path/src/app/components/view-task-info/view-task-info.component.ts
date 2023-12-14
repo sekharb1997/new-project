@@ -107,6 +107,8 @@ export class ViewTaskInfoComponent implements OnInit {
         ]
     };
 
+    ticket: any;
+
 
 
     constructor(private bsModalRef: BsModalRef,
@@ -128,6 +130,9 @@ export class ViewTaskInfoComponent implements OnInit {
         this.postcomments();
         this.lastComment = this.comments[this.comments.length - 1];
         console.log(this.lastComment, 'last comm')
+        if (this.taskInfo?.taskType === 'Ticket') {
+            this.getTicketDefinationById();
+        }
     }
 
     getAllFilesInFolder() {
@@ -136,6 +141,12 @@ export class ViewTaskInfoComponent implements OnInit {
             this.files.forEach(file => {
                 console.log('type ' + file.type);
             })
+        })
+    }
+
+    getTicketDefinationById() {
+        this.progressService.getTicketDefinationById(this.taskInfo.ticketId).subscribe((res) => {
+            this.ticket = res;
         })
     }
 
@@ -201,6 +212,7 @@ export class ViewTaskInfoComponent implements OnInit {
         console.log("b4 " + JSON.stringify(this.taskInfo))
         const initialState = {
             taskInfo: this.taskInfo,
+            ticket: this.ticket,
             isEdit: true
         };
         this.AddTaskModal = this.modalService.show(AddEditTaskComponent, { initialState, class: "modal-xl", backdrop: 'static', });

@@ -79,6 +79,113 @@
             </div>
         </div>
         <br />
+
+        <ng-container *ngIf="ticket">
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label style="font-weight: 400;font-size: 12px;">Ticket Number</label>
+                        <p style="font-weight: 500;font-size: 13px;"> {{ticket.ticketNumber}} </p>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+    
+                        <label style="font-weight: 400;font-size: 12px;">Calling Number</label>
+                        <p style="font-weight: 500;font-size: 13px;"> {{ticket.callingNumber}} </p>
+    
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label style="font-weight: 400;font-size: 12px;">Registered Number</label>
+                        <p style="font-weight: 500;font-size: 13px;"> {{ticket.registeredNumber}} </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="form-group">
+    
+                        <label style="font-weight: 400;font-size: 12px;">Whatsapp /Alternative Number</label>
+                        <p style="font-weight: 500;font-size: 13px;"> {{ticket.alternativeNumber}} </p>
+    
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+    
+                        <label style="font-weight: 400;font-size: 12px;">Order Number</label>
+                        <p style="font-weight: 500;font-size: 13px;"> {{ticket.orderNumber}} </p>
+    
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label style="font-weight: 400;font-size: 12px;">Tracking Id</label>
+                        <p style="font-weight: 500;font-size: 13px;"> {{ticket.trackingId}} </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="form-group">
+    
+                        <label style="font-weight: 400;font-size: 12px;">Shipment Status</label>
+                        <p style="font-weight: 500;font-size: 13px;"> {{ticket.shipmentStatus}} </p>
+    
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+    
+                        <label style="font-weight: 400;font-size: 12px;">Category</label>
+                        <p style="font-weight: 500;font-size: 13px;"> {{ticket.category}} </p>
+    
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label style="font-weight: 400;font-size: 12px;">Ticket Status</label>
+                        <p style="font-weight: 500;font-size: 13px;"> {{ticket.ticketStatus}} </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="form-group">
+    
+                        <label style="font-weight: 400;font-size: 12px;">Product name</label>
+                        <p style="font-weight: 500;font-size: 13px;"> {{ticket.productName}} </p>
+    
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+    
+                        <label style="font-weight: 400;font-size: 12px;">Call Start Time</label>
+                        <p style="font-weight: 500;font-size: 13px;"> {{ticket.callStartTime}} </p>
+    
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label style="font-weight: 400;font-size: 12px;">Call End Time</label>
+                        <p style="font-weight: 500;font-size: 13px;"> {{ticket.callEndTime}} </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group">
+                    <label class="required" for="validationServer01">Ticket Comment</label>
+                    <angular-editor formControlName="ticketComment" placeholder="Ticket Comment" [config]="config">
+                    </angular-editor>
+                </div>
+            </div>
+            <br />
+        </ng-container>
+        
+        
         <div class="row">
             <!-- <div class="col-sm-4 form-group">
                 <div class="form-group">                    

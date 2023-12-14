@@ -21,6 +21,7 @@ export class AddEditTaskComponent implements OnInit {
     imageUrl: any;
     uploadedFile: File;
     taskInfo: any;
+    ticket: any;
     uploadeFiles: File[] = [];
     onClose: Subject<boolean> = new Subject();
     isFormSubmitted: boolean;
@@ -89,7 +90,8 @@ export class AddEditTaskComponent implements OnInit {
             timeEstimateHours: [1],
             actualTimeSpentHours: [0, Validators.required],
             remainingHours: [0, Validators.required],
-            taskStatus: [null, Validators.required]
+            taskStatus: [null, Validators.required],
+            ticketComment: [null]
         });
     }
     private setFormData() {
@@ -107,7 +109,8 @@ export class AddEditTaskComponent implements OnInit {
             actualTimeSpentHours: taskInfo?.actualTimeSpentHours,
             remainingHours: taskInfo?.remainingHours,
             taskId: taskInfo?.taskId,
-            taskStatus: taskInfo?.taskStatus
+            taskStatus: taskInfo?.taskStatus,
+            ticketComment: this.ticket?.ticketComment
         };
         if (taskInfo?.responsibleTeam) {
             this.getTaskStatuses(taskInfo?.responsibleTeam);
