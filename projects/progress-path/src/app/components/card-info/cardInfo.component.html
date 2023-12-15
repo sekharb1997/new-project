@@ -17,6 +17,9 @@
       <span><ng-container *ngIf="this.issue.showDueTodayFlag">
         <img src="/assets/orange flag.jpg" class="img icon-img" />&nbsp;&nbsp;
       </ng-container></span>
+      <span><ng-container *ngIf="this.issue?.ticketId">
+        <i class="fa fa-ticket fa-2x" aria-hidden="true"></i>&nbsp;&nbsp;
+      </ng-container></span>
     </p><br/>
     
     <div style="display:inline-flex;">

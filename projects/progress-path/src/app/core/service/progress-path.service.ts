@@ -239,5 +239,9 @@ export class ProgressPathService extends CRUDService<any> {
     getTicketDefinationById(ticketId) {
         return this.baseService.get(`${APIConstant.ticketdefinition}?ticketNumber=${ticketId}`);
     }
+
+    updateTicket(ticket) {
+        return this.baseService.put(`${APIConstant.ticketdefinition}`, ticket);
+    }
 }
 

@@ -178,7 +178,7 @@
             <div class="row">
                 <div class="col-12 form-group">
                     <label class="required" for="validationServer01">Ticket Comment</label>
-                    <angular-editor formControlName="ticketComment" placeholder="Ticket Comment" [config]="config">
+                    <angular-editor [(ngModel)]="ticketComment" placeholder="Ticket Comment" [config]="config" [ngModelOptions]="{standalone: true}">
                     </angular-editor>
                 </div>
             </div>

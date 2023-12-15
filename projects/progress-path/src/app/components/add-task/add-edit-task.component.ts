@@ -22,6 +22,7 @@ export class AddEditTaskComponent implements OnInit {
     uploadedFile: File;
     taskInfo: any;
     ticket: any;
+    ticketComment: string;
     uploadeFiles: File[] = [];
     onClose: Subject<boolean> = new Subject();
     isFormSubmitted: boolean;
@@ -75,6 +76,9 @@ export class AddEditTaskComponent implements OnInit {
         this.getDepartments();
         if (this.isEdit) {
             this.setFormData();
+            if (this.ticket) {
+                this.ticketComment = this.ticket?.ticketComment;
+            }
         }
     }
 
@@ -90,8 +94,7 @@ export class AddEditTaskComponent implements OnInit {
             timeEstimateHours: [1],
             actualTimeSpentHours: [0, Validators.required],
             remainingHours: [0, Validators.required],
-            taskStatus: [null, Validators.required],
-            ticketComment: [null]
+            taskStatus: [null, Validators.required]
         });
     }
     private setFormData() {
@@ -109,8 +112,7 @@ export class AddEditTaskComponent implements OnInit {
             actualTimeSpentHours: taskInfo?.actualTimeSpentHours,
             remainingHours: taskInfo?.remainingHours,
             taskId: taskInfo?.taskId,
-            taskStatus: taskInfo?.taskStatus,
-            ticketComment: this.ticket?.ticketComment
+            taskStatus: taskInfo?.taskStatus
         };
         if (taskInfo?.responsibleTeam) {
             this.getTaskStatuses(taskInfo?.responsibleTeam);
@@ -192,7 +194,13 @@ export class AddEditTaskComponent implements OnInit {
             this.progressService.updateTask(request).subscribe((response: any) => {
                 console.log(response);
                 this.taskInfo = response;
-                this.onClose.next(response);
+                if (this.ticket && this.ticket?.ticketComment !== this.ticketComment) {
+                    const ticket = { ...this.ticket };
+                    ticket.ticketComment = this.ticketComment;
+                    this.updateTicketComment(response, ticket);
+                } else {
+                    this.onClose.next(response);
+                }
                 this.uploadeFiles.forEach(file => {
                     this.UploadFilesForAssignment(response.taskId, file);
                 })
@@ -208,6 +216,14 @@ export class AddEditTaskComponent implements OnInit {
         }
 
         this.bsModalRef.hide();
+    }
+
+    updateTicketComment(response, ticket) {
+        this.progressService.updateTicket(ticket).subscribe(res => {
+            this.onClose.next(response);
+        }, err => {
+            //
+        })
     }
 
     getTaskStatuses(event) {
