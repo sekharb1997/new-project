@@ -182,7 +182,7 @@ export class OnBoardingDashboardComponent {
         this.studentService.syncDataWithMagento(this.schoolData?.schoolCd).subscribe((res) => {
                 this.toast.success("Student Data Sync with Magento is Successful");
         }, (error) => {
-            this.toast.error(error.message);
+            this.toast.error(error.error.message);
         });
     }
 }
