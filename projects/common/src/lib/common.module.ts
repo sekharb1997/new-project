@@ -51,11 +51,13 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { NguCarouselModule } from "@ngu/carousel";
 import { SinglePreviewComponent } from './components/single-preview/single-preview.component';
 import { NgbDatepickerModule, NgbPopoverModule, NgbTimepickerModule } from '@ng-bootstrap/ng-bootstrap';
+import { VideoUploadComponent } from './components/video-upload/video-upload.component';
 
 const components = [
 	ValidationMessage,
 	ValidationLinkMessage,
 	ImageUploadComponent,
+	VideoUploadComponent,
 	SpinnerBoxComponent,
 	TopHeaderBarComponent,
 	ProgressComponent,

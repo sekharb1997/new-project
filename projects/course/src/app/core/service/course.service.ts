@@ -100,4 +100,12 @@ export class CourseService extends CRUDService<any> {
     updateTopic(data: any) {
         return this.baseService.put(`${APIConstant.course}/topic-setup/update`, data);
     }
+
+    uploadVideo(file: File, queryParams: any): Observable<any> {
+        return this.baseService.put(`${APIConstant.basePath}/documents/uploadCourseVideo?${queryParams}`, null).pipe(
+            mergeMap((response: any) => {
+                return this.baseService.put(response.URL, file);
+            })
+        );
+    }
 }
