@@ -319,4 +319,54 @@ export class FinanceService extends CRUDService<Finance> {
     {
         return this.baseService.get(`${APIConstant.allPayuTransactionsByCustId}?custId=${id}`)
     }
+
+    getAllOnepayConfig()
+    {
+        return this.baseService.get(`${APIConstant.allOnepayConfig}`)
+    }
+
+    getProductConfigById(id)
+    {
+        return this.baseService.get(`${APIConstant.productConfigById}?merchantId=${id}`)
+    }
+    getFeeHeadById(id)
+    {
+        return this.baseService.get(`${APIConstant.feeHeadById}?productId=${id}`)
+    }
+    saveMerchant(merchant)
+    {
+        return this.baseService.post(`${APIConstant.onepayConfig}`, merchant)
+    }
+    updateMerchant(merchant)
+    {
+        return this.baseService.put(`${APIConstant.onepayConfig}`, merchant)
+    }
+    deleteMerchant(id)
+    {
+        return this.baseService.delete(`${APIConstant.onepayConfig}?configid=${id}`)
+    }
+    saveProductConfig(merchant)
+    {
+        return this.baseService.post(`${APIConstant.productconfig}`, merchant)
+    }
+    updateProductConfig(merchant)
+    {
+        return this.baseService.put(`${APIConstant.productconfig}`, merchant)
+    }
+    deleteProductConfig(id)
+    {
+        return this.baseService.delete(`${APIConstant.productconfig}?configid=${id}`)
+    }
+    saveFeeHeadConfig(merchant)
+    {
+        return this.baseService.post(`${APIConstant.feeheadConfig}`, merchant)
+    }
+    updateFeeHeadConfig(merchant)
+    {
+        return this.baseService.put(`${APIConstant.feeheadConfig}`, merchant)
+    }
+    deleteFeeHeadConfig(id)
+    {
+        return this.baseService.delete(`${APIConstant.feeheadConfig}?configid=${id}`)
+    }
 }

@@ -13,7 +13,8 @@ enum Setting {
     BankAccount = 'bank-account-setup',
     FeeReceipt = 'fee-receipt-template',
     OtherIncomeExpenseCategories = 'other-income-expense-category',
-    RazorPay = 'razorpay-config'
+    RazorPay = 'razorpay-config',
+    OnePayGatewaySetup = 'one-pay-gateway-setup'
 }
 
 @Component({

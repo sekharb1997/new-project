@@ -27,6 +27,10 @@ import { AddEditSubCategoryComponent } from "./other-income-expense-category/add
 import { AddEditCategoryComponent } from "./other-income-expense-category/add-edit-category/add-edit-category.component";
 import { AddFeeSetupPopupComponent } from "./fee-setup/add-fee-setup-popup/add-fee-setup-popup.component";
 import { RazorPayConfigComponent } from "./razonpay-config/list/list.component";
+import { OnePayGatewayComponent } from "./one-pay-gateway/one-pay-gateway.component";
+import { AddEditMerchantPopupComponent } from "./one-pay-gateway/add-edit-merchant-popup/add-edit-merchant-popup.component";
+import { AddEditProductIdPopupComponent } from "./one-pay-gateway/add-edit-product-id-popup/add-edit-product-id-popup.component";
+import { AddEditFeeHeadPopupComponent } from "./one-pay-gateway/add-edit-fee-head-popup/add-edit-fee-head-popup.component";
 
 const routes: Routes = [
     {
@@ -43,7 +47,8 @@ const routes: Routes = [
             { path: "bank-account-setup", component: BankAccountSetupComponent },
             { path: "fee-receipt-template", component: FeeReceiptTemplateComponent },
             { path: "other-income-expense-category", component: OtherIncomeExpenseCategoryComponent },
-            { path: "razorpay-config", component: RazorPayConfigComponent }
+            { path: "razorpay-config", component: RazorPayConfigComponent },
+            { path: "one-pay-gateway-setup", component: OnePayGatewayComponent }
         ],
     },
 ];
@@ -71,7 +76,8 @@ export const SettingRoutingComponents = [
     BankAccountSetupComponent,
     FeeReceiptTemplateComponent,
     OtherIncomeExpenseCategoryComponent,
-    RazorPayConfigComponent
+    RazorPayConfigComponent,
+    OnePayGatewayComponent
 ];
 
-export const SettingEntryComponents = [AddEditSalaryComponent, AddEditConcessionkPopupComponent, AddEditPayGatewayPopupComponent, AddEditTermComponent, AddEditFeeComponent, AddEditBankAccountComponent, AddEditFeeReceiptTemplateComponent, PreviewTemplateComponent, AddEditCategoryComponent, AddEditSubCategoryComponent];
+export const SettingEntryComponents = [AddEditSalaryComponent, AddEditConcessionkPopupComponent, AddEditPayGatewayPopupComponent, AddEditTermComponent, AddEditFeeComponent, AddEditBankAccountComponent, AddEditFeeReceiptTemplateComponent, PreviewTemplateComponent, AddEditCategoryComponent, AddEditSubCategoryComponent, AddEditMerchantPopupComponent, AddEditProductIdPopupComponent, AddEditFeeHeadPopupComponent];
