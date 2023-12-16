@@ -1,7 +1,7 @@
 <section>
     <div class="container-fluid">
         <div class="app-box filter-panel">
-            <form class="row" novalidate [formGroup]="progressForm" (ngSubmit)="getStudentMark()">
+            <form class="row" novalidate [formGroup]="progressForm" (ngSubmit)="filter()">
                 <div class="col-3 my-2 ">
                     <ng-select [items]="academicYears" formControlName="academicYear" placeholder="Select Academic Year"
                         [multiple]="false" (change)="onYearChange();">
@@ -38,7 +38,7 @@
                     </div>
                 </div>
             </div>
-            <table id="classroom_wise_summary" class="table table-bordered table-responsive-sm table-scroll">
+            <table *ngIf="!tests?.length" id="classroom_wise_summary" class="table table-bordered table-responsive-sm table-scroll">
                 <thead>
                     <tr>
                         <th rowspan="2">S.No</th>
@@ -75,6 +75,55 @@
                     </tr>
                 </tbody>
             </table>
+            <table *ngIf="tests?.length" id="classroom_wise_summary" class="table table-bordered table-responsive-sm table-scroll">
+                <thead>
+                    <tr>
+                        <th colspan="4">Exam : {{ examName }}</th>
+                        <ng-container *ngFor="let test of tests[0]; let testIndex = index">
+                            <th [attr.colspan]="subjectArr?.length + 1">{{ test?.testName }}</th>
+                        </ng-container>
+                        <th colspan="2"></th>
+                    </tr>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Roll Number</th>
+                        <th>Admission Number</th>
+                        <th>Student Name</th>
+                        <ng-container *ngFor="let test of tests[0]; let testIndex = index">
+                            <ng-container *ngFor="let col of subjectArr; let i = index">
+                                <th>
+                                    <span>{{ col?.subjectName }}</span>
+                                    <span> ( {{col?.maxMarks}} ) </span>
+                                </th>
+                            </ng-container>
+                            <th>
+                                <span>Total Marks</span>
+                                <span> ( {{test?.totalMaxMarks}} ) </span>
+                            </th>
+                        </ng-container>
+                        <th>Teacher Remarks</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let row of studentMarksReport; let i = index"
+                        [ngClass]="{ 'even-row': (i + 1) % 2 === 0 }">
+                        <td class="col-xs">{{ i + 1 }}</td>
+                        <td class="col-xs">{{ row?.studentResultDTO?.rollNbr }}</td>
+                        <td class="col-xs">{{ row?.studentResultDTO?.admissionNumber }}</td>
+                        <td class="col-xs">{{ row?.studentName }}</td>
+                        <ng-container *ngFor="let test of tests[i]; let testIndex = index">
+                            <ng-container *ngFor="let col of test?.subjectMarksList; let subjectIndex = index">
+                                <td class="col-xs">{{col?.marksScored}}</td>
+                            </ng-container>
+                            <td class="col-xs">{{ test?.totalMarks }}</td>
+                        </ng-container>
+                        <td class="col-xs">{{ row?.teacherRemarks }}</td>
+                        <td class="col-xs">{{ row?.studentResultDTO?.result }}</td>
+                    </tr>
+                </tbody>
+            </table>
+
             <!-- <ngx-datatable id="student-marks" #aksharTable class="material" [virtualization]="false" [scrollbarH]="true"
                 columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="studentMarksReport"
                 [externalPaging]="false">

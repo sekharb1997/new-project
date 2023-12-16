@@ -31,8 +31,10 @@ export class StudentsMarksSummaryComponent implements OnInit {
   reportTemplates: any[] = [];
   url: any;
   subjects: any;
+  tests: any;
   examId: any;
   subjectArr: any = [];
+  examName: string;
   totalMaxMarks:any = 0;
 
   constructor(
@@ -66,13 +68,18 @@ export class StudentsMarksSummaryComponent implements OnInit {
     });
   }
 
-  getStudentMark() {
+  filter() {
+    this.getStudentMark(this.progressForm.value.examId, this.progressForm.value.classroomId);
+  }
+
+  getStudentMark(examId, classroomId) {
     this.totalMaxMarks = 0;
     this.spinner.show();
-    this.examinationService.getStudentMarks(this.progressForm.value.examId, this.progressForm.value.classroomId).subscribe((res: any) => {
+    this.examinationService.getStudentMarks(examId, classroomId).subscribe((res: any) => {
       this.spinner.hide();
       if (res && res.length > 0) {
         this.subjects = [];
+        this.tests = [];
         res.forEach((ele, index) => {
           if (ele.examMarksReport?.scholasticMarksList) {
             this.subjects[index] = [];
@@ -86,11 +93,23 @@ export class StudentsMarksSummaryComponent implements OnInit {
               this.totalMaxMarks += item.maxMarks;
               ele['totalMarks'] += item.marksScored;
             })
+            this.subjectArr = res[0].examMarksReport.scholasticMarksList;
+          } else if (ele.examMarksReport?.testList) {
+            this.tests[index] = ele.examMarksReport?.testList;
+            this.subjectArr = res[0].examMarksReport.testList[0]?.subjectMarksList;
+            this.tests[index]?.forEach((test: any) => {
+              test['totalMarks'] = 0;
+              test['totalMaxMarks'] = 0;
+              test?.subjectMarksList?.forEach((subject: any) => {
+                test['totalMarks'] += subject?.marksScored;
+                test['totalMaxMarks'] += subject?.maxMarks;
+              })
+            })
           }
         })
         this.studentMarksReport = res;
+        this.examName = this.studentMarksReport[0]?.examMarksReport?.examName;
         console.log('efeafasdfsdf asfad', this.studentMarksReport)
-        this.subjectArr = res[0].examMarksReport.scholasticMarksList;
       }
     }, err => {
       this.spinner.hide();
@@ -98,9 +117,14 @@ export class StudentsMarksSummaryComponent implements OnInit {
     })
   }
 
+  getColspanCount() {
+    return this.subjectArr?.length + 3;
+  }
+
   download() {
     this.examinationService.getStudentMarks(this.progressForm.value.examId, this.progressForm.value.classroomId).subscribe((res: any) => {
       this.spinner.hide();
+      let totalMaxMarks = 0;
       const data: any[] = res.map((x, index) => {
         let temp = {
           "S.No": index + 1,
@@ -108,9 +132,31 @@ export class StudentsMarksSummaryComponent implements OnInit {
           "Admission Number": x["studentResultDTO"].admissionNumber,
           "Student Name": x["studentName"],
         };
-        x['examMarksReport'].scholasticMarksList.forEach(ele => {
-          temp[ele.subjectName] = ele['marksScored']
-        })
+        if (x['examMarksReport']?.testList?.length) {
+          let totalMaxMarksForTest = 0;
+          x['examMarksReport']?.testList?.forEach((test, testIndex) => {
+            let totalMarks = 0;
+            temp[`Test-${testIndex + 1}`] = test?.testName;
+            test?.subjectMarksList?.forEach(s => {
+              temp[`${s.subjectName} (${s?.maxMarks})`] = s['marksScored'];
+              totalMarks += s.marksScored;
+              if (testIndex === 0) {
+                totalMaxMarksForTest += s?.maxMarks;
+              }
+            });
+            temp[`Total Marks (${totalMaxMarksForTest}) Test-${testIndex + 1}`] = totalMarks;
+          })
+        } else if (x['examMarksReport'].scholasticMarksList?.length) {
+          let totalMarks = 0;
+          x['examMarksReport'].scholasticMarksList.forEach(ele => {
+            temp[`${ele.subjectName} (${ele?.maxMarks})`] = ele['marksScored'];
+            totalMarks += ele.marksScored;
+            if (index === 0) {
+              totalMaxMarks += ele?.maxMarks;
+            }
+          });
+          temp[`Total Marks (${totalMaxMarks})`] = totalMarks;
+        }
         temp['Teacher Remark'] = x['teacherRemarks'];
         temp['Result'] = x['studentResultDTO'].result;
         return temp;
@@ -134,31 +180,7 @@ export class StudentsMarksSummaryComponent implements OnInit {
       this.classroomChange(params.classroomId, 'getQueryParams', params.examId);
       this.examId = params.examId;
       this.getProgressReport();
-      this.examinationService.getStudentMarks(params.examId, params.classroomId).subscribe((res: any) => {
-        // this.studentMarksReport = res
-        if (res && res.length > 0) {
-          this.subjects = [];
-          res.forEach((ele, index) => {
-            if (ele.examMarksReport?.scholasticMarksList) {
-              this.subjects[index] = [];
-              ele['totalMarks'] = 0;
-              this.totalMaxMarks = 0;
-              ele.examMarksReport?.scholasticMarksList.forEach(item => {
-                this.subjects[index].push({
-                  subjectName: item.subjectName,
-                  marksScored: item.marksScored,
-                  maxMarks: item.maxMarks
-                });
-                this.totalMaxMarks += item.maxMarks;
-                ele['totalMarks'] += item.marksScored;
-              })
-            }
-          })
-          this.studentMarksReport = res;
-          console.log('efeafasdfsdf asfad', this.studentMarksReport)
-          this.subjectArr = res[0].examMarksReport.scholasticMarksList
-        }
-      })
+      this.getStudentMark(params.examId, params.classroomId);
     });
   }
 
