@@ -16,7 +16,9 @@
         <div class="row" *ngIf="classData?.type === 'Topic'">
             <div class="col-12 form-group">
                 <label>Video Url</label>
-                <input type="text" class="form-control" formControlName="videoUrl" aria-describedby="videoUrl" />
+                <!-- <input type="text" class="form-control" formControlName="videoUrl" aria-describedby="videoUrl" /> -->
+                <app-video-upload videoUrl="https://pronted-courses.s3.ap-south-1.amazonaws.com/IIT-G6-Maths/Chapter1/Topic2.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20231215T114745Z&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Expires=3599&X-Amz-Credential=AKIA2Z4KZUCQKGTOQ2VI%2F20231215%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Signature=2fa063260ccbd0d5acb36ac5d1d5263525e71b565fb2b9483692a2a84a405f70" (uploadedFile)="uploadedFile($event)">
+                </app-video-upload>
             </div>
         </div>
         <div class="row" *ngIf="classData?.type === 'Topic'">

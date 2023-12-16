@@ -3,7 +3,7 @@ import { BsModalRef } from "ngx-bootstrap/modal";
 import { Subject } from "rxjs";
 import { FormGroup, FormBuilder, Validators, FormControl } from "@angular/forms";
 import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
-import { DefaultDateOption, ThemeHelpersService } from "projects/common/src/public-api";
+import { CommonUtility, DefaultDateOption, ThemeHelpersService, UploadService } from "projects/common/src/public-api";
 import { Classroom } from "models";
 import { NgxSpinnerService } from "ngx-spinner";
 import { CourseService } from "../../../core/service";
@@ -29,11 +29,14 @@ export class AddCourseDetailComponent implements OnInit {
     isChapter = false;
     isSubject = false;
     isClass = false;
+    uploadedVideo: any;
+    videoUrl: any;
 
     constructor(private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
         private courseService: CourseService,
         public themeHelper: ThemeHelpersService,
+        private uploadService: UploadService,
         private spinner: NgxSpinnerService) {
     }
 
@@ -198,5 +201,30 @@ export class AddCourseDetailComponent implements OnInit {
                 }
             }
         );
+    }
+
+    uploadedFile(file: File) {
+        const fileName = 'Topic';
+        this.uploadedVideo = file;
+        console.log(this.classroomForm.value);
+        const queryParams = CommonUtility.convertObjectToParams({
+            module: "OnlineClasses",
+            chapterID: this.classroomForm.value?.chapterId,
+            contentType: "video/mp4",
+            topicId: this.classroomForm.value?.topicName,
+            courseID: this.classroomForm.value?.chapterId
+        });
+        this.courseService.uploadVideo(this.uploadedVideo, queryParams).subscribe((res) => {
+            this.videoUrl = res.URL;
+            const params = {
+                module: 'OnlineClasses',
+                fileName: fileName
+            }
+            // this.uploadService.getDocument(params).subscribe((data) => {
+            //     // this.image = fileName + '.' + file.type.split('/')[1];
+            // }, err => {
+            //     // this.image = Images.school;
+            // });
+        });
     }
 }
