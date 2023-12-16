@@ -31,7 +31,7 @@ export class HeaderBarComponent {
 
     ngOnInit() {
         this.getAppData();
-        this.sidenav()   
+        //this.sidenav()   
     }
 
     private getAppData() {
