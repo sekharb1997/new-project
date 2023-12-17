@@ -40,7 +40,9 @@ export class AllocationReportComponent implements OnInit
         this.sendData(params.department);
         this.allocationForm.patchValue({department : params.department,
         sprintId: parseInt(params.sprintId.toString())});
+        this.getAllocationReport();
     }
+
     getDepartments()
     {
         this.progressPathService.getDepartments().subscribe((response) => {
