@@ -128,6 +128,8 @@
                             <i class="fa fa-calendar-o" aria-hidden="true"></i>
                         </div>
                     </div>
+                    <validation-message [control]="taskForm.controls.dueDate" message="Due Date"
+                        [isFormSubmitted]="isFormSubmitted"></validation-message>
                     <!-- <app-date-time-picker name="dueDate"></app-date-time-picker> -->
                 </div>
             </div>
@@ -137,7 +139,7 @@
                     <label class="required">Estimated Hours</label>
                     <div style="position: relative;">
                         <input type="number" class="form-control" formControlName="timeEstimateHours"
-                            placeholder="Estimated Hours" />
+                            placeholder="Estimated Hours" (change)="timeEstimateHoursChangeed()" />
                     </div>
                     <div class="app-text-danger" *ngIf="isEstimated">Estimated Hours is required</div>
                     <!-- <app-date-time-picker formControlName="dueDate" name="dueDate"></app-date-time-picker>   -->
