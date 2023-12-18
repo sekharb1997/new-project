@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, ElementRef, OnInit, ViewChild } from "@angular/core";
 import { BsModalRef } from "ngx-bootstrap/modal";
 import { Subject } from "rxjs";
 import { FormGroup, FormBuilder, Validators, FormControl } from "@angular/forms";
@@ -7,12 +7,14 @@ import { CommonUtility, DefaultDateOption, ThemeHelpersService, UploadService } 
 import { Classroom } from "models";
 import { NgxSpinnerService } from "ngx-spinner";
 import { CourseService } from "../../../core/service";
+import { VideoUploadComponent } from "projects/common/src/lib/components/video-upload/video-upload.component";
 
 @Component({
     templateUrl: "./add-course-detail.component.html",
     styleUrls: ["add-course-detail.component.scss"],
 })
 export class AddCourseDetailComponent implements OnInit {
+    @ViewChild('videoUpload') videoUpload: VideoUploadComponent;
     classData: any;
     classroomForm: FormGroup;
     onClose: Subject<boolean> = new Subject();
@@ -119,6 +121,9 @@ export class AddCourseDetailComponent implements OnInit {
     private setFormData() {
         const classData: any = { ...this.classData };
         this.classroomForm.patchValue(classData);
+        if (this.classData.type === 'Topic') {
+            this.retrieveFile();
+        }
     }
 
     close() {
@@ -225,6 +230,19 @@ export class AddCourseDetailComponent implements OnInit {
             // }, err => {
             //     // this.image = Images.school;
             // });
+        });
+    }
+
+    retrieveFile() {
+        const queryParams = CommonUtility.convertObjectToParams({
+            module: "OnlineClasses",
+            chapterID: this.classroomForm.value?.chapterId,
+            contentType: "video/mp4",
+            topicId: this.classroomForm.value?.topicName,
+            courseID: this.classroomForm.value?.chapterId
+        });
+        this.courseService.retrieveVideo(queryParams).subscribe((res) => {
+            this.videoUpload.setVideoUrl(res.URL);
         });
     }
 }
