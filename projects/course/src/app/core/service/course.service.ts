@@ -108,4 +108,8 @@ export class CourseService extends CRUDService<any> {
             })
         );
     }
+
+    retrieveVideo(queryParams: any): Observable<any> {
+        return this.baseService.get(`${APIConstant.basePath}/documents/retrieveCourseVideo?${queryParams}`);
+    }
 }

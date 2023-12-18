@@ -42,4 +42,8 @@ export class VideoUploadComponent {
         }
     }
 
+    setVideoUrl(videoUrl) {
+        this.videoUrl = videoUrl;
+    }
+
 }
