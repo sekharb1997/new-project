@@ -30,6 +30,15 @@
                         </a>
                     </li>
                 </ul>
+                <ul>
+                  <li (click)="closeSettingReports()">
+                    <a [routerLink]="['/sprint-planning']" routerLinkActive="active">
+                        <i class="fa fa-tasks" aria-hidden="true"></i>
+                      <span class="link_name">Sprint Planning</span>
+                    </a>
+                    <span class="tooltip">Sprint Planning</span>
+                  </li>
+              </ul>
             </div>
 
             <div class="actions">
