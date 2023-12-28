@@ -34,7 +34,6 @@ export class StudentsMarksSummaryComponent implements OnInit {
   tests: any;
   examId: any;
   subjectArr: any = [];
-  examName: string;
   totalMaxMarks:any = 0;
 
   constructor(
@@ -108,7 +107,6 @@ export class StudentsMarksSummaryComponent implements OnInit {
           }
         })
         this.studentMarksReport = res;
-        this.examName = this.studentMarksReport[0]?.examMarksReport?.examName;
         console.log('efeafasdfsdf asfad', this.studentMarksReport)
       }
     }, err => {
@@ -131,6 +129,7 @@ export class StudentsMarksSummaryComponent implements OnInit {
           "Roll Number": x['studentResultDTO'].rollNbr,
           "Admission Number": x["studentResultDTO"].admissionNumber,
           "Student Name": x["studentName"],
+          "Exam Name": x?.examMarksReport?.examName,
         };
         if (x['examMarksReport']?.testList?.length) {
           let totalMaxMarksForTest = 0;
