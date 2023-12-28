@@ -78,7 +78,7 @@
             <table *ngIf="tests?.length" id="classroom_wise_summary" class="table table-bordered table-responsive-sm table-scroll">
                 <thead>
                     <tr>
-                        <th colspan="4">Exam : {{ examName }}</th>
+                        <th colspan="5"></th>
                         <ng-container *ngFor="let test of tests[0]; let testIndex = index">
                             <th [attr.colspan]="subjectArr?.length + 1">{{ test?.testName }}</th>
                         </ng-container>
@@ -89,6 +89,7 @@
                         <th>Roll Number</th>
                         <th>Admission Number</th>
                         <th>Student Name</th>
+                        <th>Exam Name</th>
                         <ng-container *ngFor="let test of tests[0]; let testIndex = index">
                             <ng-container *ngFor="let col of subjectArr; let i = index">
                                 <th>
@@ -112,6 +113,7 @@
                         <td class="col-xs">{{ row?.studentResultDTO?.rollNbr }}</td>
                         <td class="col-xs">{{ row?.studentResultDTO?.admissionNumber }}</td>
                         <td class="col-xs">{{ row?.studentName }}</td>
+                        <td class="col-xs">{{ row?.examMarksReport?.examName }}</td>
                         <ng-container *ngFor="let test of tests[i]; let testIndex = index">
                             <ng-container *ngFor="let col of test?.subjectMarksList; let subjectIndex = index">
                                 <td class="col-xs">{{col?.marksScored}}</td>
