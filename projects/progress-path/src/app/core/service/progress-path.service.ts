@@ -235,5 +235,13 @@ export class ProgressPathService extends CRUDService<any> {
     moveTaskToSprint(data) {
         return this.baseService.put(`${APIConstant.moveTaskToSprint}?teamName=${data.department}&currentSprintId=${data.currentSprintId}&toSprintId=${data.toSprintId}`, null);
     }
+
+    getTicketDefinationById(ticketId) {
+        return this.baseService.get(`${APIConstant.ticketdefinition}?ticketNumber=${ticketId}`);
+    }
+
+    updateTicket(ticket) {
+        return this.baseService.put(`${APIConstant.ticketdefinition}`, ticket);
+    }
 }
 

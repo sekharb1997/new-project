@@ -55,6 +55,7 @@ export const APIConstant = {
     advanceSearchSprintPlanningBacklog: `${apiPath}/progresspath/taskdefinition/searchV2/backlog-tasks`,
     moveTaskToBacklog: `${apiPath}/progresspath/taskdefinition/move-to-backlog`,
     moveTaskToSprint: `${apiPath}/progresspath/taskdefinition/move-to-sprint`,
+    ticketdefinition: `${apiPath}/progresspath/ticketdefinition`,
 };
 
 export const PublicAPI = [];
