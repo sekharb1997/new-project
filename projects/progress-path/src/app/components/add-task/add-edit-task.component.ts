@@ -35,6 +35,7 @@ export class AddEditTaskComponent implements OnInit {
     };
     taskStatuses: any = [];
     isEstimated: boolean = false;
+    prevEstimate: number = null;
 
     config: AngularEditorConfig = {
         editable: true,
@@ -84,9 +85,9 @@ export class AddEditTaskComponent implements OnInit {
             assignedEmpId: [null, Validators.required],
             participants: [[]],
             responsibleTeam: ["", Validators.required],
-            dueDate: [new Date()],
+            dueDate: [null, Validators.required],
             startDate: [new Date()],
-            timeEstimateHours: [1],
+            timeEstimateHours: [null],
             actualTimeSpentHours: [0, Validators.required],
             remainingHours: [0, Validators.required],
             taskStatus: [null, Validators.required]
@@ -96,8 +97,8 @@ export class AddEditTaskComponent implements OnInit {
         console.log(' taskInfo ' + JSON.stringify(this.taskInfo))
         const taskInfo: any = { ...this.taskInfo };
         const data = {
-            dueDate: taskInfo?.dueDate ? DateUtility.stringToDate(taskInfo?.dueDate) : new Date(),
-            startDate: taskInfo?.dueDate ? DateUtility.stringToDate(taskInfo?.startDate) : new Date(),
+            dueDate: taskInfo?.dueDate ? DateUtility.stringToDate(taskInfo?.dueDate) : null,
+            startDate: taskInfo?.startDate ? DateUtility.stringToDate(taskInfo?.startDate) : new Date(),
             title: taskInfo?.title,
             description: taskInfo?.description,
             assignedEmpId: taskInfo?.assignedEmpId,
@@ -113,6 +114,7 @@ export class AddEditTaskComponent implements OnInit {
             this.getTaskStatuses(taskInfo?.responsibleTeam);
         }
         this.taskForm.patchValue(data);
+        this.prevEstimate = taskInfo?.timeEstimateHours;
     }
 
 
@@ -256,6 +258,15 @@ export class AddEditTaskComponent implements OnInit {
                 this.spinner.hide();
                 this.error = "Error occurred while uploading document."
             })
+        }
+    }
+
+    timeEstimateHoursChangeed() {
+        debugger;
+        if (!this.prevEstimate) {
+            this.taskForm.patchValue({
+                remainingHours: this.taskForm?.value?.timeEstimateHours,
+            });
         }
     }
 
