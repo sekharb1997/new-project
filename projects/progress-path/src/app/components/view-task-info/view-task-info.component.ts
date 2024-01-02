@@ -215,7 +215,7 @@ export class ViewTaskInfoComponent implements OnInit {
             ticket: this.ticket,
             isEdit: true
         };
-        this.AddTaskModal = this.modalService.show(AddEditTaskComponent, { initialState, class: "modal-xl", backdrop: 'static', });
+        this.AddTaskModal = this.modalService.show(AddEditTaskComponent, { initialState, class: "modal-xl", backdrop: 'static',keyboard:false });
         this.AddTaskModal.content.onClose.subscribe((result) => {
             if (result) {
                 this.onClose.next(result);
