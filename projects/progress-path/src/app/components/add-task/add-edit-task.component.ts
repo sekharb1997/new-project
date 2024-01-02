@@ -149,7 +149,7 @@ export class AddEditTaskComponent implements OnInit {
     }
 
     onStatusChanges(event) {
-        if (event !== 'New' && (this.taskForm.value['timeEstimateHours'] == null || this.taskForm.value['timeEstimateHours'] == '')) {
+        if (this.isEdit && event !== 'New' && (this.taskForm.value['timeEstimateHours'] == null || this.taskForm.value['timeEstimateHours'] == '')) {
             this.isEstimated = true;
         } else {
             this.isEstimated = false;
@@ -166,7 +166,7 @@ export class AddEditTaskComponent implements OnInit {
         if (this.taskForm.invalid) {
             return;
         }
-        if (this.taskForm.value['taskStatus'] !== 'New' && (this.taskForm.value['timeEstimateHours'] == null || this.taskForm.value['timeEstimateHours'] == '')) {
+        if (this.isEdit && this.taskForm.value['taskStatus'] !== 'New' && (this.taskForm.value['timeEstimateHours'] == null || this.taskForm.value['timeEstimateHours'] == '')) {
             this.isEstimated = true;
             return;
         } else {
