@@ -45,6 +45,7 @@
                         <th rowspan="2">Roll Number</th>
                         <th rowspan="2">Admission Number</th>
                         <th rowspan="2">Student Name</th>
+                        <th>Exam Name</th>
                         <ng-container *ngFor="let col of subjectArr; let i = index">
                             <th rowspan="2">
                                 <span>{{ col?.subjectName }}</span>
@@ -66,6 +67,7 @@
                         <td class="col-xs">{{ row?.studentResultDTO?.rollNbr }}</td>
                         <td class="col-xs">{{ row?.studentResultDTO?.admissionNumber }}</td>
                         <td class="col-xs">{{ row?.studentName }}</td>
+                        <td class="col-xs">{{ row?.examMarksReport?.examName }}</td>
                         <ng-container *ngFor="let col of subjects[i]; let i = index">
                             <td class="col-xs">{{col.marksScored}}</td>
                         </ng-container>
