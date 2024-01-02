@@ -220,7 +220,7 @@ export class AddItemSidebar implements OnInit {
             this.validateDiscount();
             if (!this.addItemForm.value.subjectId || !this.addItemForm.value.publisherName ||
                 !this.addItemForm.value.textbookName || !this.addItemForm.value.mrp || 
-                !this.addItemForm.value.studentDiscount || !this.addItemForm.value.aksharProposedDiscount
+                !this.isNumberExist(this.addItemForm.value.studentDiscount) || !this.isNumberExist(this.addItemForm.value.aksharProposedDiscount)
                 
                 ){
 
@@ -265,7 +265,7 @@ export class AddItemSidebar implements OnInit {
                     this.quoteService.updateTextBookQuotation(textbookQuotation).subscribe((response) => {
                         this.onClose.next(true);
                         this.bsModalRef.hide();
-                    });
+                    }, (error) => this.toaster.error("There are some server side issue"));
                 }
             }
         }
@@ -275,7 +275,7 @@ export class AddItemSidebar implements OnInit {
             this.validateDiscount();
             if (!this.addItemForm.value.notebookType || !this.addItemForm.value.brand || !this.addItemForm.value.notebookName ||
                 !this.addItemForm.value.size || !this.addItemForm.value.pages || !this.addItemForm.value.mrp ||
-                !this.addItemForm.value.quantity || !this.addItemForm.value.studentDiscount || !this.addItemForm.value.aksharProposedDiscount
+                !this.addItemForm.value.quantity || !this.isNumberExist(this.addItemForm.value.studentDiscount) || !this.isNumberExist(this.addItemForm.value.aksharProposedDiscount)
                 ){
                     console.log(" -- > false  "); 
                 this.isSubmitted = false;
@@ -311,7 +311,7 @@ export class AddItemSidebar implements OnInit {
                     this.quoteService.updateNoteBookQuotation(NotebookQuotation).subscribe((response) => {
                         this.onClose.next(true);
                         this.bsModalRef.hide();
-                    });
+                    }, (error) => this.toaster.error("There are some server side issue"));
                 }
             }
         }
@@ -319,7 +319,7 @@ export class AddItemSidebar implements OnInit {
             this.validateDiscount();
             if (!this.addItemForm.value.itemType || !this.addItemForm.value.brand ||
                 !this.addItemForm.value.productName ||
-                !this.addItemForm.value.quantity || !this.addItemForm.value.studentDiscount  || !this.addItemForm.value.aksharProposedDiscount
+                !this.addItemForm.value.quantity || !this.isNumberExist(this.addItemForm.value.studentDiscount)  || !this.isNumberExist(this.addItemForm.value.aksharProposedDiscount)
                 ){
 
                 this.isSubmitted = false;
@@ -356,7 +356,7 @@ export class AddItemSidebar implements OnInit {
                     this.quoteService.updateStationeryQuotation(stationeryProduct).subscribe((response) => {
                         this.onClose.next(true);
                         this.bsModalRef.hide();
-                    });
+                    }, (error) => this.toaster.error("There are some server side issue"));
                 }
             }
         }
@@ -587,5 +587,12 @@ export class AddItemSidebar implements OnInit {
             const preferenceId = this.publisherPreferenesList.filter(pref => pref.name = this.addItemForm.get('publisherName').value);
             return preferenceId[0].id;
         }
+    }
+
+    isNumberExist(num) {
+        if (num || num == 0) {
+            return true;
+        }
+        return false;
     }
 }
