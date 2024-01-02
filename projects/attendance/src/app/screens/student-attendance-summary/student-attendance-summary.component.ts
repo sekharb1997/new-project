@@ -47,7 +47,8 @@ export class StudentAttendanceSummaryComponent implements OnInit {
       return;
     }
     this.spinner.show();
-    this.attendanceService.getStudentAttendanceSummary(this.classroomId).subscribe(
+    const classroomId = this.classroomId[0]
+    this.attendanceService.getStudentAttendanceSummary(classroomId).subscribe(
       (result) => {
         this.spinner.hide();
         this.list = result;

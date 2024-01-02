@@ -15,15 +15,18 @@
         <!-- Filter box end -->
         <div class="app-box mb-5">
             <div class="row title-row">
-                <div class="col-sm-3">
-                    <span class="title">Student Attendance Summary</span>
-                </div>
-                <div *ngIf="list?.length" style="width: 35%;" class="d-inline-flex">
-                    <span *ngIf="!isEdit" style="margin-top: 0.5rem; margin-right: 0.4rem;"> Total working days:
+                <!-- <div class="col-sm-3">
+                    
+                </div> -->
+                <span class="title">Student Attendance Summary</span>
+                <div *ngIf="list?.length" class="d-inline-flex">
+                    <span *ngIf="!isEdit" style="font-size: small; margin-top: 0.8rem; margin-right: 0.4rem;"> Total working days:
                         {{list?.length > 0 ? list[0].workingDays : 0}}
                     </span>
-                    <input style="width: 40%; margin-right: 0.3rem;" *ngIf="isEdit" type="text" class="form-control"
+                    <div *ngIf="isEdit" style="display: inline-flex;">
+                        <span style="font-size: small; margin-top: 0.8rem; margin-right: 0.4rem;">Total working days:</span><input style="width: 50px; margin-right: 0.3rem; margin-top: 4px;" type="text" class="form-control"
                         [(ngModel)]="workingDays" placeholder="Total working days">
+                    </div>
                     <button *ngIf="!isEdit && securityRights('STUDENT_ATTENDANCE_SUMMARY_EDIT')" type="button"
                         class="btn app-btn" (click)="openInput()">
                         <!-- <i class="fa fa-pencil mr-1"></i> -->

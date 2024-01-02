@@ -129,7 +129,7 @@ export class AttendanceService {
   }
 
   getStudentAttendanceSummary(classroomId) {
-    return this.baseService.post<any>(`${APIConstant.studentSummary}`, classroomId);
+    return this.baseService.get<any>(`${APIConstant.studentSummary}?classroomId=${classroomId}`);
   }
 
   autoCalculateAttendance(data, classroom) {
