@@ -43,6 +43,7 @@ export class  StudentAttendanceReportComponent implements OnInit {
   download = () => this.exportService.exportAsExcelFileUsingTableDOM('studentAttendanceTable', "Student Attendance Report", true);
 
   private getStudentsAttendance(request: AttendanceReportRequest) {
+    this.reset();
     this.spinner.show();
     this.attendanceService.getAttendanceReportByDateRange(request).subscribe(
       (result: AttendanceReport[]) => {
@@ -77,6 +78,13 @@ export class  StudentAttendanceReportComponent implements OnInit {
         this.messageService.error(error?.error?.status, error?.error?.message, 'Error');
       }
     );
+  }
+
+  private reset() {
+    this.attendanceReport = [];
+    this.updatedAttendanceReport = [];
+    this.dayList = [];
+    this.shiftList = [];
   }
 
 }
