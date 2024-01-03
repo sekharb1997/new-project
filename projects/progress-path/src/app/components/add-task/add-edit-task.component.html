@@ -56,7 +56,7 @@
             <div class="col-sm-4">
                 <div class="form-group">
                     <label class="required">Task Status</label>
-                    <ng-select [items]="taskStatuses" formControlName="taskStatus" placeholder="Select Task Status" bindLabel="statusCd"
+                    <ng-select [items]="taskStatuses" formControlName="taskStatus" bindLabel="statusCd"
                         bindValue="statusCd">
                     </ng-select>
                     <validation-message [control]="taskForm.controls.taskStatus" message="Task Status"

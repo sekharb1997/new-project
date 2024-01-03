@@ -166,6 +166,11 @@ export class AddEditTaskComponent implements OnInit {
         if (this.taskForm.invalid) {
             return;
         }
+        if (!this.isEdit && this.taskForm.value['taskStatus'] !== 'New' && this.taskForm.value['taskStatus'] !== 'Backlog') {
+            this.taskForm.patchValue({
+                taskStatus: 'New'
+            });
+        }
         if (this.isEdit && this.taskForm.value['taskStatus'] !== 'New' && (this.taskForm.value['timeEstimateHours'] == null || this.taskForm.value['timeEstimateHours'] == '')) {
             this.isEstimated = true;
             return;
