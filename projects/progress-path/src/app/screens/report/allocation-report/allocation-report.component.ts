@@ -65,6 +65,7 @@ export class AllocationReportComponent implements OnInit
       }
       getAllocationReport()
       {
+        this.allocationData = [];
         const object = this.allocationForm.value;
         const department = this.allocationForm.get('department').toString();
         this.progressPathService.getAllocationReport(object.sprintId,object.department).subscribe((response) => {
