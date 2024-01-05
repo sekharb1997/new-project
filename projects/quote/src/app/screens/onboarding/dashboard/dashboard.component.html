@@ -80,6 +80,7 @@
                                             <th>Title</th>
                                             <th>Status</th>
                                             <th>Assigned To</th>
+                                            <th>Due Date</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -88,6 +89,7 @@
                                             <td><span>{{item.title}}</span></td>
                                             <td><span>{{item.taskStatus}}</span></td>
                                             <td><span>{{item.assignedTo}}</span></td>
+                                            <td><span>{{item.dueDate | date : 'dd-MMM-yyyy' }}</span></td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -117,6 +119,7 @@
                                             <th>Title</th>
                                             <th>Status</th>
                                             <th>Assigned To</th>
+                                            <th>Due Date</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -125,6 +128,7 @@
                                             <td><span>{{item.title}}</span></td>
                                             <td><span>{{item.taskStatus}}</span></td>
                                             <td><span>{{item.assignedTo}}</span></td>
+                                            <td><span>{{item.dueDate | date : 'dd-MMM-yyyy' }}</span></td>
                                         </tr>
                                     </tbody>
                                 </table>
