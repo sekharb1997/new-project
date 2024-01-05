@@ -70,9 +70,6 @@ export class EmpSummeryComponent implements OnInit {
   }
 
   private setFormData(){
-      const data = {
-        
-      }
       this.empForm.patchValue( {sprintId :parseInt(this.sprintId.toString(),10),
         employeeProfileId : parseInt(this.empId.toString(),10)});
   }
@@ -126,7 +123,8 @@ viewSummaryReport(){
 
 
 sendSummaryReport(){
-  this.api.getAllEmpData(this.department,this.sprintId,this.empId).subscribe((result:any)=>{  
+  this.empTaskReport = [];
+  this.api.getAllEmpData(this.department,this.empForm?.value?.sprintId,this.empForm?.value?.employeeProfileId).subscribe((result:any)=>{  
           
     this.empTaskReport=result
     this.total=result.length
