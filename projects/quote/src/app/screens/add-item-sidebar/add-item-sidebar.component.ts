@@ -251,8 +251,10 @@ export class AddItemSidebar implements OnInit {
                     aksharProposedDiscount: this.addItemForm.get('aksharProposedDiscount').value,
                     studentDiscount: this.addItemForm.get('studentDiscount').value,
                     mrp: this.addItemForm.get('mrp').value,
+                    sellingPrice: this.addItemForm.get('mrp').value
                 };
 
+                textbookQuotation.sellingPrice = this.getSellingPrice(Number(textbookQuotation?.mrp), Number(textbookQuotation?.studentDiscount), Number(textbookQuotation?.aksharProposedDiscount));
 
                 if (!this.isEditMode) {
                     this.quoteService.addTextBookQuotation(textbookQuotation).subscribe((response) => {
@@ -299,7 +301,9 @@ export class AddItemSidebar implements OnInit {
                     brand: this.addItemForm.get('brand').value,
                     supplierName: this.notebookDetails['supplierName'],
                     quoteStatus: this.notebookDetails['quoteStatus'],
+                    sellingPrice: this.addItemForm.get('mrp').value
                 };
+                NotebookQuotation.sellingPrice = this.getSellingPrice(Number(NotebookQuotation?.mrp), Number(NotebookQuotation?.studentDiscount), Number(NotebookQuotation?.aksharProposedDiscount));
                 if (!this.isEditMode) {
                     this.quoteService.addNoteBookQuotation(NotebookQuotation).subscribe((response) => {
                         this.onClose.next(true);
@@ -344,7 +348,9 @@ export class AddItemSidebar implements OnInit {
                     productName: this.addItemForm.get('productName').value,
                     supplierName: this.selectedStationeryProduct['supplierName'],
                     quoteStatus: this.selectedStationeryProduct['quoteStatus'],
+                    sellingPrice: this.addItemForm.get('mrp').value
                 }
+                stationeryProduct.sellingPrice = this.getSellingPrice(Number(stationeryProduct?.mrp), Number(stationeryProduct?.studentDiscount), Number(stationeryProduct?.aksharProposedDiscount));
                 if (!this.isEditMode) {
                     this.quoteService.addStationeryQuotation(stationeryProduct).subscribe((response) => {
                         this.onClose.next(true);
@@ -360,6 +366,14 @@ export class AddItemSidebar implements OnInit {
                 }
             }
         }
+    }
+
+    private getSellingPrice(mrp, studentDiscount, aksharProposedDiscount) {
+        if (studentDiscount || aksharProposedDiscount) {
+            const totalDiscount = studentDiscount + aksharProposedDiscount;
+            return mrp - (Number(mrp * totalDiscount) / 100);
+        }
+        return mrp;
     }
 
     getNoteBookRulingType() {
