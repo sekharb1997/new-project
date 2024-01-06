@@ -28,7 +28,7 @@
                     
                     <ngx-datatable-column [flexGrow]="2" name="Status" prop="status"></ngx-datatable-column>
                     
-                    <ngx-datatable-column [flexGrow]="1.2" name="Actions" prop="id" [sortable]="false">
+                    <ngx-datatable-column [flexGrow]="2.5" name="Actions" prop="id" [sortable]="false">
                         <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
                             <button class="app-icon-button outline" (click)="approvePublisher(row)" *ngIf="securityRights('SA_PUBLISHER_WORKLIST_APPROVE')">
                                 <i class="fa fa-check"></i>Approve

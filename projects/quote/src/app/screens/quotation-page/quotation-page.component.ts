@@ -8,6 +8,7 @@ import Swal from "sweetalert2";
 import { CopyTextbookQuotation } from '../copy-text-book-quotations/copy-text-book-quotations.component';
 import { CopyNotebookQuotation } from '../copy-notebook-quotations/copy-notebook-quotations.component';
 import { CopyStationeryQuotation } from '../copy-stationery-quotations/copy-stationery-quotations.component';
+import { RoleService } from 'projects/common/src/public-api';
 
 @Component({
     templateUrl: './quotation-page.component.html',
@@ -39,9 +40,11 @@ export class QuatationPageComponent implements OnInit {
     subjectPreferences: any;
     courseStrength: number = 0;
 
-    constructor(private quoteService: QuoteService,
+    constructor(
+        private quoteService: QuoteService,
         private spinner: NgxSpinnerService,
         private modalService: BsModalService,
+        private roleService: RoleService,
     ) {
 
     }
@@ -51,6 +54,42 @@ export class QuatationPageComponent implements OnInit {
         this.getCourses();
         this.getSchoolStatus();
 
+    }
+
+    get checkAddBtnAccess(){
+        if(this.schoolStatus.toLowerCase() === "approved"){
+            return this.securityRights('SA_ADD_QUOTES_PRIVILAGE');
+        }
+
+        if(this.schoolStatus.toLowerCase() === "locked"){
+            return this.securityRights('SA_ADD_QUOTES_SUPER_PRIVILAGE');
+        }
+
+        return true;
+    }
+
+    get checkEditBtnAccess(){
+        if(this.schoolStatus.toLowerCase() === "approved"){
+            return this.securityRights('SA_ADD_QUOTES_PRIVILAGE');
+        }
+
+        if(this.schoolStatus.toLowerCase() === "locked"){
+            return this.securityRights('SA_ADD_QUOTES_SUPER_PRIVILAGE');
+        }
+
+        return true;
+    }
+
+    get checkDeleteBtnAccess(){
+        if(this.schoolStatus.toLowerCase() === "approved"){
+            return this.securityRights('SA_ADD_QUOTES_PRIVILAGE');
+        }
+
+        if(this.schoolStatus.toLowerCase() === "locked"){
+            return this.securityRights('SA_ADD_QUOTES_SUPER_PRIVILAGE');
+        }
+
+        return true;
     }
 
     getCourseStrength(courseId) {
@@ -457,4 +496,8 @@ export class QuatationPageComponent implements OnInit {
          
         });
     }
+
+    securityRights(group: string) {
+        return this.roleService.securityRights(group);
+      }
 }

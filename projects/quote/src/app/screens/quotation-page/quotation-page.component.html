@@ -108,22 +108,22 @@
                                     <h6 class="card-title" style="text-align: left;">
                                         <div class="display-row">
                                             <div>{{item.subjectName | uppercase}}&emsp;</div>
-                                            <div style="float: right;color:lightgray;" *ngIf="schoolStatus !== 'Locked'">
+                                            <div style="float: right;color:lightgray;">
                                                 <span  style="font-size: 20px; line-height: 0px;" dropdown container="body">
                                                     <a dropdownToggle
                                                         aria-controls="basic-link-dropdown" type="button" class="list-icon"><i
                                                             class="fa fa-ellipsis-v" aria-hidden="true"></i></a>
                                                     <ul *dropdownMenu class="dropdown-menu" role="menu"
                                                         aria-labelledby="basic-link">
-                                                        <li role="button">
+                                                        <li role="button" *ngIf="checkAddBtnAccess">
                                                             <a class="dropdown-item app-icon-button outline" (click)="copyQuotation(productType,item)">
                                                                 <i class="fa fa-copy"></i>Copy</a>
                                                         </li>
-                                                        <li role="button">
+                                                        <li role="button" *ngIf="checkEditBtnAccess">
                                                             <a class="dropdown-item app-icon-button outline" (click)="editQuotation(productType,item)"
                                                                 ><i class="fa fa-edit"></i>Edit</a>
                                                         </li>
-                                                        <li role="button">
+                                                        <li role="button" *ngIf="checkDeleteBtnAccess">
                                                             <a class="dropdown-item app-icon-button outline" (click)="deleteQuotation(productType,item)"
                                                                 ><i class="fa fa-trash"></i>Delete</a>
                                                         </li>
@@ -147,22 +147,22 @@
                                         <h6 class="card-title" style="text-align: left;">
                                             <div class="display-row">
                                                 <div>{{item.notebookType | uppercase}}&emsp;</div>
-                                                <div style="float: right;color:lightgray;" *ngIf="schoolStatus !== 'Locked'">
+                                                <div style="float: right;color:lightgray;">
                                                     <span dropdown container="body">
                                                         <a dropdownToggle
                                                             aria-controls="basic-link-dropdown" type="button" class="list-icon"><i
                                                                 class="fa fa-ellipsis-v" aria-hidden="true"></i></a>
                                                         <ul *dropdownMenu class="dropdown-menu" role="menu"
                                                             aria-labelledby="basic-link">
-                                                            <li role="button">
+                                                            <li role="button" *ngIf="checkAddBtnAccess">
                                                                 <a class="dropdown-item app-icon-button outline" (click)="copyQuotation(productType,item)">
                                                                     <i class="fa fa-copy"></i>Copy</a>
                                                             </li>
-                                                            <li role="button">
+                                                            <li role="button" *ngIf="checkEditBtnAccess">
                                                                 <a class="dropdown-item app-icon-button outline" (click)="editQuotation(productType,item)"
                                                                     ><i class="fa fa-edit"></i>Edit</a>
                                                             </li>
-                                                            <li role="button">
+                                                            <li role="button" *ngIf="checkDeleteBtnAccess">
                                                                 <a class="dropdown-item app-icon-button outline" (click)="deleteQuotation(productType,item)"
                                                                     ><i class="fa fa-trash"></i>Delete</a>
                                                             </li>
@@ -187,22 +187,22 @@
                                     <h6 class="card-title" style="text-align: left;">
                                         <div class="display-row">
                                             <div>{{item.itemType | uppercase}}&emsp;</div>
-                                            <div style="float: right;color:lightgray;" *ngIf="schoolStatus !== 'Locked'">
+                                            <div style="float: right;color:lightgray;">
                                                 <span dropdown container="body">
                                                     <a dropdownToggle
                                                         aria-controls="basic-link-dropdown" type="button" class="list-icon"><i
                                                             class="fa fa-ellipsis-v" aria-hidden="true"></i></a>
                                                     <ul *dropdownMenu class="dropdown-menu" role="menu"
                                                         aria-labelledby="basic-link">
-                                                        <li role="button">
+                                                        <li role="button" *ngIf="checkAddBtnAccess">
                                                             <a class="dropdown-item app-icon-button outline" (click)="copyQuotation(productType,item)">
                                                                 <i class="fa fa-copy"></i>Copy</a>
                                                         </li>
-                                                        <li role="button">
+                                                        <li role="button" *ngIf="checkEditBtnAccess">
                                                             <a class="dropdown-item app-icon-button outline" (click)="editQuotation(productType,item)"
                                                                 ><i class="fa fa-edit"></i>Edit</a>
                                                         </li>
-                                                        <li role="button">
+                                                        <li role="button" *ngIf="checkDeleteBtnAccess">
                                                             <a class="dropdown-item app-icon-button outline" (click)="deleteQuotation(productType,item)"
                                                                 ><i class="fa fa-trash"></i>Delete</a>
                                                         </li>
