@@ -9,7 +9,8 @@ export const APIConstant = {
     documentByCategory: `${apiPath}/documents/student-documents/categories`,
     updateDocumentTemplate: `${apiPath}/documents/templates`,
     templateVariables: `${apiPath}/documents/templates/variables`,
-    studentDocuments: `${apiPath}/documents/student-documents`
+    studentDocuments: `${apiPath}/documents/student-documents`,
+    postInfo:`${apiPath}/students/search-data`
 };
 
 export const PublicAPI = [];
