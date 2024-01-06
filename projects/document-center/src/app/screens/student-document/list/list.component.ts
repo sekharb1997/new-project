@@ -21,7 +21,6 @@ export class StudentDocumentListComponent {
     studentData: Student[] = [];
     loading: boolean;
     search: { [key: string]: any } = {
-        orderBy: "rollNbr",
         direction: "desc",
         size: CommonConstant.defaultPageSize,
         page: 0

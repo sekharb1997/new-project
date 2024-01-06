@@ -369,4 +369,7 @@ export class FinanceService extends CRUDService<Finance> {
     {
         return this.baseService.delete(`${APIConstant.feeheadConfig}?configid=${id}`)
     }
+    basicPostInfo(searchStudentProfileId: number) {
+        return this.baseService.post(`${APIConstant.postInfo}?searchStudentProfileId=${searchStudentProfileId}`, null)
+    }
 }

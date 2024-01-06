@@ -70,6 +70,8 @@ export const APIConstant = {
     onepayConfig:`${apiPath}/pg/onepay-config`,
     productconfig:`${apiPath}/pg/onepay-productconfig`,
     feeheadConfig:`${apiPath}/pg/onepay-feeheadconfig`,
+    postInfo:`${apiPath}/students/search-data`,
+    empSearchData:`${apiPath}/hr/employees/search-data`
 };
 
 export const PublicAPI = [];

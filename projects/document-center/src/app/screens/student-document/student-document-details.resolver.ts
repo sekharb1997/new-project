@@ -19,6 +19,10 @@ export class StudentDocumentDetailsResolver implements Resolve<any> {
             this.router.navigate(['/student-document']);
         } else {
             const id = route.paramMap.get('id');
+            const newId = route.paramMap.get('id');
+            this.studentService.basicPostInfo(+newId).subscribe((res:any)=>{
+                console.log(res)
+            })
             if (id) {
                 return this.studentService.basicInfo(+id).pipe(
                     catchError(() => {
