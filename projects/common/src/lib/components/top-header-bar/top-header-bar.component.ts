@@ -76,8 +76,11 @@ export class TopHeaderBarComponent implements OnInit, OnChanges {
 
     ngOnInit() {
         this.getCurrentSchool();
-        console.log('app', window.sessionStorage.getItem(CommonConstant.appName))
-        if(window.sessionStorage.getItem(CommonConstant.appName) === 'SmartParent') {
+        
+        const appName = window.sessionStorage.getItem(CommonConstant.appName);
+        const token = window.sessionStorage.getItem(CommonConstant.token);
+
+        if(appName === 'SmartParent') {
             this.employeeName = this.userService.getStudentName();
             this.getStudentLogo();
             // this.schoolName = window.sessionStorage.getItem('schoolName');
@@ -87,6 +90,12 @@ export class TopHeaderBarComponent implements OnInit, OnChanges {
             }
 
 
+        }else if(!token){
+            setTimeout(() => {
+                this.ngOnInit();
+                this.getAppData();
+            }, 500);
+            return null;
         } else {
             this.employeeName = this.userService.getEmployeeName();
             this.getEmployeeLogo();
@@ -157,6 +166,10 @@ export class TopHeaderBarComponent implements OnInit, OnChanges {
         this.uploadService.getDocument(params).subscribe(res => {
             this.logoUrl = res.URL;
             console.log(`School Image: ${this.logoUrl}`);
+        },err=>{
+            setTimeout(() => {
+                this.getSchoolLogo();
+            }, 500);
         });
     }
 
@@ -178,6 +191,12 @@ export class TopHeaderBarComponent implements OnInit, OnChanges {
 
         this.uploadService.getDocument(params).subscribe(res => {
             this.employeeImage = res.URL;
+        });
+    }
+
+    private getAppData() {
+        this.appService.get().subscribe((result) => {
+            this.apps = result;
         });
     }
 }
