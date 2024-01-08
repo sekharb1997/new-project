@@ -110,12 +110,12 @@
             </a>
           </li>
         </ul>
-        <div class="custom-dropdown" style="float: right;color:lightgray;">
+        <!-- <div class="custom-dropdown" style="float: right;color:lightgray;">
           <span style="font-size: 20px; line-height: 0px;" dropdown container="body">
             <ul>
               <li>
                 <a href="#" ng-click="$event.preventDefault()" dropdownToggle aria-controls="basic-link-dropdown" type="button" class="list-icon" routerLinkActive="active">
-                  <!-- <i class="fas fa-ellipsis-h" aria-hidden="true"></i> -->
+                  
                   <i class="fas fa-hand-holding-usd active"></i>
                   <i class="fas fa-hand-holding-usd inactive"></i>
                   <span>Finance</span>
@@ -155,8 +155,8 @@
 
             </ul>
           </span>
-        </div>
-        <!-- <ul *ngIf="securityRights('FINANCE_STUDENT_SEARCH')">
+        </div> -->
+        <ul *ngIf="securityRights('FINANCE_STUDENT_SEARCH')">
           <li>
             <a [routerLink]="['/student']" routerLinkActive="active">
               <i class="fas fa-hand-holding-usd active"></i>
@@ -183,8 +183,8 @@
               <span>Payroll</span>
             </a>
           </li>
-        </ul> -->
-        <ul *ngIf="securityRights('OTHER_INCOME_EXPENSE_VIEW')">
+        </ul>
+        <!-- <ul *ngIf="securityRights('OTHER_INCOME_EXPENSE_VIEW')">
           <li>
             <a [routerLink]="['/other-expense-income']" routerLinkActive="active">
               <i class="fa fa-money active" aria-hidden="true"></i>
@@ -192,8 +192,8 @@
               <span>Other Income/Expenses</span>
             </a>
           </li>
-        </ul>
-        <ul *ngIf="securityRights('PURCHASES_VIEW') || securityRights('PURCHASE_PAYMENTS_VIEW') || securityRights('SUPPLIER_PROFILE_VIEW')">
+        </ul> -->
+        <!-- <ul *ngIf="securityRights('PURCHASES_VIEW') || securityRights('PURCHASE_PAYMENTS_VIEW') || securityRights('SUPPLIER_PROFILE_VIEW')">
           <li>
             <a [routerLink]="['/purchase-payment']" routerLinkActive="active">
               <i class="fa fa-credit-card active" aria-hidden="true"></i>
@@ -201,8 +201,8 @@
               <span>Purchases & Payments</span>
             </a>
           </li>
-        </ul>
-        <!-- <ul *ngIf="securityRights('UNCLEARED_FEE_PAYMENTS_VIEW')">
+        </ul> -->
+        <ul *ngIf="securityRights('UNCLEARED_FEE_PAYMENTS_VIEW')">
           <li>
             <a [routerLink]="['/uncleared-fee-payment']" routerLinkActive="active">
               <i class="fas fa-file-invoice active"></i>
@@ -210,8 +210,8 @@
               <span>Uncleared Fee Payments</span>
             </a>
           </li>
-        </ul> -->
-        <!-- <div class="custom-dropdown" style="float: right;color:lightgray;">
+        </ul>
+        <div class="custom-dropdown" style="float: right;color:lightgray;">
           <span style="font-size: 20px; line-height: 0px;" dropdown container="body">
             <ul>
               <li>
@@ -238,7 +238,7 @@
               </li>
             </ul>
           </span>
-        </div> -->
+        </div>
       </div>
 
       <div class="actions">
