@@ -18,6 +18,9 @@ export class TopHeaderBarComponent implements OnInit, OnChanges {
     @Input() title: string;
     @Input() updatedEmployeeName: string;
 
+    maxIntervalTimeCount = 3;
+    initIntervalTimeCount = 1;
+
     schoolName: any;
     app: Apps;
     username: string;
@@ -91,10 +94,14 @@ export class TopHeaderBarComponent implements OnInit, OnChanges {
 
 
         }else if(!token){
-            setTimeout(() => {
-                this.ngOnInit();
-                this.getAppData();
-            }, 500);
+            ++this.initIntervalTimeCount;
+
+            if(this.initIntervalTimeCount<this.maxIntervalTimeCount){
+                setTimeout(() => {
+                    this.ngOnInit();
+                    this.getAppData();
+                }, 500);
+            }
             return null;
         } else {
             this.employeeName = this.userService.getEmployeeName();
