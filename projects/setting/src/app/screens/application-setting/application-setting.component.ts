@@ -161,7 +161,7 @@ export class ApplicationSettingComponent implements OnInit {
                         this.payrollCutoff = item['value'] && item['value'][0] === 'Last day of Month' ? 'Last day of Month' : item['value'][0];
                         if(item['value'] && item['value'][0] !== 'Last day of Month') {
                             let day = item['value'][0].split(' ')[2];
-                            this.days = day.substring(4, day.length);
+                            this.days = day && day.substring(4, day.length);
                             this.payrollCutoff = item['value'][0].substring(0, item['value'][0].length - this.days.length)
                         }
                     } else if (item['name'] === 'AUTO_CREATE_PARENT_ACCOUNT') {
