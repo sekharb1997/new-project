@@ -109,6 +109,11 @@ export class TopHeaderBarComponent implements OnInit, OnChanges {
             this.schoolName = this.userService.getSchoolName();
 
         }
+
+        if(!token){
+            this.ngOnInit();
+            return;
+        }
         this.getSchoolLogo();
         this.cd.detectChanges();
     }
@@ -174,9 +179,7 @@ export class TopHeaderBarComponent implements OnInit, OnChanges {
             this.logoUrl = res.URL;
             console.log(`School Image: ${this.logoUrl}`);
         },err=>{
-            setTimeout(() => {
-                this.getSchoolLogo();
-            }, 500);
+
         });
     }
 
