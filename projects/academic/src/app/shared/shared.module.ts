@@ -20,6 +20,7 @@ import {
     StudentPromoteDemoteClassroomComponent
 } from "./components";
 import { TreeviewModule } from 'ngx-treeview';
+import { BsDropdownModule } from "ngx-bootstrap/dropdown";
 
 const sharedModule = [
     CommonModule,
@@ -31,7 +32,8 @@ const sharedModule = [
     SweetAlert2Module,
     NgxChartsModule,
     AppCommonModule,
-    TreeviewModule.forRoot()
+    TreeviewModule.forRoot(),
+    BsDropdownModule.forRoot()
 ];
 
 const sharedDirectives = [];
