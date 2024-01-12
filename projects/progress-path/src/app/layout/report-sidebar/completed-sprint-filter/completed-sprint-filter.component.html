@@ -1,13 +1,13 @@
 <form class="row form-body " novalidate [formGroup]="sprintForm" (ngSubmit)="viewSummaryReport()">
     <div class="col-12 form-group my-2">
-        <ng-select [items]="allEmployees" formControlName="employeeDept" placeholder="Department Combo"
+        <ng-select [items]="allEmployees" formControlName="employeeDept" placeholder="Select Department"
         [multiple]="false" (change)="sendData($event)">
    </ng-select>
     </div>
     
     <div class="col-12 form-group my-2">
         <ng-select [items]="allSprints" bindLabel="sprintName" bindValue="sprintId" formControlName="sprintId"
-                    placeholder="Sprint" ></ng-select>
+                    placeholder="Select Sprint" ></ng-select>
     </div>
     <!-- <div class="col-12 form-group my-2">
         <app-multiple-classroom [(value)]="classroomIdList" (valueChange)="classroomChangedMultiple($event)"></app-multiple-classroom>
