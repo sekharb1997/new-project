@@ -59,7 +59,6 @@ export class OrverdueSummeryComponent implements OnInit {
     })
   }
 
-
   private getQueryData() {
     this.activedRoute.queryParams.subscribe((params: any) => {
       this.paramData = params.department
@@ -131,7 +130,7 @@ export class OrverdueSummeryComponent implements OnInit {
 
   download() {
     const data = CommonUtility.exportExcelDataGenerator(this.overDueReport, this.columnMetaInfo);
-    this.exportService.exportAsExcelFile(data, "Overdue Summary");
+    this.exportService.exportAsExcelFile(data, "Overdue Report");
   }
 
   tileReplaceString(tile) {

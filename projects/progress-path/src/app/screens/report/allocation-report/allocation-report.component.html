@@ -4,7 +4,7 @@
         <div class="col-auto col-sm-6 col-12 d-inline-flex">
         <div class="col-md-4">
           <ng-select [items]="allDepartments" formControlName="department"
-          placeholder="Select Department" (change)="sendData($event)"></ng-select>
+          placeholder="Select Department" (change)="getSprintsByDepartment($event)"></ng-select>
         </div>
         <div class="col-md-4">
             <ng-select [items]="allSprints" bindLabel="sprintName" bindValue="sprintId" formControlName="sprintId"

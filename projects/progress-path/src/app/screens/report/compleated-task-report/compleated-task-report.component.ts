@@ -88,7 +88,7 @@ export class CompleatedTaskReportComponent implements OnInit {
 
   download(){
     const data = CommonUtility.exportExcelDataGenerator(this.reportData, this.columnMetaInfo);
-    this.exportService.exportAsExcelFile(data, "Completed Sprint Summary");
+    this.exportService.exportAsExcelFile(data, "Completed Task Report");
   }
 
  

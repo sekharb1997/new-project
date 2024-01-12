@@ -3,16 +3,16 @@
     <form class="app-box filter-panel" [formGroup]="sprintForm">
       <div class="col-md-2">
         <ng-select [items]="allEmployees" formControlName="employeeDept"
-        placeholder="Department Combo" (change)="sendData($event)"></ng-select>
+        placeholder="Select Department" (change)="getSprintsByDepartment($event)"></ng-select>
       </div>
       <div class="col-md-2">
           <ng-select [items]="allSprints" bindLabel="sprintName" bindValue="sprintId" formControlName="sprintId"
-        placeholder="Sprint"></ng-select>
+        placeholder="Select Sprint"></ng-select>
       </div>
       <div class="col-md-2" *ngIf="sprintForm?.value.requestType === 'CLASSROOM_WISE'">
       </div>
       <div class="col-md-1">
-        <button class="app-btn outline" (click)="sendSummaryReport()"><i class="fa fa-arrow-right mr-1"
+        <button class="app-btn outline" (click)="getSprintReport()"><i class="fa fa-arrow-right mr-1"
             aria-hidden="true"></i>Submit</button>
       </div>
       <div
