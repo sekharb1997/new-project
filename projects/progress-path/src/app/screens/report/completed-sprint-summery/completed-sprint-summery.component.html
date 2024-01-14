@@ -3,7 +3,7 @@
     <form class="app-box filter-panel" [formGroup]="sprintForm">
       <div class="col-md-2">
         <ng-select [items]="allEmployees" formControlName="employeeDept"
-        placeholder="Select Department" (change)="getSprintsByDepartment($event)"></ng-select>
+        placeholder="Department" (change)="getSprintsByDepartment($event)"></ng-select>
       </div>
       <div class="col-md-2">
           <ng-select [items]="allSprints" bindLabel="sprintName" bindValue="sprintId" formControlName="sprintId"

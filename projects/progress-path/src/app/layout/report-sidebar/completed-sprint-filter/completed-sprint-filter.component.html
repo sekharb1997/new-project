@@ -1,6 +1,6 @@
 <form class="row form-body " novalidate [formGroup]="sprintForm" (ngSubmit)="viewSummaryReport()">
     <div class="col-12 form-group my-2">
-        <ng-select [items]="allEmployees" formControlName="employeeDept" placeholder="Select Department"
+        <ng-select [items]="allEmployees" formControlName="employeeDept" placeholder="Department"
         [multiple]="false" (change)="sendData($event)">
    </ng-select>
     </div>

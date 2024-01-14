@@ -8,7 +8,7 @@
                 </progress-path-sprint-planning-search-box>
             </div>
             <div class="col-sm-3" *ngIf="securityRights('DASHBOARD_VIEW')">
-                <ng-select [items]="departmentOptions" [(ngModel)]="department" placeholder="Select Department"
+                <ng-select [items]="departmentOptions" [(ngModel)]="department" placeholder="Department"
                     bindLabel="value" bindValue="value">
                 </ng-select>
             </div>
