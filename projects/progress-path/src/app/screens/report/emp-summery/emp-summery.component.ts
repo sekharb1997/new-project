@@ -114,10 +114,15 @@ export class EmpSummeryComponent implements OnInit {
   }
 
   public changeEmployee(){
+    this.empForm?.patchValue({
+      sprintId: null
+    });
     const employeeProfileId = this.empForm.value['employeeProfileId'];
-      this.hrService.get(employeeProfileId).subscribe((res) => {
-        this.department = res['department']
-      })
+   console.log("id " ,employeeProfileId);
+    const filter=  this.allEmployees.filter( emp => {
+      return emp.employeeProfileId == employeeProfileId });
+    this.department = filter[0]['department'];
+    this.allNewSprints();
   }
 
 
