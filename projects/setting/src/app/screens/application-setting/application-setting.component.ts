@@ -42,6 +42,7 @@ export class ApplicationSettingComponent implements OnInit {
     }
 
     save(modal: any) {
+        this.isDay = false;
         if (this.restrictTeacher === 'Yes') {
             if (this.roles.length == 0) {
                 this.toastr.error('Select at least one role or unselect Restrict Teacher', 'Error');
@@ -108,7 +109,7 @@ export class ApplicationSettingComponent implements OnInit {
                         } else {
                             this.isDay = false;
                         }
-                        item['value'].push('Choose a days' + this.days);
+                        item['value'].push('Choose a day ' + this.days);
                     }
                 }
                 if (item['name'] === 'AUTO_CREATE_PARENT_ACCOUNT') {
@@ -120,6 +121,9 @@ export class ApplicationSettingComponent implements OnInit {
                     }
                 }
             })
+        }
+        if (this.isDay) {
+            return;
         }
         this.spinner.show();
         this.settingService.updateApplicationSetting(this.configs).subscribe((res) => {
