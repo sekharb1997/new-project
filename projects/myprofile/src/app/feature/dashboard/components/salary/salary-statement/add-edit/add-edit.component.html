@@ -1,0 +1,64 @@
+<form novalidate [formGroup]="salaryStatementForm" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Salary Statement</h4>
+        <div>
+            <button type="submit" class="app-btn pull-right"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+            <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        </div>
+    </div>
+    <div class="modal-body form-body">
+        <div class="row" style="cursor: pointer;">
+            <div class="col-4 form-group">
+                <label>Payroll Month</label>
+                <input type="text" class="form-control" formControlName="payrollMonth" aria-describedby="Payroll Month"
+                    [bsConfig]="bsConfig" bsDatepicker #dp="bsDatepicker" />
+                <div class="icon-box">
+                    <i class="fa fa-calendar-o" aria-hidden="true" (click)="dp.toggle()"></i>
+                </div>
+                <validation-message [control]="salaryStatementForm.controls.payrollMonth" message="Payroll Month"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
+            </div>
+        </div>
+        <div class="card mt-3">
+            <div class="card-body" formArrayName="componentList"
+                *ngFor="let component of componentList.controls; let i = index;">
+                <div [formGroupName]="i">
+                    <div class="row">
+                        <div class="col-4 form-group" formGroupName="component">
+                            <label>Component</label>
+                            <select class="form-control" formControlName="componentId">
+                                <option [value]="">Select Component</option>
+                                <option *ngFor="let c of componentData" [value]="c.componentId">{{c.componentName}}
+                                </option>
+                            </select>
+                            <validation-message [control]="component.controls.component" message="Component"
+                                [isFormSubmitted]="isFormSubmitted"></validation-message>
+                        </div>
+                        <div class="col-4 form-group">
+                            <label>Amount</label>
+                            <input type="text" class="form-control" formControlName="amount" />
+                            <validation-message [control]="component.controls.amount" message="Amount"
+                                [isFormSubmitted]="isFormSubmitted"></validation-message>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer" *ngIf="!isEdit">
+                <div class="row">
+                    <div class="col-12">
+                        <button type="button" (click)="addComponentSetup()" class="btn">+ Add Component</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-3" *ngIf="error">
+            <div class="col-12 form-group">
+                <div class="app-text-danger text-center">{{ error }}</div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been {{ isEdit ? 'edited' : 'added' }} successfully." icon="success"
+    (close)="saveClose()">
+</swal>

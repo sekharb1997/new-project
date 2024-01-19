@@ -9,6 +9,7 @@ import { EmployeeDashboardLeaveTransactionComponent } from "./components/leave-t
 import { EmployeeDashboardOverviewComponent } from "./components/overview/overview.component";
 import { EmployeeDashboardTimetableComponent } from "./components/timetable/timetable.component";
 import { EmployeeAddEditComponent } from "../../shared/components/add-edit/add-edit.component";
+import { PayrollDetailsResolver } from "./resolvers/payroll-details.resolver";
 
 const routes: Routes = [{
     path: '',
@@ -39,6 +40,13 @@ const routes: Routes = [{
     {
         path: "leavetransaction",
         component: EmployeeDashboardLeaveTransactionComponent
+    },
+    {
+        path: "salary/:id",
+        loadChildren: () => import("./components/salary/salary.module").then((m) => m.SalaryDashboardModule),
+        resolve: {
+            employeeData: PayrollDetailsResolver,
+        },
     },
     {
         path: "",
