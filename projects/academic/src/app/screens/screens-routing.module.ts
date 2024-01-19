@@ -29,6 +29,8 @@ import { SubjectQuickSetupComponent } from "./subject-setup/quick-setup/quick-se
 import { CopyGradeSetupComponent } from "./grade-setup/copy-grade/copy-grade.component";
 import { ClasswiseSubjectQuickSetupComponent } from "./subject-teacher-mapping/quick-setup/quick-setup-popup.component";
 import { CopySubjectSetupComponent } from "./subject-teacher-mapping/copy-subject-setup/copy-subject-setup.component";
+import { DigitalDiaryComponent } from "./digital-diary/digital-diary.component";
+import { AddEditDigitalDiaryComponent } from "./digital-diary/add-edit-digital-diary/add-edit-digital-diary.component";
 
 const routes: Routes = [
     {
@@ -52,6 +54,7 @@ const routes: Routes = [
             { path: "student-promote-demote", component: StudentPromoteDemoteComponent },
             { path: "student-subject-mapping", component: StudentSubjectMappingComponent },
             { path: "timetable", component: TimetableComponent },
+            { path: "digital-diary", component: DigitalDiaryComponent },
             {
                 path: "reports",
                 loadChildren: () => import("./reports/reports.module").then(m => m.ReportsModule),
@@ -74,6 +77,7 @@ export const ScreensComponents = [
     ScreensComponent, SubjectSetupListComponent, SubjectTeacherMappingListComponent, AcademicYearSetupListComponent,
     AssessmentComponent, RemarksComponent, ResultComponent, GradeSetupComponent, ReportCardSetupComponent,
     ExaminationSetupComponent, StudentHouseMapping, StudentPromoteDemoteComponent, StudentSubjectPopupComponent, TimetableComponent, EditExaminationPopupComponent,
+    DigitalDiaryComponent,AddEditDigitalDiaryComponent
     ];
 
 export const ScreensEntryComponents = [AddEditSubjectSetupComponent, SubjectTeacherAddEditPopupComponent, AddEditGradeSetupComponent, AddEditReportCardSetupComponent, EditExaminationPopupComponent, AddEditAcademicYearSetupComponent,AddEditChangeCurrentYearComponent,SubjectQuickSetupComponent, CopyGradeSetupComponent, ClasswiseSubjectQuickSetupComponent, CopySubjectSetupComponent];
