@@ -15,11 +15,16 @@ import { ApproveTextbookComponent } from './approve-textbook/approve-textbook.co
   styleUrls: ['./textbookworklist.component.scss']
 })
 export class TextbookworkListComponent implements OnInit {
-  
+
   textbookworkData: any = [];
+  pendingTextBooks: any;
   total: number;
   modalRef: BsModalRef;
   searchStr: any;
+  page = 0;
+  size = 10;
+  direction = "DESC";
+  orderBy = "id"
 
   constructor(
     private quoteService: QuoteService,
@@ -35,28 +40,43 @@ export class TextbookworkListComponent implements OnInit {
     this.submit();
   }
 
+  setPage(pageInfo) {
+    this.page = pageInfo.offset;
+    this.getPendingTextBooks();
+  }
+
   submit() {
 
     this.spinner.show();
     this.quoteService.getPendingTextBooksSchool().subscribe(res => {
-
-      this.quoteService.getPendingTextBooks(Object.keys(res)).subscribe(res => {
-        this.spinner.hide();
-        if (res) {
-          this.textbookworkData = res;
-          this.total = this.textbookworkData.length;
-        } else {
-          this.textbookworkData = [];
-        }
-      }, err => {
-        this.spinner.hide();
-        this.textbookworkData = [];
-      });
+      this.pendingTextBooks = res;
+      this.getPendingTextBooks();
     }, err => {
       this.spinner.hide();
       this.textbookworkData = [];
     });
 
+  }
+
+  getPendingTextBooks() {
+    const query ={
+      page:this.page,
+      size:this.size,
+      direction:this.direction,
+      orderBy:this.orderBy
+    }
+    this.quoteService.getPendingTextBooks(query,Object.keys(this.pendingTextBooks)).subscribe((res:any) => {
+      this.spinner.hide();
+      if (res) {
+        this.textbookworkData = res.content;
+        this.total = res.totalElements;
+      } else {
+        this.textbookworkData = [];
+      }
+    }, err => {
+      this.spinner.hide();
+      this.textbookworkData = [];
+    });
   }
 
   approveTextbook(obj) {
