@@ -85,8 +85,9 @@ export class QuoteService extends CRUDService<any> {
         return this.baseService.put(`${APIConstant.actionPublisherAcceptReject}`,pendingObj);
     }
 
-    getPendingPublishers(schools) {
-        return this.baseService.post(`${APIConstant.pendingPublishers}`,schools);
+    getPendingPublishers(data,schools) {
+        const query = CommonUtility.convertObjectToParams(data);
+        return this.baseService.post(`${APIConstant.pendingPublishers}?${query}`,schools);
     }
 
     getPendingTextBooksSchool() {
@@ -109,8 +110,9 @@ export class QuoteService extends CRUDService<any> {
         return this.baseService.put(`${APIConstant.actionTextbookReject}?textbookFollowupId=${textbookFollowupId}`,null);
     }
 
-    getPendingTextBooks(schools) {
-        return this.baseService.post(`${APIConstant.pendingTextbooks}`,schools);
+    getPendingTextBooks(data,schools) {
+        const query = CommonUtility.convertObjectToParams(data);
+        return this.baseService.post(`${APIConstant.pendingTextbooks}?${query}`,schools);
     }
 
     getTextbookDetails(courseName, subjectName, selectedPublisher) {

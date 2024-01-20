@@ -15,11 +15,16 @@ import { ApprovePublisherComponent } from './approve-publisher/approve-publisher
 })
 export class PublisherWorkListComponent implements OnInit {
   departmentOptions: any = [];
+  pendingPublishersSchool:any;
   department: any;
   pubworkData: any = [];
   total: number;
   modalRef: BsModalRef;
   searchStr: any;
+  page=0;
+  size=10;
+  direction="DESC";
+  orderBy="id"
 
   constructor(
     private quoteService: QuoteService,
@@ -36,28 +41,45 @@ export class PublisherWorkListComponent implements OnInit {
     this.submit();
   }
 
+  setPage(pageInfo) {
+    this.page = pageInfo.offset;
+    this.getPendingPublishers();
+  }
+
   submit() {
 
     this.spinner.show();
     this.quoteService.getPendingPublishersSchool().subscribe(res => {
-
-      this.quoteService.getPendingPublishers(Object.keys(res)).subscribe(res => {
-        this.spinner.hide();
-        if (res) {
-          this.pubworkData = res;
-          this.total = this.pubworkData.length;
-        } else {
-          this.pubworkData = [];
-        }
-      }, err => {
-        this.spinner.hide();
-        this.pubworkData = [];
-      });
+      this.pendingPublishersSchool = res;
+      
+      this.getPendingPublishers();
     }, err => {
       this.spinner.hide();
       this.pubworkData = [];
     });
 
+  }
+
+  getPendingPublishers(){
+    const query ={
+      page:this.page,
+      size:this.size,
+      direction:this.direction,
+      orderBy:this.orderBy
+    }
+
+    this.quoteService.getPendingPublishers(query,Object.keys(this.pendingPublishersSchool)).subscribe((res:any) => {
+      this.spinner.hide();
+      if (res) {
+        this.pubworkData = res.content;
+        this.total = res.totalElements;
+      } else {
+        this.pubworkData = [];
+      }
+    }, err => {
+      this.spinner.hide();
+      this.pubworkData = [];
+    });
   }
 
   approvePublisher(obj){
