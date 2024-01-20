@@ -11,7 +11,7 @@
               <span>Timetable</span>
             </a>
           </li>
-          <li *ngIf="securityRights('ACADEMICS_TIME_TABLE_VIEW')">
+          <li *ngIf="securityRights('DIGITAL_DIARY_VIEW')">
             <a [routerLink]="['/digital-diary']" routerLinkActive="active">
               <i class="fas fa-book active" aria-hidden="true"></i>
               <i class="fas fa-book inactive"></i>
