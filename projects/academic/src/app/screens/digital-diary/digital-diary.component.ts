@@ -59,8 +59,7 @@ export class DigitalDiaryComponent implements OnInit {
       // schoolCode:1275,
       // date:"2024-01-09"
       classroomId: this.classroomId,
-      date: moment(new Date(this.fromDate)).format('YYYY-MM-DD'),
-      schoolCode:window.sessionStorage.getItem('orgCode'),
+      date: moment(new Date(this.fromDate)).format('YYYY-MM-DD')
     }
     this.digitalDiaryService.getDigitalDiary(params).subscribe(
       (res) => {

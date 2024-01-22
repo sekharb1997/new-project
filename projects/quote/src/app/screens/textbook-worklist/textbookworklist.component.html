@@ -44,7 +44,30 @@
                             </button>
                         </ng-template>
                     </ngx-datatable-column>
-                    
+                    <ngx-datatable-footer *ngIf="textbookworkData?.length">
+                        <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
+                            let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset"
+                            let-isVisible="isVisible">
+                            <span class="pl-3">Displaying</span>&nbsp;
+                            <ng-container *ngIf="rowCount && rowCount > 0;else lessRows">
+                                <ng-select appendTo="ngx-datatable" class="col-1" placeholder="Page Size"
+                                    [items]="pageSizes" dropdownPosition="top" [(ngModel)]="size"
+                                    (ngModelChange)="selectedPageChange($event)">
+                                </ng-select>
+                            </ng-container>
+                            <ng-template #lessRows>
+                                <span>
+                                    {{ rowCount }}
+                                </span>&nbsp;
+                            </ng-template>
+                            <span>of {{rowCount?.toLocaleString()}} entries</span>
+                            <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'"
+                                [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                                [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize"
+                                [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
+                            </datatable-pager>
+                        </ng-template>
+                    </ngx-datatable-footer>
                 </ngx-datatable>
             </div>
         </div>
