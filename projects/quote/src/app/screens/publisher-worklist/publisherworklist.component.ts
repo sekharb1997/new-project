@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { RoleService } from 'projects/common/src/lib';
 import _ from 'lodash';
@@ -24,7 +24,9 @@ export class PublisherWorkListComponent implements OnInit {
   page=0;
   size=10;
   direction="DESC";
-  orderBy="id"
+  orderBy="id";
+  pageSizes = [10, 20, 50, 100];
+  @ViewChild('aksharTable') table: any;
 
   constructor(
     private quoteService: QuoteService,
@@ -43,6 +45,12 @@ export class PublisherWorkListComponent implements OnInit {
 
   setPage(pageInfo) {
     this.page = pageInfo.offset;
+    this.getPendingPublishers();
+  }
+
+  selectedPageChange = (size) => {
+    this.size = size;
+    this.pubworkData = [];
     this.getPendingPublishers();
   }
 
