@@ -10,12 +10,12 @@
                 </div>
             </div>
             <div *ngIf="securityRights('SA_TEXTBOOK_WORKLIST_VIEW')">
-                <ngx-datatable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+                <ngx-datatable #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
                     [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="textbookworkData"
                     selectionType="single" [count]="total" [externalPaging]="true" [offset]="page" [limit]="size" (page)="setPage($event)">
                     <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="schoolId">
                         <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
-                            {{ rowIndex + 1 }}
+                            {{ (rowIndex + 1) + (page*size) }}
                         </ng-template>
                     </ngx-datatable-column>
                     <ngx-datatable-column [flexGrow]="1.5" name="Subject" prop="subjectName"></ngx-datatable-column>
