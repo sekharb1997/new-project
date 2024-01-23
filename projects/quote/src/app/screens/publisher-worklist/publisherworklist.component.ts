@@ -49,6 +49,7 @@ export class PublisherWorkListComponent implements OnInit {
   }
 
   selectedPageChange = (size) => {
+    if(!size){size = this.pageSizes[0]}
     this.size = size;
     this.pubworkData = [];
     this.getPendingPublishers();

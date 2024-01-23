@@ -48,6 +48,7 @@ export class TextbookworkListComponent implements OnInit {
   }
 
   selectedPageChange = (size) => {
+    if(!size){size = this.pageSizes[0]}
     this.size = size;
     this.pendingTextBooks = [];
     this.getPendingTextBooks();
