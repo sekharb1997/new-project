@@ -35,7 +35,7 @@ export class SalaryComponent implements OnInit {
         this.defaultImage = Images.user;
         const data: EmployeeBasicInfo = this.activatedRoute.snapshot.data.employeeData;
         if (!data) {
-            this.router.navigateByUrl("/payroll");
+            //this.router.navigateByUrl("/payroll");
         } else {
             this.employeeData = data;
             // this.employeeData.imageUrl = this.employeeData.imageUrl == null ? this.defaultImage : this.employeeData.imageUrl;

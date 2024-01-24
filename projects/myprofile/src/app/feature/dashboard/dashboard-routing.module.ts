@@ -10,6 +10,10 @@ import { EmployeeDashboardOverviewComponent } from "./components/overview/overvi
 import { EmployeeDashboardTimetableComponent } from "./components/timetable/timetable.component";
 import { EmployeeAddEditComponent } from "../../shared/components/add-edit/add-edit.component";
 import { PayrollDetailsResolver } from "./resolvers/payroll-details.resolver";
+import { SalarySetupListComponent } from "./components/salary/salary-setup/list/list.component";
+import { EmployeeSalaryListComponent } from "./components/salary/list/list.component";
+import { EmployeeSalaryFilterBoxComponent } from "./components/salary/filter-box-employee-salary-list/filter-box-employee-salary-list.component";
+import { SalarySearchBoxComponent } from "./components/salary/search-box/search-box.component";
 
 const routes: Routes = [{
     path: '',
@@ -42,7 +46,11 @@ const routes: Routes = [{
         component: EmployeeDashboardLeaveTransactionComponent
     },
     {
-        path: "salary/:id",
+        path: "finance/list",
+        component: EmployeeSalaryListComponent
+    },
+    {
+        path: "finance/salary/:id",
         loadChildren: () => import("./components/salary/salary.module").then((m) => m.SalaryDashboardModule),
         resolve: {
             employeeData: PayrollDetailsResolver,
@@ -72,7 +80,13 @@ export const EmployeeDashboardRoutingComponents = [
     EmployeeDashboardAssignedClassesSubjectsComponent,
     EmployeeDashboardAttendanceComponent,
     EmployeeDashboardTimetableComponent,
-    EmployeeDashboardLeaveTransactionComponent
+    EmployeeDashboardLeaveTransactionComponent,
+    EmployeeSalaryListComponent,
+    SalarySearchBoxComponent
 ];
 
-export const EmployeeDashboardEntryComponents = [AddEditEmployeeDashboardLeaveTransactionComponent]
+export const EmployeeDashboardEntryComponents = [
+    AddEditEmployeeDashboardLeaveTransactionComponent,
+    EmployeeSalaryFilterBoxComponent,
+    SalarySearchBoxComponent
+]

@@ -45,7 +45,7 @@ export class RoleService {
         if (Array.isArray(JSON.parse(sessionStorage.getItem('security')))) {
             return this.securityGroups.includes(securityGroup);
         }
-        return false;
+        return true;
     }
 
 }
