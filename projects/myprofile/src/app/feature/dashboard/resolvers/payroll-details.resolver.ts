@@ -11,23 +11,22 @@ import { EmployeeBasicInfo } from "models";
 })
 export class PayrollDetailsResolver implements Resolve<any> {
 
-    constructor(private employeeDashboardService: EmployeeDashboardService, private router: Router) { }
+    constructor(private employeeService: EmployeeService, private router: Router) { }
 
     resolve(route: ActivatedRouteSnapshot): Observable<EmployeeBasicInfo> {
         const isReload = route.queryParamMap.get('change');
         if (isReload) {
-            //this.router.navigate(['/profile/salary']);
+            this.router.navigate(['/payroll']);
         } else {
-            // const id = route.paramMap.get('id');debugger;
-            // if (id) {
-            //     return this.employeeService.basicInfo(+id).pipe(
-            //         catchError(() => {
-            //             return empty();
-            //         })
-            //     );
-            // }
-            return this.employeeDashboardService.employeeData;
-            //return empty();
+            const id = route.paramMap.get('id');
+            if (id) {
+                return this.employeeService.basicInfo(+id).pipe(
+                    catchError(() => {
+                        return empty();
+                    })
+                );
+            }
+            return empty();
         }
 
     }
