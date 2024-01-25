@@ -109,7 +109,7 @@ export class ApplicationSettingComponent implements OnInit {
                         } else {
                             this.isDay = false;
                         }
-                        item['value'].push('Choose a day ' + this.days);
+                        item['value'].push('Choose a day' + this.days);
                     }
                 }
                 if (item['name'] === 'AUTO_CREATE_PARENT_ACCOUNT') {
@@ -164,9 +164,9 @@ export class ApplicationSettingComponent implements OnInit {
                     } else if (item['name'] === 'PAYROLL_CUTOFF_DATE') {
                         this.payrollCutoff = item['value'] && item['value'][0] === 'Last day of Month' ? 'Last day of Month' : item['value'][0];
                         if(item['value'] && item['value'][0] !== 'Last day of Month') {
-                            let day = item['value'][0].split(' ')[2];
-                            this.days = day && day.substring(4, day.length);
-                            this.payrollCutoff = item['value'][0].substring(0, item['value'][0].length - this.days.length)
+                            let day = item['value'][0];
+                            this.days = day && day.substring(12, day.length);
+                            this.payrollCutoff = day.substring(0, day.length - this.days.length);
                         }
                     } else if (item['name'] === 'AUTO_CREATE_PARENT_ACCOUNT') {
                         this.autoCreateParentAccount = item['value'] && item['value'][0] === 'Y' ? 'AutoYes' : 'AutoNo';
