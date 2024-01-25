@@ -1,0 +1,69 @@
+<section>
+    <div class="container-fluid  ">
+        <!-- <div class="app-box filter-panel">
+            <div class="col-sm-7 col-12 d-inline-flex" *ngIf="securityRights('FINANCE_EMPLOYEE_SEARCH')">
+                <salary-search-box (search)="searchData($event, 'html')" (searchString)="getSearchString($event)"
+                    (onClick)="goToDashboard($event)" (keyup)="onEnterSearch($event)"></salary-search-box>
+                <button class="app-btn outline" *ngIf="searchString" (click)="searchEmployee()"><i
+                        class="fa fa-search"></i>&nbsp;Search</button>
+            </div>
+        </div> -->
+        <div class="app-box mb-5">
+            <div class="row title-row">
+                <div class="col-3">
+                    <span class="title">{{!isSearch ? 'Recently Viewed Employees' : 'Employees matching your search
+                        criteria'}}</span>
+                </div>
+                <div class="col-9" *ngIf="securityRights('FINANCE_EMPLOYEE_SEARCH')">
+                    <employee-salary-filter-box [group]="employeeForm" (download)="download()"
+                        (change)="statusChanged()">
+                    </employee-salary-filter-box>
+                </div>
+            </div>
+            <ngx-datatable #aksharTable class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex"
+                [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [rows]="employeeData" selectionType="single"
+                (select)="onSelect($event)" [externalPaging]="true" [count]="total" [offset]="search.page"
+                [limit]="search.size" [externalSorting]="true" [loadingIndicator]="loading" (sort)="onSort($event)"
+                (page)="setPage($event)">
+                <ngx-datatable-column [flexGrow]="0.5" name="S.No" prop="employeeId">
+                    <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                        {{ isSearch ? advanceSearch.page * (originalPageSize ? originalPageSize : 10) + rowIndex + 1 :
+                        search.page *
+                        (originalPageSize ? originalPageSize : 10) + rowIndex + 1 }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Employee Id" prop="employeeId"> </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="First Name" prop="firstName"> </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Last Name" prop="lastName"> </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Designation" prop="designation"> </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Department" prop="department"> </ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Phone Number" prop="phonePrimary"> </ngx-datatable-column>
+                <ngx-datatable-footer *ngIf="employeeData?.length">
+                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
+                        let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset"
+                        let-isVisible="isVisible">
+                        <span class="pl-3">Displaying</span>&nbsp;
+                        <ng-container *ngIf="rowCount && rowCount > 0;else lessRows">
+                            <ng-select appendTo="ngx-datatable" class="col-1" placeholder="Page Size"
+                                [items]="pageSizes" dropdownPosition="top" [(ngModel)]="selectedPageSize"
+                                (ngModelChange)="selectedPageChange($event)">
+                            </ng-select>
+                        </ng-container>
+                        <ng-template #lessRows>
+                            <span>
+                                {{ rowCount }}
+                            </span>&nbsp;
+                        </ng-template>
+                        <span>of {{rowCount?.toLocaleString()}} entries</span>
+                        <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'"
+                            [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                            [pagerNextIcon]="'datatable-icon-skip'" [page]="curPage" [size]="pageSize"
+                            [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
+                        </datatable-pager>
+                    </ng-template>
+                </ngx-datatable-footer>
+            </ngx-datatable>
+        </div>
+    </div>
+</section>
+<app-spinner-box></app-spinner-box>

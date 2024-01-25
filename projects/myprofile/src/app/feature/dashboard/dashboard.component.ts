@@ -26,6 +26,7 @@ export class EmployeeDashboardComponent {
     employeeForm: FormGroup;
     image: any;
     url: any;
+    isFinance = false;
 
     @ViewChild("tabs", { static: true }) tabs: TabsetComponent;
     @ViewChild("overview", { static: true }) subscription: EmployeeDashboardOverviewComponent;
@@ -247,5 +248,9 @@ export class EmployeeDashboardComponent {
         }, () => {
             this.image = Images.user;
         });
+    }
+
+    securityRights(group: string) {
+        return this.roleService.securityRights(group);
     }
 }

@@ -1,0 +1,122 @@
+import { Component, OnInit } from '@angular/core';
+import { AcademicTimetable, AcademicTimeTableList, Timetable, Weekday } from 'models';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { DefaultDateOption, MessageService, RoleService } from 'projects/common/src/lib';
+import Swal from 'sweetalert2';
+import { TimetableService } from '../../core/service';
+import { BsDatepickerConfig } from 'ngx-bootstrap/datepicker';
+import { DigitalDiaryService } from '../../core/service/digital-diary.service';
+import {
+  CommonConstant
+} from "projects/common/src/public-api";
+import { AddEditDigitalDiaryComponent } from './add-edit-digital-diary/add-edit-digital-diary.component';
+import * as moment from 'moment';
+//import { AddEditPeriodComponent } from './add-edit-period/add-edit-period.component';
+//import { AddNewPeriodComponent } from './add-new-period/add-new-period.component';
+
+@Component({
+  selector: 'app-digital-diary',
+  templateUrl: './digital-diary.component.html',
+  styleUrls: ['./digital-diary.component.scss']
+})
+export class DigitalDiaryComponent implements OnInit {
+
+  classroomId: number;
+  digitalDiaryTable = [];
+  total = 0;
+  modalRef: BsModalRef;
+  timetable: any = {};
+  bsConfig: Partial<BsDatepickerConfig> = {
+    ...DefaultDateOption
+  };
+  fromDate: string;
+
+  constructor(
+    private digitalDiaryService: DigitalDiaryService,
+    private spinner: NgxSpinnerService,
+    private modalService: BsModalService,
+    private messageService: MessageService,
+    private roleService: RoleService
+  ) { }
+
+  ngOnInit(): void { }
+
+  filter() {
+    this.getDigitalDiary();
+  }
+
+  getDigitalDiary() {
+    if (!this.classroomId) {
+      return;
+    }
+    if (!this.fromDate) {
+      return;
+    }
+    this.spinner.show();
+    const params = {
+      // classRoomId:4640,
+      // schoolCode:1275,
+      // date:"2024-01-09"
+      classroomId: this.classroomId,
+      date: moment(new Date(this.fromDate)).format('YYYY-MM-DD')
+    }
+    this.digitalDiaryService.getDigitalDiary(params).subscribe(
+      (res) => {
+        if (res) {
+          this.total = res.length;
+          this.digitalDiaryTable = res;
+        }
+        this.spinner.hide();
+      },
+      (error) => {
+        this.spinner.hide();
+      }
+    );
+  }
+
+  add(){
+    const initialState = {
+      classroomId:this.classroomId
+    };
+
+    this.modalRef = this.modalService.show(AddEditDigitalDiaryComponent, { initialState, class: "modal-lg" });
+    this.modalRef.content.onClose.subscribe((result) => {
+      if (result) {
+        this.filter();
+      }
+    });
+  }
+
+  edit(row){
+    const initialState = {
+      obj:row,
+      classroomId:this.classroomId
+    };
+
+    this.modalRef = this.modalService.show(AddEditDigitalDiaryComponent, { initialState, class: "modal-lg" });
+    this.modalRef.content.onClose.subscribe((result) => {
+      if (result) {
+        this.filter();
+      }
+    });
+  }
+
+  delete(modal, obj){
+    
+    this.digitalDiaryService.deleteDigitalDiary({digitalDiaryId:obj.digitalDiaryId}).subscribe((res) => {
+      this.getDigitalDiary();
+    });
+  }
+
+  publishToggle(modal, obj){
+    obj.status = (obj.status == "PENDING")?'PUBLISHED':'UNPUBLISHED';
+    this.digitalDiaryService.updateDigitalDiary(obj).subscribe((res) => {
+      this.getDigitalDiary();
+    });
+  }
+
+  securityRights(group: string) {
+    return this.roleService.securityRights(group);
+  }
+}
