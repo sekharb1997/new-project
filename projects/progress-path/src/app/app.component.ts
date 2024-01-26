@@ -39,6 +39,14 @@ export class AppComponent implements OnInit {
 		if (schoolName) {
 			this.authService.saveSchoolName(schoolName)
 		}
+    const employeeId = urlParams.get('employeeId');
+		if (employeeId) {
+			this.authService.saveEmployeeId(employeeId)
+		}
+    const userName = urlParams.get('userName');
+		if (userName) {
+			this.authService.saveUserName(userName)
+		}
 
     this.getSecurityGroups();
   }
