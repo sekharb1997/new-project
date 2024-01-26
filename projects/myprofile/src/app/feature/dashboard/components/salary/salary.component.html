@@ -26,9 +26,9 @@
         </div>
     </div>
 </section> -->
-<section>
+<section class="p-0">
     <div class="container-fluid mb-5  ">
-        <div class="app-box summary-row">
+        <!-- <div class="app-box summary-row">
             <div>
                 <img appImgFallback [src]="image || defaultImage" class="rounded" />
                 <span [title]="employeeData?.firstName + ' ' + employeeData?.lastName" class="bold">
@@ -38,7 +38,7 @@
                 <span class="ml-5"><b>Department: </b>{{ employeeData?.department }}</span>
                 <span class="ml-5"><b>Designation: </b>{{ employeeData?.designation }}</span>
             </div>
-        </div>
+        </div> -->
         <div class="my-3 app-tab pl-pr-4">
             <ul class="nav nav-pills">
                 <li class="nav-item" *ngIf="securityRights('EMPLOYEE_SALARY_BREAKUP_VIEW')">
