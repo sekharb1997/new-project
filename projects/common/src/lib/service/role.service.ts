@@ -31,11 +31,11 @@ export class RoleService {
                 window.location.href.includes('http://localhost:5021') || 
                 window.location.href.includes('https://pph.schooladminportal.com') || 
                 window.location.href.includes('https://pph.spectrum.myakshar.com'))) {
-                sessionStorage.clear();debugger;
-                if(href.includes('/task/')){
-                    let origin = windowLocation.origin;
-                    href = origin+"/validate"+(new URL(href).pathname);
-                }
+                sessionStorage.clear();
+                // if(href.includes('/task/')){
+                //     let origin = windowLocation.origin;
+                //     href = origin+"/validate"+(new URL(href).pathname);
+                // }
                 window.location.href = environment.loginAPIPath + '/login?redirectURL=' + encodeURIComponent(href);
             }
         });
