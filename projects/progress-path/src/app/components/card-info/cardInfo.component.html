@@ -1,7 +1,7 @@
 <div class="issue-wrap" (click)="openCardInfo(issue)">
   <div class="issue" [ngStyle] = "{'border-left-color' : issue.color }">
     <p class="text-15 text-textDarkest issue-text">    
-      <span style="color: #28236D; font-weight:550;font-size: 14px; font-family: Poppins,sans-serif">#{{issue.taskId}} || {{ issue.title }}</span>
+      <span style="color: #28236D; font-weight:550;font-size: 14px; font-family: Poppins,sans-serif">#{{issue.taskId}} - {{ issue.title }}</span>
       
       <!---- <span style="color: #000;font-weight:400;position: relative;">{{ issue.description | slice:0:35 }}</span> -->
     </p>
