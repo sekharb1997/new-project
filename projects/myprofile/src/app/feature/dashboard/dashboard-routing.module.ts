@@ -45,10 +45,10 @@ const routes: Routes = [{
         path: "leavetransaction",
         component: EmployeeDashboardLeaveTransactionComponent
     },
-    {
-        path: "finance/list",
-        component: EmployeeSalaryListComponent
-    },
+    // {
+    //     path: "finance/list",
+    //     component: EmployeeSalaryListComponent
+    // },
     {
         path: "finance/salary/:id",
         loadChildren: () => import("./components/salary/salary.module").then((m) => m.SalaryDashboardModule),
