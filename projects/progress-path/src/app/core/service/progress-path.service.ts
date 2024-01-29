@@ -164,8 +164,8 @@ export class ProgressPathService extends CRUDService<any> {
         return this.baseService.get(`${APIConstant.departments}`)
     }
 
-    getALlTaskBySprint(data: number) {
-        return this.baseService.get(`${APIConstant.taskBySprint}?sprintId=${data}`)
+    getALlTaskBySprint(department, data: number) {
+        return this.baseService.get(`${APIConstant.taskBySprint}?departmentName=${department}&sprintId=${data}`)
     }
 
     statisticdata(data: any) {

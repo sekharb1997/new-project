@@ -161,6 +161,20 @@ export class SprintsPlanningComponent implements OnInit {
         const currentSprint = this.sprintData.filter(ele => ele.sprintId == event.previousContainer.id);
         this.moveFromActiveToBacklog(currentSprint[0].tasksBySprint[event.previousIndex].taskId);
       } else if (type === 'active') {
+        const task = this.backlogSprintData[event.previousIndex];
+        if(!task.assignedTo && !task.timeEstimateHours){
+          this.toaster.error(`Task #${task.taskId} is not Assigned & Estimated`);
+          return;
+        }
+        if(!task.assignedTo){
+          this.toaster.error(`Task #${task.taskId} is not Assigned`);
+          return;
+        }
+        if(!task.timeEstimateHours){
+          this.toaster.error(`Task #${task.taskId} is not Esimated`);
+          return;
+        }
+        console.log(this.backlogSprintData[event.previousIndex]);
         this.moveFromBacklogToActive(this.backlogSprintData[event.previousIndex].taskId, event.container.id);
       }
       transferArrayItem(event.previousContainer.data,

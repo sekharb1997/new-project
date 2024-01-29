@@ -1,0 +1,76 @@
+<div *ngIf="securityRights('EMPLOYEE_SALARY_BREAKUP_VIEW')">
+    <div class="row">
+        <div class="col-12">
+            <div class="app-box">
+                <div class="row title-row">
+                    <!-- <div class="col-sm-4">
+                        <label>
+                            <input type="checkbox" name="status" [(ngModel)]="isActive" (change)="get()" />
+                            <span style="margin-left: 5px;">Show Inactive Salary Breakup</span>
+                        </label>
+                    </div> -->
+                    <!-- <div class="col-sm-1">
+                        <button class="app-btn outline" (click)="get()"><i class="fa fa-search"></i>&nbsp;Search</button>
+                    </div> -->
+                    <div class="col-sm-5"></div>
+                    <div class="col-sm-3 d-inline-flex" *ngIf="securityRights('EMPLOYEE_SALARY_BREAKUP_ADD')">
+                        <a class="btn app-btn" (click)="addEditSalarySetup(null)">
+                            <i class="fa fa-plus" style="color: white;" aria-hidden="true"></i>
+                            <span>Add Salary Breakup</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="app-box mb-5" *ngIf="salarySetupData && salarySetupData.length > 0; else elseNoData">
+                <ngx-datatable class="material no-sort" [scrollbarH]="true" columnMode="flex" [headerHeight]="50"
+                    [footerHeight]="50" rowHeight="auto" [rows]="salarySetupData">
+                    <ngx-datatable-column [flexGrow]="0.5" name="S.No" prop="salarySetupId">
+                        <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
+                            {{ rowIndex + 1 }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Component" prop="component.componentName">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Type" prop="component.componentType">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Amount" prop="amount">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Effective From">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row.effectiveFrom | date: 'dd-MMM-yyyy' }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1" name="Effective To">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row.effectiveTo | date: 'dd-MMM-yyyy' }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column [flexGrow]="1.2" name="Actions" prop="employeeRequestId" [sortable]="false">
+                        <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+                            <button *ngIf="securityRights('EMPLOYEE_SALARY_BREAKUP_EDIT')" class="app-icon-button outline" (click)="addEditSalarySetup(rowIndex)">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                            <button *ngIf="securityRights('EMPLOYEE_SALARY_BREAKUP_DELETE')" type="button" [swal]="deleteSwal"
+                                (confirm)="deleteSalarySetup(deleteConfirmSwal, rowIndex, row.salarySetupId)"
+                                class="app-icon-button danger">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+            </div>
+        </div>
+    </div>
+    <ng-template #elseNoData>
+        <div class="app-box mb-5 empty-punch">
+            <img src="assets/images/empty-punch.png" alt="Empty Punch" />
+            <p class="empty-message">Salary Breakup doesn't exist.</p>
+        </div>
+    </ng-template>
+</div>
+<swal #deleteSwal title="Are you sure?" text="You won't be able to revert this!" icon="warning"
+    [showCancelButton]="true" [focusCancel]="true" confirmButtonColor="#3085d6" cancelButtonColor="#d33"
+    confirmButtonText="Yes, delete it!" [allowOutsideClick]="false">
+</swal>
+
+<swal #deleteConfirmSwal title="Deleted!" [allowOutsideClick]="false" text="Salary Setup has been deleted." icon="success"> </swal>

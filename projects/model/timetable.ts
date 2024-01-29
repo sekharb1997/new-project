@@ -41,3 +41,7 @@ export class AcademicTimeTableList {
     weekday: string;
     periodwiseTimetableList: PerioudWiseTimeTable[]
 }
+
+export class DigitalDiaryList {
+    
+}

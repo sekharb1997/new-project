@@ -9,10 +9,10 @@ const routes: Routes = [
         path: "validate",
         component: ValidateComponent,
     },
-    {
-        path: "validate/task/:id",
-        component: ValidateComponent,
-    },
+    // {
+    //     path: "validate/task/:id",
+    //     component: ValidateComponent,
+    // },
     {
         path: "",
         canLoad: [ModuleLoadGuard],

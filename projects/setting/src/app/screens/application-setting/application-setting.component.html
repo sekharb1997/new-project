@@ -123,11 +123,13 @@
                                     <div class="custom-control custom-radio custom-control-inline">
                                         <input type="radio" name="payroll" id="radioPayrollNo"
                                             [(ngModel)]="payrollCutoff" class="custom-control-input"
-                                            [value]="'Choose a days'" />
-                                        <label class="custom-control-label" for="radioPayrollNo">Choose a days</label>
+                                            [value]="'Choose a day'" />
+                                        <label class="custom-control-label" for="radioPayrollNo">Choose a day</label>
                                     </div>
-                                    <input type="text" [(ngModel)]="days" />
-                                    <div class="app-text-danger" *ngIf="isDay">Day is required</div>
+                                    <ng-container *ngIf="payrollCutoff === 'Choose a day'">
+                                        <input type="text" [(ngModel)]="days" />
+                                        <div class="app-text-danger" *ngIf="isDay">Day is required</div>
+                                    </ng-container>
                                 </div>
                                 <div class="col-5" *ngIf="config.name === 'SYNC_STUDENTS_WITH_ONLINE_STORE' && !isEdit">
                                     <ng-container *ngIf="config.value">

@@ -13,6 +13,7 @@ import { Subject } from "rxjs";
 import { CopyTaskComponent } from "../copy-task/copy-task.component";
 import { Router } from "@angular/router";
 import { UserAuthService } from "projects/common/src/public-api";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./view-task-info.component.html",
@@ -119,6 +120,7 @@ export class ViewTaskInfoComponent implements OnInit {
         private progressService: ProgressPathService,
         private router: Router,
         private authService: UserAuthService,
+        private toaster: ToastrService,
         private http: HttpClient) {
 
     }
@@ -215,7 +217,7 @@ export class ViewTaskInfoComponent implements OnInit {
             ticket: this.ticket,
             isEdit: true
         };
-        this.AddTaskModal = this.modalService.show(AddEditTaskComponent, { initialState, class: "modal-xl", backdrop: 'static', });
+        this.AddTaskModal = this.modalService.show(AddEditTaskComponent, { initialState, class: "modal-xl", backdrop: 'static',keyboard:false });
         this.AddTaskModal.content.onClose.subscribe((result) => {
             if (result) {
                 this.onClose.next(result);
@@ -300,6 +302,16 @@ export class ViewTaskInfoComponent implements OnInit {
                 a.click();
                 a.remove();
             });
+    }
+
+    copyTaskToClipBoard(taskId){
+        var text = `${window.location.origin}/task/${taskId}`;
+        window.navigator.clipboard.writeText(text).then(()=> {
+            console.log('Async: Copying to clipboard was successful!');
+            this.toaster.success(`Task #${taskId} URL Copied to clipboard`);
+        },(err)=>{
+            this.toaster.error(`Error in copy`);
+        });
     }
 
     redirectToTask(taskId) {

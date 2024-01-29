@@ -19,6 +19,10 @@ export class PayrollDetailsResolver implements Resolve<any> {
             this.router.navigate(['/payroll']);
         } else {
             const id = route.paramMap.get('id');
+            const newId = route.paramMap.get('id');
+            this.employeeService.basicPostInfo(+newId).subscribe((res:any)=>{
+                res;
+            })
             if (id) {
                 return this.employeeService.basicInfo(+id).pipe(
                     catchError(() => {

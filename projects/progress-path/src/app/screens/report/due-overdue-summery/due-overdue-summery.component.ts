@@ -27,7 +27,7 @@ export class DueOverdueSummeryComponent implements OnInit {
 
   
   download(){
-    this.exportService.exportAsExcelFileUsingTableDOM('due_overdue_summary', "Due Overdue Report");
+    this.exportService.exportAsExcelFileUsingTableDOM('due_overdue_summary', "Department wise Due Report");
   }
   setColumnConfig($event){
 

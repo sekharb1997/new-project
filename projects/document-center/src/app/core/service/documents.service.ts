@@ -22,4 +22,7 @@ export class DocuementsService extends CRUDService<Student> {
     getStudentDocuments(studentProfileId: any, category: any, params: any) {
         return this.baseService.post(`${APIConstant.studentDocuments}?studentProfileId=${studentProfileId}&category=${category}&regenerateFlag=true`, params);
     }
+    basicPostInfo(searchStudentProfileId: number) {
+        return this.baseService.post(`${APIConstant.postInfo}?searchStudentProfileId=${searchStudentProfileId}`, null)
+    }
 }

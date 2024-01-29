@@ -1,0 +1,70 @@
+<!-- <section>
+    <div class="container-fluid mb-5">
+        <div class="app-box filter-panel">
+            <div class="col-sm-6 col-12 d-inline-flex">
+                <salary-search-box (onClick)="filterSalaryData($event)"></salary-search-box>
+            </div>
+        </div>
+        <div class="my-3 app-tab" *ngIf="employeeProfileId">
+            <ul class="nav nav-pills">
+                <li class="nav-item" id="setup">
+                    <a class="nav-link" href="#" [ngClass]="{'active' : tab == 'setup'}" (click)="activeTabs('setup')">
+                        Salary Setup
+                    </a>
+                </li>
+                <li class="nav-item" id="statement">
+                    <a class="nav-link" href="#" [ngClass]="{'active' : tab == 'statement'}"
+                        (click)="activeTabs('statement')">
+                        Salary Statement
+                    </a>
+                </li>
+            </ul>
+            <div class="mt-2 mb-5">
+                <salary-setup [employeeProfileId]="employeeProfileId" *ngIf="tab == 'setup'"></salary-setup>
+                <salary-statement [employeeProfileId]="employeeProfileId" *ngIf="tab == 'statement'"></salary-statement>
+            </div>
+        </div>
+    </div>
+</section> -->
+<section class="p-0">
+    <div class="container-fluid mb-5  ">
+        <!-- <div class="app-box summary-row">
+            <div>
+                <img appImgFallback [src]="image || defaultImage" class="rounded" />
+                <span [title]="employeeData?.firstName + ' ' + employeeData?.lastName" class="bold">
+                    {{ employeeData?.firstName }} {{ employeeData?.lastName }}
+                </span>
+                <span class="ml-5"><b>Emp ID:</b> {{ employeeData?.employeeId }}</span>
+                <span class="ml-5"><b>Department: </b>{{ employeeData?.department }}</span>
+                <span class="ml-5"><b>Designation: </b>{{ employeeData?.designation }}</span>
+            </div>
+        </div> -->
+        <div class="my-3 app-tab pl-pr-4">
+            <ul class="nav nav-pills">
+                <li class="nav-item" *ngIf="securityRights('EMPLOYEE_SALARY_BREAKUP_VIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['setup']">
+                        Salary Breakup
+                    </a>
+                </li>
+                <li class="nav-item" *ngIf="securityRights('EMPLOYEE SALARY_STATEMENT_VIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['statement']">
+                        Salary Statement
+                    </a>
+                </li>
+                <li class="nav-item" *ngIf="securityRights('EMPLOYEE BANK_ACCOUNT_VIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['bank-account']">
+                        Bank Account
+                    </a>
+                </li>
+                <li class="nav-item" *ngIf="securityRights('EMPLOYEE_SALARY_PAYMENTS_VIEW')">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['payment-history']">
+                        Payment History
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="mt-3 pl-pr-4">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</section>

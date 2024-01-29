@@ -3,7 +3,7 @@
   <div class="container-fluid">
     <form class="app-box filter-panel" [formGroup]="overDueForm">
       <div class="col-md-2">
-        <ng-select [items]="departmentOptions" formControlName="department" placeholder="Select Department" [multiple]="true" groupBy="selectedAllGroup" [selectableGroup]="true"
+        <ng-select [items]="departmentOptions" formControlName="department" placeholder="Department" [multiple]="true" groupBy="selectedAllGroup" [selectableGroup]="true"
           [selectableGroupAsModel]="false">
           <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index">
             <input id="item-{{index}}" type="checkbox" [checked]="item$.selected" /> Select All

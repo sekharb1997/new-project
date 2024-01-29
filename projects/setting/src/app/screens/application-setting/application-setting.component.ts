@@ -42,6 +42,7 @@ export class ApplicationSettingComponent implements OnInit {
     }
 
     save(modal: any) {
+        this.isDay = false;
         if (this.restrictTeacher === 'Yes') {
             if (this.roles.length == 0) {
                 this.toastr.error('Select at least one role or unselect Restrict Teacher', 'Error');
@@ -108,7 +109,7 @@ export class ApplicationSettingComponent implements OnInit {
                         } else {
                             this.isDay = false;
                         }
-                        item['value'].push('Choose a days' + this.days);
+                        item['value'].push('Choose a day' + this.days);
                     }
                 }
                 if (item['name'] === 'AUTO_CREATE_PARENT_ACCOUNT') {
@@ -120,6 +121,9 @@ export class ApplicationSettingComponent implements OnInit {
                     }
                 }
             })
+        }
+        if (this.isDay) {
+            return;
         }
         this.spinner.show();
         this.settingService.updateApplicationSetting(this.configs).subscribe((res) => {
@@ -160,9 +164,9 @@ export class ApplicationSettingComponent implements OnInit {
                     } else if (item['name'] === 'PAYROLL_CUTOFF_DATE') {
                         this.payrollCutoff = item['value'] && item['value'][0] === 'Last day of Month' ? 'Last day of Month' : item['value'][0];
                         if(item['value'] && item['value'][0] !== 'Last day of Month') {
-                            let day = item['value'][0].split(' ')[2];
-                            this.days = day.substring(4, day.length);
-                            this.payrollCutoff = item['value'][0].substring(0, item['value'][0].length - this.days.length)
+                            let day = item['value'][0];
+                            this.days = day && day.substring(12, day.length);
+                            this.payrollCutoff = day.substring(0, day.length - this.days.length);
                         }
                     } else if (item['name'] === 'AUTO_CREATE_PARENT_ACCOUNT') {
                         this.autoCreateParentAccount = item['value'] && item['value'][0] === 'Y' ? 'AutoYes' : 'AutoNo';

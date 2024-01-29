@@ -2,31 +2,29 @@ import { Component, OnInit } from "@angular/core";
 import { ProgressPathService } from "../../../core/service/progress-path.service";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { ActivatedRoute } from "@angular/router";
-import { ExcelExportService, LookupService,CommonUtility } from 'projects/common/src/lib';
+import { ExcelExportService, LookupService, CommonUtility } from 'projects/common/src/lib';
 
 @Component({
-    selector:"allocation-report",    
+    selector: "allocation-report",
     templateUrl: './allocation-report.component.html',
     styleUrls: ['./allocation-report.component.scss']
 })
-export class AllocationReportComponent implements OnInit
-{
-    allDepartments:any = [];
-    allocationForm:FormGroup;
-    allSprints:any = [];
+export class AllocationReportComponent implements OnInit {
+    allDepartments: any = [];
+    allocationForm: FormGroup;
+    allSprints: any = [];
     allocationData: any = [];
-    columnMetaInfo: any[]=[];
-    
+    columnMetaInfo: any[] = [];
+
     constructor(private progressPathService: ProgressPathService,
-        private formBuilder : FormBuilder,
-        private activatedRoute : ActivatedRoute,
-        private exportService : ExcelExportService)
-    {
+        private formBuilder: FormBuilder,
+        private activatedRoute: ActivatedRoute,
+        private exportService: ExcelExportService) {
         this.createForm();
     }
     ngOnInit(): void {
-       this.getDepartments();
-       this.getQueryData();
+        this.getDepartments();
+        this.getQueryData();
     }
 
     private getQueryData() {
@@ -35,48 +33,52 @@ export class AllocationReportComponent implements OnInit
         })
     }
 
-    private setFormData(params)
-    {
-        this.sendData(params.department);
-        this.allocationForm.patchValue({department : params.department,
-        sprintId: parseInt(params.sprintId.toString())});
+    private setFormData(params) {
+        this.getSprintsByDepartment(params.department);
+        this.allocationForm.patchValue({
+            department: params.department,
+            sprintId: parseInt(params.sprintId.toString())
+        });
         this.getAllocationReport();
     }
 
-    getDepartments()
-    {
+    getDepartments() {
         this.progressPathService.getDepartments().subscribe((response) => {
             this.allDepartments = response;
         });
     }
 
-    createForm()
-    {
+    createForm() {
         this.allocationForm = this.formBuilder.group({
-            department : [null,Validators.required],
-            sprintId : [null,Validators.required]
+            department: [null, Validators.required],
+            sprintId: [null, Validators.required]
         })
     }
-    sendData(data:any){
+
+    getSprintsByDepartment(data: any) {
+        this.resetSprint();
         this.progressPathService.getAllSprintsData(data).subscribe((res) => {
             this.allSprints = res;
         })
+    }
 
-      }
-      getAllocationReport()
-      {
+    getAllocationReport() {
+        this.allocationData = [];
         const object = this.allocationForm.value;
         const department = this.allocationForm.get('department').toString();
-        this.progressPathService.getAllocationReport(object.sprintId,object.department).subscribe((response) => {
-                this.allocationData = response;
+        this.progressPathService.getAllocationReport(object.sprintId, object.department).subscribe((response) => {
+            this.allocationData = response;
         })
-      }
-    
+    }
 
+    private resetSprint() {
+        this.allSprints = [];
+        this.allocationForm.get('sprintId').patchValue(null);
+    }
 
-      download(){
+    download() {
         const data = CommonUtility.exportExcelDataGenerator(this.allocationData, this.columnMetaInfo);
-        this.exportService.exportAsExcelFile(data, "Completed Sprint Summary");
-      }
- 
+        this.exportService.exportAsExcelFile(data, "Allocation Report");
+    }
+
 }

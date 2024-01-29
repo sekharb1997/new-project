@@ -220,7 +220,7 @@ export class AddItemSidebar implements OnInit {
             this.validateDiscount();
             if (!this.addItemForm.value.subjectId || !this.addItemForm.value.publisherName ||
                 !this.addItemForm.value.textbookName || !this.addItemForm.value.mrp || 
-                !this.addItemForm.value.studentDiscount || !this.addItemForm.value.aksharProposedDiscount
+                !this.isNumberExist(this.addItemForm.value.studentDiscount) || !this.isNumberExist(this.addItemForm.value.aksharProposedDiscount)
                 
                 ){
 
@@ -251,8 +251,10 @@ export class AddItemSidebar implements OnInit {
                     aksharProposedDiscount: this.addItemForm.get('aksharProposedDiscount').value,
                     studentDiscount: this.addItemForm.get('studentDiscount').value,
                     mrp: this.addItemForm.get('mrp').value,
+                    sellingPrice: this.addItemForm.get('mrp').value
                 };
 
+                textbookQuotation.sellingPrice = this.getSellingPrice(Number(textbookQuotation?.mrp), Number(textbookQuotation?.studentDiscount), Number(textbookQuotation?.aksharProposedDiscount));
 
                 if (!this.isEditMode) {
                     this.quoteService.addTextBookQuotation(textbookQuotation).subscribe((response) => {
@@ -265,7 +267,7 @@ export class AddItemSidebar implements OnInit {
                     this.quoteService.updateTextBookQuotation(textbookQuotation).subscribe((response) => {
                         this.onClose.next(true);
                         this.bsModalRef.hide();
-                    });
+                    }, (error) => this.toaster.error("There are some server side issue"));
                 }
             }
         }
@@ -275,7 +277,7 @@ export class AddItemSidebar implements OnInit {
             this.validateDiscount();
             if (!this.addItemForm.value.notebookType || !this.addItemForm.value.brand || !this.addItemForm.value.notebookName ||
                 !this.addItemForm.value.size || !this.addItemForm.value.pages || !this.addItemForm.value.mrp ||
-                !this.addItemForm.value.quantity || !this.addItemForm.value.studentDiscount || !this.addItemForm.value.aksharProposedDiscount
+                !this.addItemForm.value.quantity || !this.isNumberExist(this.addItemForm.value.studentDiscount) || !this.isNumberExist(this.addItemForm.value.aksharProposedDiscount)
                 ){
                     console.log(" -- > false  "); 
                 this.isSubmitted = false;
@@ -299,7 +301,9 @@ export class AddItemSidebar implements OnInit {
                     brand: this.addItemForm.get('brand').value,
                     supplierName: this.notebookDetails['supplierName'],
                     quoteStatus: this.notebookDetails['quoteStatus'],
+                    sellingPrice: this.addItemForm.get('mrp').value
                 };
+                NotebookQuotation.sellingPrice = this.getSellingPrice(Number(NotebookQuotation?.mrp), Number(NotebookQuotation?.studentDiscount), Number(NotebookQuotation?.aksharProposedDiscount));
                 if (!this.isEditMode) {
                     this.quoteService.addNoteBookQuotation(NotebookQuotation).subscribe((response) => {
                         this.onClose.next(true);
@@ -311,7 +315,7 @@ export class AddItemSidebar implements OnInit {
                     this.quoteService.updateNoteBookQuotation(NotebookQuotation).subscribe((response) => {
                         this.onClose.next(true);
                         this.bsModalRef.hide();
-                    });
+                    }, (error) => this.toaster.error("There are some server side issue"));
                 }
             }
         }
@@ -319,7 +323,7 @@ export class AddItemSidebar implements OnInit {
             this.validateDiscount();
             if (!this.addItemForm.value.itemType || !this.addItemForm.value.brand ||
                 !this.addItemForm.value.productName ||
-                !this.addItemForm.value.quantity || !this.addItemForm.value.studentDiscount  || !this.addItemForm.value.aksharProposedDiscount
+                !this.addItemForm.value.quantity || !this.isNumberExist(this.addItemForm.value.studentDiscount)  || !this.isNumberExist(this.addItemForm.value.aksharProposedDiscount)
                 ){
 
                 this.isSubmitted = false;
@@ -344,7 +348,9 @@ export class AddItemSidebar implements OnInit {
                     productName: this.addItemForm.get('productName').value,
                     supplierName: this.selectedStationeryProduct['supplierName'],
                     quoteStatus: this.selectedStationeryProduct['quoteStatus'],
+                    sellingPrice: this.addItemForm.get('mrp').value
                 }
+                stationeryProduct.sellingPrice = this.getSellingPrice(Number(stationeryProduct?.mrp), Number(stationeryProduct?.studentDiscount), Number(stationeryProduct?.aksharProposedDiscount));
                 if (!this.isEditMode) {
                     this.quoteService.addStationeryQuotation(stationeryProduct).subscribe((response) => {
                         this.onClose.next(true);
@@ -356,10 +362,18 @@ export class AddItemSidebar implements OnInit {
                     this.quoteService.updateStationeryQuotation(stationeryProduct).subscribe((response) => {
                         this.onClose.next(true);
                         this.bsModalRef.hide();
-                    });
+                    }, (error) => this.toaster.error("There are some server side issue"));
                 }
             }
         }
+    }
+
+    private getSellingPrice(mrp, studentDiscount, aksharProposedDiscount) {
+        if (studentDiscount || aksharProposedDiscount) {
+            const totalDiscount = studentDiscount + aksharProposedDiscount;
+            return mrp - (Number(mrp * totalDiscount) / 100);
+        }
+        return mrp;
     }
 
     getNoteBookRulingType() {
@@ -587,5 +601,12 @@ export class AddItemSidebar implements OnInit {
             const preferenceId = this.publisherPreferenesList.filter(pref => pref.name = this.addItemForm.get('publisherName').value);
             return preferenceId[0].id;
         }
+    }
+
+    isNumberExist(num) {
+        if (num || num == 0) {
+            return true;
+        }
+        return false;
     }
 }

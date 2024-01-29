@@ -110,6 +110,52 @@
             </a>
           </li>
         </ul>
+        <!-- <div class="custom-dropdown" style="float: right;color:lightgray;">
+          <span style="font-size: 20px; line-height: 0px;" dropdown container="body">
+            <ul>
+              <li>
+                <a href="#" ng-click="$event.preventDefault()" dropdownToggle aria-controls="basic-link-dropdown" type="button" class="list-icon" routerLinkActive="active">
+                  
+                  <i class="fas fa-hand-holding-usd active"></i>
+                  <i class="fas fa-hand-holding-usd inactive"></i>
+                  <span>Finance</span>
+                </a>
+              </li>
+            </ul>
+            <ul *dropdownMenu class="dropdown-menu" role="menu" aria-labelledby="basic-link">
+              <li *ngIf="securityRights('FINANCE_STUDENT_SEARCH')">
+                <a [routerLink]="['/student']" routerLinkActive="active">
+                  <i class="fas fa-hand-holding-usd active"></i>
+                  <i class="fas fa-hand-holding-usd inactive"></i>
+                  <span>Fees</span>
+                </a>
+              </li>
+
+              <li *ngIf="securityRights('FINANCE_EMPLOYEE_SEARCH')">
+                <a [routerLink]="['/payroll']" routerLinkActive="active">
+                  <i class="fas fa-coins active"></i>
+                  <i class="fas fa-coins inactive"></i>
+                  <span>Salaries</span>
+                </a>
+              </li>
+              <li *ngIf="securityRights('EMPLOYEE_PAYROLL_VIEW')">
+                <a [routerLink]="['/generate']" routerLinkActive="active">
+                  <i class="fas fa-file-invoice-dollar active"></i>
+                  <i class="fas fa-file-invoice-dollar inactive"></i>
+                  <span>Payroll</span>
+                </a>
+              </li>
+              <li *ngIf="securityRights('UNCLEARED_FEE_PAYMENTS_VIEW')">
+                <a [routerLink]="['/uncleared-fee-payment']" routerLinkActive="active">
+                  <i class="fas fa-file-invoice active"></i>
+                  <i class="fas fa-file-invoice inactive"></i>
+                  <span>Uncleared Fee Payments</span>
+                </a>
+              </li>
+
+            </ul>
+          </span>
+        </div> -->
         <ul *ngIf="securityRights('FINANCE_STUDENT_SEARCH')">
           <li>
             <a [routerLink]="['/student']" routerLinkActive="active">
@@ -139,24 +185,23 @@
           </li>
         </ul>
         <!-- <ul *ngIf="securityRights('OTHER_INCOME_EXPENSE_VIEW')">
-                    <li>
-                        <a [routerLink]="['/other-expense-income']" routerLinkActive="active">
-                            <i class="fa fa-money active" aria-hidden="true"></i>
-                            <i class="fa fa-money inactive" aria-hidden="true"></i>
-                            <span>Other Income/Expenses</span>
-                        </a>
-                    </li>
-                </ul>
-                <ul
-                    *ngIf="securityRights('PURCHASES_VIEW') || securityRights('PURCHASE_PAYMENTS_VIEW') || securityRights('SUPPLIER_PROFILE_VIEW')">
-                    <li>
-                        <a [routerLink]="['/purchase-payment']" routerLinkActive="active">
-                            <i class="fa fa-credit-card active" aria-hidden="true"></i>
-                            <i class="fa fa-credit-card inactive" aria-hidden="true"></i>
-                            <span>Purchases & Payments</span>
-                        </a>
-                    </li>
-                </ul> -->
+          <li>
+            <a [routerLink]="['/other-expense-income']" routerLinkActive="active">
+              <i class="fa fa-money active" aria-hidden="true"></i>
+              <i class="fa fa-money inactive" aria-hidden="true"></i>
+              <span>Other Income/Expenses</span>
+            </a>
+          </li>
+        </ul> -->
+        <!-- <ul *ngIf="securityRights('PURCHASES_VIEW') || securityRights('PURCHASE_PAYMENTS_VIEW') || securityRights('SUPPLIER_PROFILE_VIEW')">
+          <li>
+            <a [routerLink]="['/purchase-payment']" routerLinkActive="active">
+              <i class="fa fa-credit-card active" aria-hidden="true"></i>
+              <i class="fa fa-credit-card inactive" aria-hidden="true"></i>
+              <span>Purchases & Payments</span>
+            </a>
+          </li>
+        </ul> -->
         <ul *ngIf="securityRights('UNCLEARED_FEE_PAYMENTS_VIEW')">
           <li>
             <a [routerLink]="['/uncleared-fee-payment']" routerLinkActive="active">

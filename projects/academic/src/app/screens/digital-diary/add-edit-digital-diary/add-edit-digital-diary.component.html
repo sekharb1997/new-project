@@ -1,0 +1,50 @@
+<form novalidate [formGroup]="addEditForm" (submit)="save(issueSwal)">
+    <div class="modal-header">
+        <h4 class="title">{{obj?'Edit':'Add'}} Digital Diary</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <div class="modal-body form-body form-body-normal">
+
+        <div class="row">
+            <div class="col-6 form-group">
+                <label for="required">Title</label> 
+                <input type="text" class="form-control" formControlName="title" />
+                <validation-message [control]="addEditForm.controls.title" message="Title">
+                </validation-message>
+            </div><br />
+            <div class="col-6 form-group">
+                <label for="required">Description</label> 
+                <input type="text" class="form-control" formControlName="description" />
+                <validation-message [control]="addEditForm.controls.description" message="Description">
+                </validation-message>
+            </div>
+            <div class="col-6 form-group">
+                <label for="status">Status</label>
+                <div id="isActive">
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="isActiveRadioY" formControlName="status" class="custom-control-input" value="PUBLISHED" />
+                        <label class="custom-control-label" for="isActiveRadioY">Published</label>
+                    </div>
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="isActiveRadioN" formControlName="status" class="custom-control-input" value="UNPUBLISHED" />
+                        <label class="custom-control-label" for="isActiveRadioN">UnPublished</label>
+                    </div>
+                </div>
+                <validation-message [control]="addEditForm.controls.status" message="Status">
+                </validation-message>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+        <button type="submit" class="app-btn pull-right save-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save </button>
+    </div>
+</form>
+
+<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been submitted successfully." icon="success" (close)="saveClose()">
+</swal>

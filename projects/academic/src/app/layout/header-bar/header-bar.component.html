@@ -1,61 +1,84 @@
 <header class="header-menu">
-    <top-header-bar [apps]="apps"></top-header-bar>
-    <div class="bottom-header px-5">
-        <div class="container-fluid wrapper_services">
-            <div class="tabs">
-                <ul>
-                    <li *ngIf="securityRights('MARKS_ENTRY_VIEW')">
-                        <a [routerLink]="['/student-evaluation']" routerLinkActive="active">
-                            <i class="fa fa-graduation-cap active" aria-hidden="true"></i>
-                            <i class="fa fa-graduation-cap inactive" aria-hidden="true"></i>
-                            <span>Student Marks</span>
-                        </a>
-                    </li>
-                    <li *ngIf="securityRights('EXAM_SETUP_VIEW')">
-                        <a [routerLink]="['/examination-setup']" routerLinkActive="active">
-                            <i class="fas fa-book-reader active"></i>
-                            <i class="fas fa-book-reader inactive"></i>
-                            <span>Examinations</span>
-                        </a>
-                    </li>
-                    <li *ngIf="securityRights('PROMOTE_STUDENT')">
-                        <a [routerLink]="['/student-promote-demote']" routerLinkActive="active">
-                            <i class="fa fa-exchange active" aria-hidden="true"></i>
-                            <i class="fa fa-exchange inactive" aria-hidden="true"></i>
-                            <span>Promote/Demote</span>
-                        </a>
-                    </li>
-                    <li *ngIf="securityRights('ACADEMICS_TIME_TABLE_VIEW')">
-                        <a [routerLink]="['/timetable']" routerLinkActive="active">
-                            <i class="far fa-calendar-alt active" aria-hidden="true"></i>
-                            <i class="far fa-calendar-alt inactive"></i>
-                            <span>Timetable</span>
-                        </a>
-                    </li>
-                    <li *ngIf="securityRights('HALL_TICKET_NUMBERS_VIEW') || securityRights('PRINT_HALL_TICKETS')">
-                        <a [routerLink]="['/hall-ticket']" routerLinkActive="active">
-                            <i class="fa fa-id-card-o active" aria-hidden="true"></i>
-                            <i class="fa fa-id-card-o inactive" aria-hidden="true"></i>
-                            <span>Hall Tickets</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
+  <top-header-bar [apps]="apps"></top-header-bar>
+  <div class="bottom-header px-5">
+    <div class="container-fluid wrapper_services">
+      <div class="tabs">
+        <ul>
+          <li *ngIf="securityRights('ACADEMICS_TIME_TABLE_VIEW')">
+            <a [routerLink]="['/timetable']" routerLinkActive="active">
+              <i class="far fa-calendar-alt active" aria-hidden="true"></i>
+              <i class="far fa-calendar-alt inactive"></i>
+              <span>Timetable</span>
+            </a>
+          </li>
+          <li *ngIf="securityRights('DIGITAL_DIARY_VIEW')">
+            <a [routerLink]="['/digital-diary']" routerLinkActive="active">
+              <i class="fas fa-book active" aria-hidden="true"></i>
+              <i class="fas fa-book inactive"></i>
+              <span>Digital Diary</span>
+            </a>
+          </li>
+          <li *ngIf="securityRights('EXAM_SETUP_VIEW')">
+            <a [routerLink]="['/examination-setup']" routerLinkActive="active">
+              <i class="fas fa-book-reader active"></i>
+              <i class="fas fa-book-reader inactive"></i>
+              <span>Examinations</span>
+            </a>
+          </li>
+          <li *ngIf="securityRights('MARKS_ENTRY_VIEW')">
+            <a [routerLink]="['/student-evaluation']" routerLinkActive="active">
+              <i class="fa fa-graduation-cap active" aria-hidden="true"></i>
+              <i class="fa fa-graduation-cap inactive" aria-hidden="true"></i>
+              <span>Student Marks</span>
+            </a>
+          </li>
+        </ul>
+        <div class="custom-dropdown" style="float: right;color:lightgray;">
+          <span style="font-size: 20px; line-height: 0px;" dropdown container="body">
+            <ul>
+              <li>
+                <a dropdownToggle aria-controls="basic-link-dropdown" type="button" class="list-icon">
+                  <i class="fas fa-ellipsis-h" aria-hidden="true"></i>
+                  <span>More</span>
+                </a>
+              </li>
+            </ul>
+            <ul *dropdownMenu class="dropdown-menu" role="menu" aria-labelledby="basic-link">
+              <li *ngIf="securityRights('HALL_TICKET_NUMBERS_VIEW') || securityRights('PRINT_HALL_TICKETS')">
+                <a [routerLink]="['/hall-ticket']" routerLinkActive="active">
+                  <i class="fa fa-id-card-o active" aria-hidden="true"></i>
+                  <i class="fa fa-id-card-o inactive" aria-hidden="true"></i>
+                  <span>Hall Tickets</span>
+                </a>
+              </li>
+              <li *ngIf="securityRights('PROMOTE_STUDENT')">
+                <a [routerLink]="['/student-promote-demote']" routerLinkActive="active">
+                  <i class="fa fa-exchange active" aria-hidden="true"></i>
+                  <i class="fa fa-exchange inactive" aria-hidden="true"></i>
+                  <span>Promote/Demote</span>
+                </a>
+              </li>
 
-            <div class="actions">
-                <a *ngIf="securityRights('ASSESSMENT_CATEGORY_SETUP_VIEW') || securityRights('ASSESSMENT_SKILL_SETUP_VIEW') || securityRights('TEACHER_REMARKS_SETUP_VIEW') 
-                || securityRights('RESULT_SETUP_VIEW') || securityRights('GRADE_SETUP_VIEW') || securityRights('REPORT_CARD_SETUP_VIEW')
-                || securityRights('SUBJECT_SETUP_VIEW') || securityRights('SUBJECT_TEACHER_MAPPING_VIEW') || securityRights('STUDENT_SUBJECT_MAPPING_VIEW')" href="javascript:void(0);" (click)="openSlider.emit()">
-                    <i class="fa fa-cog" aria-hidden="true"></i>
-                    <span>Settings</span>
-                </a>
-                <a *ngIf="securityRights('TEACHER_OCCUPANCY_REPORT')" href="javascript:void(0);" (click)="openReport.emit()">
-                    <i class="fa fa-bar-chart" aria-hidden="true"></i>
-                    <span>Reports</span>
-                </a>
-            </div>
+            </ul>
+          </span>
         </div>
-        <!-- <div class="sidebar" id="sidebar_menu">
+      </div>
+
+      <div class="actions">
+        <a *ngIf="securityRights('ASSESSMENT_CATEGORY_SETUP_VIEW') || securityRights('ASSESSMENT_SKILL_SETUP_VIEW') || securityRights('TEACHER_REMARKS_SETUP_VIEW') 
+                || securityRights('RESULT_SETUP_VIEW') || securityRights('GRADE_SETUP_VIEW') || securityRights('REPORT_CARD_SETUP_VIEW')
+                || securityRights('SUBJECT_SETUP_VIEW') || securityRights('SUBJECT_TEACHER_MAPPING_VIEW') || securityRights('STUDENT_SUBJECT_MAPPING_VIEW')"
+          href="javascript:void(0);" (click)="openSlider.emit()">
+          <i class="fa fa-cog" aria-hidden="true"></i>
+          <span>Settings</span>
+        </a>
+        <a *ngIf="securityRights('TEACHER_OCCUPANCY_REPORT')" href="javascript:void(0);" (click)="openReport.emit()">
+          <i class="fa fa-bar-chart" aria-hidden="true"></i>
+          <span>Reports</span>
+        </a>
+      </div>
+    </div>
+    <!-- <div class="sidebar" id="sidebar_menu">
             <div class="logo_details" style="text-align: center;">
               <div class="logo_name">Expand Menu</div>
               <img style="width: 18px; height: 18px; margin-left:20px;" src="assets/icons/Vector.png" id="btn"/>
@@ -127,6 +150,6 @@
               </li>
             </ul>
           </div> -->
-    
-    </div>
+
+  </div>
 </header>

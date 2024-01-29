@@ -17,42 +17,42 @@
           <span class="title">Student Attendance Report</span>
         </div>
         <div class="col-auto">
-          <button class="btn app-btn" type="button" *ngIf="attendanceReport" (click)="download()">
+          <button class="btn app-btn" type="button" *ngIf="updatedAttendanceReport" (click)="download()">
             <i class="fa fa-download mr-1" aria-hidden="true"></i> Download
           </button>
         </div>
       </div>
       <!-- Filter box end -->
       <!-- Data table start -->
-      <ng-container *ngIf="attendanceReport && attendanceReport.length; else elseBlock">
+      <ng-container *ngIf="updatedAttendanceReport && updatedAttendanceReport.length; else elseBlock">
         <div class="col-12 overflow-auto">
-          <table class="table table-bordered table-responsive-sm table-scroll" id="studentAttendanceTable">
+          <table class="table table-bordered" id="studentAttendanceTable">
             <thead>
               <tr>
                 <td scope="col" rowspan="2" class="table-td">S.No</td>
                 <td scope="col" rowspan="2" class="table-td">Roll Number</td>
                 <td scope="col" rowspan="2" class="table-td">Name</td>
-                <ng-container *ngFor="let dayS of attendanceReport[0].dayAttendanceList; index as i;">
-                  <td scope="col" class="table-td" [attr.colspan]="dayS.shiftwiseAttendanceList.length">{{ dayS.date |
+                <ng-container *ngFor="let dayS of dayList; index as i;">
+                  <td scope="col" class="table-td" [attr.colspan]="shiftList.length">{{ dayS |
                     date:'dd-MMM-yyyy' }}
                   </td>
                 </ng-container>
               </tr>
               <tr>
-                <ng-container *ngFor="let dayH of attendanceReport[0].dayAttendanceList; index as i;">
-                  <td scope="col" class="table-td" *ngFor="let shift of dayH.shiftwiseAttendanceList; index as j;">
-                    {{ shift?.shiftName }}</td>
+                <ng-container *ngFor="let dayH of dayList; index as i;">
+                  <td scope="col" class="table-td" *ngFor="let shift of shiftList; index as j;">
+                    {{ shift }}</td>
                 </ng-container>
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let attendance of attendanceReport; index as i;">
+              <tr *ngFor="let attendance of updatedAttendanceReport; index as i;">
                 <td class="table-body-td">{{ i + 1 }}</td>
                 <td class="table-body-td">{{ attendance?.rollNbr }}</td>
                 <td class="table-body-td">{{ attendance?.fullName }}</td>
-                <ng-container *ngFor="let day of attendance.dayAttendanceList; index as i;">
-                  <td scope="col" class="table-body-td" *ngFor="let shift of day.shiftwiseAttendanceList; index as j;">
-                    {{ shift?.attendanceInd }}<span *ngIf="shift?.lateEntryFlag === 'Y'"> (Late)</span></td>
+                <ng-container *ngFor="let day of dayList; index as i;">
+                  <td scope="col" class="table-body-td" *ngFor="let shift of shiftList; index as j;">
+                    {{ attendance?.dayAttendanceObj[day]?.shiftwiseList[shift]?.attendanceInd }}<span *ngIf="attendance?.dayAttendanceObj[day]?.shiftwiseList[shift]?.lateEntryFlag === 'Y'"> (Late)</span></td>
                 </ng-container>
               </tr>
             </tbody>

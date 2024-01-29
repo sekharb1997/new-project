@@ -53,7 +53,8 @@ export const APIConstant = {
     copyExamSetup: `${apiPath}/academics/exams/copyExamSetup/byClassroomIdsAndExamId`,
     copyExamScheduleSetup: `${apiPath}/academics/exams/copyExamSchedule/byClassroomIdsAndExamid`,
     predictedSchedule: `${apiPath}/academics/exams/predicted-schedule`,
-    getHolidays: `${apiPath}/calendar/holidays/next30days`
+    getHolidays: `${apiPath}/calendar/holidays/next30days`,
+    getDigitalDiary: `${apiPath}/academics/digitalDiary`
 };
 
 export const PublicAPI = [];

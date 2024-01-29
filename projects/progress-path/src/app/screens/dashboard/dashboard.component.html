@@ -3,7 +3,7 @@
         <div class="app-box filter-panel"  *ngIf="securityRights('DASHBOARD_VIEW')">
             <div class="col-auto col-sm-6 col-12 d-inline-flex">
                 <ng-select [items]="allDepartments" [(ngModel)]="department"
-          placeholder="Select Department" (change)="changeDepartment()"></ng-select>
+          placeholder="Department" (change)="changeDepartment()"></ng-select>
             </div>
         </div>
     </div>
