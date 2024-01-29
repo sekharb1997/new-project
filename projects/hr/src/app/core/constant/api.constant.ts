@@ -28,6 +28,7 @@ export const APIConstant = {
     //Attendance
     attendance: `${apiPath}/attendance`,
     empBankAccount: `${apiPath}/finance/emp-bank-accounts`,
+    empBankAccountMyProfile: `${apiPath}/finance/emp-bank-accounts/myProfile`,
     employeeReport: `${apiPath}/hr/employees/report`,
     loginEmployee: `${apiPath}/hr/employees/login-employee`,
 

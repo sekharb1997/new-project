@@ -10,6 +10,7 @@ import * as moment from 'moment';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { UserAuthService } from 'projects/common/src/lib';
+import { PaymentHistoryMyProfileService } from 'projects/finance/src/app/core/service/payment-myprofile-history.service';
 @Component({
     templateUrl: './add-edit.component.html',
     styleUrls: ['add-edit.component.scss']
@@ -43,7 +44,7 @@ export class AddEditPaymentHistoryComponent implements OnInit {
     bankAccount: any = [];
     isAmount = false;
 
-    constructor(private paymentHisotryService: PaymentHisotryService,
+    constructor(private paymentHisotryService: PaymentHistoryMyProfileService,
         private formBuilder: FormBuilder,
         private financeService: FinanceService,
         private bsModalRef: BsModalRef,

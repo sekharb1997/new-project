@@ -9,6 +9,7 @@ import { SalaryStatementService } from 'projects/finance/src/app/core/service/sa
 import { Subject } from 'rxjs';
 import * as moment from 'moment';
 import { ToastrService } from 'ngx-toastr';
+import { SalaryStatementMyProfileService } from 'projects/finance/src/app/core/service/salary-myprofile-statement.service';
 
 @Component({
     templateUrl: './add-edit.component.html',
@@ -34,7 +35,7 @@ export class AddEditSalaryStatementComponent implements OnInit {
     error: string;
     componentData: SalaryComponent[];
 
-    constructor(private salaryStatementService: SalaryStatementService, private salaryComponentService: SalaryComponentService,
+    constructor(private salaryStatementService: SalaryStatementMyProfileService, private salaryComponentService: SalaryComponentService,
         private formBuilder: FormBuilder, private bsModalRef: BsModalRef, private toastr: ToastrService) {
         this.createForm();
     }

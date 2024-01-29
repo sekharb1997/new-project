@@ -23,6 +23,7 @@
                                 <th colspan="1">MRP</th>
                                 <th colspan="1">Selling Price</th>
                                 <th colspan="1">School Discount</th>
+                                <th colspan="1">Student Discount</th>
                             </tr>
                         </thead>
                        <tbody>
@@ -60,6 +61,12 @@
                                                 [(ngModel)]="selectedTB[i]['aksharProposedDiscount']" OnlyNumber="true" />
                                         </ng-container>
                                 </td>
+                                <td colspan="1">
+                                    <ng-container *ngIf = "selectedTB[i]">
+                                        <input class="form-control" type="text" min="0"
+                                            [(ngModel)]="selectedTB[i]['aksharDiscount']" OnlyNumber="true" />
+                                    </ng-container>
+                            </td>
                             </tr>
                         </tbody> 
                     </table>

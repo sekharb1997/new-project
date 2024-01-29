@@ -10,6 +10,7 @@ import { ToastrService } from 'ngx-toastr';
 import { PaymentHisotryService } from '@finance-core';
 import { RoleService } from 'projects/common/src/lib';
 import { CommonConstant } from '@academic-core';
+import { PaymentHistoryMyProfileService } from 'projects/finance/src/app/core/service/payment-myprofile-history.service';
 
 @Component({
     selector: 'payment-history',
@@ -42,7 +43,7 @@ export class PaymentHisotryComponent implements OnInit {
     total: number;
 
     constructor(
-        private paymentHisotryService: PaymentHisotryService,
+        private paymentHisotryService: PaymentHistoryMyProfileService,
         private activatedRoute: ActivatedRoute,
         private modalService: BsModalService,
         private spinner: NgxSpinnerService,
