@@ -20,6 +20,7 @@ export class AddEditDigitalDiaryComponent implements OnInit {
 
     obj:any;
     classroomId:any;
+    fromDate:any;
     addEditForm: FormGroup;
     onClose: Subject<boolean> = new Subject();
     pubworkData:any[]=[];
@@ -76,7 +77,8 @@ export class AddEditDigitalDiaryComponent implements OnInit {
             this.digitalDiaryService.addDigitalDiary(
                 {
                     ...this.addEditForm.value,
-                    classroomId:this.classroomId
+                    classroomId:this.classroomId,
+                    date:this.fromDate
                 }
                 ).subscribe((res:any[]) => {
                 this.spinner.hide();

@@ -12,6 +12,7 @@ import {
 } from "projects/common/src/public-api";
 import { AddEditDigitalDiaryComponent } from './add-edit-digital-diary/add-edit-digital-diary.component';
 import * as moment from 'moment';
+import { ToastrService } from 'ngx-toastr';
 //import { AddEditPeriodComponent } from './add-edit-period/add-edit-period.component';
 //import { AddNewPeriodComponent } from './add-new-period/add-new-period.component';
 
@@ -37,7 +38,8 @@ export class DigitalDiaryComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private modalService: BsModalService,
     private messageService: MessageService,
-    private roleService: RoleService
+    private roleService: RoleService,
+    private toaster:ToastrService
   ) { }
 
   ngOnInit(): void { }
@@ -70,14 +72,22 @@ export class DigitalDiaryComponent implements OnInit {
         this.spinner.hide();
       },
       (error) => {
+        this.toaster.error(error?.error?.message)
         this.spinner.hide();
       }
     );
   }
 
   add(){
+
+    if(!this.classroomId || !this.fromDate){
+      this.toaster.error("Please select filter");
+      return;
+    }
+
     const initialState = {
-      classroomId:this.classroomId
+      classroomId:this.classroomId,
+      fromDate:this.fromDate
     };
 
     this.modalRef = this.modalService.show(AddEditDigitalDiaryComponent, { initialState, class: "modal-lg" });
@@ -89,9 +99,16 @@ export class DigitalDiaryComponent implements OnInit {
   }
 
   edit(row){
+
+    if(!this.classroomId || !this.fromDate){
+      this.toaster.error("Please select filter");
+      return;
+    }
+
     const initialState = {
       obj:row,
-      classroomId:this.classroomId
+      classroomId:this.classroomId,
+      fromDate:this.fromDate
     };
 
     this.modalRef = this.modalService.show(AddEditDigitalDiaryComponent, { initialState, class: "modal-lg" });
@@ -110,7 +127,7 @@ export class DigitalDiaryComponent implements OnInit {
   }
 
   publishToggle(modal, obj){
-    obj.status = (obj.status == "PENDING")?'PUBLISHED':'UNPUBLISHED';
+    obj.status = (obj.status == "PENDING")?'PUBLISHED':'PENDING';
     this.digitalDiaryService.updateDigitalDiary(obj).subscribe((res) => {
       this.getDigitalDiary();
     });
