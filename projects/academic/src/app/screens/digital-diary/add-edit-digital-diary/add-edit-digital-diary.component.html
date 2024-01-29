@@ -14,10 +14,12 @@
                 <input type="text" class="form-control" formControlName="title" />
                 <validation-message [control]="addEditForm.controls.title" message="Title">
                 </validation-message>
-            </div><br />
-            <div class="col-6 form-group">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 form-group">
                 <label for="required">Description</label> 
-                <input type="text" class="form-control" formControlName="description" />
+                <textarea type="text" class="form-control" formControlName="description" maxlength="255"></textarea>
                 <validation-message [control]="addEditForm.controls.description" message="Description">
                 </validation-message>
             </div>
@@ -29,8 +31,8 @@
                         <label class="custom-control-label" for="isActiveRadioY">Published</label>
                     </div>
                     <div class="custom-control custom-radio custom-control-inline">
-                        <input type="radio" id="isActiveRadioN" formControlName="status" class="custom-control-input" value="UNPUBLISHED" />
-                        <label class="custom-control-label" for="isActiveRadioN">UnPublished</label>
+                        <input type="radio" id="isActiveRadioN" formControlName="status" class="custom-control-input" value="PENDING" />
+                        <label class="custom-control-label" for="isActiveRadioN">PENDING</label>
                     </div>
                 </div>
                 <validation-message [control]="addEditForm.controls.status" message="Status">

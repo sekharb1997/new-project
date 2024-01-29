@@ -15,25 +15,26 @@
                     </div>
                 </div>
             </div>
-            <div class="col-10 row">
+            <div class="col-6 row">
                 <button class="app-btn outline" (click)="filter()"><i class="fa fa-arrow-right mr-1" aria-hidden="true"></i>Submit</button>
+            </div>
+            <div class="col-2">
+                <div class="row filter-inputs justify-content-end">
+                    <div class="col-12">
+                        <button class="btn app-btn class2" type="button" (click)="add()" *ngIf="securityRights('DIGITAL_DIARY_ADD')">
+                            <i class="fa fa-plus mr-1" aria-hidden="true"></i> Add New
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
         <!-- Filter area end -->
         <div class="app-box mb-5" *ngIf="classroomId && fromDate">
             <div class="row title-row">
                 
-                <div class="col">
-                    <div class="row filter-inputs justify-content-end">
-                        <div class="col-sm-2">
-                            <button class="btn app-btn class2" type="button" (click)="add()" *ngIf="securityRights('SA_TEXTBOOK_WORKLIST_ADD')">
-                                <i class="fa fa-plus mr-1" aria-hidden="true"></i> Add New
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                
             </div>
-            <ngx-datatable *ngIf="securityRights('SA_TEXTBOOK_WORKLIST_VIEW')" class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+            <ngx-datatable *ngIf="securityRights('DIGITAL_DIARY_VIEW')" class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
                 [rows]="digitalDiaryTable" selectionType="single" [count]="total">
                 <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="schoolId">
                     <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
@@ -50,7 +51,7 @@
 
                 <ngx-datatable-column [flexGrow]="2.5" name="Actions" prop="id" [sortable]="false">
                     <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
-                        <button *ngIf="securityRights('DIGITAL_DIARY_ADD')" class="app-icon-button outline" (click)="edit(row)">
+                        <button *ngIf="securityRights('DIGITAL_DIARY_EDIT')" class="app-icon-button outline" (click)="edit(row)">
                             <i class="fa fa-pencil"></i>Edit
                         </button>
                         <button *ngIf="securityRights('DIGITAL_DIARY_DELETE')" type="button" [swal]="deleteSwal" 
