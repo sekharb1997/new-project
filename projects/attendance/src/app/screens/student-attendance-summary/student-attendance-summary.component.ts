@@ -109,7 +109,7 @@ export class StudentAttendanceSummaryComponent implements OnInit {
     this.scheduleModalRef = this.modalService.show(AutoCalculateAttendanceComponent, { initialState, class: "modal-md" });
     this.scheduleModalRef.content.onClose.subscribe(result => {
       if (result) {
-
+        this.filter();
       }
     }, err => {
       console.log('err', err);

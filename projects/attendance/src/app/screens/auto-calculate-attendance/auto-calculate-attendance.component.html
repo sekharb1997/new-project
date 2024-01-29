@@ -12,11 +12,10 @@
         <div class="form-row">
             <div class="col-md-12 mb-3">
                 <label for="validationServer01">Classroom</label>
-                <app-multiple-classroom [(value)]="classroomIdList" (valueChange)="classroomChangedMultiple($event)">
-                </app-multiple-classroom>
-                <div class="app-text-danger"
-                    *ngIf="isFormSubmitted && (!classroomIdList || classroomIdList.length == 0)">
-                    Classroom is required</div>
+                <app-single-classroom (valueChange)="classroomChangeEvent($event)">
+                </app-single-classroom>
+                <validation-message [control]="scheduleForm.controls.classroomId" message="Classroom"
+                    [isFormSubmitted]="isFormSubmitted"></validation-message>
             </div>
         </div>
         <div class="form-row">

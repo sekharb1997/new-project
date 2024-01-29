@@ -1,11 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ExamSchedule, Test } from 'models';
 import * as moment from 'moment';
 import { BsDatepickerConfig } from 'ngx-bootstrap/datepicker';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { ExaminationService } from 'projects/academic/src/app/core/service/examination.service';
 import { DefaultDateOption, MessageService } from 'projects/common/src/lib';
 import { Subject } from 'rxjs';
 import { AttendanceService } from '../../core/service';
@@ -21,7 +19,8 @@ export class AutoCalculateAttendanceComponent implements OnInit {
   classroomIdList: any;
   scheduleForm = new FormGroup({
     fromDate: new FormControl(null, Validators.required),
-    toDate: new FormControl(null, Validators.required)
+    toDate: new FormControl(null, Validators.required),
+    classroomId: new FormControl(null, Validators.required),
   });
   bsConfig: Partial<BsDatepickerConfig> = {
     ...DefaultDateOption
@@ -38,10 +37,6 @@ export class AutoCalculateAttendanceComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  classroomChangedMultiple(item) {
-    this.classroomIdList = item;
-  }
-
   close() {
     this.bsModalRef.hide();
   }
@@ -51,23 +46,23 @@ export class AutoCalculateAttendanceComponent implements OnInit {
     this.close();
   }
 
-  save(modal: any) {
+  save(model) {
     this.isFormSubmitted = true;
     if (this.scheduleForm.invalid) {
       return;
     }
     const formValue = this.scheduleForm.value;
     if (formValue['fromDate'] && formValue['fromDate'] != '') {
-      formValue.date = moment(formValue['fromDate']).format('YYYY-MM-DD');
+      formValue.fromDate = moment(formValue['fromDate']).format('YYYY-MM-DD');
     }
     if (formValue['toDate'] && formValue['toDate'] != '') {
-      formValue.date = moment(formValue['toDate']).format('YYYY-MM-DD');
+      formValue.toDate = moment(formValue['toDate']).format('YYYY-MM-DD');
     }
     this.spinner.show();
-    this.attendanceService.autoCalculateAttendance(formValue, this.classroomIdList).subscribe((res) => {
+    this.attendanceService.autoCalculateAttendance(formValue).subscribe((res) => {
       this.spinner.hide();
       this.messageService.success('Success', 'Attendance calculated succesfully');
-      modal.fire();
+      model.fire();
     },
       error => {
         this.handleError(error);
@@ -81,5 +76,9 @@ export class AutoCalculateAttendanceComponent implements OnInit {
       this.error = error.message;
     }
   }
+
+  classroomChangeEvent(item: number) {
+    this.scheduleForm.get("classroomId").setValue(item);
+}
 
 }

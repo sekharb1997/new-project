@@ -50,7 +50,7 @@ export class HeaderBarComponent {
                 const searchBtn = document.querySelector(".bx-search")
               document.addEventListener('mousedown',(event:any)=>{
                 const target= event.touches && event.touches.length>0? event.touches[0].target: event.target
-                  console.log(!sidebar.contains(target))
+                //   console.log(!sidebar.contains(target))
                   if(!sidebar.contains(target)){
                         sidebar.classList.remove('open')
                         this.closeBtn.classList.replace("bx-menu-alt-right","bx-menu")
