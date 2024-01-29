@@ -19,7 +19,7 @@
         <div class="row">
             <div class="col-12 form-group">
                 <label for="required">Description</label> 
-                <textarea type="text" class="form-control" formControlName="description" maxlength="255"></textarea>
+                <textarea type="text" class="form-control" formControlName="description"></textarea>
                 <validation-message [control]="addEditForm.controls.description" message="Description">
                 </validation-message>
             </div>
@@ -28,7 +28,7 @@
                 <div id="isActive">
                     <div class="custom-control custom-radio custom-control-inline">
                         <input type="radio" id="isActiveRadioY" formControlName="status" class="custom-control-input" value="PUBLISHED" />
-                        <label class="custom-control-label" for="isActiveRadioY">Published</label>
+                        <label class="custom-control-label" for="isActiveRadioY">PUBLISHED</label>
                     </div>
                     <div class="custom-control custom-radio custom-control-inline">
                         <input type="radio" id="isActiveRadioN" formControlName="status" class="custom-control-input" value="PENDING" />

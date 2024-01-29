@@ -44,6 +44,17 @@ export class DigitalDiaryComponent implements OnInit {
 
   ngOnInit(): void { }
 
+  get isBackDate(){
+    const now = new Date();
+    const fromDate = (new Date(this.fromDate));
+    now.setHours(0,0,0,0);
+
+    if(fromDate<now){
+      return true;
+    }
+    return false;
+  }
+
   filter() {
     this.getDigitalDiary();
   }
@@ -55,6 +66,10 @@ export class DigitalDiaryComponent implements OnInit {
     if (!this.fromDate) {
       return;
     }
+
+    this.digitalDiaryTable = [];
+    this.total = 0;
+
     this.spinner.show();
     const params = {
       // classRoomId:4640,
@@ -121,7 +136,8 @@ export class DigitalDiaryComponent implements OnInit {
 
   delete(modal, obj){
     
-    this.digitalDiaryService.deleteDigitalDiary({digitalDiaryId:obj.digitalDiaryId}).subscribe((res) => {
+    this.digitalDiaryService.deleteDigitalDiary({digitalDiaryId:obj.digitalDiaryId}).subscribe((res:any) => {
+      this.toaster.success(res.response);
       this.getDigitalDiary();
     });
   }

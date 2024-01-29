@@ -21,7 +21,8 @@
             <div class="col-2">
                 <div class="row filter-inputs justify-content-end">
                     <div class="col-12">
-                        <button class="btn app-btn class2" type="button" (click)="add()" *ngIf="securityRights('DIGITAL_DIARY_ADD')">
+                        <button class="btn app-btn class2" type="button" (click)="add()" 
+                        [disabled]="isBackDate" *ngIf="securityRights('DIGITAL_DIARY_ADD')">
                             <i class="fa fa-plus mr-1" aria-hidden="true"></i> Add New
                         </button>
                     </div>
@@ -36,18 +37,18 @@
             </div>
             <ngx-datatable *ngIf="securityRights('DIGITAL_DIARY_VIEW')" class="material" [virtualization]="false" [scrollbarH]="true" columnMode="flex" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
                 [rows]="digitalDiaryTable" selectionType="single" [count]="total">
-                <ngx-datatable-column [flexGrow]="0.2" name="S.No" prop="schoolId">
+                <ngx-datatable-column [flexGrow]="1" name="S.No" prop="schoolId">
                     <ng-template let-row="row" ngx-datatable-cell-template let-rowIndex="rowIndex">
                         {{ rowIndex + 1 }}
                     </ng-template>
                 </ngx-datatable-column>
                 <ngx-datatable-column [flexGrow]="2" name="Title" prop="title"></ngx-datatable-column>
 
-                <ngx-datatable-column [flexGrow]="2" name="Description" prop="description"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="3" name="Description" prop="description"></ngx-datatable-column>
 
-                <ngx-datatable-column [flexGrow]="2" name="Status" prop="status"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Status" prop="status"></ngx-datatable-column>
 
-                <ngx-datatable-column [flexGrow]="2" name="Date" prop="date"></ngx-datatable-column>
+                <ngx-datatable-column [flexGrow]="1" name="Date" prop="date"></ngx-datatable-column>
 
                 <ngx-datatable-column [flexGrow]="2.5" name="Actions" prop="id" [sortable]="false">
                     <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
@@ -59,8 +60,8 @@
                             <i class="fa fa-close"></i>Delete
                         </button>
                         <button *ngIf="securityRights('DIGITAL_DIARY_EDIT')" type="button" [swal]="publishSwal" 
-                        (confirm)="publishToggle(publishSwal, row)" class="app-icon-button text-success">
-                            <i class="fa fa-close"></i>{{row.status=='PENDING'?'Publish':'Unpublish'}}
+                        (confirm)="publishToggle(publishSwal, row)" [ngClass]="row.status=='PENDING'?'app-icon-button text-warning':'app-icon-button text-success'">
+                            <i [ngClass]="row.status=='PENDING'?'fa fa-circle-o':'fa fa-dot-circle-o'"></i>{{row.status=='PENDING'?'Publish':'Unpublish'}}
                         </button>
                     </ng-template>
                 </ngx-datatable-column>
