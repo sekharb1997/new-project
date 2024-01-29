@@ -127,7 +127,7 @@
                                         <label class="custom-control-label" for="radioPayrollNo">Choose a day</label>
                                     </div>
                                     <ng-container *ngIf="payrollCutoff === 'Choose a day'">
-                                        <input type="text" [(ngModel)]="days" />
+                                        <input type="number" [(ngModel)]="days" style="width:'100px'" />
                                         <div class="app-text-danger" *ngIf="isDay">Day is required</div>
                                     </ng-container>
                                 </div>
