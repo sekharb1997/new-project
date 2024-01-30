@@ -93,7 +93,7 @@
                         <th>Student Name</th>
                         <th>Exam Name</th>
                         <ng-container *ngFor="let test of tests[0]; let testIndex = index">
-                            <ng-container *ngFor="let col of subjectArr; let i = index">
+                            <ng-container *ngFor="let col of test?.subjectMarksList; let i = index">
                                 <th>
                                     <span>{{ col?.subjectName }}</span>
                                     <span> ( {{col?.maxMarks}} ) </span>

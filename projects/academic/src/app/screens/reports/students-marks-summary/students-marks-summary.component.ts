@@ -72,6 +72,8 @@ export class StudentsMarksSummaryComponent implements OnInit {
   }
 
   getStudentMark(examId, classroomId) {
+    this.studentMarksReport = [];
+    this.tests = [];
     this.totalMaxMarks = 0;
     this.spinner.show();
     this.examinationService.getStudentMarks(examId, classroomId).subscribe((res: any) => {
@@ -89,7 +91,9 @@ export class StudentsMarksSummaryComponent implements OnInit {
                 marksScored: item.marksScored,
                 maxMarks: item.maxMarks
               });
-              this.totalMaxMarks += item.maxMarks;
+              if (index === 0) {
+                this.totalMaxMarks += item.maxMarks;
+              }
               ele['totalMarks'] += item.marksScored;
             })
             this.subjectArr = res[0].examMarksReport.scholasticMarksList;
