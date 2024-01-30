@@ -10,6 +10,7 @@ import { RoleService, UploadService } from 'projects/common/src/lib';
 import { SalaryStatementService } from 'projects/finance/src/app/core/service/salary-statement.service';
 import Swal from 'sweetalert2';
 import { AddEditSalaryStatementComponent } from '../add-edit/add-edit.component';
+import { SalaryStatementMyProfileService } from 'projects/finance/src/app/core/service/salary-myprofile-statement.service';
 
 @Component({
     selector: 'salary-statement',
@@ -32,7 +33,7 @@ export class SalaryStatementComponent implements OnInit {
     salaryStatementModalRef: BsModalRef;
 
     constructor(
-        private salaryStatementService: SalaryStatementService,
+        private salaryStatementService: SalaryStatementMyProfileService,
         private activatedRoute: ActivatedRoute,
         private toastr: ToastrService,
         private modalService: BsModalService,

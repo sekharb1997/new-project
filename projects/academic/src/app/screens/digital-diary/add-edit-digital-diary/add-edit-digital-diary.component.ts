@@ -18,12 +18,12 @@ import { DigitalDiaryService } from "../../../core/service/digital-diary.service
 })
 export class AddEditDigitalDiaryComponent implements OnInit {
 
-    obj:any;
-    classroomId:any;
-    fromDate:any;
+    obj: any;
+    classroomId: any;
+    fromDate: any;
     addEditForm: FormGroup;
     onClose: Subject<boolean> = new Subject();
-    pubworkData:any[]=[];
+    pubworkData: any[] = [];
 
     constructor(
         private digitalDiaryService: DigitalDiaryService,
@@ -37,16 +37,20 @@ export class AddEditDigitalDiaryComponent implements OnInit {
     }
 
     ngOnInit() {
-
+        this.setFormData();
     }
 
     private createForm() {
         this.addEditForm = this.formBuilder.group({
             title: ["", Validators.required],
-            description:["", Validators.required],
-            status:["", Validators.required],
+            description: ["", Validators.required],
+            status: ["", Validators.required],
         });
 
+    }
+
+    private setFormData() {
+        this.addEditForm.patchValue(this.obj);
     }
 
     close() {
@@ -59,7 +63,13 @@ export class AddEditDigitalDiaryComponent implements OnInit {
     }
 
     save(modal: any) {
-        
+
+        Object.keys(this.addEditForm.controls).forEach(field => { // {1}
+            const control = this.addEditForm.get(field);            // {2}
+            control.markAsTouched({ onlySelf: true });       // {3}
+        });
+
+
         if (this.addEditForm.controls.title.value == null) {
             return false;
         }
@@ -73,29 +83,29 @@ export class AddEditDigitalDiaryComponent implements OnInit {
             return;
         }
 
-        if(!this.obj){
+        if (!this.obj) {
             this.digitalDiaryService.addDigitalDiary(
                 {
                     ...this.addEditForm.value,
-                    classroomId:this.classroomId,
-                    date:this.fromDate
+                    classroomId: this.classroomId,
+                    date: this.fromDate
                 }
-                ).subscribe((res:any[]) => {
+            ).subscribe((res: any[]) => {
                 this.spinner.hide();
                 modal.fire();
-            },err=>{
+            }, err => {
                 this.spinner.hide();
             })
-        }else{
+        } else {
             this.spinner.show();
             this.obj.publisherId = this.addEditForm.controls.publisherId.value;
-            this.digitalDiaryService.updateDigitalDiary({...this.obj,...this.addEditForm.value}).subscribe((res:any[]) => {
+            this.digitalDiaryService.updateDigitalDiary({ ...this.obj, ...this.addEditForm.value }).subscribe((res: any[]) => {
                 this.spinner.hide();
                 modal.fire();
-            },err=>{
+            }, err => {
                 this.spinner.hide();
             })
-        }       
-        
+        }
+
     }
 }

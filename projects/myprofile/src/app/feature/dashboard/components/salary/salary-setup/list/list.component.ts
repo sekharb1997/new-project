@@ -5,6 +5,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { RoleService } from 'projects/common/src/lib';
 import { AddEditSalarySetupComponent } from '../add-edit/add-edit.component';
+import { SalarySetupMyProfileService } from 'projects/finance/src/app/core/service/salary-myprofile-setup.service';
 
 @Component({
     selector: 'salary-setup',
@@ -18,7 +19,7 @@ export class SalarySetupListComponent implements OnInit {
     isActive: boolean = false;
     salarySetupModalRef: BsModalRef;
 
-    constructor(private salarySetupService: SalarySetupService, private activatedRoute: ActivatedRoute,
+    constructor(private salarySetupService: SalarySetupMyProfileService, private activatedRoute: ActivatedRoute,
         private modalService: BsModalService, private spinner: NgxSpinnerService, private roleService: RoleService) {
 
     }
