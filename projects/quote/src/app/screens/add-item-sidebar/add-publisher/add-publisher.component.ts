@@ -145,7 +145,7 @@ export class AddPublisherComponent implements OnInit {
             obj.schoolCode = window.sessionStorage.getItem('orgCode');
             obj.schoolName = window.sessionStorage.getItem('school');
             obj.courseName = this.courses.find(f => e.courseId === f.courseId).courseName;
-            obj.subjectName = this.subjects.find(f => e.id === f.subjectId).name;
+            obj.subjectName = this.subjects.find(f => e.subjectId === f.id).name;
 
             textbookfollowup.push(obj);
         })
