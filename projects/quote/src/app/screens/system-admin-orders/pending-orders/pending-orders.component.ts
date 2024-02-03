@@ -97,13 +97,14 @@ export class PendingOrdersComponent implements OnInit
       console.log('getPendingSuppliers');
       this.suppliers = [];
       this.quoteService.getSystemAdminPendingSuppliers(this.productType,this.selectedSchools).subscribe((response:[]) => {
-          console.log('supplier '+response);
+          console.log('supplier ',response);
           const  supplier = response;
-          supplier.forEach((name) => {
+          supplier.forEach((item:any) => {
 
 
             const supp = {
-                name: name,
+                name: item.supplierName,
+                ...item,
                 isOpen: false,
             }
             
