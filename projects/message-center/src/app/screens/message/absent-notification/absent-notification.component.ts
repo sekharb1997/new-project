@@ -363,7 +363,7 @@ export class AbsentNotificationComponent implements OnInit {
         },
           error => {
             this.spinner.hide();
-            if (error.status == 406) {
+            if (error.status == 406 || error.status == 500) {
               this.toastr.error(error['error'].message, 'Error');
             } else {
               this.toastr.error('There is some error', 'Error');

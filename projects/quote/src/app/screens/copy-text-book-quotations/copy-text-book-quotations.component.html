@@ -63,7 +63,8 @@
                                 </td>
                                 <td colspan="1">
                                     <ng-container *ngIf = "selectedTB[i]">
-                                        <input class="form-control" type="text" min="0"
+                                        <input class="form-control" type="text" min="0" max="{{selectedTB[i].aksharDiscount}}"
+                                            (input)="validateStudentDiscount($event,list,i)"
                                             [(ngModel)]="selectedTB[i]['aksharDiscount']" OnlyNumber="true" />
                                     </ng-container>
                             </td>
