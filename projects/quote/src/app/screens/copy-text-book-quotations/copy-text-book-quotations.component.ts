@@ -72,7 +72,7 @@ export class CopyTextbookQuotation implements OnInit {
     handleZohoBookTitleByIdx(event, item, i) {
         // const item = event.target.value;
 
-
+        event['aksharDiscountOrg'] = event['aksharDiscount'];
         event['sellingPrice'] = event['mrp'];
         event['subjectName'] = this.subjectName;
         const courses = this.courseList.filter((course) => course.courseName == item.grade);
@@ -86,10 +86,25 @@ export class CopyTextbookQuotation implements OnInit {
 
     validateDiscount(event, item, i) {
 
-
-
         const input = this.selectedTB[i]['aksharProposedDiscount'];
         const maxDiscount = this.selectedTB[i]['maxSchoolDiscount'];
+
+
+        if (input > maxDiscount) {
+            this.errMsg = "Please enter lesser discount for " + item.grade;
+            return;
+        }
+        else {
+            this.errMsg = "";
+            return;
+        }
+
+    }
+
+    validateStudentDiscount(event, item, i) {
+
+        const input = this.selectedTB[i]['aksharDiscount'];
+        const maxDiscount = this.selectedTB[i]['aksharDiscountOrg'];
 
 
         if (input > maxDiscount) {

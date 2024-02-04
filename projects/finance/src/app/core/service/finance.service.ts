@@ -355,7 +355,7 @@ export class FinanceService extends CRUDService<Finance> {
     }
     deleteProductConfig(id)
     {
-        return this.baseService.delete(`${APIConstant.productconfig}?configid=${id}`)
+        return this.baseService.delete(`${APIConstant.productconfig}?configId=${id}`)
     }
     saveFeeHeadConfig(merchant)
     {
