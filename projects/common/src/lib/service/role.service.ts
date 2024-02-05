@@ -41,7 +41,7 @@ export class RoleService {
         });
     }
 
-    securityRights(securityGroup: string): boolean {return true;
+    securityRights(securityGroup: string): boolean {
         if (Array.isArray(JSON.parse(sessionStorage.getItem('security')))) {
             return this.securityGroups.includes(securityGroup);
         }
