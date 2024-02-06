@@ -141,13 +141,13 @@ export class StudentsMarksSummaryComponent implements OnInit {
             let totalMarks = 0;
             temp[`Test-${testIndex + 1}`] = test?.testName;
             test?.subjectMarksList?.forEach(s => {
-              temp[`${s.subjectName} (${s?.maxMarks})`] = s['marksScored'];
+              temp[`${s.subjectName} (${s?.maxMarks}) (Test-${testIndex + 1})`] = s['marksScored'];
               totalMarks += s.marksScored;
               if (testIndex === 0) {
                 totalMaxMarksForTest += s?.maxMarks;
               }
             });
-            temp[`Total Marks (${totalMaxMarksForTest}) Test-${testIndex + 1}`] = totalMarks;
+            temp[`Total Marks (${totalMaxMarksForTest}) (Test-${testIndex + 1})`] = totalMarks;
           })
         } else if (x['examMarksReport'].scholasticMarksList?.length) {
           let totalMarks = 0;
@@ -164,6 +164,7 @@ export class StudentsMarksSummaryComponent implements OnInit {
         temp['Result'] = x['studentResultDTO'].result;
         return temp;
       });
+      debugger;
       this.exportService.exportAsExcelFile(data, "Student Marks Summary");
     });
     // const data = CommonUtility.exportExcelDataGenerator(this.studentMarksReport, this.columnMetaInfo);
