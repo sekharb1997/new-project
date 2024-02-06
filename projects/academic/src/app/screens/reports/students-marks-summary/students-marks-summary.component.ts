@@ -164,7 +164,6 @@ export class StudentsMarksSummaryComponent implements OnInit {
         temp['Result'] = x['studentResultDTO'].result;
         return temp;
       });
-      debugger;
       this.exportService.exportAsExcelFile(data, "Student Marks Summary");
     });
     // const data = CommonUtility.exportExcelDataGenerator(this.studentMarksReport, this.columnMetaInfo);
