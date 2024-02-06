@@ -2,7 +2,7 @@
     <div class="wrapper-input">
         <i class="fa fa-search" aria-hidden="true"></i>
 
-        <input type="text" placeholder="Search using person, due date and title" 
+        <input type="text" placeholder="Search using person, due date, title and task ID" 
             (keyup)="getSearch($event)" [(ngModel)]="searchStr" />
         <!-- <a [ngClass]="{'d-none' : !isToggleItems}" href="#">Clear Search</a> -->
         <a class="filter-icon" (click)="openSearch()" id="button-addon2">
@@ -64,6 +64,12 @@
                                         <i class="fa fa-calendar-o" aria-hidden="true"></i>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Task ID</label>
+                                <input type="text" placeholder="Task ID" class="form-control" formControlName="taskId">
                             </div>
                         </div>
                     </div>
