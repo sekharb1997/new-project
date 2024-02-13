@@ -97,7 +97,8 @@ export class AddItemSidebar implements OnInit {
         this.addItemForm = this.formBuilder.group({
             subjectId: [this.selectedSubjectId, [Validators.required]],
             publisherName: [null, [Validators.required]],
-            textbookName: [null, [Validators.required]],
+            textbookName: [null],
+            id: [null, [Validators.required]],
             mrp: [null, [Validators.required]],
             studentDiscount: [null, [Validators.required]],
             aksharProposedDiscount: [null,[Validators.required]],
@@ -163,6 +164,7 @@ export class AddItemSidebar implements OnInit {
     getTextBooksDetails() {
         this.noProductMsg = false;
         this.addItemForm.get('textbookName').setValue('');
+        this.addItemForm.get('id').setValue('');
         const selectedPublisher = this.addItemForm.get('publisherName').value;
 
         const subject = this.subjectsList.filter(sub => {
@@ -186,6 +188,7 @@ export class AddItemSidebar implements OnInit {
                     this.addItemForm.get('studentDiscount').setValue('');
                     this.maxSchoolDiscount = '';
                     this.addItemForm.get('textbookName').setValue('');
+                    this.addItemForm.get('id').setValue('');
                 }
             });
         }
@@ -203,11 +206,12 @@ export class AddItemSidebar implements OnInit {
         this.onClose.next(true);
         this.bsModalRef.hide();
     }
-    selectedTextBooks(textbook) {
+    selectedTextBooks(textbookId) {
         //console.log('textbook',textbook)
-        this.selectedTextBook = this.textbookDetails.find(e=>e.textbookName == textbook)//textbook;
+        this.selectedTextBook = this.textbookDetails.find(e=>e.id == textbookId)//textbook;
 
         this.addItemForm.get('mrp').setValue(this.selectedTextBook['mrp']);
+        this.addItemForm.get('textbookName').setValue(this.selectedTextBook['textbookName']);
         //this.addItemForm.get('studentDiscount').setValue(this.selectedTextBook['mrp']);
         this.maxSchoolDiscount = this.selectedTextBook['maxSchoolDiscount'];
     }
@@ -242,6 +246,7 @@ export class AddItemSidebar implements OnInit {
                     subjectName: subjectName,
                     courseId: this.selectedCourse.courseId,
                     courseName: this.selectedCourse.courseName,
+                    id: this.addItemForm.get('id').value,
                     textbookName: this.addItemForm.get('textbookName').value,
                     maxSchoolDiscount: this.selectedTextBook['maxSchoolDiscount'],
                     aksharDiscount: this.selectedTextBook['aksharDiscount'],
