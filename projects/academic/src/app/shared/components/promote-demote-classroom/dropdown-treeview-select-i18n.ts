@@ -14,6 +14,7 @@ export class DropdownTreeviewSelectI18n extends DefaultTreeviewI18n {
     }
 
     getText(selection: TreeviewSelection): string {
+        console.log(this.internalSelectedItem);
         if (this.internalSelectedItem) {
             let result = '';
             if (this.internalSelectedItem.value.parent) {
