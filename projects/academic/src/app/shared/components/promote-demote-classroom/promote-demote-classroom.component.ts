@@ -74,8 +74,9 @@ export class StudentPromoteDemoteClassroomComponent implements OnInit, OnChanges
                 }
             } else if (this.type != null && this.type == 1) {
                 if (!this.data) {
-                    this.studentPromoteDemoteService.demoteClassroom(this.fromClassRoomId).subscribe(result => {
-                        this.items = this.structureTree(result);
+                    this.studentPromoteDemoteService.demoteClassroom(this.fromClassRoomId).subscribe((result:any) => {
+                        this.items = this.structureTreeDemote(result[0].children);
+                        console.log(this.items);
                         this.updateSelectedItem();
                     })
                 } else {
@@ -99,6 +100,40 @@ export class StudentPromoteDemoteClassroomComponent implements OnInit, OnChanges
 
             return parent;
         })
+    }
+
+    private structureTreeDemote(result: Tree[]): TreeviewItem[] {
+        const uniqueItems = [];
+        const resultTree = [];
+        result.forEach(item => {
+
+            const isExist = uniqueItems.find(e => e == item.parent);
+            if (!isExist) {
+                uniqueItems.push(item.parent);
+                const parent = new TreeviewItem({
+                    text: item.parent ? item.parent : '',
+                    value: item,
+                    children: []
+                });
+
+                const sameParent = result.filter(e => e.parent == item.parent);
+                const childs = [];
+                sameParent.forEach(e => {
+                    const child = new TreeviewItem({
+                        text: e.text ? e.text : '',
+                        value: e,
+                        children: []
+                    });
+                    childs.push(child);
+                })
+
+                parent.children = childs;
+
+                resultTree.push(parent);
+            }
+        })
+
+        return resultTree;
     }
 
     select(item: TreeviewItem): void {

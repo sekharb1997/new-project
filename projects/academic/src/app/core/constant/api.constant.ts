@@ -35,7 +35,7 @@ export const APIConstant = {
     studentPromote: `${apiPath}/academics/students-to-promote`,
     studentDemote: `${apiPath}/academics/students-to-demote`,
     classRoomPromote: `${apiPath}/school/classrooms/classes-to-promote`,
-    classRoomDemote: `${apiPath}/classrooms/classes-to-demote`,
+    classRoomDemote: `${apiPath}/school/classrooms/classes-to-demote`,
     promote: `${apiPath}/academics/promote`,
     demote: `${apiPath}/academics/demote`,
     subjectChangeOrder: `${apiPath}/academics/subjects/changeOrder`,
