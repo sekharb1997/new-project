@@ -77,7 +77,18 @@ export class AllocationReportComponent implements OnInit {
     }
 
     download() {
-        const data = CommonUtility.exportExcelDataGenerator(this.allocationData, this.columnMetaInfo);
+        const columnMetaInfo = [];
+        if (this.allocationData?.length && this.allocationData[0]) {
+            for (const property in this.allocationData[0]) {
+                columnMetaInfo.push({
+                    columnName: property,
+                    displayName: property,
+                    isVisible: true
+                });
+            }
+        }
+        debugger;
+        const data = CommonUtility.exportExcelDataGenerator(this.allocationData, columnMetaInfo);
         this.exportService.exportAsExcelFile(data, "Allocation Report");
     }
 
