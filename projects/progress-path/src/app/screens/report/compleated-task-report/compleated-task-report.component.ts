@@ -67,13 +67,13 @@ export class CompleatedTaskReportComponent implements OnInit {
   }
 
   filter() {
-    if (this.searchStr) {
-      console.log(this.searchStr)
-      this.progressService.searchData(this.searchStr).subscribe((result: any) => {
-        this.reportData = result;
-      }, err => {
-      });
+    if (!this.searchStr) {
+      this.searchStr = '';
     }
+    this.progressService.searchData(this.searchStr).subscribe((result: any) => {
+      this.reportData = result;
+    }, err => {
+    });
   }
 
   searchData() {
