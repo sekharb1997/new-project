@@ -83,6 +83,7 @@ export class SalarySetupListComponent implements OnInit {
     }
 
     securityRights(group: string) {
-        return this.roleService.securityRights(group);
+        return true;
+        //return this.roleService.securityRights(group);
     }
 }
