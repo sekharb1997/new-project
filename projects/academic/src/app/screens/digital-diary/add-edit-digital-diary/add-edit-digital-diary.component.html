@@ -40,6 +40,18 @@
             </div>
 
         </div>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label class="required">Employee Name</label>
+                <!-- <p>
+                    {{ fullName }}
+                </p> -->
+                <ng-select [items]="employees" formControlName="employeeProfileId"
+                    placeholder="Select Employee" bindLabel="fullName" bindValue="employeeProfileId" (change)="onEmployeeChange($event)">
+                </ng-select>
+                <validation-message [control]="addEditForm.controls.employeeProfileId" message="Employee"></validation-message>
+            </div>
+        </div>
     </div>
 
     <div class="modal-footer">

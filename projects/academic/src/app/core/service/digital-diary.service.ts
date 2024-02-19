@@ -29,4 +29,8 @@ export class DigitalDiaryService extends CRUDService<DigitalDiaryList> {
   updateDigitalDiary(data: any): Observable<any[]> {
     return this.baseService.put(`${APIConstant.getDigitalDiary}`, data);
   }
+
+  getNonUsers = () => {
+    return this.baseService.get(`${APIConstant.nonUsers}`);
+  }
 }
