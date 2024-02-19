@@ -3,7 +3,6 @@ import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ProgressPathService } from '../../../core/service/progress-path.service';
 import { CommonUtility, ExcelExportService, LookupService } from 'projects/common/src/lib';
-import { error } from 'console';
 
 @Component({
   selector: 'app-orverdue-summery',
