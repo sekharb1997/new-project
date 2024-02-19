@@ -24,6 +24,8 @@ export class AddEditDigitalDiaryComponent implements OnInit {
     addEditForm: FormGroup;
     onClose: Subject<boolean> = new Subject();
     pubworkData: any[] = [];
+    employees:[];
+    fullName
 
     constructor(
         private digitalDiaryService: DigitalDiaryService,
@@ -37,6 +39,7 @@ export class AddEditDigitalDiaryComponent implements OnInit {
     }
 
     ngOnInit() {
+        this.loadEmployee();
         this.setFormData();
     }
 
@@ -45,12 +48,34 @@ export class AddEditDigitalDiaryComponent implements OnInit {
             title: ["", Validators.required],
             description: ["", Validators.required],
             status: ["", Validators.required],
+            employeeProfileId:["",Validators.required],
+            fullName:[""]
         });
 
     }
 
+    private loadEmployee() {
+        this.spinner.show();
+        this.digitalDiaryService.getNonUsers().subscribe((res:any) => {
+            this.spinner.hide();
+            if (res) {
+                this.employees = res;
+                const employeeId = sessionStorage.getItem("employeeId");
+                this.addEditForm.get('employeeProfileId').setValue(employeeId);
+            }
+        }, error => {
+            this.spinner.hide();
+        })
+    }
+
     private setFormData() {
+        if(!this.obj){return}
         this.addEditForm.patchValue(this.obj);
+    }
+
+    onEmployeeChange(event) {
+        // this.addEditForm.get('username').setValue(event?.emailList[0]);
+        // this.addEditForm.get('mobile').setValue(event?.primaryPhoneList[0]);
     }
 
     close() {
