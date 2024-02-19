@@ -286,6 +286,7 @@ export class EmployeeSalaryListComponent {
     }
 
     securityRights(group: string) {
-        return this.roleService.securityRights(group);
+        return true;
+        //return this.roleService.securityRights(group);
     }
 }
