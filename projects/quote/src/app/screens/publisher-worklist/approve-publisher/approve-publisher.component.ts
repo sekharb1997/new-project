@@ -60,7 +60,7 @@ export class ApprovePublisherComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         
         if (this.approvePubForm.controls.publisherId.value == null) {
             return false;
@@ -74,7 +74,7 @@ export class ApprovePublisherComponent implements OnInit {
         this.pubData.publisherId = this.approvePubForm.controls.publisherId.value;
         this.quoteService.updatePublisherAcceptReject(this.pubData).subscribe((res:any[]) => {
             this.spinner.hide();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         },err=>{
             this.spinner.hide();
         })

@@ -8,6 +8,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { AddEditConcessionkPopupComponent } from './add-edit-popup/add-edit-popup.component';
 import { FinanceService } from "@finance-core";
 import { RoleService } from "projects/common/src/lib";
+import { ToastrService } from "ngx-toastr";
 @Component({
     templateUrl: "./concession.component.html",
     styleUrls: ["concession.component.scss"],
@@ -34,7 +35,8 @@ export class ConcessionComponent {
         private modalService: BsModalService,
         private financeService: FinanceService,
         private lookupService: LookupService,
-        private roleService: RoleService
+        private roleService: RoleService,
+        private toastr: ToastrService
 
     ) {
     }
@@ -82,12 +84,12 @@ export class ConcessionComponent {
         });
     }
 
-    deleteRequest(modal: any, index: number, concessionId: number) {
+    deleteRequest(index: number, concessionId: number) {
         this.loading = true;
         this.financeService.deleteConcession(concessionId).subscribe(
             (deleteRes) => {
                 this.loading = false;
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
                 this.getConcession();
             },
             () => (this.loading = false)

@@ -57,7 +57,7 @@
         <button type="button" *ngIf="selection !== 'Import'" (click)="prev()" class="app-btn"><i class="fa fa-step-backward" aria-hidden="true"></i>&nbsp; Previous (Choose Options)</button>
         <button type="button" (click)="close()" class="app-btn  outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
         <button *ngIf="!isSaveForm && list && list.length > 0" type="submit" (click)="next()" class="app-btn"><i class="fa fa-step-forward" aria-hidden="true"></i>&nbsp; Next (Select Classes)</button>
-        <button *ngIf="isSaveForm && list && list.length > 0" type="submit" (click)="save(copyClassSwal)" class="app-btn"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
+        <button *ngIf="isSaveForm && list && list.length > 0" type="submit" (click)="save()" class="app-btn"><i class="fa fa-arrow-right" aria-hidden="true"></i>&nbsp;Submit</button>
     </div>
     <!-- Modal footer end -->
 </div>

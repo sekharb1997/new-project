@@ -80,7 +80,7 @@ export class AddEditPurchasesComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.purchasesForm.invalid) {
             return;
@@ -104,7 +104,7 @@ export class AddEditPurchasesComponent implements OnInit {
             : this.purchasePaymentService.add(purchasesData);
         purchasesCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 if (error.status === 400) {

@@ -6,6 +6,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { LookupService, MessageService } from 'projects/common/src/lib';
 import { Subject } from 'rxjs';
 import { ExaminationService } from '../../../core/service/examination.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-add-edit-exam-popup',
@@ -37,7 +38,8 @@ export class AddEditExamPopupComponent implements OnInit {
     private examinationService: ExaminationService,
     private lookupService: LookupService,
     private spinner: NgxSpinnerService,
-    private messageService: MessageService) { }
+    private messageService: MessageService,
+    private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.initializeExam();
@@ -66,7 +68,7 @@ export class AddEditExamPopupComponent implements OnInit {
     this.close();
   }
 
-  save(modal: any) {
+  save() {
     this.isFormSubmitted = true;
     if (this.examForm.invalid) {
       return;
@@ -74,16 +76,17 @@ export class AddEditExamPopupComponent implements OnInit {
     const formValue = this.examForm.value;
     this.spinner.show();
     if (this.exam?.examId) {
-      this.updateExam(formValue, modal);
+      this.updateExam(formValue);
     } else {
-      this.addExam(formValue, modal);
+      this.addExam(formValue);
     }
   }
 
-  private updateExam(formValue: Exam, modal: any) {
+  private updateExam(formValue: Exam) {
     this.examinationService.updateExam(formValue).subscribe((exam: Exam) => {
       this.spinner.hide();
-      modal.fire();
+      
+      this.toastr.success(`Examination has been updated successfully.`, 'Success');
     },
       error => {
         this.handleError(error);
@@ -91,10 +94,11 @@ export class AddEditExamPopupComponent implements OnInit {
       });
   }
 
-  private addExam(formValue: Exam, modal: any) {
+  private addExam(formValue: Exam) {
     this.examinationService.add(formValue).subscribe((exam: Exam) => {
       this.spinner.hide();
-      modal.fire();
+      
+      this.toastr.success(`Examination has been updated successfully.`, 'Success');
     },
       error => {
         this.handleError(error);

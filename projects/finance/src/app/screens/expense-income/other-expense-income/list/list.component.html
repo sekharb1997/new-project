@@ -89,7 +89,7 @@
                             <i class="fa fa-pencil"></i>
                         </button>
                         <button *ngIf="securityRights('OTHER_INCOME_EXPENSE_DELETE')" type="button" [swal]="deleteSwal"
-                            (confirm)="deleteOtherExpenseIncome(deleteConfirmSwal, rowIndex, row.otherIncomeExpenseId)"
+                            (confirm)="deleteOtherExpenseIncome( rowIndex, row.otherIncomeExpenseId)"
                             class="app-icon-button danger">
                             <i class="fa fa-trash"></i>
                         </button>

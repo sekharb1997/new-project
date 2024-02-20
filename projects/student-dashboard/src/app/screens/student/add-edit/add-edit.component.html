@@ -1,6 +1,6 @@
 <section>
     <div class="container-fluid">
-        <form novalidate [formGroup]="profileForm" (submit)="save(issueSwal)">
+        <form novalidate [formGroup]="profileForm" (submit)="save()">
             <div class="app-box mb-5">
                 <div class="title-row">
                     <span class="title">{{ isEditMode ? "Edit" : "Add" }} Student Profile</span>

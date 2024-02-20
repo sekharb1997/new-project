@@ -250,12 +250,12 @@ export class ContactDetailsComponent implements OnInit {
         this.createOrUpdate(contact);
     }
 
-    delete(modal: any) {
+    delete() {
         this.spinner.show();
         this.enquiryContactService.deleteContact(this.enquiryId).subscribe(
             (deleteRes) => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
                 this.get();
             },
             () => (this.spinner.hide())

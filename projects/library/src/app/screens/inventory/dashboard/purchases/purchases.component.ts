@@ -4,6 +4,7 @@ import { PurchaseService } from '@library-core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { AddEditPurchasePopupComponent } from '../../add-edit-purchase-popup/add-edit-purchase-popup.component';
 import { ExcelExportService } from 'projects/common/src/public-api';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     selector: 'book-dashboard-purchases',
@@ -24,7 +25,7 @@ export class BookDashboardPurchasesComponent implements OnInit {
     purchaseModalRef: BsModalRef;
 
     constructor(private modalService: BsModalService, private purchaseService: PurchaseService,
-        private excelExportService: ExcelExportService) {
+        private excelExportService: ExcelExportService,private toastr: ToastrService) {
     }
 
     ngOnInit() {
@@ -45,9 +46,9 @@ export class BookDashboardPurchasesComponent implements OnInit {
         })
     }
 
-    deletePurchase(modal: any, item: Transaction) {
+    deletePurchase(item: Transaction) {
         this.purchaseService.remove(item.id).subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.getPurchaseData();
             this.updatePurchases.emit();
         })

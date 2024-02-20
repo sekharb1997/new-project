@@ -7,6 +7,7 @@ import { FeeReceiptTemplateService } from "@finance-core";
 import { PreviewTemplateComponent } from "../preview-template/preview-template.component";
 import { DomSanitizer } from "@angular/platform-browser";
 import { LookupService } from "projects/common/src/public-api";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./list.component.html",
@@ -29,7 +30,8 @@ export class FeeReceiptTemplateComponent {
         private feeReceiptTemplateService: FeeReceiptTemplateService,
         private modalService: BsModalService,
         private sanitizer: DomSanitizer,
-        private lookupService: LookupService
+        private lookupService: LookupService,
+        private toastr: ToastrService
     ) {
     }
 
@@ -64,9 +66,9 @@ export class FeeReceiptTemplateComponent {
         this.previewModalRef = this.modalService.show(PreviewTemplateComponent, { initialState, class: "modal-lg" });
     }
 
-    deleteFeeReceiptTemplate(modal: any, rowIndex: number, id: number) {
+    deleteFeeReceiptTemplate(rowIndex: number, id: number) {
         this.feeReceiptTemplateService.removeByParams({ templateId: id }).subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');;
             this.templateData.splice(rowIndex, 1);
         });
     }

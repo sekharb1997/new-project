@@ -93,12 +93,8 @@
                 class="fa fa-times"></i>&nbsp;Cancel</button>
         <button type="button" class="app-btn" *ngIf="step2" (click)="step2 = false; step1 = true">Prev</button>
         <button type="button" class="app-btn" *ngIf="step1" (click)="nextSchedule()">Next</button>
-        <button type="button" class="app-btn" *ngIf="step2" (click)="save(issueSwal)">Create Schedule</button>
+        <button type="button" class="app-btn" *ngIf="step2" (click)="save()">Create Schedule</button>
         <!-- <button type="button" class="app-btn" *ngIf="step2" (click)="copyExamSchedule()">Copy Exam Schedule</button> -->
     </div>
     <!-- Modal footer end -->
 </form>
-
-<swal #issueSwal title="" [allowOutsideClick]="false" text="Schedule has been updated successfully." icon="success"
-    (close)="saveClose()">
-</swal>

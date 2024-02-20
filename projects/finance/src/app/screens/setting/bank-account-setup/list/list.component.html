@@ -46,7 +46,7 @@
                             <i class="fa fa-pencil"></i>
                         </button>
                         <button *ngIf="securityRights('BANK_ACCOUNT_SETUP_DELETE')" type="button" [swal]="deleteSwal"
-                            (confirm)="deleteBankAccount(deleteConfirmSwal, rowIndex, row.bankAccountId)"
+                            (confirm)="deleteBankAccount( rowIndex, row.bankAccountId)"
                             class="app-icon-button danger">
                             <i class="fa fa-trash"></i>
                         </button>

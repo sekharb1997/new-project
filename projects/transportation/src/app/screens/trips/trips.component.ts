@@ -133,7 +133,7 @@ export class BusTripComponent implements OnInit {
 
 
 
-    delete(modal: any, filter: string, data: any) {
+    delete(filter: string, data: any) {
         // console.log('data', data);
         // this.spinner.show();
         // let deleteService;
@@ -145,7 +145,7 @@ export class BusTripComponent implements OnInit {
         //     deleteService = this.schoolService.deleteSection(data.classroomId);
         // }
         // deleteService.subscribe((deleteRes) => {
-        //     modal.fire();
+        //     this.toastr.success('Request has been submitted successfully.','Success');
         //     if (filter == "degree") {
         //         this.getDegrees();
         //     } else if (filter == "department") {

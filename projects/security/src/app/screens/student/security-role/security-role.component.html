@@ -40,7 +40,7 @@
                                             aria-labelledby="basic-link">
                                             <li *ngIf="securityRights('SECURITY_ROLES_DELETE')">
                                                 <a class="dropdown-item app-icon-button outline" [swal]="deleteSwal"
-                                                    (confirm)="delete(deleteConfirmSwal, role)"><i
+                                                    (confirm)="delete( role)"><i
                                                         class="fa fa-trash"></i>Delete</a>
                                             </li>
                                         </ul>
@@ -97,7 +97,7 @@
         </div>
     </div>
     <div class="modal-footer">
-        <button type="button" class="app-btn" (click)="delete(deleteConfirmSwal, roleName, true)">Proceed</button>
+        <button type="button" class="app-btn" (click)="delete( roleName, true)">Proceed</button>
         <button type="button" class="app-btn outline" (click)="modalRef.hide()"><i class="fa fa-times"></i>&nbsp;Cancel</button>
     </div>
 </ng-template>

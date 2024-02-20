@@ -4,6 +4,7 @@ import { WaitingListService } from '@library-core';
 import { WaitingListPopupComponent } from '../../waiting-list-popup/waiting-list-popup.component';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { ExcelExportService } from 'projects/common/src/public-api';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     selector: 'book-dashboard-waiting-list',
@@ -25,7 +26,7 @@ export class BookDashboardWatingListComponent implements OnInit {
     waitingListBsRef: BsModalRef;
 
     constructor(private waitinglistService: WaitingListService, private modalService: BsModalService,
-        private excelExportService: ExcelExportService) {
+        private excelExportService: ExcelExportService,private toastr: ToastrService) {
     }
 
     ngOnInit() {
@@ -46,9 +47,9 @@ export class BookDashboardWatingListComponent implements OnInit {
         })
     }
 
-    deleteWaitingList(modal: any, item: WaitingList) {
+    deleteWaitingList(item: WaitingList) {
         this.waitinglistService.remove(item.id).subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.getWaitingListData();
             this.updateWaitingList.emit();
         })

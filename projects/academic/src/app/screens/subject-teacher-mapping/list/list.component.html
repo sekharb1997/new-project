@@ -70,7 +70,7 @@
                                 <i class="fa fa-pencil"></i>
                             </button>
                             <button *ngIf="securityRights('SUBJECT_TEACHER_MAPPING_DELETE')" type="button"
-                                [swal]="deleteSwal" (confirm)="delete(deleteConfirmSwal, d.classroomSubjectId)"
+                                [swal]="deleteSwal" (confirm)="delete( d.classroomSubjectId)"
                                 class="app-icon-button danger">
                                 <i class="fa fa-trash"></i>
                             </button>

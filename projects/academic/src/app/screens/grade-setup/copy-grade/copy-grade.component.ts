@@ -7,6 +7,7 @@ import { GradeSetup } from 'projects/model/grade';
 import { GradeSetupService } from '../../../core/service/grade-setup.service';
 import { CommonConstant } from 'projects/common/src/lib';
 import { AssessmentService } from "../../../core/service";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./copy-grade.component.html",
@@ -27,7 +28,8 @@ export class CopyGradeSetupComponent implements OnInit {
         private bsModalRef: BsModalRef,
         private formBuilder: FormBuilder,
         private spinner: NgxSpinnerService,
-        private assessmentService: AssessmentService
+        private assessmentService: AssessmentService,
+        private toastr: ToastrService
     ) {
 
     }
@@ -71,7 +73,7 @@ export class CopyGradeSetupComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.sourceClassroomId && this.sourceSubjectId && this.destionationClassroomIdList && this.destionationClassroomIdList.length > 0 && this.gradeList) {
             const params = {
@@ -84,7 +86,8 @@ export class CopyGradeSetupComponent implements OnInit {
             this.gradeSetupService.copyGradeSetup(params).subscribe(
                 () => {
                     this.spinner.hide();
-                    modal.fire();
+                    
+                    this.toastr.success(`Grades has been copied successfully.`, 'Success');
                 },
                 (error) => {
                     this.spinner.hide();

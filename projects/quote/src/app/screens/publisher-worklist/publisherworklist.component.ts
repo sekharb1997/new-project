@@ -35,7 +35,8 @@ export class PublisherWorkListComponent implements OnInit {
     private toaster: ToastrService,
     private modalService: BsModalService,
     private router: Router,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
+    private toastr: ToastrService
   ) { }
 
 
@@ -105,13 +106,13 @@ export class PublisherWorkListComponent implements OnInit {
     });
   }
 
-  deletePublisher(modal, obj) {
+  deletePublisher( obj) {
     
     obj.status = "Rejected";
 
     this.quoteService.updatePublisherAcceptReject(obj).subscribe((res) => {
       this.submit();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     });
   }
 

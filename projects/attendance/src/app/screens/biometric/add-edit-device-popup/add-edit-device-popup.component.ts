@@ -6,6 +6,7 @@ import { MessageService } from 'projects/common/src/public-api';
 import { Device } from 'projects/model/device';
 import { Subject } from 'rxjs';
 import { DeviceService } from '../../../core/service/device.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-add-edit-device-popup',
@@ -31,7 +32,8 @@ export class AddEditDevicePopupComponent implements OnInit {
     private bsModalRef: BsModalRef,
     private deviceService: DeviceService,
     private spinner: NgxSpinnerService,
-    private messageService: MessageService) { }
+    private messageService: MessageService,
+    private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.initializeDevice();
@@ -53,7 +55,7 @@ export class AddEditDevicePopupComponent implements OnInit {
     this.close();
   }
 
-  save(modal: any) {
+  save() {
     this.isFormSubmitted = true;
     if (this.deviceForm.invalid) {
       return;
@@ -62,16 +64,16 @@ export class AddEditDevicePopupComponent implements OnInit {
     // formValue['deviceProfileId'] = this.device['id'];
     this.spinner.show();
     if (this.device?.deviceId) {
-      this.updateDeviceSetup(formValue, modal);
+      this.updateDeviceSetup(formValue);
     } else {
-      this.addDeviceSetup(formValue, modal);
+      this.addDeviceSetup(formValue);
     }
   }
 
-  private updateDeviceSetup(formValue, modal: any) {
+  private updateDeviceSetup(formValue) {
     this.deviceService.updateDeviceSetup(formValue).subscribe((device: Device) => {
       this.spinner.hide();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.handleError(error);
@@ -79,10 +81,10 @@ export class AddEditDevicePopupComponent implements OnInit {
       });
   }
 
-  private addDeviceSetup(formValue, modal: any) {
+  private addDeviceSetup(formValue) {
     this.deviceService.addDeviceSetup(formValue).subscribe((device: Device) => {
       this.spinner.hide();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.handleError(error);

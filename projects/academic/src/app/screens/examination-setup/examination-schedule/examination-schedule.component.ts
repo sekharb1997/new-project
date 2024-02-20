@@ -8,6 +8,7 @@ import { ExaminationService } from '../../../core/service/examination.service';
 import { AddEditTestPopupComponent } from './add-edit-test-popup/add-edit-test-popup.component';
 import { CreateScheduleComponent } from './create-schedule/create-schedule.component';
 import { EditExaminationPopupComponent } from './edit-examination-popup/edit-examination-popup.component';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-examination-schedule',
@@ -32,7 +33,8 @@ export class ExaminationScheduleComponent implements OnInit {
   constructor(
     private examinationService: ExaminationService,
     private modalService: BsModalService,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private toastr: ToastrService
   ) { }
 
   ngOnInit(): void {
@@ -130,10 +132,10 @@ export class ExaminationScheduleComponent implements OnInit {
     });
   }
 
-  deleteTest(modal, test: Test) {
+  deleteTest( test: Test) {
     // event.stopPropagation();
     this.examinationService.deleteTest(test.testId).subscribe(res => {
-      modal.fire();
+      this.toastr.success(`Exam has been deleted.`, 'Success');
       this.refreshExaminations.emit();
     });
   }
@@ -150,7 +152,7 @@ export class ExaminationScheduleComponent implements OnInit {
     });
   }
 
-  deleteSchedule(modal, scheduleId) {
+  deleteSchedule( scheduleId) {
     this.spinner.show();
     const params = {
       scheduleId
@@ -158,7 +160,7 @@ export class ExaminationScheduleComponent implements OnInit {
     this.examinationService.deleteExaminationSchedule(params).subscribe(
       (deleteRes) => {
         this.spinner.hide();
-        modal.fire();
+        this.toastr.success('Request has been submitted successfully.','Success');
         this.getExamSchedule();
       },
       () => (this.spinner.hide())

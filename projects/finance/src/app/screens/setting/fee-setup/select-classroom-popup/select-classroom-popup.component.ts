@@ -3,6 +3,7 @@ import { FeeSetupService } from '@finance-core';
 import { DestinationType, Navigation } from 'models';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { MessageService } from 'projects/common/src/lib';
 import { Subject } from 'rxjs';
 
@@ -28,7 +29,8 @@ export class SelectClassroomPopupComponent implements OnInit {
     private bsModalRef: BsModalRef,
     private feeSetupService: FeeSetupService,
     private spinner: NgxSpinnerService,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private toastr: ToastrService
   ) { }
 
   ngOnInit(): void { }
@@ -42,7 +44,7 @@ export class SelectClassroomPopupComponent implements OnInit {
     this.close();
   }
 
-  save(modal: any) {
+  save() {
     const selected = [];
     if (Array.isArray(this.list)) {
       for (const head of this.list) {
@@ -67,7 +69,7 @@ export class SelectClassroomPopupComponent implements OnInit {
       };
       this.feeSetupService.copy(reqBody).subscribe(
         (result: any[]) => {
-          modal.fire();
+          this.toastr.success('Request has been submitted successfully.','Success');
           this.spinner.hide();
         },
         (error) => {

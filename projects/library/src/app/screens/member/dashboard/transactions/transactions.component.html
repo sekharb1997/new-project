@@ -58,7 +58,7 @@
                                 *ngIf="status.Issued === row.txnStatus">Return</button>
                             <button class="btn app-btn small outline" (click)="editTransaction(row)">Edit</button>
                             <button type="button" class="btn app-btn small outline-danger" [swal]="deleteSwal"
-                                (confirm)="deleteTransaction(deleteConfirmSwal,row)">Delete</button>
+                                (confirm)="deleteTransaction(row)">Delete</button>
                         </div>
                     </ng-template>
                 </ngx-datatable-column>

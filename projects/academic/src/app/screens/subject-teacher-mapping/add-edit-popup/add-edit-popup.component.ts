@@ -9,6 +9,7 @@ import { OptionSubject } from '@academic-core';
 import { SearchService } from '@student-core';
 import { EmployeeService } from "@hr-core";
 import { NgxSpinnerService } from "ngx-spinner";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-popup.component.html",
@@ -35,7 +36,8 @@ export class SubjectTeacherAddEditPopupComponent implements OnInit {
         private academicService: AcademicSubjectsClassroomService,
         private subjectSetupService: SubjectSetupService,
         private employeeService: EmployeeService,
-        private spinner: NgxSpinnerService
+        private spinner: NgxSpinnerService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -97,7 +99,7 @@ export class SubjectTeacherAddEditPopupComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.frmRequest.invalid) {
             return;
@@ -108,7 +110,7 @@ export class SubjectTeacherAddEditPopupComponent implements OnInit {
             ? this.academicService.update(null, addEditRequestData)
             : this.academicService.add(addEditRequestData);
         feedbackRequestCall.subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, (error) => {
             if (error.status === 400) {
                 this.error = error.message;

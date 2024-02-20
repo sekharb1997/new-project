@@ -5,6 +5,7 @@ import { LeaveTransaction, LookupCategory } from 'models';
 import { BsDatepickerConfig } from 'ngx-bootstrap/datepicker';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { DateUtility, DefaultDateOption, LookupService } from "projects/common/src/public-api";
 import { Subject } from 'rxjs';
 
@@ -36,7 +37,8 @@ export class AddEditEmployeeDashboardLeaveTransactionComponent implements OnInit
         private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
         private spinner: NgxSpinnerService,
-        private lookupService: LookupService) {
+        private lookupService: LookupService,
+        private toastr: ToastrService) {
         this.createForm();
         this.getLeaveTypes();
     }
@@ -112,7 +114,7 @@ export class AddEditEmployeeDashboardLeaveTransactionComponent implements OnInit
         }
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.leaveTrasactionForm.invalid) {
             return;
@@ -130,7 +132,7 @@ export class AddEditEmployeeDashboardLeaveTransactionComponent implements OnInit
         this.spinner.show();
         leaveTransactionCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
                 this.spinner.hide();
             },
             (error) => {

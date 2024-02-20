@@ -10,6 +10,7 @@ import {LmsChaptersClassroomSubjectService} from "../../../core/service/lms-chap
 import {AddEditChapterComponent} from "./add-edit-chapter/add-edit-chapter.component";
 import {AddEditTopicComponent} from "./add-edit-topic/add-edit-topic.component";
 import {NgSelectComponent} from "@ng-select/ng-select";
+import { ToastrService } from 'ngx-toastr';
 
 
 @Component({
@@ -47,6 +48,7 @@ export class ChapterTopicsComponent implements OnInit {
                 private formBuilder: FormBuilder,
                 private assessmentService: AssessmentService,
                 private lmsChaptersClassroomSubjectService: LmsChaptersClassroomSubjectService,
+                private toastr: ToastrService
     ) {
 
     }
@@ -139,9 +141,9 @@ export class ChapterTopicsComponent implements OnInit {
     }
 
 
-    deleteTopic(modal: any, topic: Topic) {
+    deleteTopic(topic: Topic) {
         this.lmsChaptersClassroomSubjectService.deleteTopic(topic.topicId).subscribe(res => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             // this.selectedChapter = null;
             this.topicsList = [];
             this.selectChapter(this.selectedChapter);
@@ -196,9 +198,9 @@ export class ChapterTopicsComponent implements OnInit {
     }
 
 
-    deleteChapter(modal: any, chapter: Chapter) {
+    deleteChapter(chapter: Chapter) {
         this.lmsChaptersClassroomSubjectService.deleteChapter(chapter.chapterId).subscribe(res => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.chaptersList = [];
             this.topicsList = [];
             this.getChapterData();

@@ -52,7 +52,7 @@ export class TeacherPopupComponent implements OnInit {
     this.bsModalRef.hide();
   }
 
-  save(modal: any) {
+  save() {
     const employees = this.editableTeachers.filter(emp => emp.selected);
     const selectedTeacherIds = employees.map(emp => emp.employeeProfileId);
     if (selectedTeacherIds?.length == 0) {
@@ -63,7 +63,7 @@ export class TeacherPopupComponent implements OnInit {
     this.attendanceService.mapEmployeesToShift(this.shiftId, selectedTeacherIds).subscribe((employeeResponse: MappedUnMappedResponse<EmployeeMapping>) => {
       this.spinner.hide();
       this.employeeResponse = employeeResponse;
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.spinner.hide();

@@ -7,6 +7,7 @@ import { DefaultDateOption, MessageService } from "projects/common/src/public-ap
 import { Classroom, Course } from "models";
 import { SchoolService } from "../../../core/service";
 import { NgxSpinnerService } from "ngx-spinner";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-section.component.html",
@@ -32,7 +33,8 @@ export class AddEditSectionComponent implements OnInit {
         private bsModalRef: BsModalRef,
         private schoolService: SchoolService,
         private messageService: MessageService,
-        private spinner: NgxSpinnerService) {
+        private spinner: NgxSpinnerService,
+        private toastr: ToastrService) {
 
     }
 
@@ -99,7 +101,7 @@ export class AddEditSectionComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         console.log(this.sectionForm.value);
         if (this.sectionForm.invalid) {
             return;
@@ -136,7 +138,7 @@ export class AddEditSectionComponent implements OnInit {
                     this.spinner.hide();
                 });
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 this.spinner.hide();

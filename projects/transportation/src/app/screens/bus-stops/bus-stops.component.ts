@@ -121,7 +121,7 @@ export class BusStopsComponent implements OnInit {
         return value;
     }
 
-    deleteBusStops(modal: any, index: number, busStopId: number) {
+    deleteBusStops(index: number, busStopId: number) {
         this.loading = true;
         this.transportService.deleteBusStops(busStopId).subscribe(
             () => {

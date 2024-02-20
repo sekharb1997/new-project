@@ -35,7 +35,8 @@ export class TextbookworkListComponent implements OnInit {
     private toaster: ToastrService,
     private modalService: BsModalService,
     private router: Router,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
+    private toastr: ToastrService
   ) { }
 
   ngOnInit(): void {
@@ -102,11 +103,11 @@ export class TextbookworkListComponent implements OnInit {
     });
   }
 
-  deleteTextbook(modal, obj) {
+  deleteTextbook( obj) {
 
     this.quoteService.updateTextBooksReject(obj.id).subscribe((res) => {
       this.submit();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     });
   }
 

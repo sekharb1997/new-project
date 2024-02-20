@@ -35,7 +35,7 @@
                                         </li>
                                         <li>
                                             <button type="button" [swal]="deleteSwal"
-                                                (confirm)="deleteCourse(deleteConfirmSwal, item)"
+                                                (confirm)="deleteCourse( item)"
                                                 class="dropdown-item app-icon-button danger">
                                                 <i class="fa fa-trash"></i> Delete
                                             </button>
@@ -82,7 +82,7 @@
                                                     </li>
                                                     <li>
                                                         <button type="button" [swal]="deleteSwal"
-                                                            (confirm)="deleteClass(deleteConfirmSwal, item)"
+                                                            (confirm)="deleteClass( item)"
                                                             class="dropdown-item app-icon-button danger">
                                                             <i class="fa fa-trash"></i> Delete
                                                         </button>
@@ -116,7 +116,7 @@
                                                     </li>
                                                     <li>
                                                         <button type="button" [swal]="deleteSwal"
-                                                            (confirm)="deleteSubject(deleteConfirmSwal, item)"
+                                                            (confirm)="deleteSubject( item)"
                                                             class="dropdown-item app-icon-button danger">
                                                             <i class="fa fa-trash"></i> Delete
                                                         </button>
@@ -150,7 +150,7 @@
                                                     </li>
                                                     <li>
                                                         <button type="button" [swal]="deleteSwal"
-                                                            (confirm)="deleteChapter(deleteConfirmSwal, item)"
+                                                            (confirm)="deleteChapter( item)"
                                                             class="dropdown-item app-icon-button danger">
                                                             <i class="fa fa-trash"></i> Delete
                                                         </button>
@@ -182,7 +182,7 @@
                                                     </li>
                                                     <li>
                                                         <button type="button" [swal]="deleteSwal"
-                                                            (confirm)="deleteTopic(deleteConfirmSwal, item)"
+                                                            (confirm)="deleteTopic( item)"
                                                             class="dropdown-item app-icon-button danger">
                                                             <i class="fa fa-trash"></i> Delete
                                                         </button>

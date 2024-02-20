@@ -168,24 +168,24 @@ export class EmployeeAddEditComponent implements OnInit {
         }
     }
 
-    private create(employee: Employee, modal) {
+    private create(employee: Employee) {
         this.employeeService.add(employee).subscribe((x) => {
             this.employeeProfileId = x['employeeProfileId'];
             this.upload();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         });
     }
 
-    private update(employee: Employee, modal) {
+    private update(employee: Employee) {
         this.employeeService.update(employee.employeeProfileId, employee).subscribe((x) => {
             this.userService.saveEmployeeName(employee.firstName + ' ' + employee.lastName);
             this._store.setEmployeeData(employee);
             this.upload();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         });
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         console.log("Save Inside")
         if (this.employeeForm.invalid) {
@@ -213,12 +213,12 @@ export class EmployeeAddEditComponent implements OnInit {
                                     return;
                                 } else {
                                     this.spinner.show();
-                                    this.saveOrUpdate(modal);
+                                    this.saveOrUpdate();
                                 }
                             });
                         } else {
                             this.spinner.show();
-                            this.saveOrUpdate(modal);
+                            this.saveOrUpdate();
                         }
                     }
                 });
@@ -232,12 +232,12 @@ export class EmployeeAddEditComponent implements OnInit {
                             return;
                         } else {
                             this.spinner.show();
-                            this.saveOrUpdate(modal);
+                            this.saveOrUpdate();
                         }
                     });
                 } else {
                     this.spinner.show();
-                    this.saveOrUpdate(modal);
+                    this.saveOrUpdate();
                 }
             }
         } else {
@@ -259,12 +259,12 @@ export class EmployeeAddEditComponent implements OnInit {
                                     return false;
                                 } else {
                                     this.spinner.show();
-                                    this.saveOrUpdate(modal);
+                                    this.saveOrUpdate();
                                 }
                             });
                         } else {
                             this.spinner.show();
-                            this.saveOrUpdate(modal);
+                            this.saveOrUpdate();
                         }
                     }
                 });
@@ -272,7 +272,7 @@ export class EmployeeAddEditComponent implements OnInit {
         }
     }
 
-    saveOrUpdate(modal: any) {
+    saveOrUpdate() {
         const formData = this.employeeForm.value;
         formData.employeeProfileId = this.isEditMode ? this.employeeProfileId : 0;
         formData.dateOfBirth = DateUtility.dateToString(formData.dateOfBirth);
@@ -282,9 +282,9 @@ export class EmployeeAddEditComponent implements OnInit {
         const employee: Employee = Object.assign(this.employeeData || {}, formData);
 
         if (this.isEditMode) {
-            this.update(employee, modal);
+            this.update(employee);
         } else {
-            this.create(employee, modal);
+            this.create(employee);
         }
     }
 

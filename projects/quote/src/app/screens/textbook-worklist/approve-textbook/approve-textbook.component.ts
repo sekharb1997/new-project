@@ -112,7 +112,7 @@ export class ApproveTextbookComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         
         if (this.approveTextbookForm.controls.publisherId.value == null) {
             return false;
@@ -132,7 +132,7 @@ export class ApproveTextbookComponent implements OnInit {
 
         this.quoteService.updateTextBooksAccept(this.textbookData.id,approveTextbookForm).subscribe((res:any[]) => {
             this.spinner.hide();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         },err=>{
             this.spinner.hide();
         })

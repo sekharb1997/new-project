@@ -113,7 +113,7 @@ export class AddTextbookComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         
         // if (this.textbookForm.controls.publisherId.value == null) {
         //     return false;
@@ -135,7 +135,7 @@ export class AddTextbookComponent implements OnInit {
         
         this.quoteService.addTextBooksAccept(approveTextbookForm).subscribe((res:any[]) => {
             this.spinner.hide();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         },err=>{
             this.spinner.hide();
         })

@@ -121,14 +121,14 @@ export class BusRouteComponent implements OnInit {
 
     
 
-    delete(modal: any, filter: string, data: any) {
+    delete(filter: string, data: any) {
         console.log('data', data);
         this.spinner.show();
         let deleteService;
         deleteService = this.transportService.deleteBusroute(data.routeId);
 
         deleteService.subscribe((deleteRes) => {
-            modal.fire();
+            this.toaster.success('Request has been submitted successfully.','Success');
             this.getAllBusroute();
             this.spinner.hide();
         }, error => {
@@ -143,14 +143,14 @@ export class BusRouteComponent implements OnInit {
         });
     }
 
-    deleteRouteConfig(modal: any, filter: string, data: any) {
+    deleteRouteConfig(filter: string, data: any) {
         console.log('data', data);
         this.spinner.show();
         let deleteService;
         deleteService = this.transportService.deleteBusrouteconfig(data.busRouteConfigId);
 
         deleteService.subscribe((deleteRes) => {
-            modal.fire();
+            this.toaster.success('Request has been submitted successfully.','Success');
             this.getBusRouteDetails(this.selectedBusRoute);
             this.spinner.hide();
         }, error => {

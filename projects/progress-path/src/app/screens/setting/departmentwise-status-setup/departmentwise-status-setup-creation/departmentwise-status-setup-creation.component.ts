@@ -3,6 +3,7 @@ import { BsModalRef } from "ngx-bootstrap/modal";
 import { Subject } from "rxjs";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { ProgressPathService } from "projects/progress-path/src/app/core/service/progress-path.service";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./departmentwise-status-setup-creation.component.html",
@@ -21,7 +22,8 @@ export class AddEditDepartmentWiseStatusComponent implements OnInit {
     constructor(
         private progressPathService: ProgressPathService,
         private bsModalRef: BsModalRef,
-        private formBuilder: FormBuilder
+        private formBuilder: FormBuilder,
+        private toastr: ToastrService
     ) {
     }
 
@@ -71,7 +73,7 @@ export class AddEditDepartmentWiseStatusComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.statusForm.invalid) {
             return;
@@ -83,7 +85,7 @@ export class AddEditDepartmentWiseStatusComponent implements OnInit {
             : this.progressPathService.addStatus(formValue);
             statusSetupCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 if (error.status === 400) {

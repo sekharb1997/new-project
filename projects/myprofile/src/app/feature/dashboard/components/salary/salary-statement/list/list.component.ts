@@ -108,14 +108,14 @@ export class SalaryStatementComponent implements OnInit {
         });
     }
 
-    deleteSalaryStatement(modal: any, rowIndex: number, i: number, group: any) {
+    deleteSalaryStatement(rowIndex: number, i: number, group: any) {
         const params = {
             employeeProfileId: this.employeeProfileId,
             payrollMonth: moment(this.salaryStatementData[i]?.payrollMonth).format('YYYY-MM'),
             componentId: this.salaryStatementData[i].componentList[rowIndex].component.componentId
         }
         this.salaryStatementService.removeByParams(params).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             group.componentList.splice(rowIndex, 1);
             group.componentList = [...group.componentList];
         });

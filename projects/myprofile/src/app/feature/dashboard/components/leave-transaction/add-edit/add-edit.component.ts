@@ -4,6 +4,7 @@ import { LeaveService } from '@hr-core';
 import { LeaveTransaction, LookupCategory } from 'models';
 import { BsDatepickerConfig } from 'ngx-bootstrap/datepicker';
 import { BsModalRef } from 'ngx-bootstrap/modal';
+import { ToastrService } from 'ngx-toastr';
 import { DateUtility, DefaultDateOption, LookupService } from "projects/common/src/public-api";
 import { Subject } from 'rxjs';
 
@@ -34,7 +35,8 @@ export class AddEditEmployeeDashboardLeaveTransactionComponent implements OnInit
         private leaveService: LeaveService,
         private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
-        private lookupService: LookupService) {
+        private lookupService: LookupService,
+        private toastr: ToastrService) {
         this.createForm();
         this.getLeaveTypes();
     }
@@ -110,7 +112,7 @@ export class AddEditEmployeeDashboardLeaveTransactionComponent implements OnInit
         }
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.leaveTrasactionForm.invalid) {
             return;
@@ -127,7 +129,7 @@ export class AddEditEmployeeDashboardLeaveTransactionComponent implements OnInit
             : this.leaveService.addLeaveTransaction(leaveTransactionData);
         leaveTransactionCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 if (error.status === 400) {

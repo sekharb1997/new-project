@@ -6,6 +6,7 @@ import { Images } from "@school-core";
 import { ThemeHelpersService, UserAuthService } from "../../../../../common/src/lib/service";
 import { CommonConstant } from "../../../../../common/src/lib/constants";
 import { Router } from "@angular/router";
+import { ToastrService } from 'ngx-toastr';
 
 export function ConfirmPasswordValidator(controlName: string, matchingControlName: string) {
     return (formGroup: FormGroup) => {
@@ -67,7 +68,8 @@ export class ForgotPasswordComponent implements OnInit {
         private formBuilder: FormBuilder,
         private userServive: UserAuthService,
         private router: Router,
-        private themeHelper: ThemeHelpersService
+        private themeHelper: ThemeHelpersService,
+        private toastr: ToastrService
     ) {
         this.forgotPasswordForm = this.formBuilder.group({
             username: []
@@ -237,7 +239,7 @@ export class ForgotPasswordComponent implements OnInit {
         );
     }
 
-    submitConfirmPassword(modal: any) {
+    submitConfirmPassword() {
         this.isFormSubmitted = true;
         if (this.resetPasswordForm.invalid) {
             return;
@@ -250,7 +252,7 @@ export class ForgotPasswordComponent implements OnInit {
             this.spinner.show();
             this.publicService.changePassword(changePasswordObj).subscribe((response: any) => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             }, err => {
                 this.spinner.hide();
             });

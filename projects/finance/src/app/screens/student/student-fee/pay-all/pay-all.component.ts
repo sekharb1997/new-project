@@ -199,7 +199,7 @@ export class PayAllComponent implements OnInit {
       });
   }
 
-  save(modal: any) {
+  save() {
     this.isFormSubmitted = true;
     if (Array.isArray(this.paymentsList?.value)) {
       for (const payment of this.paymentsList?.value) {
@@ -228,18 +228,18 @@ export class PayAllComponent implements OnInit {
       return;
     };
     if (this.feePayment) {
-      this.updatePayment(modal);
+      this.updatePayment();
     } else {
-      this.savePayment(modal);
+      this.savePayment();
     }
   }
 
-  savePayment(modal: any) {
+  savePayment() {
     this.paymentForm.value['paymentDate'] = this.paymentForm.value['paymentDate'] ? moment(this.paymentForm.value['paymentDate']).format('YYYY-MM-DD') : null;
     this.spinner.show();
     this.financeService.addFeePayment(this.paymentForm?.value, this.sendNotification).subscribe((data: any) => {
       this.invoice = data?.invoice;
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
       // if (this.sendNotification) {
       //   this.SendPaymentNotification();
       // }
@@ -251,12 +251,12 @@ export class PayAllComponent implements OnInit {
       });
   }
 
-  updatePayment(modal: any) {
+  updatePayment() {
     this.paymentForm.value['paymentDate'] = this.paymentForm.value['paymentDate'] ? moment(this.paymentForm.value['paymentDate']).format('YYYY-MM-DD') : null;
     this.spinner.show();
     this.financeService.updateFeePayment(this.paymentForm?.value, this.sendNotification).subscribe((data: any) => {
       this.invoice = data?.invoice;
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
       // if (this.sendNotification) {
       //   this.SendPaymentNotification();
       // }

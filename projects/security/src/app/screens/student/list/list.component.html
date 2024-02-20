@@ -55,7 +55,7 @@
                             <i class="fa fa-pencil"></i>
                         </button>
                         <button *ngIf="securityRights('USER_MANAGEMENT_DELETE')" type="button" [swal]="deleteSwal"
-                            (confirm)="deleteUser(deleteConfirmSwal, rowIndex, row.employee.employeeProfileId, row.appName )" class="app-icon-button danger">
+                            (confirm)="deleteUser( rowIndex, row.employee.employeeProfileId, row.appName )" class="app-icon-button danger">
                             <i class="fa fa-trash"></i>
                         </button>
                     </ng-template>
@@ -139,7 +139,7 @@
                 <ngx-datatable-column [flexGrow]="4" name="Action" prop="id" [sortable]="false">
                     <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
                         <button *ngIf="securityRights('USER_MANAGEMENT_DELETE')" type="button" [swal]="deleteSwal"
-                            (confirm)="deleteParent(deleteConfirmSwal, rowIndex, row.id)" class="app-icon-button danger">
+                            (confirm)="deleteParent( rowIndex, row.id)" class="app-icon-button danger">
                             <i class="fa fa-trash"></i>
                         </button>
                     </ng-template>

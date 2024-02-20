@@ -10,7 +10,7 @@
                 <span>Class: {{memberData?.classname}} {{memberData?.section}}</span>
                 <a [routerLink]="[ '../..','edit',memberId]" class="app-icon-button"><i
                         class="fa fa-pencil"></i>Edit</a>
-                <button type="button" [swal]="deleteSwal" (confirm)="deleteMember(deleteConfirmSwal)"
+                <button type="button" [swal]="deleteSwal" (confirm)="deleteMember()"
                     class="app-icon-button danger"><i class="fa fa-trash"></i>Delete</button>
             </div>
             <div>

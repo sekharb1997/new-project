@@ -7,6 +7,7 @@ import { ChangeTemplateComponent } from "../change-template/change-template.comp
 import { APIConstant } from "projects/personalized-products/src/app/core";
 import { AddEditDefaultDesignSetupComponent } from "./add-edit/add-edit.component";
 import { UploadDesignComponent } from "./upload-template/upload-template.component";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     selector: 'default-design-setup',
@@ -28,7 +29,8 @@ export class DefaultDesignSetupComponent implements OnInit {
 
     constructor(private productService: PersonalizedProductsService,
         private modalService: BsModalService, private roleService: RoleService,
-        private uploadService: UploadService,) { }
+        private uploadService: UploadService,
+        private toastr: ToastrService) { }
 
     ngOnInit() {
     }
@@ -72,12 +74,12 @@ export class DefaultDesignSetupComponent implements OnInit {
         });
     }
 
-    deleteDesignSetup(modal: any, rowIndex: any, id: number) {
+    deleteDesignSetup(rowIndex: any, id: number) {
         this.loading = true;
         this.productService.deleteDefaultPersonalizeProductDesign(id).subscribe(
             (deleteRes) => {
                 this.loading = false;
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
                 this.getPersonalizedProductDesignsBySchool();
             },
             () => (this.loading = false)

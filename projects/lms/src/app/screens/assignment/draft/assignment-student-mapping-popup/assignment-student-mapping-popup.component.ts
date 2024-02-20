@@ -5,6 +5,7 @@ import { BsModalRef } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { AssignmentService } from "projects/lms/src/app/core/service/assignment.service";
 import { MessageService } from 'projects/common/src/public-api';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-assignment-student-mapping-popup',
@@ -28,7 +29,8 @@ export class AssignmentStudentMappingPopupComponent implements OnInit {
     private bsModalRef: BsModalRef,
     private assignmentService: AssignmentService,
     private spinner: NgxSpinnerService,
-    private messageService: MessageService) { }
+    private messageService: MessageService,
+    private toastr: ToastrService) { }
 
   ngOnInit(): void {
     console.log("assignmentData", this.assignmentData, this.isUnPublish)
@@ -44,7 +46,7 @@ export class AssignmentStudentMappingPopupComponent implements OnInit {
     this.bsModalRef.hide();
   }
 
-  save(modal: any) {
+  save() {
     const students = this.editableStudents.filter(emp => emp.selected);
     const selectedStudentIds = students.map(emp => emp.studentProfileId);
     if (!this.isUnPublish && selectedStudentIds.length == 0) {
@@ -57,7 +59,7 @@ export class AssignmentStudentMappingPopupComponent implements OnInit {
     this.spinner.show();
     this.assignmentService.mapStudentsToAssignment(this.assignmentData.assignmentId, this.assignmentData.classroomId, selectedStudentIds).subscribe((studentResponse: MappedUnMappedResponse<AssignmentStudentProfile>) => {
       this.spinner.hide();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.spinner.hide();

@@ -9,6 +9,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { StudentService, Images } from '@student-core';
 import { DropStudentBoxComponent, ActivateStudentComponent } from '@student-shared';
 import { RoleService, UploadService } from 'projects/common/src/lib';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     templateUrl: './add-edit.component.html',
@@ -50,7 +51,7 @@ export class StudentProfileComponent implements OnInit {
         private spinner: NgxSpinnerService,
         private modalService: BsModalService,
         private uploadService: UploadService,
-
+        private toastr: ToastrService,
         private roleService: RoleService) {
         this.createForm();
     }
@@ -199,7 +200,7 @@ export class StudentProfileComponent implements OnInit {
         }
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.classroomId == null) {
             this.isClassSection = true;
@@ -221,14 +222,14 @@ export class StudentProfileComponent implements OnInit {
             this.studentService.update(student.studentProfileId, student).subscribe(x => {
                 this.spinner.hide();
                 this.upload();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             });
         } else {
             this.studentService.add(student).subscribe(x => {
                 this.studentId = x.studentProfileId;
                 this.spinner.hide();
                 this.upload();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             });
         }
     }

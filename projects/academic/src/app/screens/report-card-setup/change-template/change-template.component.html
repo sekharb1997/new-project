@@ -64,7 +64,7 @@
     <button type="button" class="app-btn pull-right save-btn" *ngIf="isStepTwo"
         (click)="isStepOne = true; isStepTwo = false" [disabled]="!selectedTemplate">Prev
     </button>
-    <button type="submit" class="app-btn pull-right mr-2 save-btn" *ngIf="isStepTwo || isClassroom" (click)="chooseTemplate(issueSwal)"
+    <button type="submit" class="app-btn pull-right mr-2 save-btn" *ngIf="isStepTwo || isClassroom" (click)="chooseTemplate()"
         [disabled]="!selectedTemplate">Submit </button>
 </div>
 

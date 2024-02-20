@@ -68,7 +68,7 @@
                             <i class="fa fa-pencil"></i>
                         </button>
                         <button *ngIf="securityRights('BUS_STOP_DELETE')" type="button" [swal]="deleteSwal"
-                            (confirm)="deleteBusStops(deleteConfirmSwal, rowIndex, row.busStopId)"
+                            (confirm)="deleteBusStops( rowIndex, row.busStopId)"
                             class="app-icon-button danger">
                             <i class="fa fa-trash"></i>
                         </button>

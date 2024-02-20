@@ -161,7 +161,7 @@ export class AddEditAssignmentComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    saveAssignment(modal: any) {
+    saveAssignment() {
         this.isFormSubmitted = true;
         if (this.assignmentForm.invalid) {
             return;
@@ -191,7 +191,7 @@ export class AddEditAssignmentComponent implements OnInit {
             : this.assignmentService.add(assignmentPayload);
         assignmentCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
                 this.spinner.hide();
             },
             (error) => {
@@ -243,7 +243,7 @@ export class AddEditAssignmentComponent implements OnInit {
         this.previewModalRef = this.modalService.show(PreviewTemplateComponent, {initialState, class: "modal-lg"});
     }
 
-    deleteFile(modal: any, file: FileDocument) {
+    deleteFile(file: FileDocument) {
         const data = {
             classroomId: this.assignmentForm.value.classroomId,
             subjectId: this.assignmentForm.get('subjectId').value,

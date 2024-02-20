@@ -1,4 +1,4 @@
-<form novalidate [formGroup]="skillForm" (submit)="save(issueSwal)">
+<form novalidate [formGroup]="skillForm" (submit)="save()">
     <div class="modal-header">
         <h4 class="title">Add Skill</h4>
         <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
@@ -72,6 +72,3 @@
         <button type="submit" class="app-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
     </div>
 </form>
-
-<swal #issueSwal title="" [allowOutsideClick]="false" text="Skill has been added successfully." icon="success" (close)="saveClose()">
-</swal>

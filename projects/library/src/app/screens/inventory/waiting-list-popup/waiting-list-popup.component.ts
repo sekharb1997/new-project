@@ -7,6 +7,7 @@ import { MemberService, WaitingListService } from '@library-core';
 import { BsDatepickerConfig } from 'ngx-bootstrap/datepicker';
 import { distinctUntilChanged, tap, switchMap, catchError, debounceTime, filter } from 'rxjs/operators';
 import { DateUtility, DefaultDateOption, } from 'projects/common/src/public-api';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     templateUrl: './waiting-list-popup.component.html',
@@ -30,7 +31,7 @@ export class WaitingListPopupComponent implements OnInit {
     isEditMode: boolean;
 
     constructor(private formBuilder: FormBuilder, private bsModalRef: BsModalRef, private memberService: MemberService,
-        private waitinglistService: WaitingListService) {
+        private waitinglistService: WaitingListService,private toastr: ToastrService) {
         this.createForm();
     }
 
@@ -92,9 +93,9 @@ export class WaitingListPopupComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    private create(modal: any, waitinglist: WaitingList) {
+    private create(waitinglist: WaitingList) {
         this.waitinglistService.add(waitinglist).subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, (error) => {
             if (error.status === 400) {
                 this.error = error.message;
@@ -102,9 +103,9 @@ export class WaitingListPopupComponent implements OnInit {
         });
     }
 
-    private update(modal: any, waitinglist: WaitingList) {
+    private update(waitinglist: WaitingList) {
         this.waitinglistService.update(this.waitingList.id, waitinglist).subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, (error) => {
             if (error.status === 400) {
                 this.error = error.message;
@@ -113,7 +114,7 @@ export class WaitingListPopupComponent implements OnInit {
     }
 
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.frmWaitingList.invalid) {
             return;
@@ -127,9 +128,9 @@ export class WaitingListPopupComponent implements OnInit {
             }
         })
         if (this.isEditMode) {
-            this.update(modal, waitinglist)
+            this.update( waitinglist)
         } else {
-            this.create(modal, waitinglist);
+            this.create( waitinglist);
         }
     }
 

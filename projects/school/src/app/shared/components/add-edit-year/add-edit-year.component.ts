@@ -8,6 +8,7 @@ import { Year } from "models";
 import { SchoolService } from "../../../core/service";
 import { AcademicService } from "@academic-core";
 import { NgxSpinnerService } from "ngx-spinner";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-year.component.html",
@@ -27,7 +28,8 @@ export class AddEditYearComponent implements OnInit {
     constructor(private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
         private schoolService: SchoolService,
-        private spinner: NgxSpinnerService) {
+        private spinner: NgxSpinnerService,
+        private toastr: ToastrService) {
         this.createForm();
     }
 
@@ -74,7 +76,7 @@ export class AddEditYearComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         console.log(this.yearForm);
         if (this.yearForm.invalid) {
             return;
@@ -90,7 +92,7 @@ export class AddEditYearComponent implements OnInit {
         classroomCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 this.spinner.hide();

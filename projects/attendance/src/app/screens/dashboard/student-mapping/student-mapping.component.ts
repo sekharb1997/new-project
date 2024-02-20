@@ -78,11 +78,11 @@ export class StudentMappingComponent implements OnInit {
     });
   }
 
-  deleteAllStudentMapping(modal: any, classroom: ClassroomMapping) {
+  deleteAllStudentMapping(classroom: ClassroomMapping) {
     this.spinner.show();
     this.attendanceService.deleteClassroomsToShift(classroom.shiftId, classroom.classroomId).subscribe((classroomResponse: ClassroomMapping) => {
       this.spinner.hide();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
       this.getClassroomsMappedToShift();
     },
       error => {

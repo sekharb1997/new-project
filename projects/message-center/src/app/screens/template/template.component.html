@@ -78,7 +78,7 @@
                                             </button>
                                             <!--add ng if for buttons OTHER_INCOME_EXPENSE_DELETE-->
                                             <button *ngIf="securityRightsForDelete(selectedTemplate?.type)"type="button" [swal]="deleteSwal"
-                                                    (confirm)="deleteTemplate(deleteConfirmSwal, rowIndex, row)"
+                                                    (confirm)="deleteTemplate( rowIndex, row)"
                                                     class="app-icon-button danger">
                                                 <i class="fa fa-trash"></i>
                                             </button>

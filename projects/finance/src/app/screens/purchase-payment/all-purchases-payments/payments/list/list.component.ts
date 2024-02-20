@@ -127,9 +127,9 @@ export class PaymentsComponent implements OnInit {
         });
     }
 
-    deletePayments(modal: any, rowIndex: number, paymentId: number) {
+    deletePayments(rowIndex: number, paymentId: number) {
         this.purchasePaymentService.deletePayment(paymentId).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.get();
         });
     }

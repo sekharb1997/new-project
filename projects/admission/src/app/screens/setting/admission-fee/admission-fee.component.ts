@@ -68,7 +68,7 @@ export class AdmissionFeeComponent implements OnInit {
     }
   }
 
-  save(modal: any) {
+  save() {
     if(this.feeHeadId == null) {
       this.isFeeHead = true;
       return false;
@@ -87,7 +87,7 @@ export class AdmissionFeeComponent implements OnInit {
       formData['id'] = this.id;
       this.admissionService.updateApplicationFeeSetting(formData).subscribe((res) => {
         this.spinner.hide();
-        modal.fire();
+        this.toastr.success('Request has been submitted successfully.','Success');
         this.isEdit = true;
       },
         error => {
@@ -98,7 +98,7 @@ export class AdmissionFeeComponent implements OnInit {
     } else {
       this.admissionService.addApplicationFeeSetting(formData).subscribe((res) => {
         this.spinner.hide();
-        modal.fire();
+        this.toastr.success('Request has been submitted successfully.','Success');
         this.isEdit = true;
       },
         error => {

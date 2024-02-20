@@ -11,6 +11,7 @@ import { NgxSpinnerService } from "ngx-spinner";
 import { DefaultDateOption, ThemeHelpersService } from "projects/common/src/public-api";
 import { Subject } from 'rxjs/internal/Subject';
 import { MessageService } from "@message-center-core";
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-add-edit-notification',
@@ -95,7 +96,8 @@ export class AddEditNotificationComponent implements OnInit {
     private formBuilder: FormBuilder,
     private spinner: NgxSpinnerService,
     public themeHelper: ThemeHelpersService,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private toastr: ToastrService
   ) {
     this.createForm()
   }
@@ -171,7 +173,7 @@ export class AddEditNotificationComponent implements OnInit {
     this.bsModalRef.hide();
   }
 
-  save(modal: any) {
+  save() {
     this.isFormSubmitted = true;
     this.notificationForm.value.milestoneId = this.milestoneId
     this.notificationForm.value.id = this.mileNotification.id
@@ -179,7 +181,7 @@ export class AddEditNotificationComponent implements OnInit {
     classroomCall.subscribe(
       () => {
         this.spinner.hide();
-        modal.fire();
+        this.toastr.success('Request has been submitted successfully.','Success');
         this.themeHelper.updateListener('updategetList', this.mileNotification);
       },
       (error) => {

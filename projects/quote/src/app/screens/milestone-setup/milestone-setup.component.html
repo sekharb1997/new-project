@@ -52,7 +52,7 @@
                                         </li>
                                         <li>
                                             <button type="button" [swal]="deleteSwal"
-                                                (confirm)="deleteMileStone(deleteConfirmSwal, item)"
+                                                (confirm)="deleteMileStone( item)"
                                                 class="dropdown-item app-icon-button danger">
                                                 <i class="fa fa-trash"></i> Delete
                                             </button>
@@ -129,7 +129,7 @@
                                                     <li>
                                                         <button type="button" [swal]="deleteSwal"
                                                             class="dropdown-item app-icon-button danger"
-                                                            (click)="deletTask(deleteConfirmSwal,item)">
+                                                            (click)="deletTask(item)">
                                                             <i class="fa fa-trash"></i> Delete
                                                         </button>
                                                     </li>

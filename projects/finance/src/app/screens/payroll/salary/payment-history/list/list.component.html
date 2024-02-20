@@ -71,7 +71,7 @@
                             </button>
                             <button *ngIf="securityRights('EMPLOYEE_SALARY_PAYMENTS_DELETE')" type="button"
                                 [swal]="deleteSwal" title="Cancel Payment"
-                                (confirm)="cancelSalaryPayment(deleteConfirmSwal, rowIndex, row.empSalaryPaymentId)"
+                                (confirm)="cancelSalaryPayment( rowIndex, row.empSalaryPaymentId)"
                                 class="app-icon-button danger">
                                 <i class="fa fa-trash"></i>
                             </button>

@@ -46,7 +46,7 @@ export class SubjectQuickSetupComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal)
+    save()
     {
         
     }

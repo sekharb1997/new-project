@@ -169,7 +169,7 @@ export class AddFeeSetupPopupComponent implements OnInit {
     }
   }
 
-  save(modal: any) {
+  save() {
     this.isFormSubmitted = true;
     if (this.feeSetupForm.value['classroomId'] == null || this.feeSetupForm.value['classroomId'] == '') {
       this.isClassSection = true;
@@ -208,13 +208,13 @@ export class AddFeeSetupPopupComponent implements OnInit {
     }
     const formValue = this.feeSetupForm?.value;
     this.spinner.show();
-    this.addFeeSetup(formValue, modal);
+    this.addFeeSetup(formValue);
   }
 
-  private addFeeSetup(formValue: any, modal: any) {
+  private addFeeSetup(formValue: any) {
     this.feeSetupService.addFeeSetup(formValue).subscribe((data: FeeItemSetup) => {
       this.spinner.hide();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.spinner.hide();

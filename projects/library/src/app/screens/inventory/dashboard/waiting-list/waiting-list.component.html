@@ -48,7 +48,7 @@
                         <div class="d-inline-flex">
                             <button class="btn app-btn small outline" (click)="editWaitingList(row)">Edit</button>
                             <button type="button" class="btn app-btn small outline-danger" [swal]="deleteSwal"
-                                (confirm)="deleteWaitingList(deleteConfirmSwal,row)">Delete</button>
+                                (confirm)="deleteWaitingList(row)">Delete</button>
                         </div>
                     </ng-template>
                 </ngx-datatable-column>

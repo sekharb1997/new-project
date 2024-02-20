@@ -5,6 +5,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { AddEditBankAccountComponent } from '../add-edit/add-edit.component';
 import { BankAccountService } from "projects/finance/src/app/core/service/bank-account.service";
 import { RoleService } from "projects/common/src/lib";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./list.component.html",
@@ -24,7 +25,8 @@ export class BankAccountSetupComponent {
         private spinner: NgxSpinnerService,
         private bankAccountService: BankAccountService,
         private modalService: BsModalService,
-        private roleService: RoleService
+        private roleService: RoleService,
+        private toastr: ToastrService
     ) {
     }
 
@@ -50,9 +52,9 @@ export class BankAccountSetupComponent {
         });
     }
 
-    deleteBankAccount(modal: any, rowIndex: number, bankAccountId: number) {
+    deleteBankAccount(rowIndex: number, bankAccountId: number) {
         this.bankAccountService.removeByParams({ bankAccountId: bankAccountId }).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.bankAccountData.splice(rowIndex, 1);
         });
     }

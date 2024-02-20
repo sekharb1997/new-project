@@ -51,7 +51,7 @@
                                 <i class="fa fa-pencil"></i>
                             </button>
                             <button *ngIf="securityRights('EMPLOYEE_SALARY_BREAKUP_DELETE')" type="button" [swal]="deleteSwal"
-                                (confirm)="deleteSalarySetup(deleteConfirmSwal, rowIndex, row.salarySetupId)"
+                                (confirm)="deleteSalarySetup( rowIndex, row.salarySetupId)"
                                 class="app-icon-button danger">
                                 <i class="fa fa-trash"></i>
                             </button>

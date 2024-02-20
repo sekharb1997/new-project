@@ -8,6 +8,7 @@ import { MessageService, ThemeHelpersService } from 'projects/common/src/public-
 import { PreviewTemplateComponent } from "../../assignment/preview-template/preview-template.component";
 import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
 import { Subject } from "rxjs";
+import { ToastrService } from 'ngx-toastr';
 
 
 @Component({
@@ -41,7 +42,8 @@ export class StudentAssignmentAnswerComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private messageService: MessageService,
     private modalService: BsModalService,
-    private themeHelper: ThemeHelpersService) {
+    private themeHelper: ThemeHelpersService,
+    private toastr: ToastrService) {
     this.themeHelper.listen().subscribe(data => {
       if (data[0] === 'select:assignment') {
         this.selectedAssignment = data[1];
@@ -122,7 +124,7 @@ export class StudentAssignmentAnswerComponent implements OnInit {
 
   }
 
-  updateStudentAssignment(modal: any) {
+  updateStudentAssignment() {
     this.isFormSubmitted = true;
     if (this.studentAnswerForm.invalid) {
       return;
@@ -132,7 +134,7 @@ export class StudentAssignmentAnswerComponent implements OnInit {
     this.selectedAssignment.status = "INPROGRESS"
     this.spinner.show();
     this.assignmentService.updateStudentAssignment(this.selectedAssignment).subscribe((studentResponse: AssignmentStudentMapping) => {
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
       this.spinner.hide();
       this.feedBack.emit({ updateStudentInfo: true });
     },
@@ -185,7 +187,7 @@ export class StudentAssignmentAnswerComponent implements OnInit {
       })
     }
   }
-  deleteFile(modal: any, file: FileDocument) {
+  deleteFile(file: FileDocument) {
     console.log("file name", file.name);
 
     const data = {

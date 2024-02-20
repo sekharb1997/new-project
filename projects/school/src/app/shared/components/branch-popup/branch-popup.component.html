@@ -1,4 +1,4 @@
-<form novalidate [formGroup]="schoolForm" (submit)="save(issueSwal)">
+<form novalidate [formGroup]="schoolForm" (submit)="save()">
     <div class="modal-header">
         <h4 class="title">{{ isEdit ? "Edit" : "Add New" }} Branch</h4>
         <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
@@ -282,7 +282,7 @@
                 </div>
                 <hr />
                 <!-- <button type="button" class="app-btn mb-2" style="float: right;"
-                                    (click)="save(issueSwal)">
+                                    (click)="save()">
                                     <i class="fa fa-step-forward mr-1" aria-hidden="true"></i>  Save & Next
                                 </button> -->
             </div>

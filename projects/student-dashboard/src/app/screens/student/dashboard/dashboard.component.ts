@@ -67,13 +67,13 @@ export class StudentDashboardComponent {
         this.tabs.tabs[index].active = true;
     }
 
-    deleteStudentProfile(modal) {
+    deleteStudentProfile() {
         const data: Student = new Student();
         data.studentProfile = this.studentData;
         data.isActive = "N";
         this.studentService.update(this.studentProfileId, data).subscribe((result) => {
             if (result) {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
                 this.router.navigateByUrl("/student");
             }
         });

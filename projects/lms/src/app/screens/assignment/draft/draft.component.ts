@@ -83,12 +83,12 @@ export class DraftComponent implements OnInit {
       this.themeHelper.updateListener('reload:draft:details', assignment);
   }
 
-  deleteAssignment(modal, assignment) {
+  deleteAssignment( assignment) {
     const data = {
       assignmentId: assignment.assignmentId
     };
     this.assignmentService.removeByParams(data).subscribe((res) => {
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
       if (assignment.chapterId) {
         this.getAssignments(assignment.chapterId);
       }

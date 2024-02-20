@@ -6,6 +6,7 @@ import { QuoteService } from '../../../core';
 import { MileStone } from 'projects/model/milestone';
 import { NgxSpinnerService } from "ngx-spinner";
 import { DefaultDateOption, MessageService, ThemeHelpersService } from "projects/common/src/public-api";
+import { ToastrService } from 'ngx-toastr';
 
 
 @Component({
@@ -27,6 +28,7 @@ export class AddEditMilestoneComponent implements OnInit {
     public quoteService: QuoteService,
     private spinner: NgxSpinnerService,
     public themeHelper: ThemeHelpersService,
+    private toastr: ToastrService
     ) { }
 
   ngOnInit(): void {
@@ -57,7 +59,7 @@ saveClose() {
   this.bsModalRef.hide();
 }
 
-  save(modal: any){
+  save(){
     this.isFormSubmitted = true;
     if (this.milestoneForm.invalid) {
         return;
@@ -67,7 +69,7 @@ saveClose() {
     classroomCall.subscribe(
       () => {
           this.spinner.hide();
-          modal.fire();
+          this.toastr.success('Request has been submitted successfully.','Success');
           this.themeHelper.updateListener('updatedMile', this.mileData);
       },
       (error) => {

@@ -9,6 +9,7 @@ import { AttendanceService } from '@attendance-core';
 import { MessageService } from 'projects/common/src/public-api';
 import { IsActive } from 'projects/model/enum/isActive';
 import * as moment from 'moment';
+import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-add-edit-shift',
   templateUrl: './add-edit-shift.component.html',
@@ -38,7 +39,8 @@ export class AddEditShiftComponent implements OnInit {
     private bsModalRef: BsModalRef,
     private attendanceService: AttendanceService,
     private spinner: NgxSpinnerService,
-    private messageService: MessageService) { }
+    private messageService: MessageService,
+    private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.initializeShift();
@@ -58,7 +60,7 @@ export class AddEditShiftComponent implements OnInit {
     this.close();
   }
 
-  save(modal: any) {
+  save() {
     this.isFormSubmitted = true;
     if (this.shiftForm.invalid) {
       return;
@@ -66,13 +68,13 @@ export class AddEditShiftComponent implements OnInit {
     const formValue = this.shiftForm.value;
     this.spinner.show();
     if (this.shift?.shiftId) {
-      this.updateShiftSetup(formValue, modal);
+      this.updateShiftSetup(formValue);
     } else {
-      this.addShiftSetup(formValue, modal);
+      this.addShiftSetup(formValue);
     }
   }
 
-  private updateShiftSetup(formValue, modal: any) {
+  private updateShiftSetup(formValue) {
     formValue.startTime = this.inputEl.nativeElement.value;
     formValue.endTime = this.inputEl1.nativeElement.value;
     formValue.punchStartTime = this.inputEl2.nativeElement.value;    
@@ -82,7 +84,7 @@ export class AddEditShiftComponent implements OnInit {
     formValue = { ...formValue, startTime, endTime, punchStartTime };
     this.attendanceService.updateShiftSetup(formValue).subscribe((shifts: Shift) => {
       this.spinner.hide();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.handleError(error);
@@ -90,7 +92,7 @@ export class AddEditShiftComponent implements OnInit {
       });
   }
 
-  private addShiftSetup(formValue, modal: any) {
+  private addShiftSetup(formValue) {
     formValue.startTime = this.inputEl.nativeElement.value;
     formValue.endTime = this.inputEl1.nativeElement.value;
     formValue.punchStartTime = this.inputEl2.nativeElement.value;    
@@ -101,7 +103,7 @@ export class AddEditShiftComponent implements OnInit {
     formValue = { ...formValue, startTime, endTime, punchStartTime };
     this.attendanceService.addShiftSetup(formValue).subscribe((shifts: Shift) => {
       this.spinner.hide();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.handleError(error);

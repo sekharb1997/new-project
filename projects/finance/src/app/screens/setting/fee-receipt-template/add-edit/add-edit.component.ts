@@ -102,7 +102,7 @@ export class AddEditFeeReceiptTemplateComponent implements OnInit {
         this.selectedTemplate = selectedTemplate;
     }
 
-    save(modal: any, event: any) {
+    save(event: any) {
         if (this.feeReceiptForm.invalid) {
             return;
         }
@@ -122,7 +122,7 @@ export class AddEditFeeReceiptTemplateComponent implements OnInit {
         const feeReceiptCall = this.isEdit ? this.feeReceiptTemplateService.update(null, payload) : this.feeReceiptTemplateService.add(payload);
         feeReceiptCall.subscribe(() => {
             this.spinner.hide();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, (error) => {
             this.spinner.hide();
             if (error.status === 400) {

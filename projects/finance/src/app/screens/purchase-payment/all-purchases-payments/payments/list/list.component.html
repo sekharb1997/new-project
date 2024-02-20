@@ -58,7 +58,7 @@
                             <i class="fa fa-pencil"></i>
                         </button>
                         <button type="button" *ngIf="securityRights('PURCHASE_PAYMENTS_DELETE')" [swal]="deleteSwal"
-                            (confirm)="deletePayments(deleteConfirmSwal, rowIndex, row.paymentId)" class="app-icon-button danger">
+                            (confirm)="deletePayments( rowIndex, row.paymentId)" class="app-icon-button danger">
                             <i class="fa fa-trash"></i>
                         </button>
                     </ng-template>

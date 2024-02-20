@@ -40,13 +40,13 @@ export class StudentPopupComponent implements OnInit {
     this.bsModalRef.hide();
   }
 
-  save(modal: any) {
+  save() {
     const students = this.editableStudents.filter(emp => emp.selected);
     const selectedStudentIds = students.map(emp => emp.studentProfileId);
     this.spinner.show();
     this.attendanceService.mapStudentsToShift(this.classroom?.shiftId, this.classroom?.classroomId, selectedStudentIds).subscribe((studentResponse: MappedUnMappedResponse<StudentMapping>) => {
       this.spinner.hide();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.spinner.hide();

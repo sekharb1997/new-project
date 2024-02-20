@@ -50,7 +50,7 @@ export class FeeCategoryBoxComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    updateFeeCategory(modal: any) {
+    updateFeeCategory() {
         if (this.feeCategoryForm.value['category'] == null || this.feeCategoryForm.value['category'] == '') {
             this.toastr.error("Please select fee category");
             return;
@@ -64,11 +64,11 @@ export class FeeCategoryBoxComponent implements OnInit {
         this.spinner.show();
         this.studentService.updateStudentFeeCategoryMapping(params).subscribe((result) => {
             this.spinner.hide();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, (error) => {
             console.log(error);
             this.spinner.hide();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         });
     }
 }

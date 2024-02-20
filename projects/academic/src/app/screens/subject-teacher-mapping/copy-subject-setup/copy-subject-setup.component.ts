@@ -4,6 +4,7 @@ import { Subject } from "rxjs";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { NgxSpinnerService } from 'ngx-spinner';
 import { StudentSubjectMappingService } from "../../../core/service";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./copy-subject-setup.component.html",
@@ -22,7 +23,8 @@ export class CopySubjectSetupComponent implements OnInit {
         private bsModalRef: BsModalRef,
         private formBuilder: FormBuilder,
         private spinner: NgxSpinnerService,
-        private studentSubjectMappingService: StudentSubjectMappingService
+        private studentSubjectMappingService: StudentSubjectMappingService,
+        private toastr: ToastrService
     ) {
 
     }
@@ -43,7 +45,7 @@ export class CopySubjectSetupComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.referenceClassroomId && this.classroomIdList && this.classroomIdList.length > 0) {
             const params = {
@@ -55,7 +57,7 @@ export class CopySubjectSetupComponent implements OnInit {
             this.studentSubjectMappingService.copySubjectTeacherSetup(params).subscribe(
                 () => {
                     this.spinner.hide();
-                    modal.fire();
+                    this.toastr.success('Request has been submitted successfully.','Success');
                 },
                 (error) => {
                     this.spinner.hide();

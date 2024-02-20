@@ -1,6 +1,6 @@
 <section>
     <div class="container-fluid  ">
-       <form novalidate [formGroup]="configForm" (submit)="save(issueSwal)">
+       <form novalidate [formGroup]="configForm" (submit)="save()">
             <div class="app-box filter-panel">
                 <div class="col-3">
                     <ng-select [items]="profileTypeOptions" formControlName="profileType" placeholder="Select Category"

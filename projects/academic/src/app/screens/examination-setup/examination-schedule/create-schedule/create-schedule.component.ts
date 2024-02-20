@@ -164,7 +164,7 @@ export class CreateScheduleComponent implements OnInit {
     console.log(this.predictedSchedules)
   }
 
-  save(modal: any) {
+  save() {
     this.isFormSubmitted = true;
     if (this.scheduleForm.invalid) {
       return;
@@ -173,10 +173,10 @@ export class CreateScheduleComponent implements OnInit {
     formValue['subjectShedule'] = this.predictedSchedules;
     console.log(formValue)
     this.spinner.show();
-    this.createSchedule(formValue, modal);
+    this.createSchedule(formValue);
   }
 
-  private createSchedule(formValue, modal: any) {
+  private createSchedule(formValue) {
     this.examinationService.createSchedule(formValue).subscribe((schedule: ExamScheduleList) => {
       this.spinner.hide();
       this.bsModalRef.hide();
@@ -198,7 +198,7 @@ export class CreateScheduleComponent implements OnInit {
       //     this.bsModalRef.hide();
       //   }
       // });
-      // modal.fire();
+      
     },
       error => {
         this.spinner.hide();

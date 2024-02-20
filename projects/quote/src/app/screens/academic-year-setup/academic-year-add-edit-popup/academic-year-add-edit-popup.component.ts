@@ -83,7 +83,7 @@ export class AddEditAcademicYearSetupComponent implements OnInit {
         this.close();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.frmacademicYearSetup.invalid) {
             return;
@@ -99,7 +99,7 @@ export class AddEditAcademicYearSetupComponent implements OnInit {
             ? this.QuoteService.update(null, academicYearSetup)
             : this.QuoteService.add(academicYearSetup);
         feedbackRequestCall.subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, (error) => {
             if (error.status === 400) {
                 this.error = error.message;

@@ -5,6 +5,7 @@ import { ActivatedRoute } from '@angular/router';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { RoleService, UploadService, ValidationService } from "projects/common/src/lib";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./contact-details.component.html",
@@ -32,7 +33,8 @@ export class ContactDetailsComponent implements OnInit {
         private formBuilder: FormBuilder,
         private spinner: NgxSpinnerService,
         private roleService: RoleService,
-        private uploadService: UploadService) {
+        private uploadService: UploadService,
+        private toastr: ToastrService) {
         this.createForm();
     }
 
@@ -206,12 +208,12 @@ export class ContactDetailsComponent implements OnInit {
         }
     }
 
-    delete(modal: any){
+    delete(){
         this.spinner.show();
         this.studentService.deleteContact(this.studentId).subscribe(
             (deleteRes) => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
                 this.getStudentContactData();
             },
             () => (this.spinner.hide())

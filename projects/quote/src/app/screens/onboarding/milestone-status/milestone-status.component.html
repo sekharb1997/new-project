@@ -21,7 +21,7 @@
     </div>
     <div class="modal-footer">
         <button type="button" (click)="close()" class="app-btn outline"><i class="fa fa-times"></i>&nbsp;Cancel</button>
-        <button type="submit" class="app-btn" (click)="updateMilestoneStatus(issueSwal)"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
+        <button type="submit" class="app-btn" (click)="updateMilestoneStatus()"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save</button>
     </div>
 </form>
 <swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been edited successfully." icon="success" (close)="saveClose()">

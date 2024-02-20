@@ -161,7 +161,7 @@ export class AddEditTaskComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.taskForm.invalid) {
             return;

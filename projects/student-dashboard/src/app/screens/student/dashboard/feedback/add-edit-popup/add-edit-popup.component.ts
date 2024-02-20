@@ -101,7 +101,7 @@ export class AddEditFeedbackPopupComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.frmFeedbackRequest.invalid) {
             return;
@@ -117,7 +117,7 @@ export class AddEditFeedbackPopupComponent implements OnInit {
             ? this.studentService.updateLeaveRequest(feedbackRequestData.feedbackId, feedbackRequestData)
             : this.studentService.addFeedback(feedbackRequestData);
         feedbackRequestCall.subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, (error) => {
             if (error.status === 400) {
                 this.error = error.message;

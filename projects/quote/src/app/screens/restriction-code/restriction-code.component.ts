@@ -5,6 +5,7 @@ import { QuoteService } from "../../core";
 import { AddRestrictionCode } from "./add-restriction-code/add-restriction-code";
 import { SelectionType } from '@swimlane/ngx-datatable';
 import Swal from "sweetalert2";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     selector: 'restriction-code',
@@ -23,7 +24,8 @@ export class RestrictionCodeComponent implements OnInit {
 
     constructor(private modalService: BsModalService,
         private quoteService: QuoteService,
-        private exportService: ExcelExportService) {
+        private exportService: ExcelExportService,
+        private toastr: ToastrService) {
 
     }
     ngOnInit(): void {
@@ -88,11 +90,11 @@ export class RestrictionCodeComponent implements OnInit {
         this.exportService.exportAsExcelFile(data, "Restriction Code Details");
     }
 
-    deleteRestrictionCode(modal,rowIndex)
+    deleteRestrictionCode(rowIndex)
     {
         const selected = this.restrictionCodeDetails[rowIndex];
         this.quoteService.deleteRestrictionCode(selected?.restrictionCodeId).subscribe((response) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.getRestrictionCodeDetails(this.classroomId);
         });
     }

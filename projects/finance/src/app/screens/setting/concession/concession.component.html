@@ -44,7 +44,7 @@
                                     <i class="fa fa-pencil"></i>
                                 </button>
                                 <button *ngIf="securityRights('CONCESSION_SETUP_DELETE')" type="button" [swal]="deleteSwal"
-                                    (confirm)="deleteRequest(deleteConfirmSwal, rowIndex, row.concessionId)"
+                                    (confirm)="deleteRequest( rowIndex, row.concessionId)"
                                     class="app-icon-button danger">
                                     <i class="fa fa-trash"></i>
                                 </button>

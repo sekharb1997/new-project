@@ -1,4 +1,4 @@
-<form novalidate [formGroup]="sectionForm" (submit)="save(issueSwal)">
+<form novalidate [formGroup]="sectionForm" (submit)="save()">
     <div class="modal-header">
         <h4 class="title">{{ isEdit ? "Edit" : "Add New" }} Section</h4>
         <button type="button" class="close pull-right" aria-label="Close" (click)="close()">

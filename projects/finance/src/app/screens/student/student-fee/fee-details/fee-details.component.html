@@ -107,13 +107,13 @@
                                         <button type="button"
                                             *ngIf="academicYear == currAcademicYear && securityRights('STUDENT_FEE_DELETE')"
                                             [swal]="deleteSwal"
-                                            (confirm)="deleteStudentFee(deleteConfirmSwal, rowIndex, row)"
+                                            (confirm)="deleteStudentFee( rowIndex, row)"
                                             class="btn app-icon-button danger"><i class="fa fa-trash"></i>
                                             Delete</button>
                                         <button type="button"
                                             *ngIf="academicYear != currAcademicYear && securityRights('STUDENT_FEE_PREV_YEAR_DELETE')"
                                             [swal]="deleteSwal"
-                                            (confirm)="deleteStudentFee(deleteConfirmSwal, rowIndex, row)"
+                                            (confirm)="deleteStudentFee( rowIndex, row)"
                                             class="btn app-icon-button danger"><i class="fa fa-trash"></i>
                                             Delete</button>
                                     </div>

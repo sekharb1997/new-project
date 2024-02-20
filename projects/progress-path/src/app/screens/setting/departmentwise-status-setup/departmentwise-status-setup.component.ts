@@ -68,10 +68,10 @@ export class DepartmentWiseStatusSetupComponent implements OnInit {
         });
     }
 
-    deleteStatus(modal: any, data: any) {
+    deleteStatus(data: any) {
         this.spinner.show();
         this.progressPathService.deleteStatus(data.statusId, this.selectedDepartment).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.spinner.hide();
             this.getDepartments(this.selectedDepartment);
         }, error => {

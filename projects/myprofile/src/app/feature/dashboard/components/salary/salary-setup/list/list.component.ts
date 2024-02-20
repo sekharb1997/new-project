@@ -6,6 +6,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { RoleService } from 'projects/common/src/lib';
 import { AddEditSalarySetupComponent } from '../add-edit/add-edit.component';
 import { SalarySetupMyProfileService } from 'projects/finance/src/app/core/service/salary-myprofile-setup.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     selector: 'salary-setup',
@@ -20,7 +21,8 @@ export class SalarySetupListComponent implements OnInit {
     salarySetupModalRef: BsModalRef;
 
     constructor(private salarySetupService: SalarySetupMyProfileService, private activatedRoute: ActivatedRoute,
-        private modalService: BsModalService, private spinner: NgxSpinnerService, private roleService: RoleService) {
+        private modalService: BsModalService, private spinner: NgxSpinnerService, private roleService: RoleService,
+        private toastr: ToastrService) {
 
     }
 
@@ -52,9 +54,9 @@ export class SalarySetupListComponent implements OnInit {
         });
     }
 
-    deleteSalarySetup(modal: any, rowIndex: number, salarySetupId: number) {
+    deleteSalarySetup(rowIndex: number, salarySetupId: number) {
         this.salarySetupService.removeByParams({ salarySetupId: salarySetupId }).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.salarySetupData.splice(rowIndex, 1);
         });
     }

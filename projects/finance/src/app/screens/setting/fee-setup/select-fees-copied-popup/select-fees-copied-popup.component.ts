@@ -4,6 +4,7 @@ import { SelectionType } from '@swimlane/ngx-datatable';
 import { CopyTo, DestinationType, FeeSetup, Navigation } from 'models';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { MessageService } from 'projects/common/src/lib';
 import { Subject } from 'rxjs';
 
@@ -32,7 +33,8 @@ export class SelectFeesCopiedPopupComponent implements OnInit {
     private feeSetupService: FeeSetupService,
     private financeService: FinanceService,
     private spinner: NgxSpinnerService,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private toastr: ToastrService
   ) { }
 
   ngOnInit(): void {
@@ -89,15 +91,15 @@ export class SelectFeesCopiedPopupComponent implements OnInit {
     this.close();
   }
 
-  save(modal: any) {
+  save() {
     if (this.selection === 'Import') {
-      this.handleImport(modal);
+      this.handleImport();
     } else {
-      this.handleCopy(modal);
+      this.handleCopy();
     }
   }
 
-  handleImport(modal: any) {
+  handleImport() {
     const selected = this.getSelectedRows();
     if (selected.length > 0) {
       this.spinner.show();
@@ -108,7 +110,7 @@ export class SelectFeesCopiedPopupComponent implements OnInit {
       }
       this.financeService.importStudentFee(this.studentProfileId, selected).subscribe(
         (result: any[]) => {
-          modal.fire();
+          this.toastr.success('Request has been submitted successfully.','Success');
           this.spinner.hide();
         },
         (error) => {
@@ -122,7 +124,7 @@ export class SelectFeesCopiedPopupComponent implements OnInit {
     }
   }
 
-  handleCopy(modal: any) {
+  handleCopy() {
     const selected = this.getSelectedRowIds();
     if (selected.length > 0) {
       this.spinner.show();
@@ -135,7 +137,7 @@ export class SelectFeesCopiedPopupComponent implements OnInit {
       };
       this.feeSetupService.copy(reqBody).subscribe(
         (result: any[]) => {
-          modal.fire();
+          this.toastr.success('Request has been submitted successfully.','Success');
           this.spinner.hide();
         },
         (error) => {

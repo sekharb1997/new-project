@@ -129,9 +129,9 @@ export class PurchasesComponent implements OnInit {
         });
     }
 
-    deletePurchses(modal: any, rowIndex: number, purchaseId: number) {
+    deletePurchses(rowIndex: number, purchaseId: number) {
         this.purchasePaymentService.removeByParams({ purchaseId: purchaseId }).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.purchaseData.splice(rowIndex, 1);
         });
     }

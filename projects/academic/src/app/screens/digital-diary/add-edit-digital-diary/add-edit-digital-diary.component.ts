@@ -87,7 +87,7 @@ export class AddEditDigitalDiaryComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
 
         Object.keys(this.addEditForm.controls).forEach(field => { // {1}
             const control = this.addEditForm.get(field);            // {2}
@@ -117,7 +117,8 @@ export class AddEditDigitalDiaryComponent implements OnInit {
                 }
             ).subscribe((res: any[]) => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success(`Request has been submitted successfully.`, 'Success');
+                
             }, err => {
                 this.spinner.hide();
             })
@@ -126,7 +127,8 @@ export class AddEditDigitalDiaryComponent implements OnInit {
             this.obj.publisherId = this.addEditForm.controls.publisherId.value;
             this.digitalDiaryService.updateDigitalDiary({ ...this.obj, ...this.addEditForm.value }).subscribe((res: any[]) => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success(`Request has been submitted successfully.`, 'Success');
+                
             }, err => {
                 this.spinner.hide();
             })

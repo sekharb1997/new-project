@@ -7,6 +7,7 @@ import { ActivatedRoute } from '@angular/router';
 import { AssessmentService } from "@academic-core";
 import { RoleService } from "projects/common/src/lib";
 import { CopyGradeSetupComponent } from "../copy-grade/copy-grade.component";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./list.component.html",
@@ -26,7 +27,8 @@ export class GradeSetupComponent implements OnInit {
         private activedRoute: ActivatedRoute,
         private modalService: BsModalService,
         private assessmentService: AssessmentService,
-        private roleService: RoleService) { }
+        private roleService: RoleService,
+        private toastr: ToastrService) { }
 
     ngOnInit() {
         //this.getAllEmployeeData();
@@ -130,13 +132,13 @@ export class GradeSetupComponent implements OnInit {
         });
     }
 
-    deleteGrade(modal, gradeSetupId) {
+    deleteGrade( gradeSetupId) {
         const data = {
             gradeSetupId
         };
         this.gradeSetupService.removeByParams(data).subscribe((res) => {
             this.get();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         });
     }
 

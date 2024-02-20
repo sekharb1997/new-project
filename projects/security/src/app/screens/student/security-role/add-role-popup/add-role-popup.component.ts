@@ -3,6 +3,7 @@ import { FormGroup, FormControl } from '@angular/forms';
 import { SecurityRole } from 'models';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { MessageService } from 'projects/common/src/lib';
 import { SecurityRoleService } from 'projects/security/src/app/core/service/role.service';
 import { Subject } from 'rxjs';
@@ -24,7 +25,8 @@ export class AddRolePopupComponent implements OnInit {
     private bsModalRef: BsModalRef,
     private roleService: SecurityRoleService,
     private spinner: NgxSpinnerService,
-    private messageService: MessageService) { }
+    private messageService: MessageService,
+    private toastr: ToastrService) { }
 
   ngOnInit(): void { }
 
@@ -37,7 +39,7 @@ export class AddRolePopupComponent implements OnInit {
     this.close();
   }
 
-  save(modal: any) {
+  save() {
     this.isFormSubmitted = true;
     if (this.roleForm.invalid) {
       return;
@@ -46,7 +48,7 @@ export class AddRolePopupComponent implements OnInit {
     this.spinner.show();
     this.roleService.addRole(formValue).subscribe((role: SecurityRole) => {
       this.spinner.hide();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.spinner.hide();

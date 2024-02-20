@@ -188,10 +188,10 @@ export class BranchComponent implements OnInit {
       });
   }
 
-  deleteClassroom(modal: any, data: any) {
+  deleteClassroom(data: any) {
       this.spinner.show();
       this.schoolService.deleteClassroom(data.courseId).subscribe((deleteRes) => {
-          modal.fire();
+          this.toastr.success('Request has been submitted successfully.','Success');
           this.spinner.hide();
           this.getCourses();
       }, error => {
@@ -202,10 +202,10 @@ export class BranchComponent implements OnInit {
       });
   }
 
-  deleteSection(modal: any, data: any) {
+  deleteSection(data: any) {
       this.spinner.show();
       this.schoolService.deleteSection(data.classroomId).subscribe((deleteRes) => {
-          modal.fire();
+          this.toastr.success('Request has been submitted successfully.','Success');
           this.spinner.hide();
           this.getSections(this.selectedCourse);
       }, error => {

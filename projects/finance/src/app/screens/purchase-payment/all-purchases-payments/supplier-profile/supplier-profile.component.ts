@@ -189,13 +189,13 @@ export class SupplierProfileComponent {
         });
     }
 
-    deleteContact(modal: any, contactId: number) {
+    deleteContact(contactId: number) {
         this.spinner.show();
         this.purchasePaymentService.deleteSupplierContact({ contactId: contactId }).subscribe(
             (deleteRes) => {
                 this.spinner.hide();
                 this.isUpdate = true;
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
                 this.getSupplierContact();
             },
             () => (this.spinner.hide())

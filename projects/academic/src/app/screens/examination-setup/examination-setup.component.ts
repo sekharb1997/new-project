@@ -7,6 +7,7 @@ import { MessageService, RoleService } from 'projects/common/src/lib';
 import { ExaminationService } from '../../core/service/examination.service';
 import { AddEditExamPopupComponent } from './add-edit-exam-popup/add-edit-exam-popup.component';
 import { CopyExamPopupComponent } from './copy-exam-popup/copy-exam-popup.component';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-examination-setup',
@@ -31,7 +32,8 @@ export class ExaminationSetupComponent implements OnInit {
     private modalService: BsModalService,
     private messageService: MessageService,
     private roleService: RoleService,
-    private _router: Router
+    private _router: Router,
+    private toastr: ToastrService
   ) {
     const state: any = this._router.getCurrentNavigation()?.extras.state;
     if (state) {
@@ -89,9 +91,9 @@ export class ExaminationSetupComponent implements OnInit {
     });
   }
 
-  deleteExamination(modal: any, exam) {
+  deleteExamination(exam) {
     this.examinationService.deleteExam(exam.examId).subscribe(res=>{
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
       this.getExamination();
     });
   }

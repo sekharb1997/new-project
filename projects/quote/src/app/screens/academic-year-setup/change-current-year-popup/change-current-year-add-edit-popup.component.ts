@@ -5,6 +5,7 @@ import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { AcademicYear, AcademicYearStatus, SchoolSubject } from "models";
 import { QuoteService } from "../../../core";
 import { CommonConstant } from "@student-core";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./change-current-year-add-edit-popup.component.html",
@@ -23,6 +24,7 @@ export class AddEditChangeCurrentYearComponent implements OnInit {
         private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
         private QuoteService: QuoteService,
+        private toastr: ToastrService
     ) {
     }
 
@@ -53,7 +55,7 @@ export class AddEditChangeCurrentYearComponent implements OnInit {
         this.close();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.frmacademicYearSetup.invalid) {
             return;
@@ -65,7 +67,7 @@ export class AddEditChangeCurrentYearComponent implements OnInit {
         
         const feedbackRequestCall = this.QuoteService.changeCurrentYear(data);
         feedbackRequestCall.subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, (error) => {
             if (error.status === 400) {
                 this.error = error.message;

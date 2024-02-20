@@ -134,7 +134,7 @@ export class AddEditOnBoardingComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.onBoardingForm.controls['currentAcademicYear'].value == null || this.onBoardingForm.controls['currentAcademicYear'].value == '') {
             return false;
@@ -151,7 +151,7 @@ export class AddEditOnBoardingComponent implements OnInit {
             .subscribe(
                 () => {
                     this.spinner.hide();
-                    modal.fire();
+                    this.toastr.success('Request has been submitted successfully.','Success');
                 },
                 (error) => {
                     this.spinner.hide();

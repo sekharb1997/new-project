@@ -8,6 +8,7 @@ import { AddEditLeaveRequestPopupComponent } from '@hr-shared';
 import * as moment from 'moment';
 import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
 import { RoleService } from "projects/common/src/lib";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./request-list.component.html",
@@ -44,7 +45,8 @@ export class LeaveRequestListComponent implements OnInit {
         private formBuilder: FormBuilder,
         private leaveService: LeaveService,
         private modalService: BsModalService,
-        private roleService: RoleService
+        private roleService: RoleService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -148,13 +150,13 @@ export class LeaveRequestListComponent implements OnInit {
         );
     }
 
-    deleteLeaveRequest(modal: any, index: number, leaveRequestId: number) {
+    deleteLeaveRequest(index: number, leaveRequestId: number) {
         this.loading = true;
         this.leaveService.deleteLeaveRequest(leaveRequestId).subscribe(
             (deleteRes) => {
                 this.loading = false;
                 if (deleteRes) {
-                    modal.fire();
+                    this.toastr.success('Request has been submitted successfully.','Success');
                     this.leaveRequestData.splice(index, 1);
                 }
             },

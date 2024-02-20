@@ -82,7 +82,7 @@ export class AddEditSprintComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.sprintForm.invalid) {
             return;
@@ -117,7 +117,7 @@ export class AddEditSprintComponent implements OnInit {
         bankRequestCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 this.spinner.hide();

@@ -5,6 +5,7 @@ import { BsDatepickerConfig } from 'ngx-bootstrap/datepicker';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { ReturnBookPopupComponent, EditTransactionsPopupComponent } from '@library-shared';
 import { ExcelExportService, DateUtility, DefaultDateOption } from 'projects/common/src/public-api';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     selector: 'member-dashboard-transactions',
@@ -27,7 +28,7 @@ export class MemberDashboardTransactionsComponent implements OnInit {
     bookModalRef: BsModalRef;
 
     constructor(private modalService: BsModalService, private transactionsService: TransactionsService,
-        private excelExportService: ExcelExportService) {
+        private excelExportService: ExcelExportService,private toastr: ToastrService) {
     }
 
     ngOnInit() {
@@ -74,9 +75,9 @@ export class MemberDashboardTransactionsComponent implements OnInit {
         }
     }
 
-    deleteTransaction(modal: any, item: Transaction) {
+    deleteTransaction(item: Transaction) {
         this.transactionsService.remove(item.id).subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.getTransactionData();
         })
     }

@@ -9,6 +9,7 @@ import { StudentService, FeedbackCategory } from "@student-core";
 import { EmployeeService } from "@hr-core";
 import { NgxSpinnerService } from "ngx-spinner";
 import { UserAuthService } from "projects/common/src/lib";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-popup.component.html",
@@ -38,7 +39,8 @@ export class AddEditFeedbackPopupComponent implements OnInit {
         private spinner: NgxSpinnerService,
         private studentService: StudentService,
         private employeeService: EmployeeService,
-        private userService: UserAuthService
+        private userService: UserAuthService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -101,7 +103,7 @@ export class AddEditFeedbackPopupComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.frmFeedbackRequest.invalid) {
             return;
@@ -117,7 +119,7 @@ export class AddEditFeedbackPopupComponent implements OnInit {
             ? this.studentService.updateLeaveRequest(feedbackRequestData.feedbackId, feedbackRequestData)
             : this.studentService.addFeedback(feedbackRequestData);
         feedbackRequestCall.subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, (error) => {
             if (error.status === 400) {
                 this.error = error.message;

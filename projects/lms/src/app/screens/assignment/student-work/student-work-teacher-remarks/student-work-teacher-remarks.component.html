@@ -39,10 +39,10 @@
             </div>
             <div class="row">
                 <div class="col-12 form-group">
-                    <button  type="button" class="btn app-btn float-right"  *ngIf="securityRights('ASSIGNMENTS_STUDENT_WORK_EDIT') &&selectedStudent?.status == 'SUBMITTED'" (click)="updateStudentAssignment(issueSwal)">
+                    <button  type="button" class="btn app-btn float-right"  *ngIf="securityRights('ASSIGNMENTS_STUDENT_WORK_EDIT') &&selectedStudent?.status == 'SUBMITTED'" (click)="updateStudentAssignment()">
                             <span><i class="fa fa-floppy-o mr-2" aria-hidden="true"></i>Save</span>
                     </button>
-                    <button [swal]="unApproveSwal" type="button" class="btn app-btn float-right"  *ngIf="securityRights('ASSIGNMENTS_STUDENT_WORK_UN_ASSIGN') && selectedStudent?.status == 'REVIEWED'" (confirm)="unApproveStudentAssignment(unApproveConfirmSwal)">
+                    <button [swal]="unApproveSwal" type="button" class="btn app-btn float-right"  *ngIf="securityRights('ASSIGNMENTS_STUDENT_WORK_UN_ASSIGN') && selectedStudent?.status == 'REVIEWED'" (confirm)="unApproveStudentAssignment()">
                             <span><i class="far fa-thumbs-down mr-2"></i>Un Approve</span>
                     </button>
                 </div>

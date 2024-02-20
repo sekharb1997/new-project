@@ -37,7 +37,8 @@ export class AddEditNoteComponent implements OnInit {
         private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
         private lookupService: LookupService,
-        private enquiryNotesService: EnquiryNotesService) {
+        private enquiryNotesService: EnquiryNotesService,
+        private toastr: ToastrService) {
     }
 
     ngOnInit() {
@@ -98,7 +99,7 @@ export class AddEditNoteComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.noteForm.value['enquiryStatus'] && this.noteForm.value['enquiryStatus'] == 'Admitted') {
             if (this.classroomId == null) {
@@ -122,7 +123,7 @@ export class AddEditNoteComponent implements OnInit {
         : this.enquiryNotesService.addNote(notesData);
         notesCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 if (error.status === 400) {

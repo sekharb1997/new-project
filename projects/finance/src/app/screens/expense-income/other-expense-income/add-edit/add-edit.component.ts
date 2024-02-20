@@ -160,7 +160,7 @@ export class AddEditOtherExpenseIncomeComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.categorylist == null) {
             this.isCategory = true;
@@ -191,7 +191,7 @@ export class AddEditOtherExpenseIncomeComponent implements OnInit {
             : this.otherExpenseIncomeService.add(otherExpenseIncomeData);
         otherExpenseIncomeCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 if (error.status === 400) {

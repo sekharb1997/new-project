@@ -99,7 +99,7 @@ export class ChangeTemplateComponent implements OnInit {
         });
     }
 
-    chooseTemplate(modal: any) {
+    chooseTemplate() {
         this.isFormSubmitted = true;
         this.spinner.show();
         delete this.selectedTemplate.isDefault;
@@ -113,7 +113,7 @@ export class ChangeTemplateComponent implements OnInit {
 
         this._libService.updateDocumentTemplate(payload, this.chooseTemplateUrl).subscribe((data) => {
             this.spinner.hide();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, err => {
             this.spinner.hide();
             this.toastr.error('Error while choosing template', 'Error');

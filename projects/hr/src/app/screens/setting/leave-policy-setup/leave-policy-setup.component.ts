@@ -3,6 +3,7 @@ import { LeaveService } from "@hr-core";
 import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
 import { RoleService } from "projects/common/src/lib";
 import { AddEditLeavePolicyComponent } from "../add-edit-leave-policy/add-edit-leave-policy.component";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./leave-policy-setup.component.html",
@@ -12,7 +13,8 @@ export class LeavePolicySetupComponent implements OnInit {
     leavePolicyData: any[];
     leavePolicyModalRef: BsModalRef;
 
-    constructor(private leaveService: LeaveService, private modalService: BsModalService, private roleService: RoleService) {}
+    constructor(private leaveService: LeaveService, private modalService: BsModalService, private roleService: RoleService,
+        private toastr: ToastrService) {}
 
     ngOnInit() {
         this.getLeavePolicyData();
@@ -70,10 +72,10 @@ export class LeavePolicySetupComponent implements OnInit {
         });
     }
 
-    deleteLeavePolicy(modal: any, designationIndex: number, index: number, leaveRequestId: number) {
+    deleteLeavePolicy(designationIndex: number, index: number, leaveRequestId: number) {
         this.leaveService.deleteLeavePolicy(leaveRequestId).subscribe((deleteRes) => {
             if (deleteRes) {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
                 this.getLeavePolicyData();
             }
         });

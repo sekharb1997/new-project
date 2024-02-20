@@ -6,6 +6,7 @@ import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
 import { DateUtility, DefaultDateOption } from "projects/common/src/public-api";
 import { StudentDropInfo } from 'models';
 import { StudentService } from '@student-core';
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./drop-student-box.component.html",
@@ -27,7 +28,8 @@ export class DropStudentBoxComponent implements OnInit {
     constructor(
         private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
-        private studentService: StudentService
+        private studentService: StudentService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -51,7 +53,7 @@ export class DropStudentBoxComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.dropStudentForm.invalid) {
             return;
@@ -62,9 +64,9 @@ export class DropStudentBoxComponent implements OnInit {
             dropOutDate: DateUtility.dateToString(formValue.dropOutDate)
         });
         this.studentService.drop(dropRequestData).subscribe(x => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, err => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         });
     }
 }

@@ -3,6 +3,7 @@ import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
 import { RoleService } from "projects/common/src/lib";
 import { RemarksService } from "../../core/service";
 import { AddEditRemarkComponent } from "../../shared/components";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./remarks.component.html",
@@ -14,7 +15,8 @@ export class RemarksComponent implements OnInit {
     showNote = true;
     showInactive = false;
 
-    constructor(private modalService: BsModalService, private remarksService: RemarksService, private roleService: RoleService) { }
+    constructor(private modalService: BsModalService, private remarksService: RemarksService, 
+        private roleService: RoleService,private toastr: ToastrService) { }
 
     ngOnInit() {
         this.getRemarkData();
@@ -52,12 +54,12 @@ export class RemarksComponent implements OnInit {
         });
     }
 
-    deleteRemark(modal, index, id) {
+    deleteRemark( index, id) {
         const data = {
             teacherRemarksId: id,
         };
         this.remarksService.deleteTeacherRemarkSetup(data).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.getRemarkData();
         });
     }

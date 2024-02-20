@@ -6,6 +6,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { GradeSetup } from 'projects/model/grade';
 import { GradeSetupService } from '../../../core/service/grade-setup.service';
 import { CommonConstant } from 'projects/common/src/lib';
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit.component.html",
@@ -21,7 +22,10 @@ export class AddEditGradeSetupComponent implements OnInit {
 
     constructor(
         private gradeSetupService: GradeSetupService,
-        private bsModalRef: BsModalRef, private formBuilder: FormBuilder, private spinner: NgxSpinnerService
+        private bsModalRef: BsModalRef, 
+        private formBuilder: FormBuilder, 
+        private spinner: NgxSpinnerService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -84,7 +88,7 @@ export class AddEditGradeSetupComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.gradeSetupForm.invalid) {
             return;
@@ -99,7 +103,8 @@ export class AddEditGradeSetupComponent implements OnInit {
         gradeRequestCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                
+                this.toastr.success(`Request has been ${this.isEdit ? 'edited' : 'added'} successfully.`, 'Success');
             },
             (error) => {
                 this.spinner.hide();

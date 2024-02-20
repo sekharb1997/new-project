@@ -106,7 +106,7 @@ export class AddEditFeeComponent implements OnInit {
     this.close();
   }
 
-  save(modal: any) {
+  save() {
     this.isFormSubmitted = true;
     if (this.studentFeeForm.value['concessionAmount'] != null && this.studentFeeForm.value['concessionAmount'] != '') {
       if (this.studentFeeForm.value['concessionCode'] == null || this.studentFeeForm.value['concessionCode'] == '') {
@@ -128,17 +128,17 @@ export class AddEditFeeComponent implements OnInit {
     const formValue = this.studentFeeForm?.value;
     this.spinner.show();
     if (this.studentFee?.studentFeeId) {
-      this.updateStudentFee(formValue, modal);
+      this.updateStudentFee(formValue);
     } else {
-      this.addStudentFee(formValue, modal);
+      this.addStudentFee(formValue);
     }
   }
 
-  private updateStudentFee(formValue, modal: any) {
+  private updateStudentFee(formValue) {
     this.financeService.updateStudentFee(formValue?.studentFeeId, formValue).subscribe((studentFee: any) => {
       this.studentFee = studentFee;
       this.spinner.hide();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.handleError(error);
@@ -146,10 +146,10 @@ export class AddEditFeeComponent implements OnInit {
       });
   }
 
-  private addStudentFee(formValue, modal: any) {
+  private addStudentFee(formValue) {
     this.financeService.addStudentFee(this.studentProfileId, formValue).subscribe((shifts: any) => {
       this.spinner.hide();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.handleError(error);

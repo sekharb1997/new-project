@@ -130,7 +130,7 @@ export class AddEditTemplateComponent implements OnInit {
         this.close();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.templateForm.invalid) {
             return;
@@ -140,27 +140,27 @@ export class AddEditTemplateComponent implements OnInit {
         this.spinner.show();
         if (this.editTemplate?.id) {
             formValue.id = this?.editTemplate?.id;
-            this.updateTemplate(formValue, modal);
+            this.updateTemplate(formValue);
         } else {
             formValue.type = this.editTemplate.type;
-            this.addTemplate(formValue, modal);
+            this.addTemplate(formValue);
         }
     }
 
-    private updateTemplate(formValue, modal: any) {
+    private updateTemplate(formValue) {
         this.messageService.updateTemplate(formValue).subscribe((template: Template) => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             error => {
                 this.handleError(error);
             });
     }
 
-    private addTemplate(formValue, modal: any) {
+    private addTemplate(formValue) {
         this.messageService.addTemplate(formValue).subscribe((template: Template) => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             error => {
                 this.handleError(error);

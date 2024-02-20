@@ -6,6 +6,7 @@ import { DomSanitizer } from "@angular/platform-browser";
 import { DocumentTemplateSetup } from "models";
 import { PersonalizedProductsService } from "../../../core";
 import { AppService } from "projects/common/src/public-api";
+import { ToastrService } from "ngx-toastr";
 declare var $: any;
 
 @Component({
@@ -30,7 +31,8 @@ export class ChangeTemplateComponent implements OnInit {
         private productService: PersonalizedProductsService,
         private bsModalRef: BsModalRef,
         private spinner: NgxSpinnerService,
-        private domSanitizer: DomSanitizer
+        private domSanitizer: DomSanitizer,
+        private toastr: ToastrService
     ) {
     }
 
@@ -65,7 +67,7 @@ export class ChangeTemplateComponent implements OnInit {
         });
     }
 
-    chooseTemplate(modal: any) {
+    chooseTemplate() {
         this.spinner.show();
         const payload = this.productDesign;
         payload['designCode'] = this.selectedTemplate['id'];
@@ -74,7 +76,7 @@ export class ChangeTemplateComponent implements OnInit {
 
          this._libService.updateDocumentTemplate(payload, this.chooseTemplateUrl).subscribe((data) => {
              this.spinner.hide();
-             modal.fire();
+             this.toastr.success('Request has been submitted successfully.','Success');
          }, err => {
             this.spinner.hide();
          });

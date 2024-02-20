@@ -41,7 +41,7 @@
                         *ngIf="!attendanceEditable && (securityRights('EMPLOYEE_ATTENDANCE_ENTRY_EDIT') || securityRights('STUDENT_ATTENDANCE_ENTRY_EDIT'))"
                         (click)="makeEditable()"><i class="fa fa-pencil mr-1"></i>
                         Edit</button>
-                    <button type="button" class="btn app-btn" *ngIf="attendanceEditable" (click)="saveAllAttendance(saveAllAttendanceSwal)"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;
+                    <button type="button" class="btn app-btn" *ngIf="attendanceEditable" (click)="saveAllAttendance()"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;
                         Save</button>
                     <button type="button" class="btn app-btn outline" *ngIf="attendanceEditable" (click)="makeDisabled()"><i class="fa fa-times mr-1"></i>
                         Cancel</button>

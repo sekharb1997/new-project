@@ -206,12 +206,12 @@ export class ContactDetailsComponent implements OnInit {
         }
     }
 
-    // delete(modal: any){
+    // delete(){
     //     this.spinner.show();
     //     this.studentService.deleteContact(this.studentId).subscribe(
     //         (deleteRes) => {
     //             this.spinner.hide();
-    //             modal.fire();
+    //             this.toastr.success('Request has been submitted successfully.','Success');
     //             this.getStudentContactData();
     //         },
     //         () => (this.spinner.hide())

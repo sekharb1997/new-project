@@ -14,6 +14,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { ValidationService } from 'projects/common/src/lib';
 import { Route } from 'projects/model/route';
 import { BusStop } from 'projects/model/busStop';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     templateUrl: './add-edit-busRoute.component.html',
@@ -44,6 +45,7 @@ export class AddEditBusRouteComponent implements OnInit {
         private TransportService: TransportService,
         private studentService: StudentService,
         private spinner: NgxSpinnerService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -94,7 +96,7 @@ export class AddEditBusRouteComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.frmBusRoute.invalid) { return; }
 
@@ -108,11 +110,11 @@ export class AddEditBusRouteComponent implements OnInit {
         busRouteCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             }
         );
     }

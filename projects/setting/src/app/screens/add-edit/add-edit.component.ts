@@ -77,7 +77,7 @@ export class AddEditDataTableSetupComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         // if (!this.isEdit) {
         //     if (this.dataTableSetupForm.value['columnName'] == null || this.dataTableSetupForm.value['columnName'] == '') {
@@ -99,7 +99,7 @@ export class AddEditDataTableSetupComponent implements OnInit {
             : this.settingService.addDataTableSetup(dataTableSetupData);
         dataTableSetupCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 if (error.status === 400) {

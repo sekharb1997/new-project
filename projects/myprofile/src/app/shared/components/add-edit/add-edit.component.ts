@@ -9,6 +9,7 @@ import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Images } from "@student-core";
 import { EmployeeDashboardService } from "../../../core";
+import { ToastrService } from "ngx-toastr";
 @Component({
     selector: "app-employee-dashboard-edit",
     templateUrl: "./add-edit.component.html",
@@ -38,7 +39,8 @@ export class EmployeeAddEditComponent implements OnInit {
         private employeeService: EmployeeService,
         private spinner: NgxSpinnerService,
         private uploadService: UploadService,
-        private _store: EmployeeDashboardService
+        private _store: EmployeeDashboardService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -159,7 +161,7 @@ export class EmployeeAddEditComponent implements OnInit {
         });
     }
 
-    save = (modal: any) => {
+    save = () => {
         this.isFormSubmitted = true;
         if (this.employeeForm.invalid) {
             return;
@@ -172,11 +174,11 @@ export class EmployeeAddEditComponent implements OnInit {
         const employee: Employee = Object.assign(this.employeeData || {}, formData);
         if (this.isEditMode) {
             this.update(employee);
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.router.navigate(['/profile', 'edit']);
         } else {
             this.create(employee);
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }
     }
 

@@ -55,7 +55,7 @@
                             <i class="fa fa-pencil"></i>
                         </button>
                         <button *ngIf="securityRights('GRADE_SETUP_DELETE')" type="button" [swal]="deleteSwal"
-                            (confirm)="deleteGrade(deleteConfirmSwal, row?.gradeSetupId)"
+                            (confirm)="deleteGrade( row?.gradeSetupId)"
                             class="app-icon-button danger">
                             <i class="fa fa-trash"></i>
                         </button>

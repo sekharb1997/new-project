@@ -7,6 +7,7 @@ import { DefaultDateOption, MessageService, ThemeHelpersService } from "projects
 import { Classroom, Course } from "models";
 import { SchoolService } from "../../../core/service";
 import { NgxSpinnerService } from "ngx-spinner";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-class.component.html",
@@ -30,7 +31,8 @@ export class AddEditClassComponent implements OnInit {
         private schoolService: SchoolService,
         private messageService: MessageService,
         public themeHelper: ThemeHelpersService,
-        private spinner: NgxSpinnerService) {
+        private spinner: NgxSpinnerService,
+        private toastr: ToastrService) {
         this.createForm();
     }
 
@@ -77,7 +79,7 @@ export class AddEditClassComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.classroomForm.invalid) {
             return;
@@ -92,7 +94,7 @@ export class AddEditClassComponent implements OnInit {
         classroomCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
                 if (this.isEdit) {
                     console.log('in if');
                     this.themeHelper.updateListener('update:class', this.classData);

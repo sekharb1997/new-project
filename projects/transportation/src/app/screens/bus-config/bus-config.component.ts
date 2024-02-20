@@ -131,7 +131,7 @@ export class BusConfigComponent implements OnInit {
 
 
 
-    delete(modal: any, filter: string, data: any) {
+    delete(filter: string, data: any) {
         this.spinner.show();
         this.transportService.deleteBus(data.busProfileId).subscribe(
             () => {

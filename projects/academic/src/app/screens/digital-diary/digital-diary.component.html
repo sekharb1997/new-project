@@ -56,11 +56,11 @@
                             <i class="fa fa-pencil"></i>Edit
                         </button>
                         <button *ngIf="securityRights('DIGITAL_DIARY_DELETE')" type="button" [swal]="deleteSwal" 
-                        (confirm)="delete(deleteSwal, row)" class="app-icon-button danger">
+                        (confirm)="delete( row)" class="app-icon-button danger">
                             <i class="fa fa-close"></i>Delete
                         </button>
                         <button *ngIf="securityRights('DIGITAL_DIARY_EDIT')" type="button" [swal]="publishSwal" 
-                        (confirm)="publishToggle(publishSwal, row)" [ngClass]="row.status=='PENDING'?'app-icon-button text-warning':'app-icon-button text-success'">
+                        (confirm)="publishToggle(row)" [ngClass]="row.status=='PENDING'?'app-icon-button text-warning':'app-icon-button text-success'">
                             <i [ngClass]="row.status=='PENDING'?'fa fa-circle-o':'fa fa-dot-circle-o'"></i>{{row.status=='PENDING'?'Publish':'Unpublish'}}
                         </button>
                     </ng-template>

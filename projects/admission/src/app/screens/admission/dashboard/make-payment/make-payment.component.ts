@@ -184,7 +184,7 @@ export class AdmissionMakePaymentComponent implements OnInit {
       });
   }
 
-  save(modal: any) {
+  save() {
     this.isFormSubmitted = true;
     if (Array.isArray(this.paymentsList?.value)) {
       for (const payment of this.paymentsList?.value) {
@@ -212,10 +212,10 @@ export class AdmissionMakePaymentComponent implements OnInit {
     if (this.paymentForm.invalid || this.paymentsList?.controls?.length === 0) {
       return;
     };
-    this.savePayment(modal);
+    this.savePayment();
   }
 
-  savePayment(modal: any) {
+  savePayment() {
     this.paymentForm.value['paymentDate'] = this.paymentForm.value['paymentDate'] ? moment(this.paymentForm.value['paymentDate']).format('YYYY-MM-DD') : null;
     this.spinner.show();
     this.admissionService.makeFeePayment(this.paymentForm?.value).subscribe((data: any) => {

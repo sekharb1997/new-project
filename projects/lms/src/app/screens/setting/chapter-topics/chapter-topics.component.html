@@ -94,7 +94,7 @@
                                         </li>
                                        <li  *ngIf="securityRights('CHAPTERS_TOPICS_DELETE')">
                                             <button type="button" [swal]="deleteSwal"
-                                                    (confirm)="deleteChapter(deleteConfirmSwal,  item)"
+                                                    (confirm)="deleteChapter(  item)"
                                                     class="dropdown-item app-icon-button danger">
                                                 <i class="fa fa-trash"></i> Delete
                                             </button>
@@ -132,7 +132,7 @@
                                                     </li>
                                                      <li>
                                                         <button type="button" [swal]="deleteSwal"
-                                                                (confirm)="deleteTopic(deleteConfirmSwal, item)"
+                                                                (confirm)="deleteTopic( item)"
                                                                 class="dropdown-item app-icon-button danger"  *ngIf="securityRights('CHAPTERS_TOPICS_DELETE')">
                                                             <i class="fa fa-trash"></i> Delete
                                                         </button>

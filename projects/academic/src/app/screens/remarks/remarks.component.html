@@ -60,7 +60,7 @@
                         <button *ngIf="securityRights('TEACHER_REMARKS_SETUP_DELETE')"
                             type="button"
                             [swal]="deleteSwal"
-                            (confirm)="deleteRemark(deleteConfirmSwal, rowIndex, row.id)"
+                            (confirm)="deleteRemark( rowIndex, row.id)"
                             class="app-icon-button danger"
                         >
                             <i class="fa fa-trash"></i>

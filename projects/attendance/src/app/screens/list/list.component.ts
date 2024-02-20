@@ -5,6 +5,7 @@ import { Attendance, Shift } from 'models';
 import * as moment from 'moment';
 import { BsDatepickerConfig, DatepickerDateCustomClasses } from 'ngx-bootstrap/datepicker';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { DefaultDateOption, MessageService, RoleService } from 'projects/common/src/lib';
 import { ProfileType } from 'projects/model/enum/ProfileType';
 
@@ -44,7 +45,8 @@ export class ListComponent implements OnInit {
     private attendanceService: AttendanceService,
     private spinner: NgxSpinnerService,
     private messageService: MessageService,
-    private roleService: RoleService
+    private roleService: RoleService,
+    private toastr: ToastrService
   ) {
     const now = new Date();
     this.dateCustomClasses = [
@@ -158,7 +160,7 @@ export class ListComponent implements OnInit {
     }
   }
 
-  saveAllAttendance(modal: any) {
+  saveAllAttendance() {
 
     this.spinner.show();
     this.list.map(d => {
@@ -169,7 +171,7 @@ export class ListComponent implements OnInit {
       this.makeDisabled();
       this.spinner.hide();
       this.statusBulk = '';
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.spinner.hide();

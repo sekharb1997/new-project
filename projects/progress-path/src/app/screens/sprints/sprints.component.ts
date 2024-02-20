@@ -60,12 +60,12 @@ export class SprintsComponent implements OnInit {
     });
   }
 
-  deleteSprint(modal: any, rowIndex: number, sprintId: any) {
+  deleteSprint(rowIndex: number, sprintId: any) {
     this.spinner.show();
     this.progressPathService.deleteSprint(sprintId).subscribe(
       () => {
         this.spinner.hide();
-        modal.fire();
+        this.toastr.success('Request has been submitted successfully.','Success');
         this.submit();
       },
       (error) => {

@@ -43,7 +43,7 @@
                         <button *ngIf="securityRights('DATA_TABLE_SETUP_EDIT')" class="app-icon-button outline" (click)="addEditDataTableSetup(rowIndex)">
                             <i class="fa fa-pencil"></i>
                         </button>
-                        <button *ngIf="securityRights('DATA_TABLE_SETUP_DELETE')" type="button" [swal]="deleteSwal" (confirm)="deleteDataTableSetup(deleteConfirmSwal, rowIndex, row.id)" class="app-icon-button danger">
+                        <button *ngIf="securityRights('DATA_TABLE_SETUP_DELETE')" type="button" [swal]="deleteSwal" (confirm)="deleteDataTableSetup( rowIndex, row.id)" class="app-icon-button danger">
                             <i class="fa fa-trash"></i>
                         </button>
                     </ng-template>

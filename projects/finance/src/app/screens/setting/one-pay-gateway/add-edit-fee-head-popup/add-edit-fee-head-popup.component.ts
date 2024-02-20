@@ -5,6 +5,7 @@ import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { FeeHead } from "models";
 import { FinanceService } from "@finance-core";
 import { LookupService } from "projects/common/src/public-api";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-fee-head-popup.component.html",
@@ -25,7 +26,8 @@ export class AddEditFeeHeadPopupComponent implements OnInit {
         private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
         private financeService: FinanceService,
-        private lookupService: LookupService
+        private lookupService: LookupService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -67,7 +69,7 @@ export class AddEditFeeHeadPopupComponent implements OnInit {
     }
 
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.frmRequest.invalid) {
             return;
@@ -81,7 +83,7 @@ export class AddEditFeeHeadPopupComponent implements OnInit {
             ? this.financeService.updateFeeHeadConfig(formValue)
             : this.financeService.saveFeeHeadConfig(formValue);
         feedbackRequestCall.subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, (error) => {
             if (error.status === 400) {
                 this.error = error.message;

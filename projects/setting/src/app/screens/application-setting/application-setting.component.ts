@@ -41,7 +41,7 @@ export class ApplicationSettingComponent implements OnInit {
         this.isEdit = true;
     }
 
-    save(modal: any) {
+    save() {
         this.isDay = false;
         if (this.restrictTeacher === 'Yes') {
             if (this.roles.length == 0) {
@@ -128,7 +128,7 @@ export class ApplicationSettingComponent implements OnInit {
         this.spinner.show();
         this.settingService.updateApplicationSetting(this.configs).subscribe((res) => {
             this.spinner.hide();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.get();
             this.isEdit = false;
         },

@@ -6,6 +6,7 @@ import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
 import { DefaultDateOption } from "projects/common/src/public-api";
 import { AssessmentCategory, AssessmentSkill, AssessmentSubCategory } from "models";
 import { AssessmentSkillService } from '@academic-core';
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-skill.component.html",
@@ -26,7 +27,7 @@ export class AddEditSkillComponent implements OnInit {
     isEdit: boolean;
 
     constructor(private formBuilder: FormBuilder, private bsModalRef: BsModalRef,
-        private assessmentSkillService: AssessmentSkillService) {
+        private assessmentSkillService: AssessmentSkillService,private toastr: ToastrService) {
         this.createForm();
     }
 
@@ -70,7 +71,7 @@ export class AddEditSkillComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         if (this.skillForm.invalid) {
             return;
         }
@@ -85,7 +86,7 @@ export class AddEditSkillComponent implements OnInit {
             : this.assessmentSkillService.add(data);
         apiCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 if (error.status === 400) {

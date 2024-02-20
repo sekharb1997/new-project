@@ -119,9 +119,9 @@ export class PaymentHisotryComponent implements OnInit {
         });
     }
 
-    cancelSalaryPayment(modal: any, rowIndex: number, salaryPaymentId: number) {
+    cancelSalaryPayment(rowIndex: number, salaryPaymentId: number) {
         this.paymentHisotryService.removeByParams({ salaryPaymentId: salaryPaymentId }).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.get();
         });
     }

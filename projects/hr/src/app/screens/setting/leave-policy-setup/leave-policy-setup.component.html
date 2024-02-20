@@ -76,7 +76,7 @@
                                                 <i class="fa fa-pencil"></i>
                                             </button>
                                             <button type="button" *ngIf="securityRights('LEAVE_POLICY_SETUP_DELETE')" [swal]="deleteSwal"
-                                                (confirm)="deleteLeavePolicy(deleteConfirmSwal, i, rowIndex, row.leaveSetupId)"
+                                                (confirm)="deleteLeavePolicy( i, rowIndex, row.leaveSetupId)"
                                                 class="app-icon-button danger">
                                                 <i class="fa fa-trash"></i>
                                             </button>

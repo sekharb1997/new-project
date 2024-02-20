@@ -41,7 +41,7 @@
                                                 </button>
                                             </li>
                                             <li>
-                                                <button style="color: #ee5a5a;" type="button" [swal]="deleteSwal" (confirm)="deleteAssignment(deleteConfirmSwal,  assignment)"
+                                                <button style="color: #ee5a5a;" type="button" [swal]="deleteSwal" (confirm)="deleteAssignment(  assignment)"
                                                 *ngIf="securityRights('ASSIGNMENTS_DRAFT_DELETE')"  class="dropdown-item app-icon-button danger">
                                                     <i style="color: #ee5a5a;" class="fa fa-trash"></i> Delete
                                                 </button>

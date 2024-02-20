@@ -58,7 +58,7 @@
                         <button *ngIf="securityRights('RESULT_SETUP_DELETE')"
                             type="button"
                             [swal]="deleteSwal"
-                            (confirm)="deleteResult(deleteConfirmSwal, rowIndex, row.studentResultSetupId)"
+                            (confirm)="deleteResult( rowIndex, row.studentResultSetupId)"
                             class="app-icon-button danger"
                         >
                             <i class="fa fa-trash"></i>

@@ -88,7 +88,7 @@ export class ClassSectionCreationComponent {
         })
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
 
         if (this.schoolForm.invalid) {
@@ -99,7 +99,7 @@ export class ClassSectionCreationComponent {
 
         this.lookupService.createDefaultCourses(this.classSectionCreation).subscribe((x: any) => {
             //this.spinner.hide();
-            //modal.fire();
+            
             this.router.navigate(['/class-section']);
         }, err => {
             this.spinner.hide();

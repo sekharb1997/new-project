@@ -7,6 +7,7 @@ import * as moment from 'moment';
 import { BsDatepickerConfig } from 'ngx-bootstrap/datepicker';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { DateUtility, DefaultDateOption, LookupService, MessageService } from 'projects/common/src/lib';
 import { Observable, Subject } from 'rxjs';
 
@@ -72,6 +73,7 @@ export class MakePaymentComponent implements OnInit {
     private messageService: MessageService,
     private lookupService: LookupService,
     private feeReceiptTemplateService: FeeReceiptTemplateService,
+    private toastr: ToastrService
   ) { }
 
   ngOnInit(): void {
@@ -162,7 +164,7 @@ export class MakePaymentComponent implements OnInit {
       });
   }
 
-  save(modal: any) {
+  save() {
     this.isFormSubmitted = true;
     if (Array.isArray(this.paymentsList?.value)) {
       for (const payment of this.paymentsList?.value) {
@@ -191,18 +193,18 @@ export class MakePaymentComponent implements OnInit {
       return;
     };
     if (this.feePayment) {
-      this.updatePayment(modal);
+      this.updatePayment();
     } else {
-      this.savePayment(modal);
+      this.savePayment();
     }
   }
 
-  savePayment(modal: any) {
+  savePayment() {
     this.paymentForm.value['paymentDate'] = this.paymentForm.value['paymentDate'] ? moment(this.paymentForm.value['paymentDate']).format('YYYY-MM-DD') : null;
     this.spinner.show();
     this.financeService.addFeePayment(this.paymentForm?.value, this.sendNotification).subscribe((data: any) => {
       this.invoice = data?.invoice;
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
       // if (this.sendNotification) {
       //   this.SendPaymentNotification();
       // }
@@ -214,12 +216,12 @@ export class MakePaymentComponent implements OnInit {
       });
   }
 
-  updatePayment(modal: any) {
+  updatePayment() {
     this.paymentForm.value['paymentDate'] = this.paymentForm.value['paymentDate'] ? moment(this.paymentForm.value['paymentDate']).format('YYYY-MM-DD') : null;
     this.spinner.show();
     this.financeService.updateFeePayment(this.paymentForm?.value, this.sendNotification).subscribe((data: any) => {
       this.invoice = data?.invoice;
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
       // if (this.sendNotification) {
       //   this.SendPaymentNotification();
       // }

@@ -146,7 +146,7 @@ saveClose() {
     this.bsModalRef.hide();
 }
 
-// save(modal: any) {
+// save() {
 //     this.isFormSubmitted = true;
 //     if (this.schoolForm.invalid) {
 //         return;
@@ -161,7 +161,7 @@ saveClose() {
 //     classroomCall.subscribe(
 //         () => {
 //             this.spinner.hide();
-//             modal.fire();
+//             this.toastr.success('Request has been submitted successfully.','Success');
 //             if (this.isEdit) {
 //                 console.log('in if');
 //                 this.themeHelper.updateListener('update:class', this.classData);
@@ -176,7 +176,7 @@ saveClose() {
 //     );
 // }
 
-save(modal: any) {
+save() {
     this.isFormSubmitted = true;
 
     if (this.schoolForm.controls['address'].value['addressLine1'] == null || this.schoolForm.controls['address'].value['addressLine1'] == '') {
@@ -211,7 +211,7 @@ save(modal: any) {
     this.publicService.addSchool(formData).subscribe((x: any) => {
         this.createDefaultSetup(x.schoolCd);
         //this.spinner.hide();
-        modal.fire();
+        this.toastr.success('Request has been submitted successfully.','Success');
     }, err => {
         this.spinner.hide();
     });

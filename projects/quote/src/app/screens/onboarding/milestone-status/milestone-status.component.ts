@@ -62,7 +62,7 @@ export class MileStoneStatusBoxComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    updateMilestoneStatus(modal: any) {
+    updateMilestoneStatus() {
         if (this.milestoneStatusForm.value['milestoneStatus'] == null || this.milestoneStatusForm.value['milestoneStatus'] == '') {
             this.toastr.error("Please select milestone status");
             return;
@@ -73,11 +73,11 @@ export class MileStoneStatusBoxComponent implements OnInit {
         this.spinner.show();
         this.quoteService.updateMileStoneStatus(params).subscribe(res => {
             this.spinner.hide();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, (error) => {
             console.log(error);
             this.spinner.hide();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         });
     }
 }

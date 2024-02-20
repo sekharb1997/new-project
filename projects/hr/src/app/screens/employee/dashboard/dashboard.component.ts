@@ -12,6 +12,7 @@ import { AddEditLeaveRequestPopupComponent } from '@hr-shared';
 import { FormGroup, FormBuilder } from '@angular/forms';
 import { Images } from "@student-core";
 import { RoleService, UploadService } from 'projects/common/src/lib';
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./dashboard.component.html",
@@ -41,7 +42,8 @@ export class EmployeeDashboardComponent {
         private modalService: BsModalService,
         private formBuilder: FormBuilder,
         private roleService: RoleService,
-        private uploadService: UploadService
+        private uploadService: UploadService,
+        private toastr: ToastrService,
     ) {
         this.createForm();
     }
@@ -262,12 +264,12 @@ export class EmployeeDashboardComponent {
 
     editEmployeeProfile() { }
 
-    deleteEmployeeProfile(modal) {
+    deleteEmployeeProfile() {
         const data: Employee = new Employee();
         data.isActive = "N";
         this.employeeService.update(this.employeeProfileId, data).subscribe((result) => {
             if (result) {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
                 this.router.navigateByUrl("/employee");
             }
         });

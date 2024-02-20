@@ -162,7 +162,7 @@ export class RecordSalaryPaymentComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.recordSalaryPaymentForm.invalid) {
             return;
@@ -188,7 +188,7 @@ export class RecordSalaryPaymentComponent implements OnInit {
         recordSalaryPaymentCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 console.log(error);

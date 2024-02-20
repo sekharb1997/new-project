@@ -120,7 +120,7 @@ export class AddPublisherComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
 
         if (this.pubForm.controls.publisherName.value == null) {
             return false;
@@ -155,7 +155,7 @@ export class AddPublisherComponent implements OnInit {
         this.quoteService.addPublisher(pubForm).subscribe((res: any[]) => {
             this.quoteService.addPendingTextBooksSchool(textbookfollowup).subscribe((res: any[]) => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             }, err => {
                 this.toastr.error(err.error.message, err?.error?.status);
                 this.spinner.hide();

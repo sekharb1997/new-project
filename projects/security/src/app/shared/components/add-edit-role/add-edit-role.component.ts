@@ -115,7 +115,7 @@ export class AddEditRoleComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         // this.isFormSubmitted = true;
         // if (this.applyLeaveRequest) {
         //     this.setEmployeeBasicInfo(this.employeeData);
@@ -131,7 +131,7 @@ export class AddEditRoleComponent implements OnInit {
         //     : this.securityService.addSecurity(securityUserData);
         // leaveRequestCall.subscribe(
         //     () => {
-        //         modal.fire();
+        //         this.toastr.success('Request has been submitted successfully.','Success');
         //     },
         //     (error) => {
         //         if (error.status === 400) {

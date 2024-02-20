@@ -1,4 +1,4 @@
-<form novalidate [formGroup]="feeReceiptForm" (submit)="save(issueSwal, $event)">
+<form novalidate [formGroup]="feeReceiptForm" (submit)="save($event)">
     <div class="modal-header">
         <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Fee Receipt Template</h4>
     </div>

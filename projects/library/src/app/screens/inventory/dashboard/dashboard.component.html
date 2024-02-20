@@ -7,7 +7,7 @@
                 <span>ISBN: {{bookData?.isbn}}</span>
                 <span>Author: {{bookData?.author}}</span>
                 <a [routerLink]="[ '../..','edit',bookId]" class="app-icon-button"><i class="fa fa-pencil"></i>Edit</a>
-                <button type="button" [swal]="deleteSwal" (confirm)="deleteBook(deleteConfirmSwal)"
+                <button type="button" [swal]="deleteSwal" (confirm)="deleteBook()"
                     class="app-icon-button danger"><i class="fa fa-trash"></i>Delete</button>
             </div>
             <div>

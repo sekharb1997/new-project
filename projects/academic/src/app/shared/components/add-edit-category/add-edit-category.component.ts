@@ -6,6 +6,7 @@ import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
 import { DefaultDateOption } from "projects/common/src/public-api";
 import { AssessmentCategory, Degree } from "models";
 import { AssessmentService } from "../../../core/service";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-category.component.html",
@@ -24,7 +25,8 @@ export class AddEditCategoryComponent implements OnInit {
     error: string;
     isEdit: boolean;
 
-    constructor(private formBuilder: FormBuilder, private bsModalRef: BsModalRef, private assessmentService: AssessmentService) {
+    constructor(private formBuilder: FormBuilder, private bsModalRef: BsModalRef, 
+        private assessmentService: AssessmentService,private toastr: ToastrService) {
         this.createForm();
     }
 
@@ -61,7 +63,7 @@ export class AddEditCategoryComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         if (this.categoryForm.invalid) {
             return;
         }
@@ -76,7 +78,7 @@ export class AddEditCategoryComponent implements OnInit {
             : this.assessmentService.addAssessmentCategories(data);
         apiCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 if (error.status === 400) {

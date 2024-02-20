@@ -13,6 +13,7 @@ import { StudentService } from '@student-core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ValidationService } from 'projects/common/src/lib';
 import { BusStop } from 'projects/model/busStop';
+import { ToastrService } from 'ngx-toastr';
 @Component({
     templateUrl: './add-edit-busStop.component.html',
     styleUrls: ['add-edit-busStop.component.scss'],
@@ -41,7 +42,8 @@ export class AddEditBusStopComponent implements OnInit {
         private employeeService: EmployeeService,
         private TransportService: TransportService,
         private studentService: StudentService,
-        private spinner: NgxSpinnerService
+        private spinner: NgxSpinnerService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -78,7 +80,7 @@ export class AddEditBusStopComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.frmBusStop.invalid) { return; }
         this.spinner.show();
@@ -88,11 +90,11 @@ export class AddEditBusStopComponent implements OnInit {
         busStopCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             }
         );
     }

@@ -139,7 +139,7 @@ export class AddEditSalaryStatementComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.salaryStatementForm.invalid) {
             return;
@@ -153,7 +153,7 @@ export class AddEditSalaryStatementComponent implements OnInit {
             : this.salaryStatementService.add(salaryStatementData);
         salaryStatementCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 if (error.status === 400) {

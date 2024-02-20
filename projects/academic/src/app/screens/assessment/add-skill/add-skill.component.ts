@@ -65,7 +65,7 @@ export class AddSkillComponent implements OnInit {
     this.close();
   }
 
-  save(modal: any) {
+  save() {
     this.isFormSubmitted = true;
     if (this.skillForm.invalid) {
       return;
@@ -81,7 +81,8 @@ export class AddSkillComponent implements OnInit {
     formValue.isActive = formValue.isActive ? "Y" : "N";
     this.assessmentService.addAssessmentSkill(formValue).subscribe(
       (res) => {
-        modal.fire();
+        
+        this.toastr.success(`Skill has been added successfully`, 'Success');
         this.spinner.hide();
       },
       (error) => {

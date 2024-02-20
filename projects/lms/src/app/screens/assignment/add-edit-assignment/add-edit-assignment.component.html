@@ -101,7 +101,7 @@
                         </button>
 
 
-                        <button type="button" [swal]="deleteSwal" (confirm)="deleteFile(deleteConfirmSwal,row)"
+                        <button type="button" [swal]="deleteSwal" (confirm)="deleteFile(row)"
                             class="app-icon-button danger">
                             <i class="fa fa-trash"></i> Delete
                         </button>
@@ -113,7 +113,7 @@
     <div class="modal-footer">
         <button type="button" (click)="close()" class="app-btn outline pull-right mr-2"><i
                 class="fa fa-times"></i>&nbsp;Cancel</button>
-        <button type="submit" class="app-btn pull-right" (click)="saveAssignment(issueSwal)"><i class="fa fa-floppy-o"
+        <button type="submit" class="app-btn pull-right" (click)="saveAssignment()"><i class="fa fa-floppy-o"
                 aria-hidden="true"></i>&nbsp;Save</button>
     </div>
 </form>

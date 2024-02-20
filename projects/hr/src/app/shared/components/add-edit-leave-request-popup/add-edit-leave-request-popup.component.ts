@@ -181,7 +181,7 @@ export class AddEditLeaveRequestPopupComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
 
         this.isFormSubmitted = true;
         if (this.applyLeaveRequest) {
@@ -205,7 +205,7 @@ export class AddEditLeaveRequestPopupComponent implements OnInit {
         leaveRequestCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
                 this.themeHelper.updateListener('reload:leave:request');
             },
             (error) => {

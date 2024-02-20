@@ -84,7 +84,7 @@ export class StudentWorkTeacherRemarksComponent implements OnInit {
     }
   }
 
-  unApproveStudentAssignment(modal: any) {
+  unApproveStudentAssignment() {
     this.spinner.show();
     let data = {
       studentAssignmentId: this.selectedStudent.studentAssignmentId
@@ -112,7 +112,7 @@ export class StudentWorkTeacherRemarksComponent implements OnInit {
       });
   }
 
-  updateStudentAssignment(modal: any) {
+  updateStudentAssignment() {
     this.isFormSubmitted = true;
     if (this.teacherRemarkForm.invalid) {
       return;

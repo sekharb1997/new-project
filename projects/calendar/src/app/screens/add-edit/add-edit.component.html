@@ -1,4 +1,4 @@
-<form novalidate [formGroup]="eventForm" (submit)="save(issueSwal)">
+<form novalidate [formGroup]="eventForm" (submit)="save()">
     <div class="modal-header">
         <h4 class="title">{{ isEdit ? "Edit" : "Add" }} {{type == 'event' ? 'Event' : 'Holiday'}}</h4>
     </div>

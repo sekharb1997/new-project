@@ -6,6 +6,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { AttendanceService } from '@attendance-core';
 import { MessageService } from 'projects/common/src/public-api';
 import { RoleService, ThemeHelpersService } from 'projects/common/src/lib';
+import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-employee-mapping',
   templateUrl: './employee-mapping.component.html',
@@ -33,7 +34,8 @@ export class EmployeeMappingComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private messageService: MessageService,
     private roleService: RoleService,
-    private themeHelper: ThemeHelpersService) {
+    private themeHelper: ThemeHelpersService,
+    private toastr: ToastrService) {
   }
 
   ngOnInit(): void {
@@ -127,10 +129,10 @@ export class EmployeeMappingComponent implements OnInit {
     this.teacherMappingEditable = true;
   }
 
-  saveAllEmployeeMapping(modal: any) {
+  saveAllEmployeeMapping() {
     if (this.isAllSelectedTeacher) {
       const selectedTeacherIds = this.employees.map(emp => emp.employeeProfileId);
-      this.employeeMappingApi(selectedTeacherIds, modal);
+      this.employeeMappingApi(selectedTeacherIds);
     }
   }
 
@@ -138,7 +140,7 @@ export class EmployeeMappingComponent implements OnInit {
     this.spinner.show();
     this.attendanceService.deleteEmployeesToShift(this.selectedShift?.shiftId).subscribe((employeeResponse: EmployeeMapping) => {
       this.spinner.hide();
-      // modal.fire();
+      
       this.totalEmployees = 0;
     },
       error => {
@@ -147,13 +149,13 @@ export class EmployeeMappingComponent implements OnInit {
       });
   }
 
-  private employeeMappingApi(selectedTeacherIds, modal: any) {
+  private employeeMappingApi(selectedTeacherIds) {
     this.spinner.show();
     this.attendanceService.mapEmployeesToShift(this.selectedShift?.shiftId, selectedTeacherIds).subscribe((employeeResponse: MappedUnMappedResponse<EmployeeMapping>) => {
       this.spinner.hide();
       this.employeeResponse = employeeResponse;
       this.handleEmplyees(employeeResponse);
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.spinner.hide();

@@ -10,6 +10,7 @@ import { BookDashboardWatingListComponent } from './waiting-list/waiting-list.co
 import { BookDashboardTransactionsComponent } from './transactions/transactions.component';
 import { WaitingListPopupComponent } from '../waiting-list-popup/waiting-list-popup.component';
 import { BookDashboardPurchasesComponent } from './purchases/purchases.component';
+import { ToastrService } from 'ngx-toastr';
 
 
 @Component({
@@ -32,7 +33,8 @@ export class BookDashboardComponent implements OnInit {
     @ViewChild('purchaseHistory', { static: true }) purchaseHistory: BookDashboardPurchasesComponent;
 
     constructor(private activatedRoute: ActivatedRoute, private router: Router,
-        private bookService: BookService, private modalService: BsModalService) {
+        private bookService: BookService, private modalService: BsModalService,
+        private toastr: ToastrService) {
     }
 
     ngOnInit() {
@@ -75,9 +77,9 @@ export class BookDashboardComponent implements OnInit {
         });
     }
 
-    deleteBook(modal: any) {
+    deleteBook() {
         this.bookService.remove(this.bookId).subscribe(x => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             setTimeout(() => {
                 this.router.navigate(['../..'], { relativeTo: this.activatedRoute });
             }, 0);

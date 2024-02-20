@@ -6,6 +6,7 @@ import { FeeHead } from "models";
 import { FinanceService } from "@finance-core";
 import { MessageService } from "projects/common/src/lib";
 import { NgxSpinnerService } from "ngx-spinner";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-fee.component.html",
@@ -23,7 +24,8 @@ export class AddEditFeeComponent implements OnInit {
         private bsModalRef: BsModalRef,
         private spinner: NgxSpinnerService,
         private messageService: MessageService,
-        private financeService: FinanceService) {
+        private financeService: FinanceService,
+        private toastr: ToastrService) {
         this.createForm();
     }
 
@@ -66,7 +68,7 @@ export class AddEditFeeComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         if (this.feeHeadForm.invalid) {
             return;
         }
@@ -82,7 +84,7 @@ export class AddEditFeeComponent implements OnInit {
         feeCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 this.spinner.hide();

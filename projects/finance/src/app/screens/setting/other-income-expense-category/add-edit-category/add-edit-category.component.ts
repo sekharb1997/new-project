@@ -3,6 +3,7 @@ import { BsModalRef } from "ngx-bootstrap/modal";
 import { Subject } from "rxjs";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { FinanceService } from "@finance-core";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-category.component.html",
@@ -18,7 +19,8 @@ export class AddEditCategoryComponent implements OnInit {
 
     constructor(private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
-        private financeService: FinanceService) {
+        private financeService: FinanceService,
+        private toastr: ToastrService) {
         this.createForm();
     }
 
@@ -55,7 +57,7 @@ export class AddEditCategoryComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         if (this.categoryForm.invalid) {
             return;
         }
@@ -70,7 +72,7 @@ export class AddEditCategoryComponent implements OnInit {
         const categoryCall = this.isEdit ? this.financeService.updateOtherIncomeExpenseCategory(data) : this.financeService.addOtherIncomeExpenseCategory(data);
         categoryCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 if (error.status === 400) {

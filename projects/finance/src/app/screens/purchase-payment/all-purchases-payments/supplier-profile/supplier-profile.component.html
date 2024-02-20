@@ -137,7 +137,7 @@
                                             </button>
                                             <button class="btn btn-sm btn-outline-danger" [swal]="deleteSwalContact"
                                                 *ngIf="securityRights('SUPPLIER_CONTACT_DELETE')"
-                                                (confirm)="deleteContact(deleteConfirmSwal, item.contactId)">
+                                                (confirm)="deleteContact( item.contactId)">
                                                 <i class="fa fa-trash-o" aria-hidden="true" title="Delete"></i>
                                             </button>
                                         </ng-container>

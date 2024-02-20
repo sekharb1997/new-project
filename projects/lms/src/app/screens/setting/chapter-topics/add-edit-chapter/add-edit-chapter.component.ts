@@ -7,6 +7,7 @@ import { NgxSpinnerService } from "ngx-spinner";
 import { MessageService } from "../../../../../../../common/src/lib/service";
 import { LmsChaptersClassroomSubjectService } from "../../../../core/service/lms-chapters-classroom-subject.service";
 import { AssessmentService } from '@academic-core';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     selector: 'app-add-edit-chapter',
@@ -40,6 +41,7 @@ export class AddEditChapterComponent implements OnInit {
         private spinner: NgxSpinnerService,
         private messageService: MessageService,
         private assessmentService: AssessmentService,
+        private toastr: ToastrService,
         public options: ModalOptions) {
         const intialData: any = this.options.initialState;
         this.classroomId = intialData?.classroomId;
@@ -95,7 +97,7 @@ export class AddEditChapterComponent implements OnInit {
         this.close();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.chapterForm.invalid) {
             return;
@@ -105,16 +107,16 @@ export class AddEditChapterComponent implements OnInit {
         this.spinner.show();
         if (this.editChapter) {
             formValue.chapterId = this?.editChapter?.chapterId;
-            this.updateChapter(formValue, modal);
+            this.updateChapter(formValue);
         } else {
-            this.addChapter(formValue, modal);
+            this.addChapter(formValue);
         }
     }
 
-    private updateChapter(formValue, modal: any) {
+    private updateChapter(formValue) {
         this.lmsChaptersClassroomSubjectService.updateChapter(formValue).subscribe((shifts: Chapter) => {
             this.spinner.hide();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         },
             error => {
                 this.handleError(error);
@@ -122,11 +124,11 @@ export class AddEditChapterComponent implements OnInit {
             });
     }
 
-    private addChapter(formValue, modal: any) {
+    private addChapter(formValue) {
         console.log("")
         this.lmsChaptersClassroomSubjectService.addChapter(formValue).subscribe((shifts: Chapter) => {
             this.spinner.hide();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         },
             error => {
                 this.handleError(error);

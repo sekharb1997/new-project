@@ -228,9 +228,9 @@ export class TemplateComponent implements OnInit {
       });
   }
 
-    deleteTemplate(modal: any, rowIndex: number, row: any) {
+    deleteTemplate(rowIndex: number, row: any) {
         this.messageService.deleteTemplate(row.id).subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.selectedTemplates.splice(rowIndex, 1);
         });
     }

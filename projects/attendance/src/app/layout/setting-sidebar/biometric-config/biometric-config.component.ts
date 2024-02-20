@@ -7,6 +7,7 @@ import {NgxSpinnerService} from "ngx-spinner";
 import {ProfileType} from "../../../../../../model/enum/ProfileType";
 import {FormArray, FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Subject} from "rxjs";
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'biometric-config',
@@ -37,7 +38,8 @@ export class BiometricConfigComponent implements OnInit {
                 private activatedRoute: ActivatedRoute,
                 private spinner: NgxSpinnerService,
                 private messageService: MessageService,
-                private formBuilder: FormBuilder) {
+                private formBuilder: FormBuilder,
+                private toastr: ToastrService) {
     }
 
     edit() {
@@ -46,7 +48,7 @@ export class BiometricConfigComponent implements OnInit {
         this.initialState = [...this.configs];
     }
 
-    save(modal: any) {
+    save() {
         if (this.configForm.invalid) {
             return;
         }
@@ -62,7 +64,7 @@ export class BiometricConfigComponent implements OnInit {
             this.attendanceService.updateBiometricSetup(this.profileType, formData).subscribe((configs: BiometricConfig[]) => {
                     this.configs = configs;
                     this.spinner.hide();
-                    modal.fire();
+                    this.toastr.success('Request has been submitted successfully.','Success');
                     this.resetFormData();
                     this.isEdit = true;
                     this.isEditMode = false;

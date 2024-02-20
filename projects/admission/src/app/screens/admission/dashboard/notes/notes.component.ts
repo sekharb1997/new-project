@@ -117,9 +117,9 @@ export class AdmissionNotesComponent {
     //     this.addValue = '';
     // }
 
-    delete(modal: any, rowIndex: number, row: any) {
+    delete(rowIndex: number, row: any) {
         this.enquiryNotesService.removeByParams({ noteId: row.noteId }).subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             // this.notesData.splice(rowIndex, 1);
             this.notesData = this.notesData.filter(x => x.noteId !== row.noteId);
         });

@@ -45,7 +45,7 @@ export class ShiftMappingPopupComponent implements OnInit {
     this.bsModalRef.hide();
   }
 
-  onSelect(modal: any) {
+  onSelect() {
     this.selected = modal.selected;
   }
 
@@ -97,7 +97,7 @@ export class ShiftMappingPopupComponent implements OnInit {
     this.bsModalRef.hide();
   }
 
-  save(modal: any) {
+  save() {
     this.spinner.show();
     const selectedShiftIds: number[] = this.nonEditableSelected;
     if (this.selected && Array.isArray(this.selected)) {
@@ -108,7 +108,7 @@ export class ShiftMappingPopupComponent implements OnInit {
     this.deviceService.updateShiftMappingSetup(this.device?.deviceProfileId, selectedShiftIds).subscribe((shiftMapping: ShiftMapping[]) => {
       this.spinner.hide();
       this.selectedShifts = shiftMapping;
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.spinner.hide();

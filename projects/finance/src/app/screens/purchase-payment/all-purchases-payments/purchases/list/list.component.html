@@ -74,7 +74,7 @@
                         <button *ngIf="securityRights('PURCHASES_EDIT')" class="app-icon-button outline" (click)="addEditPurchases(rowIndex)">
                             <i class="fa fa-pencil"></i>
                         </button>
-                        <button type="button" *ngIf="securityRights('PURCHASES_DELETE')" [swal]="deleteSwal" (confirm)="deletePurchses(deleteConfirmSwal, rowIndex, row.purchaseId)"
+                        <button type="button" *ngIf="securityRights('PURCHASES_DELETE')" [swal]="deleteSwal" (confirm)="deletePurchses( rowIndex, row.purchaseId)"
                             class="app-icon-button danger">
                             <i class="fa fa-trash"></i>
                         </button>

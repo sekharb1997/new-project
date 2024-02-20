@@ -134,7 +134,7 @@ export class DigitalDiaryComponent implements OnInit {
     });
   }
 
-  delete(modal, obj){
+  delete( obj){
     
     this.digitalDiaryService.deleteDigitalDiary({digitalDiaryId:obj.digitalDiaryId}).subscribe((res:any) => {
       this.toaster.success(res.response);
@@ -142,7 +142,7 @@ export class DigitalDiaryComponent implements OnInit {
     });
   }
 
-  publishToggle(modal, obj){
+  publishToggle( obj){
     obj.status = (obj.status == "PENDING")?'PUBLISHED':'PENDING';
     this.digitalDiaryService.updateDigitalDiary(obj).subscribe((res) => {
       this.getDigitalDiary();

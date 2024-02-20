@@ -172,7 +172,7 @@ export class StartSprintComponent implements OnInit {
         }
     }
 
-    save(modal: any) {
+    save() {
         this.addHolidays();
         this.isFormSubmitted = true;
         if (this.sprintForm.invalid) {
@@ -208,7 +208,7 @@ export class StartSprintComponent implements OnInit {
         this.progressPathService.startSprint(formValue).subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 this.spinner.hide();

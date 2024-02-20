@@ -7,6 +7,7 @@ import { ExaminationService } from 'projects/academic/src/app/core/service/exami
 import { MessageService } from 'projects/common/src/lib';
 import { Subject } from 'rxjs';
 import { ExaminationScheduleComponent } from '../examination-schedule.component';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-add-edit-test-popup',
@@ -32,7 +33,8 @@ export class AddEditTestPopupComponent implements OnInit {
     private bsModalRef: BsModalRef,
     private examinationService: ExaminationService,
     private spinner: NgxSpinnerService,
-    private messageService: MessageService) { }
+    private messageService: MessageService,
+    private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.initializeTest();
@@ -58,7 +60,7 @@ export class AddEditTestPopupComponent implements OnInit {
     this.close();
   }
 
-  save(modal: any) {
+  save() {
     this.isFormSubmitted = true;
     if (this.testForm.invalid) {
       return;
@@ -66,16 +68,17 @@ export class AddEditTestPopupComponent implements OnInit {
     const formValue = this.testForm.value;
     this.spinner.show();
     if (this.test?.testId) {
-      this.updateTest(formValue, modal);
+      this.updateTest(formValue);
     } else {
-      this.addTest(formValue, modal);
+      this.addTest(formValue);
     }
   }
 
-  private updateTest(formValue: Test, modal: any) {
+  private updateTest(formValue: Test) {
     this.examinationService.updateTest(formValue).subscribe((test: Test) => {
       this.spinner.hide();
-      modal.fire();
+      
+      this.toastr.success(`Test has been updated successfully.`, 'Success');
     },
       error => {
         this.handleError(error);
@@ -83,10 +86,11 @@ export class AddEditTestPopupComponent implements OnInit {
       });
   }
 
-  private addTest(formValue: Test, modal: any) {
+  private addTest(formValue: Test) {
     this.examinationService.addTest(formValue).subscribe((test: Test) => {
       this.spinner.hide();
-      modal.fire();
+      
+      this.toastr.success(`Test has been updated successfully.`, 'Success');
     },
       error => {
         this.handleError(error);

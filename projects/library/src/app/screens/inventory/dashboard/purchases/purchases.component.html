@@ -41,7 +41,7 @@
                         <div class="d-inline-flex">
                             <button class="btn app-btn small outline" (click)="editPurchase(row)">Edit</button>
                             <button type="button" class="btn app-btn small outline-danger" [swal]="deleteSwal"
-                                (confirm)="deletePurchase(deleteConfirmSwal,row)">Delete</button>
+                                (confirm)="deletePurchase(row)">Delete</button>
                         </div>
                     </ng-template>
                 </ngx-datatable-column>

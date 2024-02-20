@@ -50,7 +50,7 @@ export class HouseNameBoxComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    updateHouseName(modal: any) {
+    updateHouseName() {
         if (this.houseNameForm.value['house'] == null || this.houseNameForm.value['house'] == '') {
             this.toastr.error("Please select house name");
             return;
@@ -64,11 +64,11 @@ export class HouseNameBoxComponent implements OnInit {
         this.spinner.show();
         this.financeService.updateStudentHouseMapping(params).subscribe(res => {
             this.spinner.hide();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, (error) => {
             console.log(error);
             this.spinner.hide();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         });
     }
 }

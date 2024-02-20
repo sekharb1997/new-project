@@ -10,6 +10,7 @@ import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { RoleService } from 'projects/common/src/lib';
 import { ClasswiseSubjectQuickSetupComponent } from '../quick-setup/quick-setup-popup.component';
 import { CopySubjectSetupComponent } from '../copy-subject-setup/copy-subject-setup.component';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     templateUrl: './list.component.html',
@@ -24,7 +25,8 @@ export class SubjectTeacherMappingListComponent implements OnInit {
         private academicService: AcademicSubjectsClassroomService,
         private modalService: BsModalService,
         private activedRoute: ActivatedRoute,
-        private roleService: RoleService) {
+        private roleService: RoleService,
+        private toastr: ToastrService) {
     }
     loading: boolean;
     subjectTeacherModalRef: BsModalRef;
@@ -117,12 +119,12 @@ export class SubjectTeacherMappingListComponent implements OnInit {
         });
     }
 
-    delete(modal: any, id: number) {
+    delete(id: number) {
         this.loading = true;
         this.academicService.removeByParams({ classroomSubjectId: id }).subscribe(
             (deleteRes) => {
                 this.loading = false;
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
                 this.getData(this.classroomId);
             },
             () => (this.loading = false)

@@ -99,7 +99,7 @@ export class AddEditBusProfleComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
 
         if (this.frmBusStop.invalid) { return; }
@@ -111,11 +111,11 @@ export class AddEditBusProfleComponent implements OnInit {
         busStopCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             }
         );
     }

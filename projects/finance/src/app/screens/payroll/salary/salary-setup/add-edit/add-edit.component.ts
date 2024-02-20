@@ -4,6 +4,7 @@ import { SalaryComponentService, SalarySetupService } from '@finance-core';
 import { SalaryComponent, SalarySetup } from 'models';
 import { BsDatepickerConfig } from 'ngx-bootstrap/datepicker';
 import { BsModalRef } from 'ngx-bootstrap/modal';
+import { ToastrService } from 'ngx-toastr';
 import { DateUtility, DefaultDateOption } from "projects/common/src/public-api";
 import { Subject } from 'rxjs';
 
@@ -26,7 +27,7 @@ export class AddEditSalarySetupComponent implements OnInit {
     componentData: SalaryComponent[];
 
     constructor(private salarySetupService: SalarySetupService, private formBuilder: FormBuilder,
-        private bsModalRef: BsModalRef, private salaryComponentService: SalaryComponentService) {
+        private bsModalRef: BsModalRef, private salaryComponentService: SalaryComponentService,private toastr: ToastrService) {
         this.createForm();
         this.getSalaryComponent();
     }
@@ -94,7 +95,7 @@ export class AddEditSalarySetupComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.salarySetupForm.invalid) {
             return;
@@ -109,7 +110,7 @@ export class AddEditSalarySetupComponent implements OnInit {
             : this.salarySetupService.add(salarySetupData);
         salarySetupCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 if (error.status === 400) {

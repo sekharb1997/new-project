@@ -73,7 +73,7 @@ export class TripConfigurationComponent implements OnInit {
     console.log(this.trips)
   }
 
-  deleteBusTrip(modal: any, index: number, tripId: number) {
+  deleteBusTrip(index: number, tripId: number) {
     this.loading = true;
     this.transportService.deleteBustrip(tripId).subscribe(
       () => {
@@ -140,7 +140,7 @@ export class TripConfigurationComponent implements OnInit {
 
   }
 
-  delete(modal: any, index: number, busTripScheduleId: number) {
+  delete(index: number, busTripScheduleId: number) {
     this.loading = true;
     this.transportService.deleteBusMaintenance(busTripScheduleId).subscribe(
       () => {

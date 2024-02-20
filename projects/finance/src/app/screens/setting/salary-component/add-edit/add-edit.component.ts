@@ -5,6 +5,7 @@ import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { SalaryComponent } from "models";
 import { NgxSpinnerService } from 'ngx-spinner';
 import { SalaryComponentService } from '@finance-core';
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit.component.html",
@@ -24,7 +25,8 @@ export class AddEditSalaryComponent implements OnInit {
 
     constructor(
         private salaryComponentService: SalaryComponentService,
-        private bsModalRef: BsModalRef, private formBuilder: FormBuilder, private spinner: NgxSpinnerService
+        private bsModalRef: BsModalRef, private formBuilder: FormBuilder, private spinner: NgxSpinnerService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -69,7 +71,7 @@ export class AddEditSalaryComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.salaryComponentForm.invalid) {
             return;
@@ -83,7 +85,7 @@ export class AddEditSalaryComponent implements OnInit {
         salaryRequestCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 this.spinner.hide();

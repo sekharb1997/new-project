@@ -5,6 +5,7 @@ import { BsModalRef } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subject } from 'rxjs';
 import { DocumentTemplateSetupService } from '../../../core/service/document-template-setup.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-add-edit-document-template',
@@ -22,7 +23,8 @@ export class AddEditDocumentTemplateComponent implements OnInit {
     private bsModalRef: BsModalRef,
     private documentTemplateSetupService: DocumentTemplateSetupService,
     private formBuilder: FormBuilder,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private toastr: ToastrService
   ) {
     this.createForm();
   }
@@ -64,7 +66,7 @@ export class AddEditDocumentTemplateComponent implements OnInit {
     this.bsModalRef.hide();
   }
 
-  updateTemplate(modal: any) {
+  updateTemplate() {
     this.isFormSubmitted = true;
     if (this.templateForm?.invalid) {
       return;
@@ -73,7 +75,7 @@ export class AddEditDocumentTemplateComponent implements OnInit {
     const payload = { ...this.templateForm.value, displayName: this.template.displayName };
     this.documentTemplateSetupService.updateDocumentTemplate(payload).subscribe((data) => {
       this.spinner.hide();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     }, err => {
       this.spinner.hide();
     });

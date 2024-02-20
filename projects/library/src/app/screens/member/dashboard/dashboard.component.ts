@@ -10,6 +10,7 @@ import { MemberDashboardOverviewComponent } from './overview/overview.component'
 import { MemberDashboardPunchComponent } from './punch/punch.component';
 import { MemberDashboardSubscriptionComponent } from './subscription/subscription.component';
 import { MemberDashboardTransactionsComponent } from './transactions/transactions.component';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     templateUrl: './dashboard.component.html',
@@ -42,7 +43,7 @@ export class MemberDashboardComponent implements OnInit {
 
 
     constructor(private activatedRoute: ActivatedRoute, private router: Router,
-        private memberService: MemberService, private modalService: BsModalService) {
+        private memberService: MemberService, private modalService: BsModalService,private toastr: ToastrService) {
     }
 
     ngOnInit() {
@@ -127,9 +128,9 @@ export class MemberDashboardComponent implements OnInit {
         });
     }
 
-    deleteMember(modal: any) {
+    deleteMember() {
         this.memberService.remove(this.memberId).subscribe(x => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             setTimeout(() => {
                 this.router.navigate(['../..'], { relativeTo: this.activatedRoute });
             }, 0);

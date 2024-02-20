@@ -5,6 +5,7 @@ import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ReportCardSetupService } from '../../../core/service/report-card-setup.service';
 import { ReportCardSetup, TemplateData } from 'projects/model/report-card';
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit.component.html",
@@ -22,7 +23,9 @@ export class AddEditReportCardSetupComponent implements OnInit {
 
     constructor(
         private reportCardSetupService: ReportCardSetupService,
-        private bsModalRef: BsModalRef, private formBuilder: FormBuilder, private spinner: NgxSpinnerService
+        private bsModalRef: BsModalRef, private formBuilder: FormBuilder, 
+        private spinner: NgxSpinnerService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -103,7 +106,7 @@ export class AddEditReportCardSetupComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.reportCardSetupForm.invalid) {
             return;
@@ -118,7 +121,8 @@ export class AddEditReportCardSetupComponent implements OnInit {
         reportCardRequestCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                
+                this.toastr.success(`Request has been ${this.isEdit ? 'edited' : 'added'} successfully.`, 'Success');
             },
             (error) => {
                 this.spinner.hide();

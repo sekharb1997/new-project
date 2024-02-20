@@ -7,6 +7,7 @@ import { DefaultDateOption, MessageService } from "projects/common/src/public-ap
 import { Classroom, Course, Degree, Department } from "models";
 import { SchoolService } from "../../../core/service";
 import { NgxSpinnerService } from "ngx-spinner";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-degree.component.html",
@@ -37,7 +38,8 @@ export class AddEditDegreeComponent implements OnInit {
         private bsModalRef: BsModalRef,
         private schoolService: SchoolService,
         private messageService: MessageService,
-        private spinner: NgxSpinnerService) {
+        private spinner: NgxSpinnerService,
+        private toastr: ToastrService) {
         this.createForm();
     }
 
@@ -75,7 +77,7 @@ export class AddEditDegreeComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         if (this.degreeForm.invalid) {
             return;
         }
@@ -90,7 +92,7 @@ export class AddEditDegreeComponent implements OnInit {
         classroomCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 this.spinner.hide();

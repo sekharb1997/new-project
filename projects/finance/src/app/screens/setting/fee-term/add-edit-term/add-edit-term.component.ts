@@ -6,6 +6,7 @@ import { FeeHead, TermsList } from "models";
 import { FinanceService } from "@finance-core";
 import { MessageService, ThemeHelpersService } from "projects/common/src/lib";
 import { NgxSpinnerService } from "ngx-spinner";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-term.component.html",
@@ -26,7 +27,8 @@ export class AddEditTermComponent implements OnInit {
     constructor(private formBuilder: FormBuilder, private bsModalRef: BsModalRef,
         private financeService: FinanceService, private themeHelper: ThemeHelpersService,
         private messageService: MessageService,
-        private spinner: NgxSpinnerService) {
+        private spinner: NgxSpinnerService,
+        private toastr: ToastrService) {
         this.createForm();
     }
 
@@ -74,7 +76,7 @@ export class AddEditTermComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         if(this.feeData?.transportFlag == 'Y') {
             if(this.frmTerm.value['splitPercentatge'] == null || this.frmTerm.value['splitPercentatge'] == '') {
                 this.isSplit = true;
@@ -97,7 +99,7 @@ export class AddEditTermComponent implements OnInit {
             (res) => {
                 this.spinner.hide();
                this.themeHelper.updateListener('update:terms', res);
-                modal.fire();
+               this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 this.spinner.hide();

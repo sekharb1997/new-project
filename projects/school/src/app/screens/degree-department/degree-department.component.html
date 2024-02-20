@@ -47,7 +47,7 @@
                                         </li>
                                         <li *ngIf="securityRights('CLASSROOM_SETUP_DELETE')">
                                             <button type="button" [swal]="deleteSwal"
-                                                (confirm)="delete(deleteConfirmSwal, 'degree', item)"
+                                                (confirm)="delete( 'degree', item)"
                                                 class="dropdown-item app-icon-button danger">
                                                 <i class="fa fa-trash"></i> Delete
                                             </button>
@@ -99,7 +99,7 @@
                                                     </li>
                                                     <li>
                                                         <button type="button" [swal]="deleteSwal"
-                                                            (confirm)="delete(deleteConfirmSwal, 'department', item)"
+                                                            (confirm)="delete( 'department', item)"
                                                             class="dropdown-item app-icon-button danger">
                                                             <i class="fa fa-trash"></i> Delete
                                                         </button>
@@ -136,7 +136,7 @@
                                                     </li>
                                                     <li>
                                                         <button type="button" [swal]="deleteSwal"
-                                                            (confirm)="delete(deleteConfirmSwal, 'year', item)"
+                                                            (confirm)="delete( 'year', item)"
                                                             class="dropdown-item app-icon-button danger">
                                                             <i class="fa fa-trash"></i> Delete
                                                         </button>
@@ -171,7 +171,7 @@
                                                     </li>
                                                     <li>
                                                         <button type="button" [swal]="deleteSwal" (confirm)="
-                                                                delete(deleteConfirmSwal, 'section', selectedCourse.classroomsList[i])
+                                                                delete( 'section', selectedCourse.classroomsList[i])
                                                             " class="dropdown-item app-icon-button danger">
                                                             <i class="fa fa-trash"></i> Delete
                                                         </button>

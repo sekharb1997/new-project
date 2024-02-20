@@ -4,6 +4,7 @@ import { Subject } from "rxjs";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { SchoolSubject } from "models";
 import { SubjectSetupService } from "@academic-core";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-popup.component.html",
@@ -24,6 +25,7 @@ export class AddEditSubjectSetupComponent implements OnInit {
         private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
         private subjectSetupService: SubjectSetupService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -59,7 +61,7 @@ export class AddEditSubjectSetupComponent implements OnInit {
         this.close();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.frmSubjectSetup.invalid) {
             return;
@@ -73,7 +75,7 @@ export class AddEditSubjectSetupComponent implements OnInit {
             ? this.subjectSetupService.update(null, subjectSetup)
             : this.subjectSetupService.add(subjectSetup);
         feedbackRequestCall.subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, (error) => {
             if (error.status === 400) {
                 this.error = error.message;

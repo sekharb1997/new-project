@@ -144,9 +144,9 @@ export class OtherExpenseIncomeListComponent implements OnInit {
         this.filterExpenseIncome();
     }
 
-    deleteOtherExpenseIncome(modal: any, rowIndex: number, otherIncomeExpenseId: number) {
+    deleteOtherExpenseIncome(rowIndex: number, otherIncomeExpenseId: number) {
         this.otherExpenseIncomeService.removeByParams({ otherIncomeExpenseId: otherIncomeExpenseId }).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.listData.splice(rowIndex, 1);
         });
     }

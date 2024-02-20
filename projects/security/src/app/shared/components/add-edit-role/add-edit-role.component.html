@@ -1,4 +1,4 @@
-<form novalidate [formGroup]="frmLeaveRequest" (submit)="save(issueSwal)">
+<form novalidate [formGroup]="frmLeaveRequest" (submit)="save()">
     <div class="modal-header">
         <h4 class="title">{{ isEdit ? "Edit" : "Add" }} Role</h4>
         <button type="button" class="close pull-right" aria-label="Close" (click)="close()">

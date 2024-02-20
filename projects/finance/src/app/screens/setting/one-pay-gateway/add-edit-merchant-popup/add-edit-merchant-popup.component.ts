@@ -4,6 +4,7 @@ import { Subject } from "rxjs";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { PaymentGateway, FeeHead } from "models";
 import { FinanceService } from "@finance-core";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-merchant-popup.component.html",
@@ -22,7 +23,8 @@ export class AddEditMerchantPopupComponent implements OnInit {
     constructor(
         private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
-        private financeService: FinanceService
+        private financeService: FinanceService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -57,7 +59,7 @@ export class AddEditMerchantPopupComponent implements OnInit {
     }
 
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.frmRequest.invalid) {
             return;
@@ -70,7 +72,7 @@ export class AddEditMerchantPopupComponent implements OnInit {
             ? this.financeService.updateMerchant(formValue)
             : this.financeService.saveMerchant(formValue);
         feedbackRequestCall.subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, (error) => {
             if (error.status === 400) {
                 this.error = error.message;

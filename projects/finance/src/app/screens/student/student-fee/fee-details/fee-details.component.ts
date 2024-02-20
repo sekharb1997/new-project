@@ -183,11 +183,11 @@ export class FeeDetailsComponent implements OnInit {
     });
   }
 
-  deleteStudentFee(modal: any, rowIndex: number, feeItem: FeeItem) {
+  deleteStudentFee(rowIndex: number, feeItem: FeeItem) {
     this.spinner.show();
     this.financeService.deleteStudentFee(feeItem?.studentFeeId).subscribe((fee: any) => {
       this.spinner.hide();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
       this.getStudentOutstandingFees();
     },
       error => {

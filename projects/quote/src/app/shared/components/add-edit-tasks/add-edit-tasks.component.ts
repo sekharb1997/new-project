@@ -7,6 +7,7 @@ import { NgxSpinnerService } from "ngx-spinner";
 import { DefaultDateOption, MessageService, ThemeHelpersService } from "projects/common/src/public-api";
 import { Subject } from 'rxjs/internal/Subject';
 import { ProgressPathService } from 'projects/progress-path/src/app/core/service/progress-path.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-add-edit-tasks',
@@ -37,7 +38,8 @@ export class AddEditTasksComponent implements OnInit {
     private quoteService: QuoteService,
     private spinner: NgxSpinnerService,
     public themeHelper: ThemeHelpersService,
-    private progressPathService: ProgressPathService
+    private progressPathService: ProgressPathService,
+    private toastr: ToastrService
   ) { }
 
   ngOnInit(): void {
@@ -85,7 +87,7 @@ export class AddEditTasksComponent implements OnInit {
 
   // }
 
-  save(modal: any) {
+  save() {
     this.isFormSubmitted = true;
     if (this.taskForm.invalid) {
       return;
@@ -96,7 +98,7 @@ export class AddEditTasksComponent implements OnInit {
     classroomCall.subscribe(
       () => {
         this.spinner.hide();
-        modal.fire();
+        this.toastr.success('Request has been submitted successfully.','Success');
         this.themeHelper.updateListener('updategetTask', this.mileTasks);
         // if (this.isEdit) {
         //     console.log('in if');

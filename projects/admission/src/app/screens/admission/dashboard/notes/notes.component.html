@@ -44,7 +44,7 @@
                                     <i class="fa fa-pencil"></i>
                                 </button>
                                 <button type="button" *ngIf="securityRights('ENQUIRY_NOTE_DELETE')" [swal]="deleteSwal"
-                                    (confirm)="delete(deleteConfirmSwal, rowIndex, row)" class="app-icon-button danger">
+                                    (confirm)="delete( rowIndex, row)" class="app-icon-button danger">
                                     <i class="fa fa-trash"></i>
                                 </button>
                             </ng-template>

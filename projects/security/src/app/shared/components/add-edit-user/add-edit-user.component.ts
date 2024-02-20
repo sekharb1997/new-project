@@ -12,6 +12,7 @@ import Swal from 'sweetalert2';
 import { StudentService } from '@student-core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ValidationService } from 'projects/common/src/lib';
+import { ToastrService } from 'ngx-toastr';
 @Component({
     templateUrl: './add-edit-user.component.html',
     styleUrls: ['add-edit-user.component.scss'],
@@ -56,7 +57,8 @@ export class AddEditUserComponent implements OnInit {
         private employeeService: EmployeeService,
         private securityService: SecurityService,
         private studentService: StudentService,
-        private spinner: NgxSpinnerService
+        private spinner: NgxSpinnerService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -207,7 +209,7 @@ export class AddEditUserComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         console.log(this.frmLeaveRequest);
         if(this.frmLeaveRequest.controls['username'].value == null || this.frmLeaveRequest.controls['username'].value == '') {
             this.isUserName = true;
@@ -244,11 +246,11 @@ export class AddEditUserComponent implements OnInit {
         leaveRequestCall.subscribe(
             () => {
                 this.spinner.hide();
-               modal.fire();
+               this.toastr.success('Request has been submitted successfully.','Success');
             },
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
                 // if (error.status === 406) {
                 //     Swal.fire({
                 //         title: 'Error!',

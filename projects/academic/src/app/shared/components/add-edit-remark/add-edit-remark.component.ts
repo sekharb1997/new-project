@@ -3,6 +3,7 @@ import { BsModalRef } from "ngx-bootstrap/modal";
 import { Subject } from "rxjs";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { RemarksService } from "../../../core/service";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-remark.component.html",
@@ -15,7 +16,9 @@ export class AddEditRemarkComponent implements OnInit {
     error: string;
     isEdit: boolean;
 
-    constructor(private formBuilder: FormBuilder, private bsModalRef: BsModalRef, private remarksService: RemarksService) {
+    constructor(private formBuilder: FormBuilder, private bsModalRef: BsModalRef, 
+        private remarksService: RemarksService,
+        private toastr: ToastrService) {
         this.createForm();
     }
 
@@ -53,7 +56,7 @@ export class AddEditRemarkComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.remarkForm.invalid) {
             return;
@@ -66,7 +69,7 @@ export class AddEditRemarkComponent implements OnInit {
         const apiCall = this.isEdit ? this.remarksService.updateTeacherRemarkSetup(data) : this.remarksService.addTeacherRemarkSetup(data);
         apiCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 if (error.status === 400) {

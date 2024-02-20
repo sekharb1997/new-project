@@ -9,6 +9,7 @@ import { Student, FeedBackRequest } from "models";
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { AddEditFeedbackPopupComponent } from './add-edit-popup/add-edit-popup.component';
 import { RoleService } from "projects/common/src/lib";
+import { ToastrService } from "ngx-toastr";
 @Component({
     templateUrl: "./feedback.component.html",
     styleUrls: ["feedback.component.scss"],
@@ -39,7 +40,8 @@ export class StudentFeedbackComponent {
         private spinner: NgxSpinnerService,
         private studentService: StudentService,
         private modalService: BsModalService,
-        private roleService: RoleService
+        private roleService: RoleService,
+        private toastr: ToastrService
     ) {
     }
 
@@ -81,12 +83,12 @@ export class StudentFeedbackComponent {
         });
     }
 
-    deleteLeaveRequest(modal: any, index: number, feedbackId: number) {
+    deleteLeaveRequest(index: number, feedbackId: number) {
         this.loading = true;
         this.studentService.deleteFeedback(feedbackId).subscribe(
             (deleteRes) => {
                 this.loading = false;
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
                 this.getStudentFeedback();
             },
             () => (this.loading = false)

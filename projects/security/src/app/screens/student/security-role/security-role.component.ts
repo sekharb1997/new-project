@@ -54,10 +54,10 @@ export class SecurityRoleComponent implements OnInit {
     this.editable = false;
   }
 
-  delete(modal: any, role: SecurityRole, forceDeleteInd?: any) {
+  delete(role: SecurityRole, forceDeleteInd?: any) {
     this.spinner.show();
     this.roleService.deleteRole(role?.roleName, forceDeleteInd).subscribe((role: SecurityRole) => {
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
       if (forceDeleteInd) {
         this.modalRef.hide();
       }

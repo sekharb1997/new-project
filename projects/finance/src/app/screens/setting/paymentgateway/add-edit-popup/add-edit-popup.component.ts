@@ -4,6 +4,7 @@ import { Subject } from "rxjs";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { PaymentGateway, FeeHead } from "models";
 import { FinanceService } from "@finance-core";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-popup.component.html",
@@ -24,7 +25,8 @@ export class AddEditPayGatewayPopupComponent implements OnInit {
     constructor(
         private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
-        private financeService: FinanceService
+        private financeService: FinanceService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -80,7 +82,7 @@ export class AddEditPayGatewayPopupComponent implements OnInit {
     }
 
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         console.log(this.frmRequest)
         if (this.frmRequest.invalid) {
@@ -94,7 +96,7 @@ export class AddEditPayGatewayPopupComponent implements OnInit {
             ? this.financeService.updatePaymentGateway(paymentGatewayRequestData)
             : this.financeService.addPaymentGateway(paymentGatewayRequestData);
         feedbackRequestCall.subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, (error) => {
             if (error.status === 400) {
                 this.error = error.message;

@@ -89,7 +89,7 @@ export class DraftAssignmentDetailComponent implements OnInit {
 
   }
 
-  deleteFile(modal: any, file: FileDocument) {
+  deleteFile(file: FileDocument) {
     const data = {
       classroomId: this.selectedAssignment.classroomId,
       subjectId: this.selectedAssignment.subjectId,

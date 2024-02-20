@@ -9,6 +9,7 @@ import { Subject } from 'rxjs';
 import * as moment from 'moment';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { GeneratePayrollService } from '../../../core/service/generate-payroll.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     templateUrl: './payroll-month.component.html',
@@ -34,7 +35,7 @@ export class PayrollMonthComponent implements OnInit {
     error: string;
     componentData: String[];
 
-    constructor(private generatePayrollService: GeneratePayrollService, private formBuilder: FormBuilder, private bsModalRef: BsModalRef, private spinner: NgxSpinnerService) {
+    constructor(private generatePayrollService: GeneratePayrollService, private formBuilder: FormBuilder, private bsModalRef: BsModalRef, private spinner: NgxSpinnerService,private toastr: ToastrService) {
         this.createForm();
     }
 
@@ -73,7 +74,7 @@ export class PayrollMonthComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.payrollMonthForm.invalid) {
             return;
@@ -87,7 +88,7 @@ export class PayrollMonthComponent implements OnInit {
         payrollGenerateCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 console.log(error);

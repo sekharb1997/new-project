@@ -8,6 +8,7 @@ import {MessageService, ThemeHelpersService} from "../../../../../../../common/s
 import {NgxSpinnerService} from "ngx-spinner";
 import {LmsChaptersClassroomSubjectService} from "../../../../core/service/lms-chapters-classroom-subject.service";
 import { AssessmentService } from '@academic-core';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-add-edit-topic',
@@ -41,7 +42,8 @@ export class AddEditTopicComponent  {
         private spinner: NgxSpinnerService,
         private messageService: MessageService,
         private assessmentService: AssessmentService,
-        public options: ModalOptions) {
+        public options: ModalOptions,
+        private toastr: ToastrService) {
 
         const intialData: any = this.options.initialState;
         this.chapter = intialData?.chapter;
@@ -98,7 +100,7 @@ export class AddEditTopicComponent  {
         this.close();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.chapterForm.invalid) {
             return;
@@ -109,18 +111,18 @@ export class AddEditTopicComponent  {
         if (this.editTopic) {
             formValue.chapterId = this.editTopic?.chapterId;
             formValue.topicId = this.editTopic?.topicId;
-            this.updateTopic(formValue, modal);
+            this.updateTopic(formValue);
         } else {
             formValue.chapterId = this.chapterId;
-            this.addTopic(formValue, modal);
+            this.addTopic(formValue);
         }
     }
 
-    private updateTopic(formValue, modal: any) {
+    private updateTopic(formValue) {
 
         this.lmsChaptersClassroomSubjectService.updateTopic(formValue).subscribe((shifts: Topic) => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             error => {
                 this.handleError(error);
@@ -128,11 +130,11 @@ export class AddEditTopicComponent  {
             });
     }
 
-    private addTopic(formValue, modal: any) {
+    private addTopic(formValue) {
         console.log("")
         this.lmsChaptersClassroomSubjectService.addTopic(formValue).subscribe((shifts: Chapter) => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             error => {
                 this.handleError(error);

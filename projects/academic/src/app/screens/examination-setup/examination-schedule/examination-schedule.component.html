@@ -23,7 +23,7 @@
                 </div>
                 <div class="col-2" style="float: right;">
                   <button class="app-btn outline" [swal]="deleteTestSwal"
-                  (confirm)="deleteTest(deleteTestConfirmSwal, test)">Delete Test</button>
+                  (confirm)="deleteTest(test)">Delete Test</button>
                 </div>
               </div>
             </div>
@@ -73,7 +73,7 @@
               <button class="app-icon-button outline" (click)="editSchedule(schedule)">
                 <i class="fa fa-pencil"></i>
               </button>
-              <button type="button" [swal]="deleteSwal" (confirm)="deleteSchedule(deleteConfirmSwal, schedule?.id)"
+              <button type="button" [swal]="deleteSwal" (confirm)="deleteSchedule( schedule?.id)"
                 class="app-icon-button danger">
                 <i class="fa fa-trash"></i>
               </button>

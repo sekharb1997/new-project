@@ -37,7 +37,7 @@
                     <button
                         type="button"
                         [swal]="deleteSwal"
-                        (confirm)="delete(deleteConfirmSwal, true, selectedCourse)"
+                        (confirm)="delete( true, selectedCourse)"
                         class="app-icon-button danger"
                     >
                         <i class="fa fa-trash"></i> Delete
@@ -70,7 +70,7 @@
                                         </li>
                                         <!-- <li *ngIf="securityRights('FEE_HEAD SETUP_DELETE')">
                                             <button type="button" [swal]="deleteSwal"
-                                                (confirm)="delete(deleteConfirmSwal, true, item)"
+                                                (confirm)="delete( true, item)"
                                                 class="dropdown-item app-icon-button danger">
                                                 <i class="fa fa-trash"></i> Delete
                                             </button>
@@ -113,7 +113,7 @@
                                                     </li>
                                                     <!-- <li>
                                                         <button type="button" [swal]="deleteSwal"
-                                                            (confirm)="delete(deleteConfirmSwal, false, selectedFees.termsList[i])"
+                                                            (confirm)="delete( false, selectedFees.termsList[i])"
                                                             class="dropdown-item app-icon-button danger">
                                                             <i class="fa fa-trash"></i> Delete
                                                         </button>

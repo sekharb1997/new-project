@@ -118,7 +118,7 @@ export class CourseCreationComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.classroomForm.invalid) {
             return;
@@ -135,7 +135,7 @@ export class CourseCreationComponent implements OnInit {
         classroomCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 this.spinner.hide();

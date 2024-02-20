@@ -124,7 +124,7 @@ export class AddEditFeeSetupPopupComponent implements OnInit {
     }
   }
 
-  save(modal: any) {
+  save() {
     this.isFormSubmitted = true;
     if (this.feeSetupForm.value['classroomId'] == null || this.feeSetupForm.value['classroomId'] == '') {
       this.isClassSection = true;
@@ -158,16 +158,16 @@ export class AddEditFeeSetupPopupComponent implements OnInit {
     
     this.spinner.show();
     if (this.feeSetup?.feeSetupId) {
-      this.updateFeeSetup(formValue, modal);
+      this.updateFeeSetup(formValue);
     } else {
-      this.addFeeSetup(formValue, modal);
+      this.addFeeSetup(formValue);
     }
   }
 
-  private updateFeeSetup(formValue, modal: any) {
+  private updateFeeSetup(formValue) {
     this.feeSetupService.updateFeeSetup(formValue).subscribe((data: FeeItemSetup) => {
       this.spinner.hide();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.spinner.hide();
@@ -183,10 +183,10 @@ export class AddEditFeeSetupPopupComponent implements OnInit {
     }
   }
 
-  private addFeeSetup(formValue: FeeItemSetup, modal: any) {
+  private addFeeSetup(formValue: FeeItemSetup) {
     this.feeSetupService.addFeeSetup([formValue]).subscribe((data: FeeItemSetup) => {
       this.spinner.hide();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.spinner.hide();

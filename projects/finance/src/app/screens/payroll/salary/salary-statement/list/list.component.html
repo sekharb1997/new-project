@@ -82,7 +82,7 @@
                                                 <i class="fa fa-pencil"></i>
                                             </button>
                                             <button *ngIf="securityRights('EMPLOYEE SALARY_STATEMENT_DELETE')" type="button" [swal]="deleteSwal"
-                                                (confirm)="deleteSalaryStatement(deleteConfirmSwal, rowIndex, i, group)"
+                                                (confirm)="deleteSalaryStatement( rowIndex, i, group)"
                                                 class="app-icon-button danger">
                                                 <i class="fa fa-trash"></i>
                                             </button>

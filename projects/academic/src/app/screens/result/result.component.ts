@@ -3,6 +3,7 @@ import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
 import { RoleService } from "projects/common/src/lib";
 import { RemarksService, ResultService } from "../../core/service";
 import { AddEditRemarkComponent, AddEditResultComponent } from "../../shared/components";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./result.component.html",
@@ -14,7 +15,9 @@ export class ResultComponent implements OnInit {
     showNote = true;
     showInactive = false;
 
-    constructor(private modalService: BsModalService, private resultService: ResultService, private roleService: RoleService) {}
+    constructor(private modalService: BsModalService, private resultService: ResultService, 
+        private roleService: RoleService,
+        private toastr: ToastrService) {}
 
     ngOnInit() {
         this.getResultData();
@@ -52,12 +55,12 @@ export class ResultComponent implements OnInit {
         });
     }
 
-    deleteResult(modal, index, id) {
+    deleteResult( index, id) {
         const data = {
             studentResultSetupId: id,
         };
         this.resultService.deleteStudentResultSetup(data).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.getResultData();
         });
     }

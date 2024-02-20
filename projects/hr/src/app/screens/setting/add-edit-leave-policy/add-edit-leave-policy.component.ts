@@ -7,6 +7,7 @@ import { LeavePolicy, LookupCategory } from "models";
 import { LookupService } from 'projects/common/src/public-api';
 import { BsDatepickerConfig, BsDatepickerViewMode } from "ngx-bootstrap/datepicker";
 import * as moment from 'moment';
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-leave-policy.component.html",
@@ -40,7 +41,8 @@ export class AddEditLeavePolicyComponent implements OnInit {
         private leaveService: LeaveService,
         private bsModalRef: BsModalRef,
         private lookupService: LookupService,
-        private formBuilder: FormBuilder
+        private formBuilder: FormBuilder,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -126,7 +128,7 @@ export class AddEditLeavePolicyComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.frmLeavePolicy.invalid) {
             return;
@@ -143,7 +145,7 @@ export class AddEditLeavePolicyComponent implements OnInit {
             : this.leaveService.addLeavePolicy(policyValue);
         leaveRequestCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 if (error.status === 400) {

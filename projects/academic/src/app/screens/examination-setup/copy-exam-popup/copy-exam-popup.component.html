@@ -1,4 +1,4 @@
-<form novalidate (submit)="save(issueSwal)">
+<form novalidate (submit)="save()">
     <!-- Modal header start -->
     <div class="modal-header">
         <h4 class="title">Copy Exam Setup</h4>
@@ -44,7 +44,3 @@
     </div>
     <!-- Modal footer end -->
 </form>
-
-<swal #issueSwal title="" [allowOutsideClick]="false" text="Exams has been copied successfully." icon="success"
-    (close)="saveClose()">
-</swal>

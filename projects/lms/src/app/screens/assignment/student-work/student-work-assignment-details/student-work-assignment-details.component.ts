@@ -110,7 +110,7 @@ export class StudentWorkAssignmentDetailsComponent implements OnInit {
     //   if (assignment.chapterId) {
     //     this.feedBack.emit({updateStudentInfo: false});
     //   }
-    //     modal.fire();
+    //     this.toastr.success('Request has been submitted successfully.','Success');
     // });
 
     if (!assignment) {
@@ -195,7 +195,7 @@ export class StudentWorkAssignmentDetailsComponent implements OnInit {
 
   }
 
-  deleteFile(modal: any, file: FileDocument) {
+  deleteFile(file: FileDocument) {
     const data = {
       classroomId: this.assignment.classroomId,
       subjectId: this.assignment.subjectId,

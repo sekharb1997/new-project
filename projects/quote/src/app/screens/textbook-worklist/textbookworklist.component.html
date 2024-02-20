@@ -38,7 +38,7 @@
                                 <i class="fa fa-check"></i>Approve
                             </button>
                             <button type="button" [swal]="deleteSwal"
-                                (confirm)="deleteTextbook(deleteConfirmSwal, row)"
+                                (confirm)="deleteTextbook( row)"
                                 class="app-icon-button danger" *ngIf="securityRights('SA_TEXTBOOK_WORKLIST_REJECT')">
                                 <i class="fa fa-close"></i>Reject
                             </button>

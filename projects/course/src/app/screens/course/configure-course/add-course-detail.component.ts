@@ -8,6 +8,7 @@ import { Classroom } from "models";
 import { NgxSpinnerService } from "ngx-spinner";
 import { CourseService } from "../../../core/service";
 import { VideoUploadComponent } from "projects/common/src/lib/components/video-upload/video-upload.component";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-course-detail.component.html",
@@ -39,7 +40,8 @@ export class AddCourseDetailComponent implements OnInit {
         private courseService: CourseService,
         public themeHelper: ThemeHelpersService,
         private uploadService: UploadService,
-        private spinner: NgxSpinnerService) {
+        private spinner: NgxSpinnerService,
+        private toastr: ToastrService) {
     }
 
     ngOnInit() {
@@ -135,7 +137,7 @@ export class AddCourseDetailComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.classData?.type === 'Class') {
             if (this.classroomForm.value['gradeId'] == null || this.classroomForm.value['gradeId'] == '') {
@@ -197,7 +199,7 @@ export class AddCourseDetailComponent implements OnInit {
         classroomCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 this.spinner.hide();

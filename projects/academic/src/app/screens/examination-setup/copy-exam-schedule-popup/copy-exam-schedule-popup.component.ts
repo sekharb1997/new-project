@@ -62,7 +62,7 @@ export class CopyExamSchedulePopupComponent implements OnInit {
           this.spinner.hide();
           this.bsModalRef.hide();
           this.toastr.success('Exam Schedule has been copied successfully');
-          // modal.fire();
+          
         },
         (error) => {
           this.spinner.hide();

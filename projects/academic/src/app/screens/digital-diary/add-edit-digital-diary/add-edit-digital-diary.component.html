@@ -1,4 +1,4 @@
-<form novalidate [formGroup]="addEditForm" (submit)="save(issueSwal)">
+<form novalidate [formGroup]="addEditForm" (submit)="save()">
     <div class="modal-header">
         <h4 class="title">{{obj?'Edit':'Add'}} Digital Diary</h4>
         <button type="button" class="close pull-right" aria-label="Close" (click)="close()">
@@ -59,6 +59,3 @@
         <button type="submit" class="app-btn pull-right save-btn"><i class="fa fa-floppy-o" aria-hidden="true"></i>&nbsp;Save </button>
     </div>
 </form>
-
-<swal #issueSwal title="" [allowOutsideClick]="false" text="Request has been submitted successfully." icon="success" (close)="saveClose()">
-</swal>

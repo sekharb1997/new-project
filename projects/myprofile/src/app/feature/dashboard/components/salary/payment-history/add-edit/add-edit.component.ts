@@ -138,7 +138,7 @@ export class AddEditPaymentHistoryComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.paymentForm.invalid) {
             return;
@@ -167,7 +167,7 @@ export class AddEditPaymentHistoryComponent implements OnInit {
             : this.paymentHisotryService.add(paymentData);
         paymentHistoryCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
                 this.spinner.hide();
             },
             (error) => {

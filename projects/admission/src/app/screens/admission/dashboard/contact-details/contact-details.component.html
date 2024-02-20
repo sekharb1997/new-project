@@ -5,7 +5,7 @@
                 <span class="title">Contact Details</span>
                 <div class="d-inline-flex">
                     <button type="submit" class="btn app-btn danger" *ngIf="!isAdd" [swal]="deleteSwal"
-                        (confirm)="delete(deleteConfirmSwal)"> <i class="fa fa-trash mr-2"></i> Delete</button>
+                        (confirm)="delete()"> <i class="fa fa-trash mr-2"></i> Delete</button>
                     <button type="submit" class="btn app-btn" *ngIf="!isAdd && securityRights('ENQUIRY_CONTACT_EDIT')"
                         (click)="isEditMode = true"> <i class="fa fa-pencil mr-2"></i> Edit</button>
                     <button type="submit" class="app-btn" *ngIf="isAdd && securityRights('ENQUIRY_CONTACT_ADD')"

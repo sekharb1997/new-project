@@ -34,7 +34,7 @@
         <div class="col-2">
             <button *ngIf="securityRights('STUDENT_SHIFT_SETUP_CLASSROOM_MAPPING_DELETE')" type="button"
                 class="btn app-icon-button danger"
-                [swal]="deleteSwal" (confirm)="deleteAllStudentMapping(deleteConfirmSwal, cr)"><i class="fa fa-trash"></i>
+                [swal]="deleteSwal" (confirm)="deleteAllStudentMapping( cr)"><i class="fa fa-trash"></i>
                 Delete</button>
         </div>
     </div>

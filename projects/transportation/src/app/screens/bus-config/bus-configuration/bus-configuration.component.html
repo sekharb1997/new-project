@@ -113,7 +113,7 @@
                                     </button>
                                     <button *ngIf="securityRights('BUS_INSURANCE_DELETE')" type="button"
                                         [swal]="deleteSwal"
-                                        (confirm)="deleteBusIns(deleteConfirmSwal, rowIndex, row.insuranceId)"
+                                        (confirm)="deleteBusIns( rowIndex, row.insuranceId)"
                                         class="app-icon-button danger">
                                         <i class="fa fa-trash"></i>
                                     </button>
@@ -177,7 +177,7 @@
                                     </button>
                                     <button *ngIf="securityRights('BUS_MAINTENANCE_DELETE')" type="button"
                                         [swal]="deleteSwal"
-                                        (confirm)="deleteBusMain(deleteConfirmSwal, rowIndex, row.maintenanceHistoryId)"
+                                        (confirm)="deleteBusMain( rowIndex, row.maintenanceHistoryId)"
                                         class="app-icon-button danger">
                                         <i class="fa fa-trash"></i>
                                     </button>

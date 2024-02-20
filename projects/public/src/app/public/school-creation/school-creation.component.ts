@@ -91,7 +91,7 @@ export class SchoolCreationComponent {
         return this.schoolForm.get("address") as FormGroup;
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
 
         if (this.schoolForm.controls['address'].value['addressLine1'] == null || this.schoolForm.controls['address'].value['addressLine1'] == '') {
@@ -129,7 +129,7 @@ export class SchoolCreationComponent {
              this.createDefaultSetup(x.schoolCd);
             }
             //this.spinner.hide();
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, err => {
             this.spinner.hide();
         });

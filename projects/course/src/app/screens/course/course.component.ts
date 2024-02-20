@@ -94,10 +94,10 @@ export class CourseComponent implements OnInit {
         this.initialCourseModal(initialState);
     }
 
-    deleteCourse(modal: any, data: any) {
+    deleteCourse(data: any) {
         this.spinner.show();
         this.courseService.deleteCourse(data.courseId).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.spinner.hide();
             this.getCourses();
         }, error => {
@@ -178,10 +178,10 @@ export class CourseComponent implements OnInit {
         });
     }
 
-    deleteClass(modal: any, data: any) {
+    deleteClass(data: any) {
         this.spinner.show();
         this.courseService.deleteClass(data.courseId, data.gradeId).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.spinner.hide();
             this.selectedClass = null;
             this.getClassesByCourseId(this.selectedCourse);
@@ -193,10 +193,10 @@ export class CourseComponent implements OnInit {
         });
     }
 
-    deleteSubject(modal: any, data: any) {
+    deleteSubject(data: any) {
         this.spinner.show();
         this.courseService.deleteSubject(data.setupId).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.spinner.hide();
             this.selectedSubject = null;
             this.getSubjectsByClassId(this.selectedClass);
@@ -208,10 +208,10 @@ export class CourseComponent implements OnInit {
         });
     }
 
-    deleteChapter(modal: any, data: any) {
+    deleteChapter(data: any) {
         this.spinner.show();
         this.courseService.deleteChapter(data.chapterId).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.spinner.hide();
             this.selectedChapter = null;
             this.getChaptersBySubjectId(this.selectedSubject);
@@ -223,10 +223,10 @@ export class CourseComponent implements OnInit {
         });
     }
 
-    deleteTopic(modal: any, data: any) {
+    deleteTopic(data: any) {
         this.spinner.show();
         this.courseService.deleteTopic(data.chapterId, data.setupId).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.spinner.hide();
             this.getTopicsByChapterId(this.selectedChapter);
         }, error => {

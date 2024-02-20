@@ -3,6 +3,7 @@ import { BsModalRef } from "ngx-bootstrap/modal";
 import { Subject } from "rxjs";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { ResultService } from "../../../core/service";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-result.component.html",
@@ -16,7 +17,9 @@ export class AddEditResultComponent implements OnInit {
     isEdit: boolean;
     isFormSubmitted: boolean;
 
-    constructor(private formBuilder: FormBuilder, private bsModalRef: BsModalRef, private resultService: ResultService) {
+    constructor(private formBuilder: FormBuilder, private bsModalRef: BsModalRef, 
+        private resultService: ResultService,
+        private toastr: ToastrService) {
         this.createForm();
     }
 
@@ -55,7 +58,7 @@ export class AddEditResultComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
 
         if (this.resultForm.invalid) {
@@ -68,7 +71,7 @@ export class AddEditResultComponent implements OnInit {
         const apiCall = this.isEdit ? this.resultService.updateStudentResultSetup(data) : this.resultService.addStudentResultSetup(data);
         apiCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 if (error.status === 400) {

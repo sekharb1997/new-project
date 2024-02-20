@@ -5,6 +5,7 @@ import * as moment from 'moment';
 import { BsDatepickerConfig } from 'ngx-bootstrap/datepicker';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { ExaminationService } from 'projects/academic/src/app/core/service/examination.service';
 import { DefaultDateOption, MessageService } from 'projects/common/src/lib';
 import { Subject } from 'rxjs';
@@ -38,7 +39,8 @@ export class EditExaminationPopupComponent implements OnInit {
     private bsModalRef: BsModalRef,
     private examinationService: ExaminationService,
     private spinner: NgxSpinnerService,
-    private messageService: MessageService) { }
+    private messageService: MessageService,
+    private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.initializeExam();
@@ -61,23 +63,24 @@ export class EditExaminationPopupComponent implements OnInit {
     this.close();
   }
 
-  save(modal: any) {
+  save() {
     this.isFormSubmitted = true;
     if (this.scheduleForm.invalid) {
       return;
     }
     const formValue: ExamSchedule = this.scheduleForm.value;
-    this.updateExam(formValue, modal);
+    this.updateExam(formValue);
   }
 
-  private updateExam(formValue: ExamSchedule, modal: any) {
+  private updateExam(formValue: ExamSchedule) {
     if (this.scheduleForm.value['date'] && this.scheduleForm.value['date'] != '') {
       formValue.date = moment(formValue.date).format('YYYY-MM-DD');
     }
     this.spinner.show();
     this.examinationService.updateExaminationSchedule(formValue).subscribe((exam: ExamSchedule) => {
       this.spinner.hide();
-      modal.fire();
+      
+      this.toastr.success(`Examination schedule has been updated successfully.`, 'Success');
     },
       error => {
         // if (error.status === 400) {

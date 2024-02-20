@@ -164,10 +164,10 @@ export class OnePayGatewayComponent implements OnInit {
         this.getFeeHeadById();
     }
 
-    deleteMerchant(modal: any, id: any) {
+    deleteMerchant(id: any) {
         this.spinner.show();
         this.financeService.deleteMerchant(id).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.getMerchants();
             this.spinner.hide();
         }, error => {
@@ -178,10 +178,10 @@ export class OnePayGatewayComponent implements OnInit {
         });
     }
 
-    deleteProductId(modal: any, id: any) {
+    deleteProductId(id: any) {
         this.spinner.show();
         this.financeService.deleteProductConfig(id).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.getMerchants();
             this.spinner.hide();
         }, error => {
@@ -192,10 +192,10 @@ export class OnePayGatewayComponent implements OnInit {
         });
     }
 
-    deleteFeeHead(modal: any, id: any) {
+    deleteFeeHead(id: any) {
         this.spinner.show();
         this.financeService.deleteFeeHeadConfig(id).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.getFeeHeadById();
             this.spinner.hide();
         }, error => {

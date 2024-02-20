@@ -31,7 +31,7 @@
                                         </li>
                                         <li>
                                             <button type="button" [swal]="deleteSwal"
-                                                (confirm)="deleteMerchant(deleteConfirmSwal, item?.id)"
+                                                (confirm)="deleteMerchant( item?.id)"
                                                 class="dropdown-item app-icon-button danger">
                                                 <i class="fa fa-trash"></i> Delete
                                             </button>
@@ -69,7 +69,7 @@
                                                     </li>
                                                     <li>
                                                         <button type="button" [swal]="deleteSwal"
-                                                            (confirm)="deleteProductId(deleteConfirmSwal, selectedMerchant?.productIdList[i]?.id)"
+                                                            (confirm)="deleteProductId( selectedMerchant?.productIdList[i]?.id)"
                                                             class="dropdown-item app-icon-button danger">
                                                             <i class="fa fa-trash"></i> Delete
                                                         </button>
@@ -103,7 +103,7 @@
                                                     </li>
                                                     <li>
                                                         <button type="button" [swal]="deleteSwal"
-                                                            (confirm)="deleteFeeHead(deleteConfirmSwal, selectedMerchant?.selectedProduct?.feeHeads[i]?.id)"
+                                                            (confirm)="deleteFeeHead( selectedMerchant?.selectedProduct?.feeHeads[i]?.id)"
                                                             class="dropdown-item app-icon-button danger">
                                                             <i class="fa fa-trash"></i> Delete
                                                         </button>

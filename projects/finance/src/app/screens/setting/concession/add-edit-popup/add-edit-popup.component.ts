@@ -93,7 +93,7 @@ export class AddEditConcessionkPopupComponent implements OnInit {
     }
 
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.frmRequest.invalid) {
             return;
@@ -122,7 +122,7 @@ export class AddEditConcessionkPopupComponent implements OnInit {
             ? this.financeService.updateConcession(concessionRequestData)
             : this.financeService.addConcession(concessionRequestData);
         feedbackRequestCall.subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, (error) => {
             if (error.status === 400) {
                 this.error = error.message;

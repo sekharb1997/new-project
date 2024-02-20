@@ -87,9 +87,9 @@ export class ListComponent implements OnInit {
     });
   }
 
-  deleteDataTableSetup(modal: any, rowIndex: number, id: number) {
+  deleteDataTableSetup(rowIndex: number, id: number) {
     this.settingService.deleteDataTableSetup(id).subscribe((deleteRes) => {
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
       this.filter();
     });
   }

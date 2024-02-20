@@ -15,6 +15,7 @@ import { DefaultDateOption, ValidationService } from 'projects/common/src/lib';
 import { BusStop } from 'projects/model/busStop';
 import { Bus } from 'projects/model/bus';
 import { BsDatepickerConfig, DatepickerDateCustomClasses } from 'ngx-bootstrap/datepicker';
+import { ToastrService } from 'ngx-toastr';
 @Component({
     templateUrl: './add-edit-insurance.component.html',
     styleUrls: ['add-edit-insurance.component.scss'],
@@ -48,7 +49,8 @@ export class AddEditBusInsuranceComponent implements OnInit {
         private employeeService: EmployeeService,
         private TransportService: TransportService,
         private studentService: StudentService,
-        private spinner: NgxSpinnerService
+        private spinner: NgxSpinnerService,
+        private toastr: ToastrService
     ) {
         this.createForm();
         const now = new Date();
@@ -97,7 +99,7 @@ export class AddEditBusInsuranceComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.frmBusStop.invalid) { return; }
         this.spinner.show();
@@ -107,11 +109,11 @@ export class AddEditBusInsuranceComponent implements OnInit {
         busStopCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             }
         );
     }

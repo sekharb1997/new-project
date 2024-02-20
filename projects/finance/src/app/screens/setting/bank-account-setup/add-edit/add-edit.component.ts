@@ -8,6 +8,7 @@ import { BankAccountService } from "projects/finance/src/app/core/service/bank-a
 import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
 import { DateUtility } from "projects/common/src/lib";
 import * as moment from 'moment';
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit.component.html",
@@ -31,7 +32,8 @@ export class AddEditBankAccountComponent implements OnInit {
 
     constructor(
         private bankAccountService: BankAccountService,
-        private bsModalRef: BsModalRef, private formBuilder: FormBuilder, private spinner: NgxSpinnerService
+        private bsModalRef: BsModalRef, private formBuilder: FormBuilder, private spinner: NgxSpinnerService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -84,7 +86,7 @@ export class AddEditBankAccountComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.bankAccountForm.invalid) {
             return;
@@ -99,7 +101,7 @@ export class AddEditBankAccountComponent implements OnInit {
         bankRequestCall.subscribe(
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 this.spinner.hide();

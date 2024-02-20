@@ -7,6 +7,7 @@ import { TransactionsService, MemberService } from '@library-core';
 import { BsDatepickerConfig } from 'ngx-bootstrap/datepicker';
 import { distinctUntilChanged, tap, switchMap, catchError, debounceTime, filter } from 'rxjs/operators';
 import { DefaultDateOption, DateUtility } from 'projects/common/src/public-api';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     templateUrl: './issue-book-popup.component.html',
@@ -28,7 +29,7 @@ export class IssueBookPopupComponent implements OnInit {
     error: string;
 
     constructor(private formBuilder: FormBuilder, private bsModalRef: BsModalRef, private memberService: MemberService,
-        private transactionService: TransactionsService) {
+        private transactionService: TransactionsService,private toastr: ToastrService) {
         this.createForm();
     }
 
@@ -79,7 +80,7 @@ export class IssueBookPopupComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.frmTransaction.invalid) {
             return;
@@ -93,7 +94,7 @@ export class IssueBookPopupComponent implements OnInit {
             }
         })
         this.transactionService.issueBook(transactions).subscribe(() => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
         }, (error) => {
             if (error.status === 400) {
                 this.error = error.message;

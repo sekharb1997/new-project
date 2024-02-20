@@ -178,7 +178,7 @@ export class ViewTaskInfoComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal) {
+    save() {
 
     }
 

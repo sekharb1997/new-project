@@ -5,6 +5,7 @@ import { app } from 'projects/common/src/public-api';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { StudentService } from '@student-core';
 import { Subject } from "rxjs";
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     templateUrl: './activate-student.component.html',
@@ -26,6 +27,7 @@ export class ActivateStudentComponent implements OnInit {
         private spinner: NgxSpinnerService,
         private activateModalRef: BsModalRef,
         private studentService: StudentService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -50,7 +52,7 @@ export class ActivateStudentComponent implements OnInit {
         this.activateModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.frmRequest.invalid) {
             return;
@@ -63,11 +65,11 @@ export class ActivateStudentComponent implements OnInit {
         this.studentService.activateStudent(params).subscribe(
             () => {
                 this.spinner.hide();
-               modal.fire();
+               this.toastr.success('Request has been submitted successfully.','Success');
             },
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             }
         );        
      }   

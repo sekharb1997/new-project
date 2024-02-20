@@ -47,7 +47,7 @@
                                         </li>
                                         <li *ngIf="securityRights('BUS_ROUTE_DELETE')">
                                             <button type="button" [swal]="deleteSwal"
-                                                (confirm)="delete(deleteRouteConfirmSwal, 'degree', item)"
+                                                (confirm)="delete('degree', item)"
                                                 class="dropdown-item app-icon-button danger">
                                                 <i class="fa fa-trash"></i> Delete
                                             </button>
@@ -91,7 +91,7 @@
                                                     </li>
                                                     <li>
                                                         <button type="button" [swal]="deleteSwal"
-                                                            (confirm)="deleteRouteConfig(deleteRouteConfigConfirmSwal, 'department', item)"
+                                                            (confirm)="deleteRouteConfig('department', item)"
                                                             class="dropdown-item app-icon-button danger">
                                                             <i class="fa fa-trash"></i>Delete
                                                         </button>

@@ -8,6 +8,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { AddEditPayGatewayPopupComponent } from './add-edit-popup/add-edit-popup.component';
 import { FinanceService } from "@finance-core";
 import { RoleService } from "projects/common/src/lib";
+import { ToastrService } from "ngx-toastr";
 @Component({
     templateUrl: "./paymentgateway.component.html",
     styleUrls: ["paymentgateway.component.scss"],
@@ -35,7 +36,8 @@ export class PaymentGatewayComponent {
         private modalService: BsModalService,
         private financeService: FinanceService,
         private lookupService: LookupService,
-        private roleService: RoleService
+        private roleService: RoleService,
+        private toastr: ToastrService
     ) {
     }
 
@@ -84,12 +86,12 @@ export class PaymentGatewayComponent {
         });
     }
 
-    deleteRequest(modal: any, index: number, id: number) {
+    deleteRequest(index: number, id: number) {
         this.loading = true;
         this.financeService.deletePaymentGateway(id).subscribe(
             (deleteRes) => {
                 this.loading = false;
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
                 this.getPaymentGateway();
             },
             () => (this.loading = false)

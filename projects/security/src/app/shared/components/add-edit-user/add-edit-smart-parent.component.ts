@@ -12,6 +12,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { ValidationService } from 'projects/common/src/lib';
 import { CommonConstant } from 'projects/common/src/lib';
 import { JsonPipe } from '@angular/common';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     templateUrl: './add-edit-smart-parent.component.html',
@@ -36,7 +37,8 @@ export class AddEditSmartParentComponent implements OnInit {
         private formBuilder: FormBuilder,
         private bsModalRef: BsModalRef,
         private securityService: SecurityService,
-        private spinner: NgxSpinnerService
+        private spinner: NgxSpinnerService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -69,7 +71,7 @@ export class AddEditSmartParentComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         const studentProfile = this.frmRequest.get('student').value.studentProfile;
         const parent = this.frmRequest.get("parent").value;
         const data ={
@@ -91,11 +93,11 @@ export class AddEditSmartParentComponent implements OnInit {
         this.securityService.createParentUser(data).subscribe(
             () => {
                 this.spinner.hide();
-               modal.fire();
+               this.toastr.success('Request has been submitted successfully.','Success');
             },
             () => {
                 this.spinner.hide();
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             }
         );        
      }

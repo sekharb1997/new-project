@@ -65,7 +65,7 @@ export class BusConfigurationComponent implements OnInit {
     //console.error(this.selectedBusDetails);
   }
 
-  deleteBusStops(modal: any, index: number, busStopId: number) {
+  deleteBusStops(index: number, busStopId: number) {
     this.loading = true;
     this.transportService.deleteBusStops(busStopId).subscribe(
       () => {
@@ -92,7 +92,7 @@ export class BusConfigurationComponent implements OnInit {
     );
   }
 
-  deleteBusIns(modal: any, index: number, insuranceId: number) {
+  deleteBusIns(index: number, insuranceId: number) {
     this.loading = true;
     this.transportService.deleteBusinsurance(insuranceId).subscribe(
       () => {
@@ -118,7 +118,7 @@ export class BusConfigurationComponent implements OnInit {
     );
   }
 
-  deleteBusMain(modal: any, index: number, maintenanceHistoryId: number) {
+  deleteBusMain(index: number, maintenanceHistoryId: number) {
     this.loading = true;
     this.transportService.deleteBusMaintenance(maintenanceHistoryId).subscribe(
       () => {

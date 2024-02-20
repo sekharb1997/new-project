@@ -4,6 +4,7 @@ import { Subject } from "rxjs";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { FeeHead, TermsList } from "models";
 import { FinanceService } from "@finance-core";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-sub-category.component.html",
@@ -23,7 +24,8 @@ export class AddEditSubCategoryComponent implements OnInit {
     constructor(
         private formBuilder: FormBuilder, 
         private bsModalRef: BsModalRef,
-        private financeService: FinanceService) {
+        private financeService: FinanceService,
+        private toastr: ToastrService) {
         this.createForm();
     }
 
@@ -58,7 +60,7 @@ export class AddEditSubCategoryComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         if (this.subCategoryForm.invalid) {
             return;
         }
@@ -70,7 +72,7 @@ export class AddEditSubCategoryComponent implements OnInit {
         const subCategoryCall = this.isEdit ? this.financeService.updateOtherIncomeExpenseSubCategory(data) : this.financeService.addOtherIncomeExpenseSubCategory(data);
         subCategoryCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 if (error.status === 400) {

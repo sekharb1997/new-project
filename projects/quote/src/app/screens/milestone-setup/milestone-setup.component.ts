@@ -70,10 +70,10 @@ export class MilestoneSetupComponent implements OnInit {
   this.classModalRef = this.modalService.show(AddEditMilestoneComponent, { initialState });
   }
 
-  deleteMileStone(modal: any, data: any){
+  deleteMileStone(data: any){
     this.spinner.show();
         this.quoteService.deleteMileStone(data.id).subscribe((deleteRes) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.spinner.hide();
             this.getMileStones()
         }, error => {
@@ -87,10 +87,10 @@ export class MilestoneSetupComponent implements OnInit {
 
   }
 
-  deletNotification(modal: any,data:any){
-    modal.fire();
+  deletNotification(data:any){
+    //this.toastr.success('Request has been submitted successfully.','Success');
     this.quoteService.deleteNotification(data.id).subscribe((deleteRes) => {
-        modal.fire();
+        this.toastr.success('Request has been submitted successfully.','Success');
         this.spinner.hide();
         this.getNotifications(this.selectedCourse)
     }, error => {
@@ -207,10 +207,10 @@ export class MilestoneSetupComponent implements OnInit {
   this.classModalRef = this.modalService.show(AddEditTasksComponent, { initialState });
   }
   
-  deletTask(modal: any, data: any) {
-    modal.fire();
+  deletTask(data: any) {
+    this.toastr.success('Request has been submitted successfully.','Success');
     this.quoteService.deleteTask(data.id).subscribe((deleteRes) => {
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
         this.spinner.hide();
         this.getTasks(this.selectedCourse)
     }, error => {

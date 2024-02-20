@@ -6,6 +6,7 @@ import { SelectionType } from '@swimlane/ngx-datatable';
 import Swal from "sweetalert2";
 import { AddEditGradeSetupComponent } from "./add-grade-sku-setup/add-grade-sku-setup";
 import { NgxSpinnerService } from "ngx-spinner";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     selector: 'grade-sku-setup',
@@ -27,7 +28,8 @@ export class GradeSKUSetupComponent implements OnInit {
     constructor(private modalService: BsModalService,
         private quoteService: QuoteService,
         private exportService: ExcelExportService,
-        private spinner: NgxSpinnerService) {
+        private spinner: NgxSpinnerService,
+        private toastr: ToastrService) {
 
     }
     ngOnInit(): void {
@@ -71,12 +73,12 @@ export class GradeSKUSetupComponent implements OnInit {
         this.exportService.exportAsExcelFile(data, "Grade SKU Details");
     }
 
-    deleteGradeSKUDetails(modal,rowIndex)
+    deleteGradeSKUDetails(rowIndex)
     {
         const selected = this.gradeSKUDetails[rowIndex];
         console.log(JSON.stringify(selected))
         this.quoteService.deleteGradeSKUDetails(selected?.id).subscribe((response) => {
-            modal.fire();
+            this.toastr.success('Request has been submitted successfully.','Success');
             this.getAllGradeSKUDetails();
         });
     }

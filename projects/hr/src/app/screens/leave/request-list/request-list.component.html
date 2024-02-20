@@ -77,7 +77,7 @@
                             <i class="fa fa-pencil"></i>
                         </button>
                         <button type="button" [swal]="deleteSwal" *ngIf="securityRights('LEAVE_MGMT_LEAVE_REQUESTS_DELETE')"
-                            (confirm)="deleteLeaveRequest(deleteConfirmSwal, rowIndex, row.leaveRequestId)" class="app-icon-button danger">
+                            (confirm)="deleteLeaveRequest( rowIndex, row.leaveRequestId)" class="app-icon-button danger">
                             <i class="fa fa-trash"></i>
                         </button>
                     </ng-template>

@@ -165,22 +165,6 @@ export class FinanceFeeTermComponent implements OnInit {
 
     }
 
-    // delete(modal: any, isCourse: boolean, data: any) {
-    //     let deleteService;
-    //     if (isCourse) {
-    //         deleteService = this.financeService.deleteFeeHeads(data.feeHeadSetupId);
-    //     } else {
-    //         deleteService = this.schoolService.deleteSection(data.classroomId);
-    //     }
-    //     deleteService.subscribe((deleteRes) => {
-    //         // this.loading = false;
-    //         if (deleteRes) {
-    //             modal.fire();
-    //             this.getFeeHeads();
-    //         }
-    //     });
-    // }
-
     securityRights(group: string) {
         return this.roleService.securityRights(group);
     }

@@ -130,7 +130,7 @@ export class StudentListComponent {
         return value;
     }
 
-    deleteUser(modal: any, index: number, employeeProfileId: number, appName: string) {
+    deleteUser(index: number, employeeProfileId: number, appName: string) {
         this.loading = true;
         this.securityService.deleteUser(employeeProfileId, appName).subscribe(
             () => {
@@ -230,7 +230,7 @@ export class StudentListComponent {
     this.getAllParentData();
   }
 
-  deleteParent(modal: any, index: number, userAppAccessId: number) {
+  deleteParent(index: number, userAppAccessId: number) {
     this.loading = true;
     this.securityService.deleteParent(userAppAccessId).subscribe(
         () => {

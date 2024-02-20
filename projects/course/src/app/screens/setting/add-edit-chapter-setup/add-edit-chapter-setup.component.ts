@@ -3,6 +3,7 @@ import { BsModalRef } from "ngx-bootstrap/modal";
 import { Subject } from "rxjs";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { CourseService } from "../../../core/service";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     templateUrl: "./add-edit-chapter-setup.component.html",
@@ -20,7 +21,8 @@ export class AddEditChapterComponent implements OnInit {
     constructor(
         private courseService: CourseService,
         private bsModalRef: BsModalRef,
-        private formBuilder: FormBuilder
+        private formBuilder: FormBuilder,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }
@@ -70,7 +72,7 @@ export class AddEditChapterComponent implements OnInit {
         this.bsModalRef.hide();
     }
 
-    save(modal: any) {
+    save() {
         this.isFormSubmitted = true;
         if (this.chapterForm.invalid) {
             return;
@@ -81,7 +83,7 @@ export class AddEditChapterComponent implements OnInit {
             : this.courseService.addChapter(formValue);
         chapterSetupCall.subscribe(
             () => {
-                modal.fire();
+                this.toastr.success('Request has been submitted successfully.','Success');
             },
             (error) => {
                 if (error.status === 400) {

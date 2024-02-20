@@ -52,7 +52,7 @@
                                 <i class="fa fa-eye"></i>View
                             </button>
                             <button type="button" [swal]="deleteSwal"
-                                    (confirm)="deleteFile(deleteConfirmSwal,row)"
+                                    (confirm)="deleteFile(row)"
                                     class="app-icon-button danger"  *ngIf="this.selectedAssignment?.status === 'DUE'">
                                 <i class="fa fa-trash"></i> Delete
                             </button>
@@ -62,12 +62,12 @@
             </div>
             <div class="row add-row-top-padding">
                 <div class="col-12 form-group">
-                    <button  type="button" class="btn app-btn float-right left-mergin-button" *ngIf="selectedAssignment?.status != 'REVIEWED' && selectedAssignment?.status != 'SUBMITTED'" (click)="updateStudentAssignment(issueSwal)">
+                    <button  type="button" class="btn app-btn float-right left-mergin-button" *ngIf="selectedAssignment?.status != 'REVIEWED' && selectedAssignment?.status != 'SUBMITTED'" (click)="updateStudentAssignment()">
                         <!-- <button *ngIf="securityRights('PUBLISH_ASSIGNMENTS') && selectedAssignment?.assignmentId" type="button" class="btn app-btn float-right"  (click)="pushAssignment(selectedAssignment)"> -->
                             <span>Save my work</span>
                     </button>
 
-                    <button [swal]="submitAssignmentSwal" type="button" class="btn app-btn float-right"  *ngIf="selectedAssignment?.status != 'REVIEWED' && selectedAssignment?.status != 'SUBMITTED'" (confirm)="submitStudentAssignment(submittedConfirmSwal, selectedAssignment)">
+                    <button [swal]="submitAssignmentSwal" type="button" class="btn app-btn float-right"  *ngIf="selectedAssignment?.status != 'REVIEWED' && selectedAssignment?.status != 'SUBMITTED'" (confirm)="submitStudentAssignment(selectedAssignment)">
                         <!-- <button *ngIf="securityRights('PUBLISH_ASSIGNMENTS') && selectedAssignment?.assignmentId" type="button" class="btn app-btn float-right"  (click)="pushAssignment(selectedAssignment)"> -->
                             <span>Save & Submit</span>
                     </button>

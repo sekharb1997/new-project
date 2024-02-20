@@ -6,6 +6,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { AttendanceService } from '@attendance-core';
 import { MessageService } from 'projects/common/src/public-api';
 import { StudentSubjectMappingService } from '@academic-core';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-student-subject-popup',
@@ -29,7 +30,8 @@ export class StudentSubjectPopupComponent implements OnInit {
     private bsModalRef: BsModalRef,
     private studentSubjectMappingService: StudentSubjectMappingService,
     private spinner: NgxSpinnerService,
-    private messageService: MessageService) { }
+    private messageService: MessageService,
+    private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.getStudentMappedUnmappedToSubject();
@@ -44,7 +46,7 @@ export class StudentSubjectPopupComponent implements OnInit {
     this.bsModalRef.hide();
   }
 
-  save(modal: any) {
+  save() {
     const students = this.editableStudents.filter(emp => emp.selected);
     const selectedStudentIds = students.map(emp => emp.studentProfileId);
     const params = {
@@ -55,7 +57,7 @@ export class StudentSubjectPopupComponent implements OnInit {
     this.spinner.show();
     this.studentSubjectMappingService.addOrUpdateStudentsMappedToSubject(params, selectedStudentIds).subscribe((studentResponse: MappedUnMappedResponse<StudentMapping>) => {
       this.spinner.hide();
-      modal.fire();
+      this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.spinner.hide();
