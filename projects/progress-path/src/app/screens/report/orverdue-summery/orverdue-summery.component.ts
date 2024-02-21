@@ -24,7 +24,7 @@ export class OrverdueSummeryComponent implements OnInit {
   allDepts: any;
   queryData: string;
   summary: any[] = [];
-  allTiles: any[] = [];
+  allTiles: any = [];
   paramData: any;
   indexValue: number
 
@@ -103,24 +103,26 @@ export class OrverdueSummeryComponent implements OnInit {
 
   viewSummaryReport() {
     
+    this.allTiles = {};
+    this.newData = {};
+    this.overDueReport = [];
     this.api.statisticdata(this.overDueForm.value.department).subscribe((res: any) => {
       this.allTiles = res
-      this.newData = {};
-      Object.keys(this.allTiles).forEach((key: any) => {
-        Object.keys(this.allTiles[key]).forEach((element: any) => {
-          if (this.newData.hasOwnProperty(element)) {
-            this.newData[element] = this.newData[element] + this.allTiles[key][element]
-          } else {
-            this.newData[element] = this.allTiles[key][element]
-          }
-        })
-      })
-      // this.objectKeys(this.newData).forEach(head => {
-      //   let color = Math.floor(0x1000000 * Math.random()).toString(16);
-      //   this.colors.push('#' + ('000000' + color).slice(-6));
-      // });
+      this.handlePostCall();
     });
 
+  }
+
+  handlePostCall() {
+    Object.keys(this.allTiles).forEach((key: any) => {
+      Object.keys(this.allTiles[key]).forEach((element: any) => {
+        if (this.newData.hasOwnProperty(element)) {
+          this.newData[element] = this.newData[element] + this.allTiles[key][element]
+        } else {
+          this.newData[element] = this.allTiles[key][element]
+        }
+      })
+    })
   }
 
 
@@ -150,8 +152,10 @@ export class OrverdueSummeryComponent implements OnInit {
     else if (i == 3) {
       this.indexValue = 7
     }
-    this.api.postOverDue(this.paramData, this.indexValue,).subscribe((res: any) => {
-      this.overDueReport = res
+    this.api.postOverDue(this.overDueForm.value.department, this.indexValue,).subscribe((res: any) => {
+      this.overDueReport = res;
+    }, error => {
+      this.overDueReport = [];
     })
   }
 }

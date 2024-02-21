@@ -58,7 +58,8 @@ export class ScrumSearchBoxComponent implements OnInit {
         this.filterForm = this.formBuilder.group({
             title: [null],
             assignedTo: [null],
-            dueDate: [null]
+            dueDate: [null],
+            taskId: [null]
         });
     }
 
