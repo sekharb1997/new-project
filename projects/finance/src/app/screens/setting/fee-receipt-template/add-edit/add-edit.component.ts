@@ -6,6 +6,7 @@ import { DocumentTemplateSetup, FeeHead, FeeReceiptTemplate } from "models";
 import { NgxSpinnerService } from 'ngx-spinner';
 import { FeeReceiptTemplateService } from "@finance-core";
 import { NguCarouselConfig } from "@ngu/carousel";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
     selector: "app-add-edit-fee-receipt-template",
@@ -40,7 +41,8 @@ export class AddEditFeeReceiptTemplateComponent implements OnInit {
         private feeReceiptTemplateService: FeeReceiptTemplateService,
         private bsModalRef: BsModalRef,
         private formBuilder: FormBuilder,
-        private spinner: NgxSpinnerService
+        private spinner: NgxSpinnerService,
+        private toastr: ToastrService
     ) {
         this.createForm();
     }

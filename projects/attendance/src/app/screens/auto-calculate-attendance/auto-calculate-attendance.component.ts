@@ -7,6 +7,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { DefaultDateOption, MessageService } from 'projects/common/src/lib';
 import { Subject } from 'rxjs';
 import { AttendanceService } from '../../core/service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-auto-calculate-attendance',
@@ -32,7 +33,8 @@ export class AutoCalculateAttendanceComponent implements OnInit {
     private bsModalRef: BsModalRef,
     private attendanceService: AttendanceService,
     private spinner: NgxSpinnerService,
-    private messageService: MessageService) { }
+    private messageService: MessageService,
+    private toastr: ToastrService) { }
 
   ngOnInit(): void {
   }
@@ -46,7 +48,7 @@ export class AutoCalculateAttendanceComponent implements OnInit {
     this.close();
   }
 
-  save(model) {
+  save() {
     this.isFormSubmitted = true;
     if (this.scheduleForm.invalid) {
       return;
@@ -62,7 +64,7 @@ export class AutoCalculateAttendanceComponent implements OnInit {
     this.attendanceService.autoCalculateAttendance(formValue).subscribe((res) => {
       this.spinner.hide();
       this.messageService.success('Success', 'Attendance calculated succesfully');
-      model.fire();
+      //this.toastr.success('Request has been submitted successfully.','Success');
     },
       error => {
         this.handleError(error);

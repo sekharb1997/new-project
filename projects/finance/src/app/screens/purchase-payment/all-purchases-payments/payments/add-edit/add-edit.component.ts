@@ -9,6 +9,7 @@ import { Subject } from 'rxjs';
 import * as moment from 'moment';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { PurchasePaymentService } from 'projects/finance/src/app/core/service/purchase-payment.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     templateUrl: './add-edit.component.html',
@@ -35,7 +36,8 @@ export class AddEditPaymentsComponent implements OnInit {
     isChequeNumber = false;
 
     constructor(private purchasePaymentService: PurchasePaymentService, private financeService: FinanceService,
-        private formBuilder: FormBuilder, private bsModalRef: BsModalRef, private spinner: NgxSpinnerService) {
+        private formBuilder: FormBuilder, private bsModalRef: BsModalRef, private spinner: NgxSpinnerService,
+        private toastr: ToastrService) {
         this.createForm();
     }
 

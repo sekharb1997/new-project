@@ -220,7 +220,7 @@ export class AdmissionMakePaymentComponent implements OnInit {
     this.spinner.show();
     this.admissionService.makeFeePayment(this.paymentForm?.value).subscribe((data: any) => {
       this.invoice = data?.invoice;
-      modal.fire();
+      this.messageService.success('Success','Request has been submitted successfully.');
       // if (this.sendNotification) {
       //   this.SendPaymentNotification();
       // }

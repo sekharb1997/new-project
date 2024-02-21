@@ -144,7 +144,7 @@ export class StudentAssignmentAnswerComponent implements OnInit {
       });
   }
 
-  submitStudentAssignment(model, assignment) {
+  submitStudentAssignment(assignment) {
 
     this.isFormSubmitted = true;
     if (this.studentAnswerForm.invalid) {
@@ -156,7 +156,8 @@ export class StudentAssignmentAnswerComponent implements OnInit {
     this.spinner.show();
     this.assignmentService.updateStudentAssignment(this.selectedAssignment).subscribe((studentResponse: AssignmentStudentMapping) => {
       this.spinner.hide();
-      model.fire();
+      //model.fire();
+      this.messageService.success('Success','Request has been submitted successfully.');
       this.feedBack.emit({ updateStudentInfo: true });
     },
       error => {

@@ -7,6 +7,7 @@ import { TreeviewItem } from 'ngx-treeview';
 import { MessageService } from 'projects/common/src/public-api';
 import { StudentPopupComponent } from './student-popup/student-popup.component';
 import { RoleService } from 'projects/common/src/lib';
+import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-student-mapping',
   templateUrl: './student-mapping.component.html',
@@ -33,7 +34,8 @@ export class StudentMappingComponent implements OnInit {
     private modalService: BsModalService,
     private spinner: NgxSpinnerService,
     private messageService: MessageService,
-    private roleService: RoleService) { }
+    private roleService: RoleService,
+    private toastr: ToastrService) { }
 
   ngOnInit(): void { }
 

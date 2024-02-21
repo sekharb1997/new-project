@@ -5,6 +5,7 @@ import { BsModalRef } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { AttendanceService } from '@attendance-core';
 import { MessageService } from 'projects/common/src/public-api';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-student-popup',
@@ -25,7 +26,8 @@ export class StudentPopupComponent implements OnInit {
     private bsModalRef: BsModalRef,
     private attendanceService: AttendanceService,
     private spinner: NgxSpinnerService,
-    private messageService: MessageService) { }
+    private messageService: MessageService,
+    private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.getStudentMapping();

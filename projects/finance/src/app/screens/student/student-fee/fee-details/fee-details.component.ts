@@ -11,6 +11,7 @@ import { AddEditFeeComponent } from '../add-edit-fee/add-edit-fee.component';
 import { ImportStudentFeePopupComponent } from '../import-student-fee-popup/import-student-fee-popup.component';
 import { MakePaymentComponent } from '../make-payment/make-payment.component';
 import { PayAllComponent } from '../pay-all/pay-all.component';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-fee-details',
@@ -40,7 +41,8 @@ export class FeeDetailsComponent implements OnInit {
     private modalService: BsModalService,
     private router: Router,
     private roleService: RoleService,
-    private cd: ChangeDetectorRef
+    private cd: ChangeDetectorRef,
+    private toastr: ToastrService,
   ) { }
 
   ngOnInit(): void {

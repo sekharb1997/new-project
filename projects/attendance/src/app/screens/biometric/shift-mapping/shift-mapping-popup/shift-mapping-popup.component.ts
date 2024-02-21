@@ -4,6 +4,7 @@ import { SelectionType } from '@swimlane/ngx-datatable';
 import { Shift, ShiftMapping } from 'models';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { DeviceService } from 'projects/attendance/src/app/core/service/device.service';
 import { MessageService } from 'projects/common/src/public-api';
 import { Device } from 'projects/model/device';
@@ -34,7 +35,8 @@ export class ShiftMappingPopupComponent implements OnInit {
     private deviceService: DeviceService,
     private attendanceService: AttendanceService,
     private spinner: NgxSpinnerService,
-    private messageService: MessageService) { }
+    private messageService: MessageService,
+    private toastr: ToastrService) { }
 
   ngOnInit(): void {
     this.getShifts();
@@ -45,7 +47,7 @@ export class ShiftMappingPopupComponent implements OnInit {
     this.bsModalRef.hide();
   }
 
-  onSelect() {
+  onSelect(modal) {
     this.selected = modal.selected;
   }
 
