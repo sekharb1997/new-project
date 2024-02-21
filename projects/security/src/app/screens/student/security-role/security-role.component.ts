@@ -6,6 +6,7 @@ import { SecurityRoleService } from '../../../core/service/role.service';
 import { AddRolePopupComponent } from './add-role-popup/add-role-popup.component';
 import { RoleConfigurationComponent } from './role-configuration/role-configuration.component';
 import { RoleService } from 'projects/common/src/lib';
+import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-security-role',
   templateUrl: './security-role.component.html',
@@ -27,7 +28,8 @@ export class SecurityRoleComponent implements OnInit {
     private role: RoleService,
     private spinner: NgxSpinnerService,
     private roleService: SecurityRoleService,
-    private modalService: BsModalService
+    private modalService: BsModalService,
+    private toastr: ToastrService
   ) { }
 
   ngOnInit(): void {
