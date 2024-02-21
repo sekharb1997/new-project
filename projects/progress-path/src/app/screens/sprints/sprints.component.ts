@@ -65,7 +65,7 @@ export class SprintsComponent implements OnInit {
     this.progressPathService.deleteSprint(sprintId).subscribe(
       () => {
         this.spinner.hide();
-        this.toastr.success('Request has been submitted successfully.','Success');
+        this.toaster.success('Request has been submitted successfully.','Success');
         this.submit();
       },
       (error) => {
