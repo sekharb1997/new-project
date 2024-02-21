@@ -15,6 +15,7 @@ import { DefaultDateOption, ValidationService } from 'projects/common/src/lib';
 import { BusStop } from 'projects/model/busStop';
 import { Bus } from 'projects/model/bus';
 import { BsDatepickerConfig, DatepickerDateCustomClasses } from 'ngx-bootstrap/datepicker';
+import { ToastrService } from 'ngx-toastr';
 @Component({
     templateUrl: './add-edit-busProfile.component.html',
     styleUrls: ['add-edit-busProfile.component.scss'],
@@ -49,7 +50,8 @@ export class AddEditBusProfleComponent implements OnInit {
         private employeeService: EmployeeService,
         private TransportService: TransportService,
         private studentService: StudentService,
-        private spinner: NgxSpinnerService
+        private spinner: NgxSpinnerService,
+        private toastr: ToastrService
     ) {
         this.createForm();
         const now = new Date();

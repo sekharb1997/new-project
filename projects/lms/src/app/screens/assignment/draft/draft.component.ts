@@ -7,6 +7,7 @@ import { MessageService, ThemeHelpersService } from 'projects/common/src/public-
 import { RoleService } from 'projects/common/src/lib';
 import { AssignmentService } from "projects/lms/src/app/core/service/assignment.service";
 import {AssignmentStudentMappingPopupComponent} from "./assignment-student-mapping-popup/assignment-student-mapping-popup.component";
+import { ToastrService } from 'ngx-toastr';
 
 
 @Component({
@@ -29,7 +30,8 @@ export class DraftComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private messageService: MessageService,
     private roleService: RoleService,
-    private themeHelper: ThemeHelpersService
+    private themeHelper: ThemeHelpersService,
+    private toastr: ToastrService
     ) { 
 
     }

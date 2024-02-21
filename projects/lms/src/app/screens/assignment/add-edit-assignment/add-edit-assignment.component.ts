@@ -11,6 +11,7 @@ import {AssignmentService} from "projects/lms/src/app/core/service/assignment.se
 import {AcademicSubjectsClassroomService} from "projects/lms/src/app/core/service/academic-subject-classroom.service";
 import {UploadService} from "projects/common/src/lib";
 import {PreviewTemplateComponent} from "../preview-template/preview-template.component";
+import { ToastrService } from 'ngx-toastr';
 
 
 @Component({
@@ -51,6 +52,7 @@ export class AddEditAssignmentComponent implements OnInit {
         private chaptersService: LmsChaptersClassroomSubjectService,
         private uploadService: UploadService,
         private modalService: BsModalService,
+        private toastr: ToastrService
     ) {
 
     }
